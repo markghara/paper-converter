@@ -184,6 +184,9 @@ async function parseDocx(file) {
   }
 
   let conversionStopped = null;   // Gate-3 stop-phrase state (phrase string once hit)
+  const wordFirstAnnounced = []; // R1 route-fix rider (FIX-1): model letters
+                                 // announced by consumed word-first section
+                                 // headers — read once at the end, never-silent
   for (let ni = 0; ni < children.length; ni++) {
     const node = children[ni];
     if (node.nodeType !== 1) continue;
@@ -347,11 +350,22 @@ async function parseDocx(file) {
     /* (1x) F — continuous papers: part headings select the parse policy.
        “Part 1: MCQs” starts/selects MCQ policy ('C'), “Part 2: Essay
        Questions”/SAQ headings switch to essay policy ('E'); either can
-       switch mid-paper. The heading itself is review-visible, not exported. */
+       switch mid-paper. The heading itself is review-visible, not exported.
+       R1 route-fix rider (FIX-1): word-first “Section A/B …” headers join
+       the SAME branch — same policy switch, same review-visible note (the
+       A-header cover swallow goes silent no more); the LETTER selects the
+       policy (wordFirstSectionPolicy: A→'C', B→'E'), never the keyword tail,
+       so downstream model letters stay A (MCQ) / B (essay) exactly as the
+       classic grammar yields. The prescan's hasSectionHeading is
+       deliberately UNTOUCHED: it tests RE_SECTION (letter-first), so a
+       word-first paper keeps its continuous classification. */
     if (paper.continuous) {
-      const contPart = RE_CONT_PART.exec(text0);
-      if (contPart && !built.isListItem) {
-        const policy = continuousPartPolicy(contPart[1]);
+      const wordFirst = RE_SECTION_WORDFIRST.exec(text0);
+      const contPart = wordFirst ? null : RE_CONT_PART.exec(text0);
+      if ((wordFirst || contPart) && !built.isListItem) {
+        const policy = wordFirst ? wordFirstSectionPolicy(wordFirst[1])
+                                : continuousPartPolicy(contPart[1]);
+        if (wordFirst) wordFirstAnnounced.push(String(wordFirst[1]).toUpperCase());
         flushCurrent();
         sectionState.current = policy;
         sectionState.expectedNumber[policy] = 0;
@@ -641,7 +655,37 @@ async function parseDocx(file) {
     // escaped prefix from the start of html.
     const esc = escapeHtml(prefix);
     const cut = cutEscapedPrefix(html, esc);
-    return cut === null ? html : cut;   // fallback (formatting inside the marker) — content preserved
+    if (cut !== null) return cut;
+    /* R1 route-fix rider (FIX-2) — the STRICT cut above is unchanged; this
+       fallback alone widens, and only when BOTH toggles allow it. Measured
+       defect (5BBG0203 witness): the typed label lives inside bold/bold-split
+       runs and the line builder keeps run-boundary spaces the model html
+       never carries, so the strict cut declines and the html surfaces kept
+       the label while the plain had already lost it. The window is still
+       the resolver's own consumed prefix — the pure twin verifies it
+       byte-exact, or (whitespace-divergent windows only) its
+       non-whitespace bytes exactly with at most the window's own whitespace
+       budget — so identity (settled upstream from the same eff0) can never
+       move and the html loses only bytes the plain lost first. Either
+       toggle OFF keeps today's whole-html fallback, byte-exact.
+       Route + digit fences (full-matrix measure, 1 Dec): the twin rides
+       ONLY the word-first route FIX-1 itself announces (wordFirstAnnounced
+       non-empty — the wounded corpus IS that route) and only digit-led
+       label windows. The standing pins caught the ungated twin cutting two
+       families it was never commissioned for: the golden's
+       '<strong>B1.</strong> ' letter-scheme echo (a 21-byte drift inside
+       the sectioned golden's first essay) and 5BBA's '<strong>1. ' digit
+       echo on the classic Part-header route (3 bytes, first essay) — both
+       measured as pure twin cuts before this fence, both back to
+       yesterday's whole-html bytes under it, so every standing pin holds
+       WITHOUT a re-mint. Off-route and letter-led echoes keep the
+       standing fallback. */
+    if (wordFirstAnnounced.length > 0 && /^[0-9]/.test(prefix) &&
+        SETTINGS.stripQuestionNumbers && SETTINGS.stripQuestionNumbersThroughMarkup) {
+      const through = cutEscapedPrefixThroughMarkup(html, esc);
+      if (through !== null) return through;
+    }
+    return html;   // fallback (formatting outside the whitelist) — content preserved
   }
 
   function trimOptionPrefix(html, plain) {
@@ -870,6 +914,17 @@ async function parseDocx(file) {
     paper.meta.moduleCode = moduleCodeFromFileName(file.name);
 
   applyAnswerKey(paper, keyMode);
+  /* R1 route-fix rider (FIX-1) — never-silent empty-SECTION loudness: a
+     consumed word-first “Section A/B …” header announced a section; if no
+     question carries that model letter, the announcement yielded nothing
+     and the review list says so in plain words — independent of (and in
+     addition to) the paper-level zero-question flag, so a recognized but
+     empty section can never again disappear the way the A-header cover
+     swallow did (measured: not even in the dropped lines). Deduped per
+     letter, insertion order, cause-keyed like the other parse warnings. */
+  for (const letter of new Set(wordFirstAnnounced))
+    if (!paper.questions.some((q) => q.section === letter))
+      paper.parseWarnings.push(uiT('parse.warn.sectionNoQuestions', letter));
   /* F (26 Nov) — zero-question loudness: a paper that parses without error
      but yields no questions is a recognition failure, never a success. The
      paper-level flag drives the red card state and disables the download

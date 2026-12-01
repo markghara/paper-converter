@@ -282,6 +282,10 @@ const I18N = {
     /* Several options marked by paragraph marks alone. */
     'parse.warn.paraOnlyMultiple': (id, count, style) =>
       id + ': ' + count + ' options marked via paragraph marks only (' + style + ')',
+    /* R1 route-fix rider (FIX-1): a consumed word-first “Section A/B …”
+       header announced a section that yielded no questions (letter shown). */
+    'parse.warn.sectionNoQuestions': (letter) =>
+      'Section ' + letter + ' was announced by a section heading but no questions were found in it \u2014 check the source near that heading.',
 
     /* ── our own thrown errors (shown on the failed-parse card as
        "error: {1}"). Vendor/JSZip exception text is not ours and stays
@@ -523,6 +527,9 @@ const I18N = {
     'ui.settings.stripQuestionNumbers-label': 'Strip leading question numbers',
     'ui.settings.stripQuestionNumbers-hint':
       'Default on: a leading \u201C1.\u201D, \u201C12)\u201D, \u201C3 -\u201D or bare \u201C7 \u201D number label is removed from the question text the preview shows and the export carries \u2014 the question\u2019s own number, name and section codes never move. Off keeps every label exactly as typed',
+    'ui.settings.stripQuestionNumbersThroughMarkup-label': 'Also strip labels wrapped in formatting',
+    'ui.settings.stripQuestionNumbersThroughMarkup-hint':
+      'Default on: a number label wrapped in formatting (bold labels, bold split into runs, colours) is removed from the formatted question text too, so preview, editing, student view and the Moodle file all show the same question text. Off keeps the formatted copy exactly as before. Real numbers in the question text (quantities like \u201C1.5 mL\u201D, ranges) are never removed',
     'ui.settings.outputMode-label': 'Downloads:',
     'ui.settings.outputMode-per-file': 'One Moodle file per paper',
     'ui.settings.outputMode-combined': 'One combined Moodle file for all loaded papers',
@@ -916,6 +923,8 @@ const I18N = {
     'parse.warn.outOfSequence': (t, sec, num, exp) => 'Akapit \u201E' + t + '\u201D pasuje do wzorca trzonu ' + sec + ', ale numer ' + num + ' \u0142amie sekwencj\u0119 (oczekiwano ' + exp + ') \u2014 zachowano jako tre\u015B\u0107 pytania.',
     'parse.warn.paraOnlyIgnored': (id, style, count) => id + ': zignorowano oznaczenie \u201E' + style + '\u201D oparte tylko na znacznikach akapitu na ' + count + ' odpowiedzi; zachowano odpowied\u017A oznaczon\u0105 na poziomie tekstu',
     'parse.warn.paraOnlyMultiple': (id, count, style) => id + ': ' + count + ' odpowiedzi oznaczonych tylko znacznikami akapitu (' + style + ')',
+    'parse.warn.sectionNoQuestions': (letter) =>
+      'Sekcja ' + letter + ' zosta\u0142a og\u0142oszona nag\u0142\u00F3wkiem sekcji, ale nie znaleziono w niej \u017Cadnych pyta\u0144 \u2014 sprawd\u017A \u017Ar\u00F3d\u0142o przy tym nag\u0142\u00F3wku.',
     'err.malformedXml': (what) => 'Uszkodzona cz\u0119\u015B\u0107 XML: ' + what,
     'err.jszipMissing': 'Nie uda\u0142o si\u0119 wczyta\u0107 wbudowanej biblioteki JSZip (strona uszkodzona?)',
     'err.notDocx': 'To nie jest plik Word .docx (brak word/document.xml)',
@@ -1057,6 +1066,9 @@ const I18N = {
     'ui.settings.stripQuestionNumbers-label': 'Usuwaj pocz\u0105tkowe numery pyta\u0144',
     'ui.settings.stripQuestionNumbers-hint':
       'Domy\u015Blnie w\u0142\u0105czone: pocz\u0105tkowa etykieta liczbowa (\u201E1.\u201D, \u201E12)\u201D, \u201E3 -\u201D albo sama \u201E7 \u201D) znika z tekstu pytania w podgl\u0105dzie i w pliku Moodle \u2014 numer, nazwa i kod sekcji pytania nigdy si\u0119 nie zmieniaj\u0105. Wy\u0142\u0105czone: ka\u017Cda etykieta zostaje dok\u0142adnie tak, jak zosta\u0142a wpisana',
+    'ui.settings.stripQuestionNumbersThroughMarkup-label': 'Usuwaj te\u017C etykiety opakowane formatowaniem',
+    'ui.settings.stripQuestionNumbersThroughMarkup-hint':
+      'Domy\u015Blnie w\u0142\u0105czone: etykieta liczbowa opakowana formatowaniem (pogrubienie, pogrubienie rozbite na fragmenty, kolory) znika tak\u017Ce z tekstu sformatowanego, wi\u0119c podgl\u0105d, edycja, widok studenta i plik Moodle pokazuj\u0105 ten sam tekst pytania. Wy\u0142\u0105czone: kopia sformatowana zostaje dok\u0142adnie taka jak dot\u0105d. Prawdziwe liczby w tre\u015Bci pytania (np. \u201E1,5 ml\u201D, zakresy) nigdy nie s\u0105 usuwane',
     'ui.settings.outputMode-label': 'Do pobrania:',
     'ui.settings.outputMode-per-file': 'Jeden plik Moodle na ka\u017Cd\u0105 prac\u0119',
     'ui.settings.outputMode-combined': 'Jeden wsp\u00F3lny plik Moodle dla wszystkich wczytanych prac',
@@ -1291,6 +1303,8 @@ const I18N = {
     'parse.warn.outOfSequence': (t, sec, num, exp) => '\u0628\u0646\u062F \u00AB' + t + '\u00BB \u0628\u0627 \u0627\u0644\u06AF\u0648\u06CC \u0645\u062A\u0646\u0650 ' + sec + ' \u0645\u0637\u0627\u0628\u0642\u062A \u062F\u0627\u0631\u062F \u0627\u0645\u0627 ' + num + ' \u062E\u0627\u0631\u062C \u0627\u0632 \u062A\u0648\u0627\u0644\u06CC \u0627\u0633\u062A (' + exp + ' \u0627\u0646\u062A\u0638\u0627\u0631 \u0645\u06CC\u200C\u0631\u0641\u062A) \u2014 \u0628\u0647\u200C\u0639\u0646\u0648\u0627\u0646 \u0645\u062A\u0646 \u0633\u0624\u0627\u0644 \u0646\u06AF\u0647 \u062F\u0627\u0634\u062A\u0647 \u0634\u062F.',
     'parse.warn.paraOnlyIgnored': (id, style, count) => id + ': \u0639\u0644\u0627\u0645\u062A\u0650 \u00AB' + style + '\u00BB \u06A9\u0647 \u0641\u0642\u0637 \u0628\u0627 \u0646\u0634\u0627\u0646\u06AF\u0631\u0647\u0627\u06CC \u0628\u0646\u062F \u0631\u0648\u06CC ' + count + ' \u06AF\u0632\u06CC\u0646\u0647 \u0632\u062F\u0647 \u0634\u062F\u0647 \u0628\u0648\u062F \u0646\u0627\u062F\u06CC\u062F\u0647 \u06AF\u0631\u0641\u062A\u0647 \u0634\u062F\u061B \u0639\u0644\u0627\u0645\u062A\u200C\u06AF\u0630\u0627\u0631\u06CC \u062F\u0631 \u0633\u0637\u062D \u0645\u062A\u0646 \u062D\u0641\u0638 \u0634\u062F',
     'parse.warn.paraOnlyMultiple': (id, count, style) => id + ': ' + count + ' \u06AF\u0632\u06CC\u0646\u0647 \u0641\u0642\u0637 \u0628\u0627 \u0646\u0634\u0627\u0646\u06AF\u0631\u0647\u0627\u06CC \u0628\u0646\u062F \u0639\u0644\u0627\u0645\u062A \u062E\u0648\u0631\u062F\u0647\u200C\u0627\u0646\u062F (' + style + ')',
+    'parse.warn.sectionNoQuestions': (letter) =>
+      '\u0628\u062E\u0634 ' + letter + ' \u062F\u0631 \u0639\u0646\u0648\u0627\u0646\u06CC \u0645\u0637\u0631\u062D \u0634\u062F \u0627\u0645\u0627 \u0647\u06CC\u0686 \u067E\u0631\u0633\u0634\u06CC \u062F\u0631 \u0622\u0646 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F \u2014 \u0645\u0646\u0628\u0639 \u0631\u0627 \u0646\u0632\u062F\u06CC\u06A9 \u0647\u0645\u0627\u0646 \u0639\u0646\u0648\u0627\u0646 \u0628\u0631\u0631\u0633\u06CC \u06A9\u0646\u06CC\u062F.',
     'err.malformedXml': (what) => '\u0628\u062E\u0634 XML \u0645\u0639\u06CC\u0648\u0628 \u0627\u0633\u062A: ' + what,
     'err.jszipMissing': '\u0628\u0627\u0631\u06AF\u0630\u0627\u0631\u06CC JSZip\u0650 \u062F\u0627\u062E\u0644\u06CC \u0634\u06A9\u0633\u062A \u062E\u0648\u0631\u062F (\u0635\u0641\u062D\u0647 \u062E\u0631\u0627\u0628 \u0627\u0633\u062A\u061F)',
     'err.notDocx': '\u0627\u06CC\u0646 \u0641\u0627\u06CC\u0644 Word .docx \u0646\u06CC\u0633\u062A (word/document.xml \u0645\u0648\u062C\u0648\u062F \u0646\u06CC\u0633\u062A)',
@@ -1432,6 +1446,9 @@ const I18N = {
     'ui.settings.stripQuestionNumbers-label': '\u062D\u0630\u0641 \u0634\u0645\u0627\u0631\u0647\u200C\u0647\u0627\u06CC \u0627\u0628\u062A\u062F\u0627\u06CC \u0645\u062A\u0646 \u067E\u0631\u0633\u0634',
     'ui.settings.stripQuestionNumbers-hint':
       '\u0628\u0647\u200C\u0635\u0648\u0631\u062A \u067E\u06CC\u0634\u200C\u0641\u0631\u0636 \u0631\u0648\u0634\u0646 \u0627\u0633\u062A \u2014 \u0628\u0631\u0686\u0633\u0628 \u0634\u0645\u0627\u0631\u0647 \u062F\u0631 \u0627\u0628\u062A\u062F\u0627\u06CC \u0645\u062A\u0646 \u067E\u0631\u0633\u0634 (\u00AB1.\u00BB\u060C \u00AB12)\u00BB\u060C \u00AB3 -\u00BB \u06CC\u0627 \u062A\u0646\u0647\u0627 \u00AB7 \u00BB) \u0627\u0632 \u0645\u062A\u0646\u06CC \u06A9\u0647 \u067E\u06CC\u0634\u200C\u0646\u0645\u0627\u06CC\u0634 \u0646\u0634\u0627\u0646 \u0645\u06CC\u200C\u062F\u0647\u062F \u0648 \u0641\u0627\u06CC\u0644 Moodle \u062D\u0645\u0644 \u0645\u06CC\u200C\u06A9\u0646\u062F \u062D\u0630\u0641 \u0645\u06CC\u200C\u0634\u0648\u062F \u2014 \u062E\u0648\u062F\u0650 \u0634\u0645\u0627\u0631\u0647\u060C \u0646\u0627\u0645 \u0648 \u06A9\u062F \u0628\u062E\u0634 \u067E\u0631\u0633\u0634 \u0647\u0631\u06AF\u0632 \u062A\u063A\u06CC\u06CC\u0631 \u0646\u0645\u06CC\u200C\u06A9\u0646\u062F. \u062E\u0627\u0645\u0648\u0634: \u0647\u0631 \u0628\u0631\u0686\u0633\u0628 \u062F\u0642\u06CC\u0642\u0627\u064B \u0647\u0645\u0627\u0646\u200C\u0637\u0648\u0631 \u06A9\u0647 \u062A\u0627\u06CC\u067E \u0634\u062F\u0647 \u0628\u0627\u0642\u06CC \u0645\u06CC\u200C\u0645\u0627\u0646\u062F',
+    'ui.settings.stripQuestionNumbersThroughMarkup-label': '\u0628\u0631\u0686\u0633\u0628\u200C\u0647\u0627\u06CC \u062F\u0627\u062E\u0644 \u0642\u0627\u0644\u0628\u200C\u0628\u0646\u062F\u06CC \u0631\u0627 \u0647\u0645 \u062D\u0630\u0641 \u06A9\u0646',
+    'ui.settings.stripQuestionNumbersThroughMarkup-hint':
+      '\u0628\u0647\u200C\u0635\u0648\u0631\u062A \u067E\u06CC\u0634\u200C\u0641\u0631\u0636 \u0631\u0648\u0634\u0646: \u0628\u0631\u0686\u0633\u0628 \u0639\u062F\u062F\u06CC \u06A9\u0647 \u062F\u0631 \u0642\u0627\u0644\u0628\u200C\u0628\u0646\u062F\u06CC \u067E\u06CC\u0686\u06CC\u062F\u0647 \u0634\u062F\u0647 (\u0628\u0631\u0686\u0633\u0628\u200C\u0647\u0627\u06CC \u067E\u0631\u0631\u0646\u06AF\u060C \u067E\u0631\u0631\u0646\u06AF \u062A\u06A9\u0647\u200C\u062A\u06A9\u0647\u200C\u0634\u062F\u0647\u060C \u0631\u0646\u06AF\u200C\u0647\u0627) \u0627\u0632 \u0645\u062A\u0646 \u0642\u0627\u0644\u0628\u200C\u062F\u0627\u0631 \u0647\u0645 \u062D\u0630\u0641 \u0645\u06CC\u200C\u0634\u0648\u062F\u060C \u067E\u0633 \u067E\u06CC\u0634\u200C\u0646\u0645\u0627\u06CC\u0634\u060C \u0648\u06CC\u0631\u0627\u06CC\u0634\u060C \u0646\u0645\u0627\u06CC \u062F\u0627\u0646\u0634\u062C\u0648 \u0648 \u0641\u0627\u06CC\u0644 Moodle \u0647\u0645\u0627\u0646 \u0645\u062A\u0646 \u067E\u0631\u0633\u0634 \u0631\u0627 \u0646\u0634\u0627\u0646 \u0645\u06CC\u200C\u062F\u0647\u0646\u062F. \u062E\u0627\u0645\u0648\u0634: \u0646\u0633\u062E\u0647\u200C\u06CC \u0642\u0627\u0644\u0628\u200C\u062F\u0627\u0631 \u062F\u0642\u06CC\u0642\u0627\u064B \u0645\u0627\u0646\u0646\u062F \u067E\u06CC\u0634 \u0627\u0632 \u0627\u06CC\u0646 \u0645\u06CC\u200C\u0645\u0627\u0646\u062F. \u0627\u0639\u062F\u0627\u062F \u0648\u0627\u0642\u0639\u06CC \u062F\u0631 \u0645\u062A\u0646 \u067E\u0631\u0633\u0634 (\u0645\u0627\u0646\u0646\u062F \u00AB1.5 mL\u00BB \u0648 \u0628\u0627\u0632\u0647\u200C\u0647\u0627) \u0647\u0631\u06AF\u0632 \u062D\u0630\u0641 \u0646\u0645\u06CC\u200C\u0634\u0648\u0646\u062F',
     'ui.settings.outputMode-label': '\u062F\u0627\u0646\u0644\u0648\u062F\u0647\u0627:',
     'ui.settings.outputMode-per-file': '\u06CC\u06A9 \u0641\u0627\u06CC\u0644 Moodle \u0628\u0631\u0627\u06CC \u0647\u0631 \u0622\u0632\u0645\u0648\u0646',
     'ui.settings.outputMode-combined': '\u06CC\u06A9 \u0641\u0627\u06CC\u0644 Moodle \u0645\u0634\u062A\u0631\u06A9 \u0628\u0631\u0627\u06CC \u0647\u0645\u0647\u0654 \u0622\u0632\u0645\u0648\u0646\u200C\u0647\u0627\u06CC \u0628\u0627\u0631\u06AF\u0630\u0627\u0631\u06CC\u200C\u0634\u062F\u0647',

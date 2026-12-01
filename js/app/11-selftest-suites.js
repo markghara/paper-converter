@@ -357,7 +357,15 @@ const G2_PINS = {
    * designed red beside the census literal, the faCompose freeze staying
    * green - its own sample composes none of the recovery copy), the got
    * recorded verbatim: localeKeySetsSha256 got=E4D287B78AEE42FFF621C684AF3E31EAEF0750579AFED791EF382A4AFDBAF42A */
-  localeKeySetsSha256: 'E4D287B78AEE42FFF621C684AF3E31EAEF0750579AFED791EF382A4AFDBAF42A',
+  /* R1 route-fix rider (1 Dec): FIX-1's never-silent empty-section warning
+   *  (one parameterised fn) plus FIX-2's settings pair (the two pl-strings
+   *  label + hint of stripQuestionNumbersThroughMarkup) add 3 keys to every
+   *  locale — the en census moves 368→371 (strings 262→264, fns 106→107) —
+   *  so the pl+fa key-set freeze re-mints down the same cut, the same
+   *  tandem discipline as J1/J3/J4. All three locales measured 371/371/371
+   *  live R1; got recorded verbatim:
+   *  EAB97E4BF36B526315535238AA1AAC67B33664F705B863D14C9561728C03F90B */
+  localeKeySetsSha256: 'EAB97E4BF36B526315535238AA1AAC67B33664F705B863D14C9561728C03F90B',
   faComposeSampleSha256: '1F94266E863F221C158AAF3FBFF1FE49573C69959CBE733DBFA7880C8D20B55C',
 };
 
@@ -2788,6 +2796,64 @@ function checkContinuousUnits(assert) {
     stripLeadingQuestionLabel({ plain: '3. Summarise the findings.\nB5. 5. Discuss the trade-offs.' })
       .plain === 'Summarise the findings.\nB5. 5. Discuss the trade-offs.',
     '');
+  /* R1 route-fix rider (FIX-2) — the markup twin's unit rows. The twin
+   *  (cutEscapedPrefixThroughMarkup) is PURE like its strict sibling, so
+   *  its letter forms pin here exactly as measured live; every vector
+   *  repeats the reader's own html constructions (the shapes the
+   *  synthetic-html-labels fixture measures end to end): bold labels,
+   *  bold-SPLIT runs, the builder's em-outer/strong-inner order, spaces
+   *  inside the label run, the space-interleaved separator, the plain
+   *  typed echo — plus the two phases' boundary behaviour (reopen at the
+   *  cut, the whitespace budget, the run-boundary divergence family the
+   *  byte phase can never align) and the four declines (void tag, crossed
+   *  close, sequence mismatch inside the tolerant phase, prose before the
+   *  label). */
+  const r1t = cutEscapedPrefixThroughMarkup;
+  assert('[unit] R1 twin: byte-exact cut through inline markup — bold, bold-split digits, nested strong-in-em, space-in-run, interleaved separator, three-run split, plain echo (R1-markup)',
+    r1t('<strong>7.</strong> Which zone', '7. ') === 'Which zone' &&
+      r1t('<strong>1</strong><strong>0</strong><strong>.</strong> Which', '10. ') === 'Which' &&
+      r1t('<em><strong>4.</strong></em> Which', '4. ') === 'Which' &&
+      r1t('<strong>6. </strong>Which', '6. ') === 'Which' &&
+      r1t('<strong>9 . </strong>Which', '9 . ') === 'Which' &&
+      r1t('<u>2</u><u>)</u><u> </u>Limit case', '2) ') === 'Limit case' &&
+      r1t('5. Which', '5. ') === 'Which',
+    '');
+  assert('[unit] R1 twin: the byte phase declines and the whitespace-tolerant phase cuts the run-boundary divergence family without eating a body byte (R1-markup)',
+    r1t('<strong>13.</strong>Which zone', '13. ') === 'Which zone' &&
+      r1t('<strong>5.</strong>  two', '5. ') === ' two' &&
+      r1t('<strong>5.</strong>  two', '5.  ') === 'two',
+    '');
+  assert('[unit] R1 twin: a tag still open at the cut re-opens verbatim on the tail so the output stays balanced (R1-markup)',
+    r1t('<strong>5. Which zone here</strong>', '5. ') === '<strong>Which zone here</strong>', '');
+  assert('[unit] R1 twin: the four declines keep the whole html — void tag mid-window, crossed close, tolerant sequence mismatch, prose before the label (R1-markup)',
+    r1t('<img src="x">5. body', '5. ') === null &&
+      r1t('<strong>5.</em> body', '5. ') === null &&
+      r1t('<strong>2</strong><strong>  </strong>) body', '2) ') === null &&
+      r1t('Hydrogen 5. body', '5. ') === null,
+    '');
+  /* R1 route-fix rider (FIX-1) — the word-first section header grammar and
+   *  its policy mapping, unit rows; the fixture fixtures measure them end
+   *  to end. Accept forms as measured; fences: plural, prose tails past
+   *  the ≤3 family words, digit-led stem lines, prose before the section
+   *  word; the LETTER is the policy source, never the keyword tail. */
+  const r1wa = RE_SECTION_WORDFIRST.exec('Section A : Multiple Choice Questions');
+  assert('[unit] R1 heading: word-first section headers capture the letter — family tail, short tail, caps-blind with a dash, bare letter (R1-wordfirst)',
+    r1wa && r1wa[1] === 'A' &&
+      RE_SECTION_WORDFIRST.exec('Section B : Essay')[1] === 'B' &&
+      RE_SECTION_WORDFIRST.exec('SECTION B – SAQs')[1] === 'B' &&
+      RE_SECTION_WORDFIRST.test('Section A'),
+    '');
+  assert('[unit] R1 heading: the fences hold — plural, family-less tails, digit-led stems and preceding prose never announce a section (R1-wordfirst)',
+    !RE_SECTION_WORDFIRST.test('Sections A and B cover the rest') &&
+      !RE_SECTION_WORDFIRST.test('Section A of the paper covers electrolysis') &&
+      !RE_SECTION_WORDFIRST.test('2. Which section is which?') &&
+      !RE_SECTION_WORDFIRST.test('The section A test refers to the omega zone'),
+    '');
+  assert('[unit] R1 heading: the letter is the policy source — A→C, B→E, case-blind, every other capture the MCQ default (R1-wordfirst)',
+    wordFirstSectionPolicy('A') === 'C' && wordFirstSectionPolicy('a') === 'C' &&
+      wordFirstSectionPolicy('B') === 'E' && wordFirstSectionPolicy('b') === 'E' &&
+      wordFirstSectionPolicy('C') === 'C' && wordFirstSectionPolicy('') === 'C',
+    wordFirstSectionPolicy('A') + wordFirstSectionPolicy('B'));
   assert('[unit] F module: file-name token mines when content has none (5BBA case)',
     moduleCodeFromFileName('5BBA2300 P3 2026 RAS 2025-6 (2 hour).docx') === '5BBA2300',
     String(moduleCodeFromFileName('5BBA2300 P3 2026 RAS 2025-6 (2 hour).docx')));
@@ -5909,8 +5975,13 @@ function checkI18nCompleteness(assert) {
    *  preview-code, confirm), moving the census 351 to 368 (strings 250
    *  to 262; fns 101 to 106). Same tandem discipline; the freeze above
    *  records the move as its own re-mint. */
-  assert('i18n/completeness: the en universe holds the census (368 keys: 262 strings + 106 parameterised functions; J1 adds the settings pair, J3 the per-type export quartet, J4 the missing-questions recovery set)',
-    enKeys.length === 368 && fnCount === 106, 'got=' + enKeys.length + ' keys / ' + fnCount + ' fns');
+  /* R1 route-fix rider (1 Dec): the sectionNoQuestions warning fn (FIX-1,
+   *  the never-silent empty-section message) plus the two pl-strings of
+   *  the stripQuestionNumbersThroughMarkup settings pair (FIX-2, label +
+   *  hint) move the census 368→371 (strings 262→264; fns 106→107). Same
+   *  tandem discipline as J1/J3/J4; the freeze above re-mints with them. */
+  assert('i18n/completeness: the en universe holds the census (371 keys: 264 strings + 107 parameterised functions; J1/J3/J4 the prior cuts, the R1 rider the warning fn + the markup-toggle pair)',
+    enKeys.length === 371 && fnCount === 107, 'got=' + enKeys.length + ' keys / ' + fnCount + ' fns');
   for (const lang of ['pl', 'fa']) {
     const table = I18N[lang];
     const keys = Object.keys(table);
@@ -6374,17 +6445,204 @@ function checkTenthCounts(paper, assert) {
   assert('gaps-tenth: identity discipline \u2014 the held bytes are exactly the ratified byte length (counts + hashes only, content never read)',
     SELFTEST_BYTES['tenth'].length === 676698,
     'len=' + String(SELFTEST_BYTES['tenth'].length));
-  assert('gaps-tenth: the parse holds exactly the censused count \u2014 39 questions',
-    paper.questions.length === 39, 'count=' + String(paper.questions.length));
-  assert('gaps-tenth: every id is a continuous A-scheme code \u2014 structure codes only, never content',
-    paper.questions.every((q) => /^A\d+$/.test(q.id)),
-    paper.questions.map((q) => q.id).filter((id) => !/^A\d+$/.test(id)).join(','));
+  /* R1 route-fix re-mint (1 Dec): FIX-1 routes the word-first "Section
+   *  A/B" headers, so the censused count moves 39 -> 43 (the 4 essay
+   *  questions become real: ids B1..B4 on the B side, marks + model
+   *  answers), and the essay bodies the pre-fix parse silently dropped
+   *  leave the dropped-lines census. Counts + structure codes only,
+   *  never content \u2014 the deliberate re-mint of the round, disclosed
+   *  like J1/J3/J4. */
+  assert('gaps-tenth: the parse holds exactly the censused count \u2014 43 questions: 39 MCQ + 4 essay (R1 route-fix re-mint)',
+    paper.questions.length === 43 &&
+      paper.questions.filter((q) => q.type === 'multichoice').length === 39 &&
+      paper.questions.filter((q) => q.type !== 'multichoice').length === 4,
+    'count=' + String(paper.questions.length));
+  assert('gaps-tenth: every id is a sectioned scheme code \u2014 the B side holds exactly B1..B4, structure codes only, never content',
+    paper.questions.every((q) => /^[AB]\d+$/.test(q.id)) &&
+      paper.questions.filter((q) => q.section === 'B').map((q) => q.id).join(',') === 'B1,B2,B3,B4',
+    paper.questions.map((q) => q.id).filter((id) => !/^[AB]\d+$/.test(id)).join(','));
+  assert('gaps-tenth: the section census is A39/B4 \u2014 the word-first headers route both letters',
+    (function () { const s = paper.questions.reduce((a, q) => { a[q.section] = (a[q.section] || 0) + 1; return a; }, {});
+      return s.A === 39 && s.B === 4 && Object.keys(s).length === 2; })(),
+    JSON.stringify(paper.questions.reduce((a, q) => { a[q.section] = (a[q.section] || 0) + 1; return a; }, {})));
   assert('gaps-tenth: the gap ledger names exactly the censused missing question \u2014 one gap at A19',
     paper.gaps.length === 1 && paper.gaps[0].section === 'A' && paper.gaps[0].number === 19 &&
       Object.keys(paper.gaps[0]).length === 2,
     JSON.stringify(paper.gaps));
   assert('gaps-tenth: the module code matches the file-name witness (parsed under paper.meta)',
     paper.meta.moduleCode === '5BBG0203', String(paper.meta.moduleCode));
+}
+
+/* ========== R1 route-fix rider (1 Dec) =====================================
+ *  The three synthetic witnesses' check functions. Every quoted string is
+ *  the minter's own self-authored text (tools/make-r1-synthetic-fixtures
+ *  .ps1), so these rows quote content freely \u2014 the REAL tenth stays
+ *  counts-only in checkTenthCounts above. All values measured live on
+ *  current main before any assert was written; the OFF-mode rows are the
+ *  measured truth too: the resolver's identity cut is the standing UNGATED
+ *  one, so with either strip toggle OFF the plain keeps its stripped
+ *  census while the html keeps today's label bytes (strict path unchanged,
+ *  the twin never fires), and the two OFF modes measure byte-identical to
+ *  each other on resolver-owned labels. */
+function checkR1Wordfirst(paper, assert) {
+  const by = {};
+  for (const q of paper.questions) by[q.id] = q;
+  const types = paper.questions.reduce((a, q) => { a[q.type] = (a[q.type] || 0) + 1; return a; }, {});
+  const secs = paper.questions.reduce((a, q) => { a[q.section] = (a[q.section] || 0) + 1; return a; }, {});
+  assert('r1-wordfirst: continuous census \u2014 SYNTHR1 parses continuous, the word-first headers route BOTH sections, 2 MCQ + 2 essay, zero gaps, zero warnings',
+    paper.continuous === true && paper.meta.moduleCode === 'SYNTHR1' &&
+      paper.questions.length === 4 && types.multichoice === 2 && types.essay === 2 &&
+      secs.A === 2 && secs.B === 2 && paper.gaps.length === 0 &&
+      paper.parseWarnings.length === 0,
+    JSON.stringify({ count: paper.questions.length, types: types, secs: secs }));
+  assert('r1-wordfirst: the LETTER selects the policy \u2014 A questions are MCQ, B questions are essay, per-section numbering restarts at 1',
+    by.A1.type === 'multichoice' && by.A2.type === 'multichoice' &&
+      by.B1.type === 'essay' && by.B2.type === 'essay' &&
+      paper.questions.map((q) => [q.id, q.name, q.number].join(':')).join(' ') ===
+        'A1:A01:1 A2:A02:2 B1:B01:1 B2:B02:2', '');
+  assert('r1-wordfirst: both section headers drop TAGGED, exactly one each \u2014 the silent cover-swallow family never recurs',
+    paper.droppedLines.length === 2 &&
+      paper.droppedLines[0] === uiT('parse.drop.partHeading', 'Section A : Multiple Choice Questions') &&
+      paper.droppedLines[1] === uiT('parse.drop.partHeading', 'Section B : Essay'),
+    JSON.stringify(paper.droppedLines));
+  assert('r1-wordfirst: MCQ census \u2014 four options each, marked answers B and C, grade 1',
+    (by.A1.options || []).length === 4 && (by.A2.options || []).length === 4 &&
+      by.A1.options.map((o) => o.correct ? 1 : 0).join('') === '0100' &&
+      by.A2.options.map((o) => o.correct ? 1 : 0).join('') === '0010' &&
+      by.A1.grade === 1 && by.A2.grade === 1, '');
+  assert('r1-wordfirst: the B essays carry real marks \u2014 grades 6 and 4 from the "(N marks)" grammar, and NO missing-flags fire',
+    by.B1.grade === 6 && by.B2.grade === 4 &&
+      (by.B1.flags || []).length === 0 && (by.B2.flags || []).length === 0, '');
+  assert('r1-wordfirst: essay stems keep their full model bytes \u2014 two-paragraph B1, single-paragraph B2, the marks stay echoed in the text',
+    by.B1.text === 'Describe the alpha layer boundary with reference to the omega case. (6 marks)\nRefer to both diffusion and active transport in your answer.' &&
+      by.B1.html === '<p>Describe the alpha layer boundary with reference to the omega case. (6 marks)</p><p>Refer to both diffusion and active transport in your answer.</p>' &&
+      by.B2.text === 'Explain how the gamma layer responds to loading in cold conditions. (4 marks)' &&
+      by.B2.html === '<p>Explain how the gamma layer responds to loading in cold conditions. (4 marks)</p>', '');
+  assert('r1-wordfirst: "Indicative answer:" blocks land as model answers \u2014 the essays\' graderInfo holds the indicative-answer html',
+    by.B1.graderInfo === '<p>The alpha boundary forms where gradients invert; the omega case shows a two-stage seal.</p>' &&
+      by.B2.graderInfo === '<p>Cold loading stiffens the gamma layer; the response stays elastic above the theta threshold.</p>', '');
+  const xml = buildMoodleXml(paper);
+  assert('r1-wordfirst: the export declares BOTH sections \u2014 2 category blocks, 2 multichoice, 2 essay, section paths and per-section names',
+    (xml.match(/<question type="([a-z]+)"/g) || []).map((s) => s.slice(s.indexOf('"') + 1, -1)).join(',') ===
+      'category,multichoice,multichoice,category,essay,essay' &&
+      (xml.match(/<category><text>[^<]*<\/text>/g) || []).map((s) => s.replace(/<[^>]+>/g, '')).join('\u0001') ===
+        '$course$/top/SYNTHR1 P1 January 2027/Section A - MCQ\u0001$course$/top/SYNTHR1 P1 January 2027/Section B - SAQ' &&
+      (xml.match(/<name><text>([^<]+)<\/text>/g) || []).map((s) => s.replace(/<[^>]+>/g, '')).join(',') ===
+        'SYNTHR1-A01,SYNTHR1-A02,SYNTHR1-B01,SYNTHR1-B02', '');
+}
+
+function checkR1EmptySection(paper, assert) {
+  const by = {};
+  for (const q of paper.questions) by[q.id] = q;
+  assert('r1-empty: continuous census \u2014 SYNTHR2 parses continuous, the A section yields 3 MCQs, zero gaps',
+    paper.continuous === true && paper.meta.moduleCode === 'SYNTHR2' &&
+      paper.questions.length === 3 &&
+      paper.questions.map((q) => [q.id, q.name, q.number].join(':')).join(' ') ===
+        'A1:A01:1 A2:A02:2 A3:A03:3' &&
+      paper.gaps.length === 0, '');
+  assert('r1-empty: never-silent \u2014 the ZERO-QUESTION section warning fires exactly ONCE for the twice-announced B (deduped per letter, cause-keyed)',
+    paper.parseWarnings.length === 1 &&
+      paper.parseWarnings[0] === uiT('parse.warn.sectionNoQuestions', 'B'),
+    JSON.stringify(paper.parseWarnings));
+  assert('r1-empty: all three headers drop TAGGED \u2014 the A header and BOTH B announcements; nothing swallows silently',
+    paper.droppedLines.length === 3 &&
+      paper.droppedLines[0] === uiT('parse.drop.partHeading', 'Section A : Multiple Choice Questions') &&
+      paper.droppedLines[1] === uiT('parse.drop.partHeading', 'Section B : Essay Questions') &&
+      paper.droppedLines[2] === uiT('parse.drop.partHeading', 'Section B : Essay'),
+    JSON.stringify(paper.droppedLines));
+  const xml = buildMoodleXml(paper);
+  assert('r1-empty: the emptied section is never declared \u2014 export categories hold Section A only, 3 multichoice blocks, no B anywhere',
+    (xml.match(/<question type="([a-z]+)"/g) || []).map((s) => s.slice(s.indexOf('"') + 1, -1)).join(',') ===
+      'category,multichoice,multichoice,multichoice' &&
+      xml.indexOf('Section B') < 0 && xml.indexOf('Section A - MCQ') >= 0 &&
+      (xml.match(/<name><text>([^<]+)<\/text>/g) || []).map((s) => s.replace(/<[^>]+>/g, '')).join(',') ===
+        'SYNTHR2-A01,SYNTHR2-A02,SYNTHR2-A03', '');
+  assert('r1-empty: MCQ census intact \u2014 marked answers B, D, A',
+    by.A1.options.map((o) => o.correct ? 1 : 0).join('') === '0100' &&
+      by.A2.options.map((o) => o.correct ? 1 : 0).join('') === '0001' &&
+      by.A3.options.map((o) => o.correct ? 1 : 0).join('') === '1000', '');
+}
+
+function checkR1HtmlLabels(paper, assert) {
+  const by = {};
+  for (const q of paper.questions) by[q.id] = q;
+  const onPlains = [
+    'Which layer hosts the omega trial?',
+    'Which anchor holds the theta joint?',
+    'Which seal resists the delta pressure?',
+    'Which gate opens under the epsilon gradient?',
+    'Which step follows the 1.5 mL addition?',
+    'Which region binds the zeta marker?',
+    'For dose steps 3 - 4 of the protocol, what changes first?',
+    'Which zone lies furthest from the omega anchor?',
+    'Which port pairs with the eta switch?',
+    'Which head bolts onto the kappa flange?',
+  ];
+  assert('r1-labels: continuous census \u2014 SYNTHR3 parses continuous, TEN sequential MCQs A1..A10, zero gaps, zero warnings (the SPLIT two-digit label feeds number 10)',
+    paper.continuous === true && paper.meta.moduleCode === 'SYNTHR3' &&
+      paper.questions.length === 10 &&
+      paper.questions.map((q) => q.id).join(',') === 'A1,A2,A3,A4,A5,A6,A7,A8,A9,A10' &&
+      paper.questions.map((q) => q.name).join(',') === 'A01,A02,A03,A04,A05,A06,A07,A08,A09,A10' &&
+      paper.gaps.length === 0 && paper.parseWarnings.length === 0, '');
+  assert('r1-labels: the twin cuts the BOLD label grammars \u2014 single-run, digit-SPLIT separator, and the two-digit SPLIT digits of the tenth family',
+    by.A1.text === onPlains[0] && by.A1.html === '<p>Which layer hosts the omega trial?</p>' &&
+      by.A2.text === onPlains[1] && by.A2.html === '<p>Which anchor holds the theta joint?</p>' &&
+      by.A10.text === onPlains[9] && by.A10.html === '<p>Which head bolts onto the kappa flange?</p>', '');
+  assert('r1-labels: the twin cuts the ITALIC family \u2014 bare italic and the builder\'s em-outer/strong-inner nesting',
+    by.A3.text === onPlains[2] && by.A3.html === '<p>Which seal resists the delta pressure?</p>' &&
+      by.A4.text === onPlains[3] && by.A4.html === '<p>Which gate opens under the epsilon gradient?</p>', '');
+  assert('r1-labels: whitespace-divergent labels cut whole \u2014 the space inside the run and the space-interleaved "9 ." separator leave no leading space',
+    by.A6.text === onPlains[5] && by.A6.html === '<p>Which region binds the zeta marker?</p>' &&
+      by.A9.text === onPlains[8] && by.A9.html === '<p>Which port pairs with the eta switch?</p>', '');
+  assert('r1-labels: the PLAIN typed echo still falls to the strict byte cut \u2014 the strict path is unchanged by the rider',
+    by.A8.text === onPlains[7] && by.A8.html === '<p>Which zone lies furthest from the omega anchor?</p>', '');
+  assert('r1-labels: protected content keeps every byte \u2014 the "1.5 mL" decimal and the "3 - 4" range never enter the label window',
+    by.A5.text === onPlains[4] && by.A5.html === '<p>Which step follows the 1.5 mL addition?</p>' &&
+      by.A7.text === onPlains[6] && by.A7.html === '<p>For dose steps 3 - 4 of the protocol, what changes first?</p>', '');
+  assert('r1-labels: marked-answer census \u2014 ten single-answer MCQs, four options each, grade 1, zero flags',
+    paper.questions.map((q) => q.options.map((o) => o.correct ? 1 : 0).join('')).join(' ') ===
+      '0100 0100 1000 0010 0100 0001 1000 0010 0001 0100' &&
+      paper.questions.every((q) => (q.options || []).length === 4 && q.grade === 1 &&
+        (q.flags || []).length === 0), '');
+}
+
+/* Both OFF-mode settings runs share one shape (as measured): identity is
+ * resolver-first and ungated, so ids/numbers/gaps never move; the plain
+ * keeps the stripped census; the html keeps today's label bytes. The
+ * strip-off suite adds the cross-suite byte-equality proof. */
+function checkR1LabelsOffShapes(paper, assert, tag) {
+  const onPlains = [
+    'Which layer hosts the omega trial?',
+    'Which anchor holds the theta joint?',
+    'Which seal resists the delta pressure?',
+    'Which gate opens under the epsilon gradient?',
+    'Which step follows the 1.5 mL addition?',
+    'Which region binds the zeta marker?',
+    'For dose steps 3 - 4 of the protocol, what changes first?',
+    'Which zone lies furthest from the omega anchor?',
+    'Which port pairs with the eta switch?',
+    'Which head bolts onto the kappa flange?',
+  ];
+  const offHtmls = [
+    '<p><strong>1.</strong> Which layer hosts the omega trial?</p>',
+    '<p><strong>2</strong><strong>.</strong> Which anchor holds the theta joint?</p>',
+    '<p><em>3)</em> Which seal resists the delta pressure?</p>',
+    '<p><em><strong>4.</strong></em> Which gate opens under the epsilon gradient?</p>',
+    '<p><strong>5.</strong> Which step follows the 1.5 mL addition?</p>',
+    '<p><strong>6. </strong>Which region binds the zeta marker?</p>',
+    '<p><strong>7.</strong> For dose steps 3 - 4 of the protocol, what changes first?</p>',
+    '<p>Which zone lies furthest from the omega anchor?</p>',
+    '<p><strong>9 . </strong>Which port pairs with the eta switch?</p>',
+    '<p><strong>1</strong><strong>0</strong><strong>.</strong> Which head bolts onto the kappa flange?</p>',
+  ];
+  assert('r1-' + tag + ': identity, resolver-first \u2014 ten questions A1..A10, sequence intact, zero gaps, zero warnings (the knobs never touch identity)',
+    paper.questions.length === 10 &&
+      paper.questions.map((q) => q.id).join(',') === 'A1,A2,A3,A4,A5,A6,A7,A8,A9,A10' &&
+      paper.gaps.length === 0 && paper.parseWarnings.length === 0, '');
+  assert('r1-' + tag + ': the plain text keeps the standing identity census \u2014 every stem word-led, byte-equal to the ON parse',
+    paper.questions.map((q) => q.text).join('\u0001') === onPlains.join('\u0001'), '');
+  assert('r1-' + tag + ': the html keeps today\'s label bytes \u2014 the twin never fires when its toggle is OFF; the plain-typed A8 still falls to the strict byte cut',
+    paper.questions.map((q) => q.html).join('\u0001') === offHtmls.join('\u0001'), '');
 }
 
 async function checkEditsGoldenReset(paper, assert) {
@@ -6582,6 +6840,29 @@ const FIXTURE_PINS = {
   'tenth':          { label: 'tenth 5BBG0203 witness (I/Stage J \u2014 identity + counts only, never content)',
                      path: 'fixtures/5BBG0203 January 2027 P1 exam paper.docx',
                      sha256: '6F4678BD5D500797E536DC5B04524C736B5C397A9B2D4717D38223901E159A18' },
+  // R1 route-fix rider (1 Dec): the three synthetic witnesses, minted by
+  // tools/make-r1-synthetic-fixtures.ps1 (deterministic regeneration,
+  // byte-identical on re-run — shas re-measured after the second mint).
+  // wordfirst: FIX-1 positive — word-first "Section A/B" headers in a
+  // continuous paper, the B side yielding two real essay model questions
+  // (marks + indicative answers, grades 6/4), zero warnings. empty-section:
+  // FIX-1 negative — Section B announced twice with no questions after it:
+  // the never-silent zero-question-section warning fires exactly once
+  // (deduped per letter) and the emptied section is never declared in the
+  // export. html-labels: FIX-2 — leading label grammars carried by inline
+  // markup through the model html path (bold, bold-split, italic,
+  // bold+italic, spaces inside the label run, the interleaved separator,
+  // the plain typed echo, two-digit split digits) over ten sequential MCQs
+  // with decimals and ranges in the bodies.
+  'wordfirst':      { label: 'synthetic-wordfirst (R1 route-fix \u2014 word-first sections: MCQ + essay activation)',
+                     path: 'fixtures/synthetic-wordfirst.docx',
+                     sha256: '1AAB6FF4BBBBFE4F9E99553FCF37CE12AAC407A8B65C6EABFC33202B638D93DD' },
+  'empty-section':  { label: 'synthetic-empty-section (R1 route-fix \u2014 the never-silent zero-question-section warning)',
+                     path: 'fixtures/synthetic-empty-section.docx',
+                     sha256: '702840EA071EF6401C21481D88D3DEF35C73949487A04B788070A67BBB6A05F7' },
+  'html-labels':    { label: 'synthetic-html-labels (R1 route-fix \u2014 markup-carried leading labels on the model html)',
+                     path: 'fixtures/synthetic-html-labels.docx',
+                     sha256: 'F98935E0EAE0D2922F95EBDE83C0F15D4F2E3936E43417C48E9C9FFCBEC95165' },
 };
 
 const SELFTEST_SUITES = [
@@ -6916,6 +7197,48 @@ const SELFTEST_SUITES = [
     run: async (paper, assert, ctx) => checkEditsGoldenReset(paper, assert) },
   { name: 'edits/colvar-reset', fixture: 'colour-variants', settings: {},
     run: async (paper, assert, ctx) => checkEditsColvarReset(paper, assert) },
+  /* ========== R1 route-fix rider (1 Dec) ====================================
+   *  Five rows on the three new synthetic witnesses (every pin minted from
+   *  a measured live parse; the minter is in-repo and deterministic).
+   *  wordfirst \u2014 FIX-1 positive: word-first "Section A/B" headers route
+   *  A->MCQ, B->essay with marks + model answers and both sections
+   *  declared in the export. empty-section \u2014 FIX-1 negative: a section
+   *  announced TWICE with no questions fires the never-silent warning
+   *  exactly once (deduped per letter) and is never declared. html-labels
+   *  default \u2014 FIX-2: every markup-carried leading-label grammar cuts on
+   *  the model html path over ten sequential MCQs while the strict plain
+   *  echo and protected content (decimals, ranges) keep their bytes. The
+   *  two OFF runs pin yesterday's byte shape (the through-markup toggle
+   *  OFF, then the J1 strip knob OFF \u2014 measured byte-identical to each
+   *  other, because both OFF modes leave the resolver's own ungated
+   *  identity cut alone; cross-checked html census via ctx, the same
+   *  suite-order discipline as the cue pair). The tenth's counts pin
+   *  re-mints 39 -> 43 in checkTenthCounts, disclosed like J1/J3/J4; NO
+   *  standing pin moves. */
+  { name: 'r1/wordfirst', fixture: 'wordfirst', settings: {},
+    run: async (paper, assert, ctx) => checkR1Wordfirst(paper, assert) },
+  { name: 'r1/empty-section', fixture: 'empty-section', settings: {},
+    run: async (paper, assert, ctx) => checkR1EmptySection(paper, assert) },
+  { name: 'r1/html-labels-default', fixture: 'html-labels', settings: {},
+    run: async (paper, assert, ctx) => checkR1HtmlLabels(paper, assert) },
+  { name: 'r1/html-labels-through-off', fixture: 'html-labels',
+    settings: { stripQuestionNumbersThroughMarkup: false },
+    run: async (paper, assert, ctx) => {
+      checkR1LabelsOffShapes(paper, assert, 'through-off');
+      ctx.papers['r1-through-off'] = paper;
+    } },
+  { name: 'r1/html-labels-strip-off', fixture: 'html-labels',
+    settings: { stripQuestionNumbers: false },
+    run: async (paper, assert, ctx) => {
+      checkR1LabelsOffShapes(paper, assert, 'strip-off');
+      const twin = ctx.papers['r1-through-off'];
+      assert('r1-strip-off: the two OFF modes hold the SAME census \u2014 html and plain byte-identical across the through-off parse (cross-suite)',
+        !!twin && twin.questions.map((q) => q.html).join('\u0001') ===
+          paper.questions.map((q) => q.html).join('\u0001') &&
+          twin.questions.map((q) => q.text).join('\u0001') ===
+            paper.questions.map((q) => q.text).join('\u0001'),
+        twin ? 'census moved' : 'through-off parse missing');
+    } },
 ];
 
 /** Runs the self-test suites over the fixtures currently held. opts: { host?, bytes? }

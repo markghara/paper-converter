@@ -224,6 +224,126 @@ function cutEscapedPrefix(html, esc) {
   return open.map((h) => '<span data-c="' + h + '">').join('') + tail;
 }
 
+/** R1 route-fix rider (FIX-2) — cut the SAME escaped label window as
+ *  cutEscapedPrefix, but through inline MARKUP: bold labels (“<strong>1.
+ *  </strong> Which…”), bold-SPLIT label runs (“<strong>2</strong><strong>
+ *  1.</strong> Which…” — the 5BBG0203 witness carries all of these), cue
+ *  bolds, underlines, subscript/superscript and colour spans interleaved
+ *  with them. The strict cut above is marker-transparent for colour spans
+ *  only and declines any other tag mid-window; this tolerant twin accepts
+ *  a whitelist of INLINE tags inside the window and nothing else (a block
+ *  wrapper, an image or a void tag mid-label fails exactly as today).
+ *  Two phases, safest first. (1) BYTE-EXACT: every visible byte equals the
+ *  remaining esc — the html then loses exactly what the plain lost. (2)
+ *  WHITESPACE-TOLERANT, only when the byte window cannot align and only
+ *  for the measured divergence family (the line builder keeps
+ *  run-boundary spaces in the plain that the model html never carries —
+ *  the 5BBG0203 witness opens 12 stems with plain-held label spaces the
+ *  html dropped): the window's NON-whitespace bytes must still match
+ *  exactly and in order, and the html may lose at most the window's own
+ *  whitespace count — surplus spaces stay in the tail. Either way the html
+ *  can never lose a byte the plain did not lose first (the esc's
+ *  provenance is the resolver's own consumed prefix); tags opened inside
+ *  the window and closed inside it die with the label, tags still open at
+ *  the cut re-open verbatim so the tail stays balanced; a crossed or stray
+ *  close fails the whole cut (fallback keeps the html, exactly
+ *  yesterday's behavior). PURE, so the unit suite pins every letter form
+ *  like its strict sibling. */
+const LABEL_WINDOW_INLINE_TAGS = /^(?:strong|b|em|i|u|sub|sup|span)$/;
+/* R1 route-fix rider (FIX-2) walker, shared by both phases: walks html as
+ *  tags/text segments; only whitelisted INLINE tags are tolerated inside the
+ *  window (a block wrapper, an image or a void tag declines exactly as
+ *  today), closes must pair with the window's own opens (a stray or crossed
+ *  close declines the whole cut), and open tags at the cut re-open verbatim
+ *  so the tail — which still carries their own closes — stays balanced.
+ *  core === null: BYTE-EXACT phase, every segment equals the remaining esc
+ *  (the plain's own checksum). core !== null: WHITESPACE-TOLERANT phase for
+ *  the measured divergence family — the line builder keeps run-boundary
+ *  spaces in the plain that the html never carries, so a byte-exact window
+ *  can never align; the non-whitespace bytes must then match the esc's
+ *  non-whitespace byte sequence exactly and in order, and the html may lose
+ *  at most the window's own whitespace (budget = esc's whitespace count —
+ *  surplus spaces beyond the budget stay in the tail: the html never loses
+ *  a non-whitespace byte, nor a whitespace byte, that the plain kept). */
+function cutThroughMarkupWindow(html, esc, core, budget) {
+  const re = /<[^>]*>|([^<]+)/g;
+  const open = [];
+  let m, taken = 0, k = 0, wsLeft = budget, cutSrc = -1, done = false;
+  while (!done && (m = re.exec(html))) {
+    if (m[1] === undefined) {                                  // a tag
+      const tag = m[0];
+      if (/\/>$/.test(tag)) return null;                      // void/self-closing mid-window
+      const nm = /^<\/?([a-z0-9]+)/i.exec(tag);
+      const isClose = tag.charCodeAt(1) === 47;                // '/'
+      const name = nm ? nm[1].toLowerCase() : '';
+      if (!LABEL_WINDOW_INLINE_TAGS.test(name)) return null;   // non-inline mid-window: keep the html
+      if (isClose) {
+        if (!open.length || open[open.length - 1].name !== name) return null;
+        open.pop();
+      } else open.push({ name: name, raw: tag });
+      continue;
+    }
+    const seg = m[1];
+    let i = 0;
+    while (i < seg.length) {
+      if (/^\s/.test(seg[i])) {
+        if (core === null) {                                  // byte-exact: needs esc's own byte
+          if (taken < esc.length && esc[taken] === seg[i]) {
+            taken++; i++;
+            if (taken >= esc.length) { cutSrc = m.index + i; done = true; break; }
+            continue;
+          }
+          return null;
+        }
+        if (wsLeft > 0) { wsLeft--; i++; continue; }           // tolerant: bounded whitespace
+        if (k >= core.length) { cutSrc = m.index + i; done = true; }  // body ws beyond the budget stays
+        else return null;                                     // unbudgeted gap inside the label: decline
+        break;
+      }
+      if (core !== null && k >= core.length) { cutSrc = m.index + i; done = true; break; }  // body begins
+      const want = core === null ? esc[taken] : core[k];
+      if (want === undefined || seg[i] !== want) return null;
+      taken++; k++; i++;
+      if (core === null && taken >= esc.length) { cutSrc = m.index + i; done = true; break; }
+    }
+  }
+  if (!done) {
+    if ((core === null && taken >= esc.length) ||
+        (core !== null && k >= core.length)) cutSrc = html.length;
+    else return null;
+  }
+  /* boundary: closes that pair with in-window opens die with the label;
+     the first text or any other tag ends the boundary there */
+  re.lastIndex = cutSrc;
+  while ((m = re.exec(html))) {
+    if (m[1] !== undefined) break;
+    if (m[0].charCodeAt(1) !== 47 || !open.length) break;
+    const nm = /^<\/?([a-z0-9]+)/i.exec(m[0]);
+    if (!nm || nm[1].toLowerCase() !== open[open.length - 1].name) break;
+    open.pop();
+    cutSrc = re.lastIndex;
+  }
+  const tail = html.slice(cutSrc);
+  if (!open.length) return tail;
+  return open.map((o) => o.raw).join('') + tail;   // reopen verbatim — their own closes remain in the tail
+}
+
+/* R1 route-fix rider (FIX-2) entry: byte-exact phase first, then (and only
+ *  then) the whitespace-tolerant core with the window's own whitespace
+ *  budget. The esc stays the resolver's consumed prefix verbatim — the
+ *  twin never invents a window. */
+function cutEscapedPrefixThroughMarkup(html, esc) {
+  html = String(html || '');
+  esc = String(esc || '');
+  if (!esc) return null;
+  if (html.startsWith(esc)) return html.slice(esc.length);
+  const exact = cutThroughMarkupWindow(html, esc, null, 0);
+  if (exact !== null) return exact;
+  const core = esc.replace(/\s/g, '');
+  if (!core) return null;                        // a whitespace-only window is label-less by definition
+  return cutThroughMarkupWindow(html, esc, core, esc.length - core.length);
+}
+
 /**
  * Renders one paragraph into “lines” — chunks delimited by hard breaks (w:br/w:cr).
  * Walks the paragraph in DOCUMENT order, descending into hyperlinks/smart tags,

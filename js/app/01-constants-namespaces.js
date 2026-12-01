@@ -71,6 +71,20 @@ const DEFAULT_SETTINGS = {
                               // text moves; decimals (“1.5 mL”) and ranges (“2016-2020”,
                               // “3 - 4”) never match the recognizer by construction. OFF =
                               // every label stays exactly as typed (the pre-J1 behavior).
+  stripQuestionNumbersThroughMarkup: true, // R1 route-fix rider (FIX-2): the SAME strip, html side.
+                              // Measured defect (5BBG0203 witness): 39/39 stems keep their
+                              // typed label in the model html while the plain already lost it —
+                              // the label runs are bold/bold-split, and the strict cut
+                              // (cutEscapedPrefix) declines any non-marker tag inside the
+                              // label window, so read preview, edit fields, student view and
+                              // export all disagreed with the plain parse. ON: a markup-aware
+                              // cut (05-inline-content-lines.js) removes exactly the SAME
+                              // byte window the plain lost — the provenance is unchanged (the
+                              // esc comes from the plain's own consumed prefix, per segment
+                              // verified), so real-content numbers can never be eaten. OFF:
+                              // today's byte behavior exactly (strict cut only, whole-html
+                              // fallback). Both toggles off = the pre-J1 bytes. Identity is
+                              // never involved: the resolver consumed the labels first.
   colourQuestionText: false,  // E1 (Round I, verifier-approved 27 Nov): author run colours →
                               // <span style="color:#…"> in question text (stems + SAQ bodies).
                               // OFF (default) = zero markers at parse = pre-E1 bytes exactly
@@ -336,6 +350,25 @@ const RE_SECTION = /^\s*\(?([AB])\)?\s*section\s*[.:]?\s*$/i;
  *  never match because the number precedes the keyword anchor. */
 const RE_CONT_PART = /^\s*(?:part\s*\d+\s*)?(?:[:.)\-]\s*)?(mcqs?|multiple\s*choice|essays?|saqs?|short\s*answers?|short[ -]answer(?:\s+questions?)?)\s*(?:questions?)?\s*[.:]?\s*$/i;
 
+/** R1 route-fix rider (FIX-1) — word-first section headers: “Section A …” /
+ *  “Section B …” (the section word FIRST, then the letter, then a short
+ *  family-word tail). Measured on the 5BBG0203 witness: the paper carries
+ *  exactly two such full-line headers — section word + letter A with an
+ *  mcq-family tail, and section word + letter B with an essay-family tail —
+ *  and today NEITHER recognizer sees them: RE_SECTION wants the letter
+ *  FIRST (“(A) Section”), RE_CONT_PART wants the keyword first (“Part 1:
+ *  MCQs”), so the A header was cover-swallowed silently and the B header
+ *  dropped as a raw stray, its four SAQ paragraphs never activating.
+ *  Full-line match, the same fence RE_CONT_PART uses — a stem (“2. Which
+ *  section…”) can never reach the letter branch: the digits precede; prose
+ *  dies at the $ anchor (the tail admits only family words, ≤3 of them);
+ *  “sections” plural dies at the \b after the word. The tail is an ornament
+ *  of the MEASURED lines, never the policy source: the LETTER is (“A” →
+ *  MCQ policy, “B” → essay policy — the same model-letter mapping the
+ *  (1y) accept site already enforces). */
+const RE_SECTION_WORDFIRST =
+  /^\s*section\b\s*(?:[^\sA-Za-z0-9]{0,3}\s*)?([AB])\b\s*(?:[^\sA-Za-z0-9]{0,3}\s*)?(?:(?:mcqs?|multiple\s*choice(?:\s+questions?)?|essays?|essay[ -]type(?:\s+questions?)?|saqs?|short\s*answers?|short[ -]answer(?:\s+questions?)?|questions?)\b[\s.:]*){0,3}$/i;
+
 /** F — continuous papers: letter-less stems, typed (“57. …”, “1) …”) or
  *  RECONSTRUCTED: the caller prepends the numbering.xml display label, so
  *  “56.” + “ Which of the following…” is tested as one string. Same shape as
@@ -375,9 +408,14 @@ function continuousStemDecision(effText, expected) {
  *  so this pass only cleans the TEXT: x-numbers, names, section codes and ids
  *  are untouchable here. html strips through the same escaped-prefix cut as
  *  the resolver's own stripStemHtmlPrefix (E1 colour markers stay
- *  transparent); a markup-split label keeps the html whole — the standing
- *  fallback discipline, disclosed in the gate-3 note. Module level and PURE
- *  so the suites pin every letter form. */
+ *  transparent); R1 route-fix rider (FIX-2): when the strict cut declines
+ *  (a non-marker tag inside the label window — bold labels, bold-split
+ *  runs) and the markup toggle is ON, the cut retried markup-aware
+ *  (cutEscapedPrefixThroughMarkup) so the html loses exactly the byte
+ *  window the plain lost and every rendering surface agrees with the plain
+ *  parse. OFF (the toggle, or J1 itself) keeps the standing whole-html
+ *  fallback — yesterday's bytes exactly. Module level and PURE so the
+ *  suites pin every letter form. */
 const RE_STEM_PLAIN_LABEL = /^(\d{1,3})(?:(?:[ \t]*[.)-]+)+[ \t]*(?=[^\s\d])|[ \t]+(?=[A-Za-z]))/;
 function stripLeadingQuestionLabel(pair) {
   if (!SETTINGS.stripQuestionNumbers) return pair;
@@ -387,7 +425,12 @@ function stripLeadingQuestionLabel(pair) {
   const esc = escapeHtml(m[0]);
   const html = String((pair && pair.html) || '');
   const cut = cutEscapedPrefix(html, esc);
-  return { html: cut === null ? html : cut, plain: plain.slice(m[0].length) };
+  if (cut !== null) return { html: cut, plain: plain.slice(m[0].length) };
+  if (SETTINGS.stripQuestionNumbersThroughMarkup) {
+    const through = cutEscapedPrefixThroughMarkup(html, esc);
+    if (through !== null) return { html: through, plain: plain.slice(m[0].length) };
+  }
+  return { html: html, plain: plain.slice(m[0].length) };
 }
 
 /** F — which continuous policy a part-heading capture selects: 'E' essay
@@ -399,6 +442,17 @@ function stripLeadingQuestionLabel(pair) {
  *  essays came out as duplicate-id MCQs restarting at 1. */
 function continuousPartPolicy(captured) {
   return /essay|saq|short/i.test(String(captured || '')) ? 'E' : 'C';
+}
+
+/** R1 route-fix rider (FIX-1) — the policy a word-first “Section A/B …”
+ *  header selects: 'A' → 'C' (MCQ), 'B' → 'E' (essay), symmetric to the
+ *  letter-first classic grammar and to continuousPartPolicy's families.
+ *  Module level and PURE so the unit suite pins the mapping upright — the
+ *  letter is the measured policy source; the header's keyword tail is an
+ *  ornament (the (1y) accept site maps the policies back to model letters
+ *  A/B itself, so questions keep the standing id/name/section shapes). */
+function wordFirstSectionPolicy(letter) {
+  return String(letter || '').toUpperCase() === 'B' ? 'E' : 'C';
 }
 
 /** I/Round I J4 (pack: missing questions, paste-to-add recovery) — the PURE

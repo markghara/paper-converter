@@ -1,0 +1,17 @@
+*.bak
+*.tmp
+Thumbs.db
+.DS_Store
+~$*
+.vs/
+*.user
+*.suo
+
+# Exam fixture IS versioned in this repo for internal test use only (D-09); never publish fixtures externally (LICENSE + the Round-P plan).
+recon-dump.txt
+
+# User's local VS "website" hosting scaffold - not product code (v1 = single offline HTML, D-03/D-05); v1.1 = offline multi-file (F).
+Web.config
+
+# VS solution file is local-only (Round I, D-37) — untracked via git rm --cached; the repo is IDE-agnostic.
+paper-converter.slnx

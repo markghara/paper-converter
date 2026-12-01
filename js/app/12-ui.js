@@ -1517,6 +1517,11 @@ function buildSettingsPanel() {
        design: every change re-parses live (commit()), one click both ways. */
     { type: 'check', key: 'stripQuestionNumbers', label: 'ui.settings.stripQuestionNumbers-label',
       hint: 'ui.settings.stripQuestionNumbers-hint' },
+    /* R1 route-fix rider (FIX-2): the html side of the same strip — default
+       ON; OFF is byte-exact today (strict cut only, whole-html fallback). */
+    { type: 'check', key: 'stripQuestionNumbersThroughMarkup',
+      label: 'ui.settings.stripQuestionNumbersThroughMarkup-label',
+      hint: 'ui.settings.stripQuestionNumbersThroughMarkup-hint' },
     { type: 'radio', key: 'outputMode', label: 'ui.settings.outputMode-label', options: [
       ['per-file', 'ui.settings.outputMode-per-file'],
       ['combined', 'ui.settings.outputMode-combined'] ] },
