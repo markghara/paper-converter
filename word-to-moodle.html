@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Word exam papers → Moodle XML — offline converter</title>
+<!--
+  word-to-moodle.html — exam-paper converter (Word .docx → Moodle XML)
+  ─────────────────────────────────────────────────────────────────────────────────
+  v1.1 (Round F, 29 Nov 2026): extracted-only tree — this shell + css/ + js/, no build step.
+  v1.2 (Round G, 29 Nov 2026): trilingual UI — the static texts below hydrate from
+  js/app/00-i18n.js at boot (English default, byte-identical DOM; pl-PL + fa-IR ship in G2).
+  Spec: docs/agent.md · Rules: docs/rules.md · Status: docs/backlog.md
+  CSP: 'self' (script-src/style-src) for the local css/js; still zero network requests (rules.md §4).
+-->
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src data: blob:; font-src data: 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'; object-src 'none'">
+<!-- font-src 'self' added at G/Round G2 (30 Nov): the live self-test fa cycle
+     caught the block verbatim — console: "Loading the font
+     'http://localhost:9102/fonts/vendor/vazirmatn-33.003-Regular.woff2'
+     violates the following Content Security Policy directive: \"font-src
+     data:\". The action has been blocked." 'self' admits exactly that one
+     vendored woff2, scoped to the fa locale by css/app.css; everything else
+     keeps the D-19 posture (data: for the KaTeX data-URI fonts). Zero
+     network connections otherwise (rules.md §4 unchanged). -->
+<!-- font-src data: (added by D-19, 25 Nov): the vendored KaTeX styles carry
+     their fonts as data: URIs — zero external requests in ANY mode; everything
+     else in this policy is unchanged (connect-src stays 'none'). -->
+<!-- connect-src 'none' (restored at Gate 3, 23 Nov — was 'self' at Gate 2 so the
+     http self-test could fetch pinned fixtures): the self-test is DROP-BASED in
+     every mode now — fixtures are read from dropped files, never fetched — so
+     the page makes zero network connections in normal AND self-test mode,
+     over file:// or http. Strictest posture rules.md §4 requires. -->
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/about.css">
+</head>
+<body>
+<main>
+  <h1 data-i18n="shell.h1"></h1>
+  <p class="sub" data-i18n="shell.sub"></p>
+
+  <!-- G/Round G2 (D-36): the language selector. Label + aria-label hydrate
+       from the dictionary (shell.lang.*); the options stay FIXED, each
+       language named in its own language (English / Polski / فارسی, the fa
+       one source-escaped as character references) — every culture names every
+       language the same way. setUiLang (00-i18n) persists 'ui.lang' (normal
+       mode only) and runs the registered rerenderers; the boot decision is
+       initI18n, the first statement of wireUi. -->
+  <div id="lang-picker">
+    <label for="ui-lang-select" data-i18n="shell.lang.label">Language</label>
+    <select id="ui-lang-select" aria-label="Choose the interface language" data-i18n-aria-label="shell.lang.aria">
+      <option value="en">English</option>
+      <option value="pl">Polski</option>
+      <option value="fa" lang="fa">&#x0641;&#x0627;&#x0631;&#x0633;&#x06CC;</option>
+    </select>
+  </div>
+
+  <div id="selftest-banner" class="banner" hidden>
+    <h2 data-i18n="shell.selftest.h2"></h2>
+    <p data-i18n="shell.selftest.p"></p>
+  </div>
+
+  <div id="dropzone" tabindex="0" role="button" data-i18n-aria-label="shell.dropzone.label">
+    <div class="big" data-i18n="shell.dropzone.big"></div>
+    <div class="hint" data-i18n="shell.dropzone.hint"></div>
+    <input id="file-input" type="file" accept=".docx" multiple>
+  </div>
+
+  <div id="cards"></div>
+  <p class="note" data-i18n="shell.note"></p>
+</main>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     VENDORED LIBRARY (JSZip 3.10.2, MIT © 2009-2016 Stuart Knightley)
+     Sourced from the official npm registry dist package (jszip@3.10.2 dist/jszip.min.js).
+     Round F (29 Nov 2026): moved byte-identical to js/vendor/jszip-3.10.2.min.js.
+     ══════════════════════════════════════════════════════════════════════════ -->
+<script src="js/vendor/jszip-3.10.2.min.js"></script>
+<!-- D-19 (25 Nov): KaTeX v0.16.22 (MIT) vendored — JS dist unmodified, CSS dist with
+     every font as a data: URI; PREVIEW-ONLY renderer, the export never touches KaTeX
+     (golden pin guarded). Round F (29 Nov 2026): moved byte-identical to
+     css/vendor/katex.min.css + js/vendor/katex-0.16.22.min.js. -->
+<link rel="stylesheet" href="css/vendor/katex.min.css">
+<script src="js/vendor/katex-0.16.22.min.js"></script>
+<!-- app — SECTION 0 (i18n dictionary, Round G) + SECTIONS 1-12, extracted-only (Round F):
+     plain scripts, same shared global scope, original execution order;
+     each file repeats the one 'use strict'. -->
+<script src="js/app/00-i18n.js"></script>
+<script src="js/app/01-constants-namespaces.js"></script>
+<script src="js/app/02-utilities.js"></script>
+<script src="js/app/03-docx-package-reader.js"></script>
+<script src="js/app/04-numbering-resolver.js"></script>
+<script src="js/app/05-inline-content-lines.js"></script>
+<script src="js/app/06-omml-to-latex.js"></script>
+<script src="js/app/07-tables.js"></script>
+<script src="js/app/08-cover-metadata.js"></script>
+<script src="js/app/09-structural-parser.js"></script>
+<script src="js/app/10-moodle-xml-writer.js"></script>
+<script src="js/app/11-selftest-suites.js"></script>
+<script src="js/app/12-ui.js"></script>
+<!-- SECTION 13 (F2b, 29 Nov) — the one NEW script: the About & license page chrome.
+     It runs after the boot (load order puts it after 12-ui's wireUi call) and
+     self-mounts, normal mode only; renderAllCards hooks its D5 student-view sync. -->
+<script src="js/app/13-about-panel.js"></script>
+</body>
+</html>

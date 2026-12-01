@@ -1,0 +1,882 @@
+'use strict';
+/* ══════════════════════════════════════════════════════════════════════════
+   SECTION 9 — STRUCTURAL PARSER (the state machine; spec docs/agent.md §5)
+   ══════════════════════════════════════════════════════════════════════════ */
+async function parseDocx(file) {
+  const pkg = await loadDocxPackage(file);
+  const numbering = makeNumberingResolver(pkg.numberingXml);
+  const body = pkg.document.documentElement.getElementsByTagNameNS(NS.w, 'body')[0];
+  if (!body) throw new Error(uiT('err.noBody'));
+
+  const paper = {
+    fileName: file.name,
+    meta: { moduleCode:null, moduleName:null, examPeriodRaw:null, periodNumber:null, periodDate:null, coverRows:[] },
+    questions: [],
+    droppedLines: [],
+    stoppedAt: null,     // Gate-3 stop-converting phrase that ended conversion
+    parseWarnings: [],
+    flags: [],              // paper-level review flags (D-13 answer key)
+    continuous: false,   // F (26 Nov): no A/B section headings — content-keyed parsing
+    /* I/Round I J4 — the structured gap ledger the recovery UI reads:
+     *  every question number the two stem gates saw SKIPPED, in detection
+     *  order: { section: 'A'|'B' (the MODEL letters, always), number }.
+     *  Recorded at the same two sites that today warn quietly (the
+     *  continuous forward-if and the classic out-of-sequence reject), so
+     *  parseWarnings (the audit trail) and this ledger (the user-facing
+     *  banner) can never disagree. Numbers whose question later exists in
+     *  the model never appear here, by construction. */
+    gaps: [],
+  };
+  // per-question shared collectors. Each paragraph's content is built into a
+  // scratch ctx first; when the paragraph turns out to START a question, the
+  // scratch becomes that question's ctx (so images/equations in the stem
+  // paragraph itself — A3's image2.png — are credited to the right question).
+  const blankCtx = () => ({ flags: [], images: [], mathCount: 0 });
+  const mergeCtx = (dst, src) => {
+    for (const f of src.flags) dst.flags.push(f);
+    for (const im of src.images) dst.images.push(im);
+    dst.mathCount += src.mathCount;
+  };
+  let preambleCtx = blankCtx();
+
+  /* C/E are the continuous-paper policies (F, 26 Nov): policy letters key
+     processLine's branches and the expected-number table, never the model —
+     continuous MCQs still finalise as 'A' questions and essays as 'B', so
+     every downstream stage (marking, names, writer, student view, flags) is
+     shared with the A/B papers. C = MCQ policy, E = essay policy. */
+  const sectionState = { current: null, expectedNumber: { A: 0, B: 0, C: 0, E: 0 } };
+
+  let questions = paper.questions;
+
+  /* ---------- state for the current question ---------- */
+  let cur = null; // { kind:'mcq'|'essay', letter, number, stemParts:[], optionParts:[], bodyParts:[], graderParts:[], answerMode:false, optionsPending… }
+
+  function newMcq(letter, number, glued) {
+    return { kind:'mcq', letter, number,
+             stemParts: [],      // {html, plain}
+             options: [],        // {html, plain, correct, flags:[]}
+             fields: [],         // files etc via ctx
+             flags: glued ? [{code:'glued-stem', message: uiT('flagmsg.glued-stem.mcq')}] : [],
+             ctx: blankCtx() };
+  }
+  function newEssay(letter, number, glued) {
+    return { kind:'essay', letter, number,
+             bodyParts: [], graderParts: [],
+             flags: glued ? [{code:'glued-stem', message: uiT('flagmsg.glued-stem.essay')}] : [],
+             ctx: blankCtx() };
+  }
+
+  /* Pre-first-question B preamble (e.g. the shared Clinical Scenario). */
+  let preamble = [];
+
+  function flushCurrent() {
+    if (!cur) return;
+    const q = finaliseQuestion(cur);
+    questions.push(q);
+    cur = null;
+  }
+
+  /* ---------- helpers ---------- */
+  const stripStem = (plainText) => {
+    const m = RE_STEM.exec(plainText);
+    if (!m) return { letter:null, number:null, glued:false, rest: plainText };
+    const [full, letter, numberStr, sep] = m;
+    const after = plainText.slice(full.length);   // separator already consumed (agent.md §5.2)
+    // glued = matched the ZERO-WIDTH branch: a capital directly follows the
+    // number with no separator at all (“A31Aspirin”). Any consumed separator
+    // (sep) means it was NOT glued — even when the stem happens to continue
+    // with a capital letter (“A1. Which…”).
+    const glued = !sep && /^[A-Z]/.test(after);
+    return { letter, number: parseInt(numberStr, 10), glued: after.length !== 0 && glued, rest: after };
+  };
+
+  const addMarkingPrefix = (built, line) =>
+    (built.isListItem ? built.listIndent + built.listPrefix : '') + line.html;
+  const addMarkingPrefixPlain = (built, line) =>
+    (built.isListItem ? built.listIndent + built.listPrefix : '') + line.plain;
+
+  function lineMarkedAsAnswer(line, isSaq) {
+    if (line.hasHighlight) return true;
+    if (line.paragraphMarkHighlighted) return true;
+    if (isSaq && SETTINGS.answerRedAlwaysForSaq && line.hasRed) return true;
+    return false;
+  }
+
+  // Gate-3 answer-block headings (incl. the custom label list) live at module
+  // level (isAnswerBlockHeading) so the self-test can exercise them directly.
+  const looksLikeAnswerHeading = isAnswerBlockHeading;
+
+  const isBlankish = (line) =>
+    !line.plain.trim() && !line.html.includes('<img') && !line.plain.includes('$$');
+
+  /* ---------- D-13 answer-key section (collected, applied post-parse) ---------- */
+  const keyMode = { active: false, entries: [], unparsed: [] };
+
+  /** A heading only starts key collection when entry-SHAPED content follows —
+   *  a full-match entry line, or a tight 2–3 column table whose first row is
+   *  Q#|letters. Prose “Answers:”/“Answer:” blocks inside B questions must keep
+   *  flowing to their answer content (cur can still be open when a paper-end
+   *  key starts, so the guard is the FOLLOWING content, not the question). */
+  function answerKeyFollows(children, from) {
+    for (let k = from + 1; k < children.length; k++) {
+      const nd = children[k];
+      if (nd.nodeType !== 1 || nd.namespaceURI !== NS.w) continue;
+      const nmk = nd.localName;
+      if (nmk === 'sectPr') continue;
+      if (nmk === 'tbl') {
+        const trs = Array.from(nd.children).filter((c) => c.localName === 'tr');
+        if (!trs.length) return false;
+        const okShape = trs.every((tr) => {
+          const tcs = Array.from(tr.children).filter((c) => c.localName === 'tc');
+          return tcs.length >= 2 && tcs.length <= 3;
+        });
+        if (!okShape) return false;
+        const r1 = Array.from(trs[0].children).filter((c) => c.localName === 'tc');
+        return RE_KEY_QREF.test(r1[0] ? r1[0].textContent : '') &&
+               RE_KEY_LETTERS.test(r1[1] ? r1[1].textContent : '');
+      }
+      if (nmk !== 'p') continue;
+      const t = (nd.textContent || '').replace(/\s+/g, ' ').trim();
+      if (!t) continue;                 // blank paragraphs before the entries
+      return isKeyEntryText(t);          // Gate 3: custom entry patterns count too
+    }
+    return false;
+  }
+
+  /* ---------- main loop over body children ---------- */
+  const children = Array.from(body.childNodes);
+
+  /* ---------- F (26 Nov) prescan: is this a continuous paper? ----------
+     Papers whose only section furniture is "Part 1: MCQs"-style content
+     (no "A section"/"B section" line anywhere) previously fell through the
+     cover swallow and produced zero questions silently. Text-only scan —
+     the numbering resolver is NOT consulted, so its per-(numId, ilvl)
+     counters stay untouched for the main loop. A classic paper (any
+     RE_SECTION match) is never continuous; a paper with no MCQ evidence
+     (no part heading, fewer than 3 typed bare-number stems) is not
+     continuous either — it keeps today's behaviour, now with zero-question
+     loudness at the end. */
+  {
+    let hasSectionHeading = false, partHeading = false;
+    let bareStems = 0, letteredOpts = 0, listItems = 0;
+    for (const node of children) {
+      if (node.nodeType !== 1 || node.namespaceURI !== NS.w) continue;
+      if (node.localName === 'tbl') {
+        const t = Array.from(node.getElementsByTagNameNS(NS.w, 't'))
+          .map((x) => x.textContent).join(' ');
+        if (/multiple\s*choice|\bmcq\b/i.test(t)) partHeading = true;
+        continue;
+      }
+      if (node.localName !== 'p') continue;
+      const t = Array.from(node.getElementsByTagNameNS(NS.w, 't'))
+        .map((x) => x.textContent).join('').replace(/\s+/g, ' ').trim();
+      if (!t) continue;
+      if (RE_SECTION.test(t)) { hasSectionHeading = true; break; }
+      if (RE_CONT_PART.test(t)) partHeading = true;
+      if (firstEl(firstEl(node, NS.w, 'pPr'), NS.w, 'numPr')) listItems++;
+      const d = continuousStemDecision(t, 1);
+      if (d.number !== null) bareStems++;
+      if (/^\(?[A-Ea-e][.)\]]/.test(t)) letteredOpts++;
+    }
+    paper.continuous = !hasSectionHeading &&
+      (partHeading || bareStems >= 3) &&
+      (letteredOpts >= 5 || listItems >= 5);
+  }
+
+  let conversionStopped = null;   // Gate-3 stop-phrase state (phrase string once hit)
+  for (let ni = 0; ni < children.length; ni++) {
+    const node = children[ni];
+    if (node.nodeType !== 1) continue;
+    const nm = node.localName;
+    const ns = node.namespaceURI;
+    if (ns !== NS.w) { if (nm === 'sectPr') continue; continue; }
+
+    /* — tables — */
+    if (nm === 'tbl') {
+      if (conversionStopped) {
+        paper.droppedLines.push(uiT('parse.drop.afterStopTable',
+          Array.from(node.getElementsByTagNameNS(NS.w, 't')).map((t) => t.textContent).join('')
+            .replace(/\s+/g, ' ').trim().slice(0, 60)));
+        continue;
+      }
+      if (sectionState.current === null) {
+        // before section A: treat the first table as the cover
+        if (!paper.meta.moduleCode) {
+          const meta = parseCoverTable(node);
+          paper.meta.moduleCode = meta.moduleCode;
+          paper.meta.moduleName = meta.moduleName;
+          paper.meta.coverRows = meta.coverRows;
+        }
+        continue;
+      }
+      if (keyMode.active) {
+        // D-13: two-column Q#|Answer table rows (a row's extra cells fold
+        // into the letters column; unparsable rows drop visibly + flag).
+        const tblScratch = blankCtx();
+        const rendered = await renderTable(node, tblScratch, pkg, numbering);
+        for (const row of rendered.rows) {
+          const qCol = (row.cells[0] ? row.cells[0].plain : '').replace(/\s+/g, ' ').trim();
+          const rest = row.cells.slice(1)
+            .map((c) => (c.plain || '').replace(/\s+/g, ' ').trim())
+            .join(' ').replace(/\s+/g, ' ').trim();
+          const entry = parseKeyTableRow(qCol, rest);
+          if (entry) {
+            entry.source = 'table';
+            keyMode.entries.push(entry);
+          } else {
+            keyMode.unparsed.push('table row');
+            paper.droppedLines.push(uiT('parse.drop.keyRow', qCol));
+          }
+        }
+        continue;
+      }
+      const tblScratch = blankCtx();
+      const rendered = await renderTable(node, tblScratch, pkg, numbering);
+      if (sectionState.current === 'A' || sectionState.current === 'C') {
+        // question table? row1: [c1]≈"A21" [c2]≈stem; row2: [c1]≈"a)" [c2]≈option
+        const r1 = rendered.rows[0];
+        const c1 = r1 ? r1.cells[0] : null;
+        const stemInfo = c1 ? stripStem(c1.plain) : null;
+        const nextRowLabel = rendered.rows[1] && rendered.rows[1].cells[0]
+          ? rendered.rows[1].cells[0].plain.trim() : '?';
+        const looksLikeQuestion = r1 && r1.cells.length >= 2 &&
+          stemInfo && stemInfo.number !== null && stemInfo.letter === 'A' &&
+          stemInfo.number === sectionState.expectedNumber.A + 1 &&
+          /^[a-e][.)\]]?$/.test(nextRowLabel);
+        if (looksLikeQuestion) {
+          flushCurrent();
+          cur = newMcq('A', stemInfo.number, stemInfo.glued);
+          cur.ctx = tblScratch;
+          sectionState.expectedNumber.A++;
+          const stemCell = rendered.rows[0].cells[1];
+          cur.stemParts.push({ html: stemCell.html, plain: stemCell.plain });
+          for (let i = 1; i < rendered.rows.length; i++) {
+            const row = rendered.rows[i];
+            if (!row.cells[1]) continue;
+            cur.options.push({
+              html: row.cells[1].html, plain: row.cells[1].plain,
+              marks: mergeMarkVectorMap(row.cells[1]),   // D-10 style vector
+              flags: [] });
+          }
+        } else if (cur) {
+          // plain content table inside a question stem
+          mergeCtx(cur.ctx, tblScratch);
+          cur.stemParts.push({ html: rendered.html, plain: rendered.plain });
+        }
+      } else {
+        // B-section: content table → body (or graderinfo if inside answers)
+        if (!cur) { paper.parseWarnings.push(uiT('parse.warn.tableOutsideQuestion')); continue; }
+        mergeCtx(cur.ctx, tblScratch);
+        const target = cur.answerMode ? cur.graderParts : cur.bodyParts;
+        target.push({ html: rendered.html, plain: rendered.plain });
+      }
+      continue;
+    }
+    if (nm !== 'p') continue;
+
+    /* — paragraphs — */
+    const scratch = blankCtx();
+    const built = await buildLines(node, scratch, pkg, numbering);
+
+    // paragraph-level mottoes:
+    const text0 = built.lines.length ? built.lines[0].plain : '';
+
+    // (0) Gate-3 stop-converting phrases: once stopped, all later content is
+    // skipped but kept visible in the dropped-lines review list (never silent).
+    if (conversionStopped) {
+      for (const line of built.lines) {
+        const t = line.plain.replace(/\s+/g, ' ').trim();
+        if (t) paper.droppedLines.push(uiT('parse.drop.afterStopLine', t));
+      }
+      continue;
+    }
+    for (const line of built.lines) {
+      const phrase = matchesStopPhrase(line.plain);
+      if (phrase) {
+        flushCurrent();
+        conversionStopped = phrase;
+        paper.stoppedAt = phrase;
+        paper.parseWarnings.push(uiT('parse.warn.stoppedAt', phrase));
+        for (const ln of built.lines) {
+          const t = ln.plain.replace(/\s+/g, ' ').trim();
+          if (t) paper.droppedLines.push(uiT('parse.drop.afterStopLine', t));
+        }
+        break;
+      }
+    }
+    if (conversionStopped) continue;
+
+    // (1) section marker?
+    const secMatch = RE_SECTION.exec(text0);
+    if (secMatch) {
+      flushCurrent();
+      sectionState.current = secMatch[1].toUpperCase();
+      continue;
+    }
+
+    // (1a) D-13: a heading phrase starts the answer-key section — and the key
+    // is applied AFTER parsing, so entry paragraphs must stop being question
+    // text here. Activation only when entry-shaped content follows (above).
+    if (SETTINGS.detectAnswerKey && !keyMode.active && sectionState.current !== null &&
+        isAnswerKeyHeading(text0) && answerKeyFollows(children, ni)) {
+      flushCurrent();          // a paper-end key may start amid glued options/essay
+      keyMode.active = true;
+      continue;
+    }
+    // (1b) D-13: consume key-section paragraphs; section markers / “END OF …” end it
+    if (keyMode.active) {
+      if (RE_SECTION.test(text0) || RE_END.test(text0)) {
+        keyMode.active = false;              // fall through: handled normally below
+      } else {
+        for (const line of built.lines) {
+          const t = line.plain.replace(/\s+/g, ' ').trim();
+          if (!t) continue;
+          const entry = parseKeyEntry(t);
+          if (entry) {
+            entry.source = 'paragraph';
+            keyMode.entries.push(entry);
+          } else {
+            keyMode.unparsed.push(t);
+            paper.droppedLines.push(uiT('parse.drop.keyLine', t));
+          }
+        }
+        continue;
+      }
+    }
+
+    /* (1x) F — continuous papers: part headings select the parse policy.
+       “Part 1: MCQs” starts/selects MCQ policy ('C'), “Part 2: Essay
+       Questions”/SAQ headings switch to essay policy ('E'); either can
+       switch mid-paper. The heading itself is review-visible, not exported. */
+    if (paper.continuous) {
+      const contPart = RE_CONT_PART.exec(text0);
+      if (contPart && !built.isListItem) {
+        const policy = continuousPartPolicy(contPart[1]);
+        flushCurrent();
+        sectionState.current = policy;
+        sectionState.expectedNumber[policy] = 0;
+        paper.droppedLines.push(uiT('parse.drop.partHeading',
+          text0.replace(/\s+/g, ' ').trim()));
+        continue;
+      }
+    }
+
+    /* (1y) F — continuous-paper stem gate: bare numbered stems, typed or
+       reconstructed (the numbering label is PREPENDED to the typed text, so
+       numPr stems like “59.” or “56.” participate). Runs before the cover
+       swallow so the very first stem can START the question flow. Sequence is
+       enforced forward-only with gaps warned-and-continued; numbers that go
+       backward (wrapped decimal continuations, mid-question digits) are
+       content, never new questions. Essays only start under essay policy. */
+    if (paper.continuous && (sectionState.current === null ||
+        sectionState.current === 'C' || sectionState.current === 'E') &&
+        built.lines.length && !isBlankish(built.lines[0])) {
+      const eff0 = (built.isListItem ? built.listPrefix : '') + text0;
+      const seqKey = sectionState.current || 'C';
+      const dec = continuousStemDecision(eff0, sectionState.expectedNumber[seqKey] + 1);
+      if (dec.accept) {
+        if (sectionState.current === null) sectionState.current = seqKey;
+        if (dec.gap) {
+          paper.parseWarnings.push(uiT('parse.warn.continuousGap',
+            text0.slice(0, 40), dec.number, sectionState.expectedNumber[seqKey] + 1));
+          /* I/Round I J4 — quiet site 1 of 2: a forward skip means every
+           *  number between the expected one and the seen one was never in
+           *  the document. Record them in the paper's gap ledger in the
+           *  MODEL letters ('B' under essay policy, else 'A') — the banner
+           *  and this warning read the same fact, never two truths. */
+          const gapLetter = sectionState.current === 'E' ? 'B' : 'A';
+          for (let gn = sectionState.expectedNumber[seqKey] + 1; gn < dec.number; gn++)
+            paper.gaps.push({ section: gapLetter, number: gn });
+        }
+        flushCurrent();
+        /* Model letters stay 'A' (MCQ) / 'B' (essay): downstream sees the
+           same shapes as the classic papers (names, marking, writer, view). */
+        cur = (sectionState.current === 'E')
+          ? newEssay('B', dec.number, dec.glued)
+          : newMcq('A', dec.number, dec.glued);
+        sectionState.expectedNumber[seqKey] = dec.number;
+        cur.ctx = scratch;
+        if (sectionState.current === 'E' && preamble.length) {
+          for (const part of preamble) cur.bodyParts.push(part);
+          mergeCtx(cur.ctx, preambleCtx);
+          preambleCtx = blankCtx();
+          preamble = [];
+        }
+        const restPlain = dec.rest;
+        /* typed stems: eff0 === line text, so the prefix strips off the html
+           too; reconstructed stems: the label exists only in eff0, the strip
+           probe misses and the html passes through whole (its content never
+           contained the label) — same content either way. */
+        const restHtml = stripStemHtmlPrefix(built.lines[0].html, eff0, dec.rest);
+        if (restPlain.trim() || restHtml.trim()) {
+          const target = (cur.kind === 'mcq') ? cur.stemParts : cur.bodyParts;
+          /* I/Round I (D-38 J1): strip a surviving leading whole-number label —
+             a typed copy under the numbering label, e.g. listPrefix “59.” +
+             typed “59. Which…” leaves the copy in dec.rest only when the
+             resolver did not already reject it. */
+          target.push(stripLeadingQuestionLabel({ html: restHtml, plain: restPlain }));
+        }
+        for (let li = 1; li < built.lines.length; li++) {
+          await processLine(built, built.lines[li], li);
+        }
+        continue;
+      }
+    }
+
+    // (2) exam period (cover page)
+    if (sectionState.current === null) {
+      if (!paper.meta.examPeriodRaw && /examination\s+period/i.test(text0)) {
+        paper.meta.examPeriodRaw = text0.trim();
+        const m = /examination\s+period\s*(\d+)\s*:\s*(.+)/i.exec(text0);
+        if (m) { paper.meta.periodNumber = parseInt(m[1], 10); paper.meta.periodDate = m[2].trim(); }
+      }
+      continue; // rest of the cover is noise for conversion
+    }
+
+    /* (3) stem detection — first chunk of the paragraph.
+       Rule (evidence-based): a paragraph whose first chunk reads “<section-letter><expected
+       number>…” starts a new question; anything else that merely matches the pattern is kept as
+       question text and logged — body text like “Aqueous…” or out-of-sequence stems must not
+       split questions. */
+    const firstLine = built.lines[0];
+    const stemInfo = firstLine ? stripStem(text0) : null;
+    const expected = sectionState.current
+      ? sectionState.expectedNumber[sectionState.current] + 1 : 0;
+    if (stemInfo && stemInfo.letter === sectionState.current && stemInfo.number !== null) {
+      if (stemInfo.number === expected) {
+        flushCurrent();
+        cur = sectionState.current === 'A'
+          ? newMcq(stemInfo.letter, stemInfo.number, stemInfo.glued)
+          : newEssay(stemInfo.letter, stemInfo.number, stemInfo.glued);
+        sectionState.expectedNumber[sectionState.current]++;
+        cur.ctx = scratch;
+        if (sectionState.current === 'B' && preamble.length) {
+          for (const part of preamble) cur.bodyParts.push(part);
+          mergeCtx(cur.ctx, preambleCtx);
+          preambleCtx = blankCtx();
+          preamble = [];
+        }
+        const restPlain = stemInfo.rest;
+        const restHtml = stripStemHtmlPrefix(firstLine.html, text0, restPlain);
+        if (restPlain.trim() || restHtml.trim()) {
+          const target = (cur.kind === 'mcq') ? cur.stemParts : cur.bodyParts;
+          /* I/Round I (D-38 J1): the classic lettered label (“A15.”) is already
+             consumed above; a typed whole-number copy after it (“15. …”) is stem
+             TEXT, and the strip removes it when the toggle is on. */
+          target.push(stripLeadingQuestionLabel({ html: restHtml, plain: restPlain }));
+        }
+        for (let li = 1; li < built.lines.length; li++) {
+          await processLine(built, built.lines[li], li);
+        }
+        continue;
+      } else if (!looksLikeAnswerHeading(text0)) {
+        // Typical benign case: in-answer headings like “B1. Indicative answer”
+        // carry the question prefix; anything else unusual is logged for review.
+        paper.parseWarnings.push(uiT('parse.warn.outOfSequence', text0.slice(0, 40),
+          sectionState.current, stemInfo.number, expected));
+      }
+      /* I/Round I J4 — quiet site 2 of 2: a stem whose number JUMPS FORWARD
+       *  (not backward — wrapped continuations re-cite their own number)
+       *  proves the numbers between the expected one and its own were
+       *  never seen: the paragraph is folded into the current question's
+       *  text above, but the skipped numbers belong in the paper's gap
+       *  ledger all the same. The recording stands OUTSIDE the
+       *  answer-heading guard: numbering evidence is numbering evidence —
+       *  an in-answer heading that happens to cite a future number does
+       *  not consume the document's missing questions. */
+      if (stemInfo.number > expected)
+        for (let gn = expected; gn < stemInfo.number; gn++)
+          paper.gaps.push({ section: sectionState.current, number: gn });
+    }
+
+    // Not a stem start: hand the paragraph's collected images/equations/flags
+    // over to whoever owns the content (single merge per paragraph).
+    if (cur) mergeCtx(cur.ctx, scratch);
+    else if (sectionState.current === 'B' || sectionState.current === 'E') mergeCtx(preambleCtx, scratch);
+    for (let li = 0; li < built.lines.length; li++) {
+      await processLine(built, built.lines[li], li);
+    }
+  }
+  flushCurrent();
+
+  /* ---------- per-line processing once a question context is known ---------- */
+  async function processLine(built, line, chunkIndex) {
+    const sec = sectionState.current;
+    const isBlank = isBlankish(line);
+    // Only a paragraph consisting of ONE blank chunk ends an MCQ (A section).
+    // Empty br-chunks inside a longer paragraph (A9/A10 trailing) are skipped.
+    const isBlankParagraph = isBlank && built.lines.length === 1;
+
+    if (sec === 'A' || sec === 'C') {
+      if (!cur) {
+        // Stray A-section line between questions — kept visible for review.
+        if (!isBlank) paper.droppedLines.push(line.plain.replace(/\s+/g, ' ').trim());
+        return;
+      }
+      if (isBlankParagraph) {
+        // A27 evidence: a blank INSIDE a stem (before any option) is a paragraph
+        // break, not the end of the question. Once options exist, the blank
+        // paragraph ends the MCQ. Stems with no options get closed by the next
+        // stem’s flush instead.
+        if (cur.options.length > 0) flushCurrent();
+        else cur.stemParts.push({ html: '', plain: '' });
+        return;
+      }
+      if (isBlank) return; // empty br-chunk inside a longer paragraph (A9/A10)
+      if (cur.kind !== 'mcq') return; // defensive: A section is MCQ-only
+      /* F — continuous papers carry their own trailing furniture (the classic
+         papers never reach this line). Kept visible, never exported. */
+      if (RE_END.test(line.plain)) {
+        paper.droppedLines.push(line.plain.replace(/\s+/g, ' ').trim());
+        return;
+      }
+
+      // (1) lettered options: “A. …”, “a) 300% w/v”, “b)NoSpace” — own paragraph or
+      //     br-chunk of the stem paragraph (A2/A9/A10 evidence). Prefix is stripped;
+      //     Moodle re-letters a)…d) itself. The option text may START with
+      //     whitespace — inside the label run (“<w:t xml:space="preserve"> A. …”)
+      //     or as a space-only run before the label run (MCQ-09/MCQ-10, verifier
+      //     23 Nov) — so the match AND the trim must agree on a left-trimmed
+      //     string, or the author label “A.” survives beside Moodle’s letters.
+      const plainTrim = line.plain.replace(/^\s+/, '');
+      const optMatch = RE_OPTION.exec(plainTrim);
+      if (optMatch) {
+        const lead = line.plain.slice(0, line.plain.length - plainTrim.length);
+        const escLead = escapeHtml(lead);
+        const htmlTrim = lead && line.html.startsWith(escLead)
+          ? line.html.slice(escLead.length) : line.html;
+        const trimmed = trimOptionPrefix(htmlTrim, plainTrim);
+        cur.options.push({ html: trimmed.html, plain: trimmed.plain,
+                           marks: lineMarkVector(line),   // D-10 style vector
+                           flags: [] });
+        return;
+      }
+      // (2) unlettered ListParagraph options (A1, A5–A8, A11+ …): numPr present.
+      //     The Word list number is a label — discarded, exactly like “a)”.
+      if (built.isListItem && (line.plain.trim() || line.html)) {
+        cur.options.push({ html: line.html, plain: line.plain,
+                           marks: lineMarkVector(line),   // D-10 style vector
+                           flags: [] });
+        return;
+      }
+      // (3) otherwise continuation — of the last option once options have started
+      //     (rare wrapped-option case), else of the stem.
+      if (isOptionMode(cur)) {
+        const last = cur.options[cur.options.length - 1];
+        last.html += ' ' + line.html;
+        last.plain += ' ' + line.plain;
+        mergeMarkVectors(last.marks, lineMarkVector(line));
+      } else {
+        cur.stemParts.push({ html: line.html, plain: line.plain });
+      }
+      return;
+    }
+
+    /* — B section — */
+    if (!cur) {
+      if (isBlank) return;
+      const t = line.plain;
+      if (RE_BOILERPLATE.test(t) || RE_END.test(t)) {
+        paper.droppedLines.push(t.replace(/\s+/g, ' ').trim());
+        return;
+      }
+      // Shared preamble (Clinical Scenario …) — attached to B1's body.
+      preamble.push({ html: line.html, plain: line.plain });
+      return;
+    }
+    if (isBlank) {
+      // Inside essays blanks are paragraph separation (not question breaks).
+      const target = cur.answerMode ? cur.graderParts : cur.bodyParts;
+      if (target.length) target.push({ html: '', plain: '' });
+      return;
+    }
+    if (RE_END.test(line.plain)) {
+      paper.droppedLines.push(line.plain.replace(/\s+/g, ' ').trim());
+      return;
+    }
+
+    const isHeading = looksLikeAnswerHeading(line.plain);
+    const marked = lineMarkedAsAnswer(line, true) || isHeading;
+
+    if (!cur.answerMode) {
+      if (marked) {
+        cur.answerMode = true;
+        // Heading lines ("Indicative answer(s):", "Answer:") are structural — dropped.
+        if (!isHeading) cur.graderParts.push({ html: line.html, plain: line.plain });
+      } else {
+        cur.bodyParts.push({ html: line.html, plain: line.plain });
+      }
+      return;
+    }
+
+    // Answer mode: decide whether this is a new BODY sub-part that resumes the
+    // question (B5 evidence: interleaved answers; B6 evidence: literal “1) …” parts).
+    if (isHeading && marked) return; // *another* answer heading — structural, dropped
+
+    // B-body sub-parts: numPr list items (B1/B4/B5), literal “N)”/“N.” parts (B6/B2).
+    const decStem = /^\s*\d{1,2}\s*[.)]\s+\S/.test(line.plain);
+    const resume = !marked && (built.isListItem || decStem);
+    if (resume) {
+      cur.answerMode = false;
+      cur.bodyParts.push({ html: line.html, plain: line.plain });
+    } else {
+      cur.graderParts.push({ html: line.html, plain: line.plain });
+    }
+  }
+
+  function isOptionMode(open) { return open.options.length > 0; }
+
+  /* strips the stem's visual marker AND its trailing separator (agent.md §5.2 —
+     the separator is part of the consumed prefix since the 23 Nov fix) from
+     the FIRST text of an html line. E1: author-colour markers on typed label
+     runs are made transparent (cutEscapedPrefix) so a colour can never keep
+     a stripped label alive — 5BBA's grey "2. Describe…" essay stem cuts the
+     "2." and keeps the grey on the body, exactly as the census predicted. */
+  function stripStemHtmlPrefix(html, plain, restPlain) {
+    const consumed = plain.length - restPlain.length;
+    if (consumed <= 0) return html;
+    // only attempt a textual prefix strip when one noise-free text prefix matches
+    const prefix = plain.slice(0, consumed);
+    // we re-render: since our texts are escaped, do a best-effort strip of the
+    // escaped prefix from the start of html.
+    const esc = escapeHtml(prefix);
+    const cut = cutEscapedPrefix(html, esc);
+    return cut === null ? html : cut;   // fallback (formatting inside the marker) — content preserved
+  }
+
+  function trimOptionPrefix(html, plain) {
+    const m = RE_OPTION.exec(plain);
+    if (!m) return { html, plain };
+    const consumed = m[0].length;
+    let prefixPlain = plain.slice(0, consumed);
+    // also swallow trailing whitespace immediately after the marker
+    const ws = /^\s+/.exec(plain.slice(consumed));
+    const total = consumed + (ws ? ws[0].length : 0);
+    const esc = escapeHtml(plain.slice(0, total));
+    let h = cutEscapedPrefix(html, esc);
+    if (h === null) h = cutEscapedPrefix(html, escapeHtml(prefixPlain));
+    if (h === null) h = html;
+    return { html: h, plain: plain.slice(total) };
+  }
+
+  /* ---------- finalise each question into the model ---------- */
+  function sumMarks(parts) {
+    let total = 0;
+    for (const part of parts) {
+      let m; RE_MARKS.lastIndex = 0;
+      while ((m = RE_MARKS.exec(part.plain))) total += parseFloat(m[1]);
+    }
+    return Math.round(total * 100) / 100;
+  }
+
+  function finaliseQuestion(cur) {
+    const name = SETTINGS.leadingZeros
+      ? cur.letter + pad2(cur.number) : cur.letter + String(cur.number);
+    // E1 modes: markers → real spans where the toggles allow; every other
+    // surface (graders, always) gets them stripped back to today's bytes.
+    const qtextMode = SETTINGS.colourQuestionText ? 'paint' : 'strip';
+    const optMode = SETTINGS.colourAnswerOptions ? 'paint' : 'strip';
+    if (cur.kind === 'mcq') {
+      const q = {
+        id: cur.letter + String(cur.number), name, type: 'multichoice',
+        section: 'A', number: cur.number,
+        html: paintAuthorColours(joinParts(cur.stemParts), qtextMode),
+        text: joinPlains(cur.stemParts),
+        options: [], grade: 1, graderInfo: '',
+        files: cur.ctx.images, mathCount: cur.ctx.mathCount,
+        flags: cur.ctx.flags.concat(cur.flags),
+      };
+      for (const opt of cur.options) {
+        q.options.push({
+          html: opt.html || '', plain: opt.plain || '',
+          text: (opt.plain || '').replace(/\s+/g, ' ').trim(),
+          marks: opt.marks || null,   // D-10 capture-time style vector
+          correct: false, flags: opt.flags || [] });
+      }
+      // D-10: wording markers are phrase-level — detect on the FINAL option text
+      // and STRIP them from everything the writer exports. When detection is
+      // off, the marker stays visible in the exported text.
+      for (const o of q.options) {
+        if (!o.marks) o.marks = {};   // defensive: all option sites set marks; guard regardless
+        o.marks.wording = SETTINGS.detectWordingMarker && hasWordingMarker(o.text);
+        if (o.marks.wording) {
+          o.plain = stripWordingMarkers(o.plain);
+          o.html  = stripWordingMarkersFromHtml(o.html);
+          o.text  = stripWordingMarkers(o.text);
+        }
+      }
+      // E1: paint options only AFTER the wording-marker strip — colour
+      // markers inside the "(correct answer)" phrase would defeat the
+      // phrase-level html strip. Both toggles off ⇒ no markers exist ⇒
+      // fast path returns the html untouched (bytes equal pre-E1 exactly).
+      // J/D-29: options are the one surface that passes cueAnswers — here
+      // is the ONLY place the new cue-words-bold-in-answers switch acts.
+      for (const o of q.options) o.html = paintAuthorColours(o.html, optMode, !!SETTINGS.cueWordsBoldInAnswers);
+      const res = resolveMarking(q.options);
+      q.markingStyle = res.style;   // null | 'wording' | 'highlight' | 'shading' | 'red' | 'underline'
+      for (let i = 0; i < q.options.length; i++) q.options[i].correct = res.indices.includes(i);
+      // D-06 disambiguation (A29 “Hard-sphere” evidence), generalised by D-10:
+      // run-level marking beats paragraph-mark-only WITHIN the winning style.
+      // A27 evidence: paragraph-mark-only marking is INTENTIONAL when it is the
+      // only marking of that style in the question (pure-OMML options; A5/A6
+      // paragraph-mark shading).
+      if (res.runLevel && res.demotedPara.length) {
+        paper.parseWarnings.push(uiT('parse.warn.paraOnlyIgnored', q.id, res.style, res.demotedPara.length));
+      }
+      if (!res.runLevel && res.indices.length > 1) {
+        paper.parseWarnings.push(uiT('parse.warn.paraOnlyMultiple', q.id, res.indices.length, res.style));
+      }
+      // flag pass
+      const correctCount = q.options.filter((o) => o.correct).length;
+      if (res.conflict) q.flags.push({ code:'marking-conflict',
+        message: uiT('flagmsg.marking-conflict.styles', res.style) });
+      if (correctCount === 0) q.flags.push({ code:'no-correct-answer',
+        message: uiT('flagmsg.no-correct-answer.parse') });
+      if (correctCount > 1) q.flags.push({ code:'multiple-correct-answers',
+        message: uiT('flagmsg.multiple-correct.parse', correctCount) });
+      if (q.options.length < SETTINGS.minOptions) q.flags.push({ code:'too-few-options',
+        message: uiT('flagmsg.too-few-options', q.options.length, SETTINGS.minOptions) });
+      /* F (verifier 26 Nov): continuous-paper MCQs carrying MORE options than
+         the standard five — 5BBA A22 has a stray duplicate “e)” line pasted
+         from Q19 — keep every option (nothing silently dropped) and ask for
+         a review. Classic papers never reach this (no capture beyond “e”
+         exists; unlettered goldens stay byte-pinned). */
+      if (paper.continuous && q.options.length > 5) q.flags.push({ code:'unexpected-extra-option',
+        message: uiT('flagmsg.unexpected-extra-option', q.options.length) });
+      const seen = new Set();
+      for (const opt of q.options) {
+        const k = opt.text.toLowerCase();
+        if (k && seen.has(k)) { opt.flags.push({ code:'duplicate-option', message: uiT('flagmsg.duplicate-option') });
+          q.flags.push({ code:'duplicate-options', message: uiT('flagmsg.duplicate-options') }); break; }
+        if (k) seen.add(k);
+      }
+      for (const opt of q.options) {
+        if (!opt.plain.trim() && !opt.html.includes('<img')) {
+          opt.flags.push({ code:'empty-option', message: uiT('flagmsg.empty-option') });
+          q.flags.push({ code:'empty-options', message: uiT('flagmsg.empty-options') });
+        }
+      }
+      if (!q.text.trim() && !q.html.includes('<img') && q.mathCount === 0)
+        q.flags.push({ code:'empty-stem', message: uiT('flagmsg.empty-stem') });
+      collectNumericTrackFlags(q);
+      return q;
+    }
+    // essay
+    const grade = sumMarks(cur.bodyParts);
+    const q = {
+      id: cur.letter + String(cur.number), name, type: 'essay',
+      section: 'B', number: cur.number,
+      html: paintAuthorColours(joinParts(cur.bodyParts), qtextMode),
+      text: joinPlains(cur.bodyParts),
+      grade,
+      graderInfo: paintAuthorColours(joinParts(cur.graderParts), 'strip'),
+      files: cur.ctx.images, mathCount: cur.ctx.mathCount,
+      flags: cur.ctx.flags.concat(cur.flags),
+    };
+    if (!q.graderInfo) q.flags.push({ code:'missing-model-answer',
+      message: uiT('flagmsg.missing-model-answer') });   // K/Round K: one copy with resolveModelAnswer; G: it lives in 00-i18n
+    if (grade <= 0) q.flags.push({ code:'missing-marks',
+      message: uiT('flagmsg.missing-marks') });
+    if (!q.text.trim()) q.flags.push({ code:'empty-question', message: uiT('flagmsg.empty-question') });
+    collectNumericTrackFlags(q);
+    return q;
+  }
+
+  /** D-13: apply the collected key AFTER all questions are finalised (visual
+   *  marking already resolved per D-10). The key is the highest-precedence
+   *  marking style — it wins over wording and every visual style; disagreement
+   *  raises marking-conflict; questions the key omits get answer-key-missing
+   *  while keeping their visual marking. Stale marking flags are reconciled
+   *  so the model never ends up both “corrected” and “no correct answer”. */
+  function applyAnswerKey(paper, keyMode) {
+    if (!keyMode.entries.length) return;
+    if (keyMode.unparsed.length) paper.flags.push({ code: 'answer-key-unparsed',
+      message: uiT('flagmsg.answer-key-unparsed', keyMode.unparsed.length) });
+    const covered = new Set();
+    for (const entry of keyMode.entries) {
+      const matches = paper.questions.filter((q) => q.type === 'multichoice' &&
+        q.number === entry.number &&
+        (!entry.section || !q.section || entry.section === q.section));
+      if (!matches.length) {
+        paper.flags.push({ code: 'answer-key-extra',
+          message: uiT('flagmsg.answer-key-extra.not-in-paper',
+            entry.section ? entry.section : '', entry.number) });
+        continue;
+      }
+      const q = matches[0];
+      if (matches.length > 1 || covered.has(q)) {
+        paper.flags.push({ code: 'answer-key-extra',
+          message: uiT('flagmsg.answer-key-extra.more-than-once',
+            entry.section ? entry.section : '', entry.number) });
+        continue;
+      }
+      covered.add(q);
+      const indices = entry.letters.map((L) => L.charCodeAt(0) - 65);
+      if (indices.some((i) => i >= q.options.length)) {
+        q.flags.push({ code: 'answer-key-invalid',
+          message: uiT('flagmsg.answer-key-invalid', ordinalOptionRefs(indices), /* D-21: scheme-neutral
+            ordinal — the key's source letters mean nothing under Moodle re-lettering */
+            q.options.length) });
+        continue;
+      }
+      const visual = q.options.map((o, i) => (o.correct ? i : -1)).filter((i) => i >= 0);
+      const keySet = new Set(indices);
+      // An empty visual marking is not a disagreement — the key supplies it.
+      // Only an EXISTING visual answer that differs from the key conflicts.
+      const agrees = visual.length === 0 ||
+        (visual.length === indices.length && visual.every((i) => keySet.has(i)));
+      for (let i = 0; i < q.options.length; i++) q.options[i].correct = keySet.has(i);
+      q.flags = q.flags.filter((f) => f.code !== 'no-correct-answer' && f.code !== 'multiple-correct-answers');
+      if (indices.length > 1) q.flags.push({ code: 'multiple-correct-answers',
+        message: uiT('flagmsg.multiple-correct.key', indices.length) });
+      const wasStyle = q.markingStyle;
+      q.markingStyle = 'answer-key';
+      if (!agrees) q.flags.push({ code: 'marking-conflict',
+        message: uiT('flagmsg.marking-conflict.key', ordinalOptionRefs(indices), /* D-21: ordinal, not the key's
+            source letters — true under every answernumbering scheme */
+          wasStyle || uiT('flagmsg.unmarked')) });
+    }
+    for (const q of paper.questions) {
+      if (q.type !== 'multichoice' || covered.has(q)) continue;
+      q.flags.push({ code: 'answer-key-missing',
+        message: uiT('flagmsg.answer-key-missing') });
+    }
+    // finaliseQuestion computed needsReview before the key existed — recompute
+    // over the final flag state so unflagged key-corrected questions are clean.
+    for (const q of paper.questions) recomputeNeedsReview(q);
+  }
+
+  function collectNumericTrackFlags(q) {
+    recomputeNeedsReview(q);
+  }
+  function joinParts(parts) {
+    let html = '';
+    for (let i = 0; i < parts.length; i++) {
+      const p = parts[i];
+      html += '<p>' + (p.html || '') + '</p>';
+    }
+    return html;
+  }
+  function joinPlains(parts) {
+    return parts.map((p) => p.plain || '').join('\n');
+  }
+
+  /* F (verifier 26 Nov): continuous papers whose CONTENT carries no module
+     code fall back to the leading file-name token (guarded shape). Classic
+     papers are excluded by construction — the prescan never marks a paper
+     with an A/B section heading continuous — so table-sourced codes and the
+     golden pins stay untouched. */
+  if (paper.continuous && !paper.meta.moduleCode)
+    paper.meta.moduleCode = moduleCodeFromFileName(file.name);
+
+  applyAnswerKey(paper, keyMode);
+  /* F (26 Nov) — zero-question loudness: a paper that parses without error
+     but yields no questions is a recognition failure, never a success. The
+     paper-level flag drives the red card state and disables the download
+     and the student view for exactly this file. */
+  if (!paper.questions.length)
+    paper.flags.push({ code: 'no-questions-found',
+      message: uiT('flagmsg.no-questions-found') });
+  return paper;
+}
+

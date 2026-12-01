@@ -1,0 +1,320 @@
+  :root { --ink:#15202b; --muted:#5b6b7c; --line:#d7dee6; --bg:#f4f7fa; --card:#ffffff;
+          --ok:#0a7d33; --okbg:#e6f6ec; --bad:#b3261e; --badbg:#fceceb; --warn:#8a5a00; --warnbg:#fdf3df;
+          /* D/Round D2 (user ask 29 Nov): the button colour hierarchy — --primary is
+             the paradigm action blue (Download, Replace-picture CTA, the Back-to-top
+             control); the destructive accents reuse --bad (Remove question, Discard
+             added question, the Reset control, option ✕); everything else stays
+             neutral chrome. Values unchanged from their hardcoded ancestors: this is
+             a token pass, not a restyle. */
+          --primary:#2c6fb1; --primary-hover:#245a96; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 "Segoe UI", system-ui, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width: 1000px; margin: 0 auto; padding: 24px 20px 60px; }
+  h1 { font-size:1.45rem; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 20px; }
+  .banner { border:1px solid var(--line); background:var(--card); border-left:6px solid var(--warn);
+            padding:12px 16px; border-radius:8px; margin:0 0 18px; }
+  .banner h2 { font-size:1rem; margin:0 0 4px; }
+  .banner p { margin:0; font-size:.92rem; }
+  #dropzone { border:2px dashed #9fb3c8; background:var(--card); border-radius:12px; padding:36px 24px;
+              text-align:center; cursor:pointer; transition:.15s; }
+  #dropzone.drag { border-color:#2c6fb1; background:#eef5fc; }
+  #dropzone .big { font-size:1.05rem; font-weight:600; }
+  #dropzone .hint { color:var(--muted); font-size:.88rem; }
+  #file-input { visibility:hidden; position:absolute; width:1px; height:1px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px;
+          padding:16px 18px; margin:18px 0; }
+  .card h3 { margin:0 0 2px; font-size:1.02rem; word-break:break-all; }
+  .card .status { font-size:.85rem; color:var(--muted); margin-bottom:8px; }
+  .chips { margin:6px 0; }
+  .chip { display:inline-block; font-size:.78rem; padding:2px 9px; border-radius:10px;
+          background:#e9eff5; color:#24435c; margin:0 6px 6px 0; }
+  .chip.ok { background:var(--okbg); color:var(--ok); }
+  .chip.bad { background:var(--badbg); color:var(--bad); }
+  .chip.warn { background:var(--warnbg); color:var(--warn); }
+  details.q { border:1px solid var(--line); border-radius:8px; margin:8px 0; background:#fff; }
+  details.q summary { cursor:pointer; padding:7px 12px; font-size:.92rem; display:flex; gap:10px;
+                      align-items:baseline; flex-wrap:wrap; }
+  details.q .body { padding:4px 14px 12px; border-top:1px solid var(--line); font-size:.9rem; }
+  .qname { font-weight:700; min-width:44px; }
+  .qtype { color:var(--muted); font-size:.8rem; }
+  .preview-text { white-space:pre-wrap; font:.85rem/1.4 Consolas, monospace; background:#f8fafc;
+                  border:1px solid var(--line); border-radius:6px; padding:8px 10px; margin:6px 0; }
+  .opt { margin:2px 0; }
+  .opt .mark { font-weight:700; }
+  .opt.correct .mark { color:var(--ok); }
+  .opt.wrong .mark { color:var(--bad); }
+  table.assert { width:100%; border-collapse:collapse; font-size:.85rem; margin:10px 0; }
+  table.assert th, table.assert td { text-align:left; padding:5px 8px; border-bottom:1px solid var(--line); }
+  table.assert td.v { font-family:Consolas, monospace; max-width:520px; overflow-wrap:anywhere; }
+  .pass { color:var(--ok); font-weight:700; }
+  .fail { color:var(--bad); font-weight:700; }
+  .stresult { font-size:1.15rem; font-weight:700; margin:12px 0 4px; }
+  .note { font-size:.85rem; color:var(--muted); }
+  .export-note { margin-top:10px; font-size:.85rem; color:var(--muted); }
+  /* ── Gate-3 settings panel (D-11) ── */
+  #settings { margin:14px 0; }
+  #settings > details { border:1px solid var(--line); border-radius:10px; background:var(--card); }
+  #settings summary { cursor:pointer; padding:10px 14px; font-weight:700; font-size:.95rem; user-select:none; }
+  #settings summary .customised { font-weight:400; font-size:.8rem; color:var(--warn); margin-left:8px; }
+  .panel-body { padding:4px 18px 14px; border-top:1px solid var(--line); }
+  .panel-part { margin:12px 0 2px; font-weight:700; font-size:.88rem; color:#24435c; }
+  .ctl { display:block; margin:7px 0; font-size:.9rem; cursor:pointer; }
+  .ctl input[type=checkbox], .ctl input[type=radio] { margin-right:6px; vertical-align:-2px; }
+  .ctl .hint { display:block; font-size:.78rem; color:var(--muted); margin-left:20px; }
+  .swatches { display:flex; flex-wrap:wrap; gap:6px; margin:2px 0 4px 20px; }
+  .swatch { border:2px solid var(--line); border-radius:14px; padding:2px 10px; font-size:.75rem;
+            cursor:pointer; background:#fff; color:#24435c; font:inherit; font-size:.75rem; }
+  .swatch .dot { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px;
+                 vertical-align:-1px; border:1px solid rgba(0,0,0,.25); }
+  .swatch.on { border-color:#2c6fb1; background:#eef5fc; font-weight:700; }
+  .swatch[disabled] { opacity:.45; cursor:not-allowed; }
+  .adv { margin:12px 0 2px; padding:8px 14px; border:1px dashed var(--line); border-radius:8px; }
+  .adv > summary { cursor:pointer; font-size:.82rem; color:var(--muted); user-select:none; }
+  .adv .adv-body { margin:10px 0 4px; }
+  .adv .adv-body label { display:block; font-size:.82rem; margin:8px 0 2px; }
+  .adv .adv-body input[type=text] { width:100%; max-width:520px; padding:4px 8px;
+              border:1px solid var(--line); border-radius:6px; font-size:.85rem; font-family:inherit; }
+  .adv .adv-body .hint { display:block; font-size:.75rem; color:var(--muted); }
+  .panel-actions { margin-top:14px; }
+  button.settings-btn { background:#eef2f7; color:#24435c; border:1px solid var(--line);
+              border-radius:8px; padding:6px 14px; font-size:.85rem; cursor:pointer; }
+  /* Gate-3 chips: manual marking + equations */
+  .chip.manual { background:#f1eafc; color:#6b2fd6; }
+  .chip.eq { font-family:Consolas, monospace; font-size:.72rem; }
+  /* tick-to-override options (manual marking, D-11) */
+  .optwrap { margin:1px 0; }
+  .optrow { display:flex; gap:8px; align-items:baseline; cursor:pointer; padding:3px 6px;
+            margin:1px 0; border-radius:6px; font-size:.9rem; }
+  .optrow:hover { background:#eef5fc; }
+  .optrow .otext { flex:1; }
+  .optwrap.correct .otext { color:var(--ok); }
+  /* D-14 rich preview (parser html, images via blob:) */
+  .preview-rich { background:#fff; border:1px solid var(--line); border-radius:6px; padding:8px 12px;
+                  margin:6px 0; font-size:.92rem; line-height:1.55; overflow-wrap:anywhere; }
+  .preview-rich img { max-width:100%; height:auto; }
+  .preview-rich table { border-collapse:collapse; margin:4px 0; }
+  .preview-rich td, .preview-rich th { border:1px solid var(--line); padding:3px 8px; }
+  .preview-rich .w2m-math { font-family:Consolas, monospace; background:#f1eafc; color:#3d2178;
+                             border-radius:4px; padding:1px 5px; font-size:.85em; white-space:nowrap; }
+  /* D-19 typeset math (KaTeX vendored inline, PREVIEW-ONLY): a successfully
+   * rendered span drops the monospace-chip look so KaTeX fonts rule; a span
+   * KaTeX cannot parse keeps the raw $$…$$ source and turns into the loud
+   * warn-styled fallback — failures are visible, never silent. */
+  .preview-rich .w2m-math.math-done { background:transparent; color:inherit;
+                                      font-family:inherit; font-size:1em; padding:0;
+                                      white-space:normal; border-radius:0; }
+  .preview-rich .w2m-math.math-done .katex-display { margin:6px 0; }
+  .preview-rich .w2m-math.math-fallback { background:var(--warnbg); border:1px solid #e8d9a0;
+                                          color:var(--warn); }
+  .math-render-warn { color:var(--warn); font-size:.82rem; display:block; }
+  /* D-19 round 2: option-row equations typeset inline in the label row —
+   * same chip/fallback language as the preview paragraphs, wrapping like
+   * the plain option text it replaces. */
+  .optrow .w2m-math { font-family:Consolas, monospace; background:#f1eafc; color:#3d2178;
+                      border-radius:4px; padding:1px 5px; font-size:.85em; }
+  .optrow .w2m-math.math-done { background:transparent; color:inherit; font-family:inherit;
+                                font-size:1em; padding:0; border-radius:0; }
+  .optrow .w2m-math.math-fallback { background:var(--warnbg); border:1px solid #e8d9a0;
+                                    color:var(--warn); }
+  .emf-note { display:block; background:var(--warnbg); border:1px solid #e8d9a0; color:var(--warn);
+              border-radius:6px; padding:6px 10px; font-size:.82rem; margin:4px 0; }
+  /* A — student view (user ask, 26 Nov, PREVIEW-ONLY): one click per paper card,
+     one click back (EASE rule — no settings dive). Neutral notes only, no institutional
+     theme imitation; stems/options reuse the author preview look so the only
+     difference is WHAT is shown, never HOW. */
+  .svbtn { background:#eef5fc; color:#24435c; border:1px solid var(--line); border-radius:8px;
+           padding:6px 14px; font-size:.85rem; cursor:pointer; margin:2px 0 10px; }
+  .svbtn:hover { background:#dcebf9; }
+  /* D/Round D2 (user asks 29 Nov: "a bit gap between btns" + "maybe add
+     colour to btns"): the card-level controls share ONE row with a real
+     gap — the card-top buttons never touch. The gap is the flex gap; in-row
+     svbtns drop their standalone margins here (out-of-row svbtns, e.g. the
+     K1 Add-the-missing-answer button inside a fold, keep them). */
+  .card-actions { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:2px 0 10px; }
+  .card-actions .svbtn { margin:0; }
+  /* E/Round E1 (user ask 29 Nov: add buttons "just under the top4 buttons"
+     as well as at the end): the quick-add row renders directly under the
+     card-top controls while editing is on — same builder, labels, titles
+     and actions as the long-standing row at the end of the card. */
+  .quickadd { margin:0 0 4px; }
+  /* E/Round E2: drag-to-reorder — the grip sits first in every fold
+     summary (edit mode only); the fold under a live drag highlights. */
+  .grip { cursor:grab; color:#9fb3c8; font-size:1rem; line-height:1;
+          padding:0 4px 0 0; user-select:none; }
+  .grip:active { cursor:grabbing; }
+  details.q.drag-over { outline:2px dashed var(--primary); outline-offset:2px; }
+  /* E/Round E3: the per-card grouping fold (details.qgroup — NEVER class
+     q, the existing fold-count contracts stay untouched) and the two
+     plain-English section headers between the folds. */
+  details.qgroup { margin:0 0 6px; }
+  details.qgroup summary { cursor:pointer; color:var(--muted); font-size:.9rem;
+                           padding:4px 0; }
+  details.qgroup .qgroup-body { margin:2px 0 6px 14px; }
+  details.qgroup label.ctl { display:block; margin:4px 0; font-size:.88rem; cursor:pointer; }
+  details.qgroup .hint { display:block; font-size:.78rem; color:var(--muted);
+                         margin-top:6px; cursor:default; }
+  .qhead { font-weight:600; font-size:.95rem; margin:12px 0 4px; }
+  /* D/Round D3 (user ask, 29 Nov: a scroll-to-top): the page-level control —
+     hidden at the top of the page, appears once the page is scrolled (the
+     drop zone passed), fixed bottom-right so it never sits in any card's
+     content flow. Primary blue (D2 tokens). Plain-English label. */
+  #back-to-top { position:fixed; right:18px; bottom:16px; display:none;
+                 background:var(--primary); color:#fff; border:0; border-radius:22px;
+                 padding:9px 16px; font:inherit; font-size:.9rem; cursor:pointer;
+                 box-shadow:0 2px 6px rgba(21,32,43,.28); z-index:40; }
+  #back-to-top.show { display:block; }
+  #back-to-top:hover { background:var(--primary-hover); }
+  .studentview .sv-banner { background:#eef5fc; border:1px solid var(--line); color:#24435c;
+           border-radius:8px; padding:8px 12px; font-size:.9rem; margin:0 0 10px; }
+  .sv-note { font-size:.82rem; color:var(--muted); margin:4px 0; }
+  .sv-q { border:1px solid var(--line); border-radius:8px; background:#fff; padding:10px 12px; margin:8px 0; }
+  .sv-opt { display:flex; gap:8px; align-items:baseline; cursor:pointer; padding:3px 6px;
+            margin:1px 0; border-radius:6px; font-size:.9rem; }
+  .sv-opt:hover { background:#eef5fc; }
+  .sv-opt .otext { flex:1; }
+  .sv-opt .w2m-math { font-family:Consolas, monospace; background:#f1eafc; color:#3d2178;
+                      border-radius:4px; padding:1px 5px; font-size:.85em; }
+  .sv-opt .w2m-math.math-done { background:transparent; color:inherit; font-family:inherit;
+                      font-size:1em; padding:0; border-radius:0; }
+  .sv-opt .w2m-math.math-fallback { background:var(--warnbg); border:1px solid #e8d9a0; color:var(--warn); }
+  .sv-pictnote { display:block; color:var(--muted); font-size:.82rem; margin:4px 0; }
+  textarea.sv-answer { width:100%; max-width:640px; display:block; margin:4px 0; padding:6px 8px;
+                       border:1px solid var(--line); border-radius:6px; font:inherit; font-size:.9rem; }
+  /* D-17 picture replacement rows */
+  .picrow { margin:2px 0 0 0; }
+  .picrow .note { margin-right:10px; }
+  button.picbtn { font:inherit; font-size:.8rem; padding:3px 10px; cursor:pointer;
+                  border:1px solid var(--line); border-radius:6px; background:#fff; }
+  button.picbtn:hover { border-color:#2c6fb1; }
+  /* D-18: prominent in-slot replacement CTA (the unsupported picture's button
+   * lives where the missing image is) + clickable card-top flag chip */
+  button.picbtn.piccta { font:inherit; font-size:.95rem; padding:10px 18px; margin-top:8px;
+                         background:var(--primary); color:#fff; border:0; border-radius:8px;
+                         cursor:pointer; }
+  button.picbtn.piccta:hover { background:var(--primary-hover); }
+  .chip.link { cursor:pointer; text-decoration:underline; }
+  /* export guard */
+  button.download { background:var(--primary); color:#fff; border:0; border-radius:8px; padding:8px 16px;
+                    font-size:.92rem; cursor:pointer; margin-top:8px; }
+  button.download[disabled] { background:#b8c4cf; cursor:not-allowed; }
+  /* I/Round I J3: the main download + the per-type subset exports sit in one
+     wrapping row; the subset buttons are the quieter siblings of the primary
+     (same shape, tinted like the settings buttons — WCAG-checked #24435c on
+     #eef2f7). Flex handles rtl direction for the whole row. */
+  .export-controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:8px; }
+  .export-controls > button.download { margin-top:0; }
+  button.download.subset { background:#eef2f7; color:#24435c; border:1px solid var(--line); font-size:.86rem; }
+  button.download.subset:hover { border-color:#2c6fb1; }
+  /* I/Round I J4 — the missing-questions banner (role=alert; icon AND text,
+     R1) and the recovery dialog (:modal, mounted on <body>, removed on
+     close). The banner is the loud twin of the review fold's quiet notes. */
+  .gaps-banner { display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+                 border:1px solid var(--line); border-left:6px solid var(--warn);
+                 background:#fdf1ef; padding:10px 12px; margin-top:8px; border-radius:8px; }
+  .gaps-banner .gaps-icon svg { display:block; color:var(--warn); }
+  .gaps-banner .gaps-text { font-size:.95rem; }
+  .gaps-banner .gap-actions { display:flex; flex-wrap:wrap; gap:8px; margin-left:auto; }
+  button.gapbtn { background:#eef2f7; color:#24435c; border:1px solid var(--line);
+                  border-radius:8px; padding:6px 12px; font-size:.88rem; cursor:pointer; }
+  button.gapbtn:hover { border-color:#2c6fb1; }
+  button.gapbtn.confirm { background:var(--primary); color:#fff; border:1px solid var(--primary); }
+  button.gapbtn.confirm:hover { border-color:#1c4f7e; }
+  button.gapbtn[disabled] { background:#b8c4cf; color:#fff; border:1px solid #b8c4cf; cursor:not-allowed; }
+  dialog.recovery { border:1px solid var(--line); border-radius:10px; padding:18px 20px;
+                    max-width:680px; width:min(680px, 92vw); background:var(--card); color:inherit; }
+  dialog.recovery::backdrop { background:rgba(15,25,40,.45); }
+  dialog.recovery h2 { margin:0 0 10px; font-size:1.05rem; }
+  dialog.recovery textarea { width:100%; box-sizing:border-box; font:inherit; font-size:.92rem;
+                             padding:8px; border:1px solid var(--line); border-radius:8px;
+                             min-height:120px; resize:vertical; }
+  .recovery-stage label { display:block; font-weight:600; font-size:.88rem; margin-bottom:4px; }
+  .recovery-hint { font-size:.8rem; color:#5b6f80; margin:4px 0 10px; }
+  .recovery-typerow { display:flex; gap:8px; align-items:center; margin-bottom:10px; }
+  .recovery-typerow label { font-weight:600; font-size:.88rem; }
+  .recovery-preview { border:1px solid var(--line); background:#f6f8fb; border-radius:8px;
+                      padding:10px 12px; min-height:64px; margin-bottom:12px; font-size:.9rem; }
+  .recovery-preview .recovery-empty { color:#5b6f80; }
+  .recovery-preview .recovery-line { margin:2px 0; }
+  .recovery-preview .recovery-k { font-weight:600; margin-right:6px; }
+  .recovery-preview .recovery-opt { margin:1px 0 1px 18px; }
+  .recovery-actions { display:flex; gap:8px; justify-content:flex-end; }
+  [dir="rtl"] .gaps-banner { border-left:1px solid var(--line); border-right:6px solid var(--warn); }
+  [dir="rtl"] .gaps-banner .gap-actions { margin-left:0; margin-right:auto; }
+  .guardbox { background:#fdf3df; border:1px solid #e8d9a0; border-radius:8px; padding:10px 12px;
+              margin:8px 0; font-size:.86rem; }
+  .guardbox label { display:block; margin-top:6px; cursor:pointer; }
+  /* ── Round B: in-preview editing (D-28) ── */
+  .editbar { display:flex; gap:5px; align-items:center; margin:8px 0 2px; flex-wrap:wrap; }
+  .editbar button { font:inherit; font-size:.82rem; min-width:28px; padding:4px 9px; cursor:pointer;
+                    border:1px solid var(--line); border-radius:6px; background:#fff; color:#24435c; }
+  .editbar button.swb { min-width:22px; height:18px; padding:0; border:1px solid rgba(0,0,0,.3); }
+  /* D/Round D2: the destructive accents of the colour hierarchy — the ✕
+     Remove-question, the ↺ Discard-added and (card-level) the ↺ Reset-this-
+     paper buttons read as red (border tint + text), WCAG-checked: #b3261e on
+     #fff ≈ 7:1, on #eef5fc ≈ 7.3:1. Plain-English labels unchanged. */
+  button.danger { color:var(--bad); border-color:#e2b6b2; }
+  .editbar .sep { width:1px; height:20px; background:var(--line); margin:0 2px; }
+  [contenteditable="true"] { outline:1px dashed #9bb4d0; outline-offset:2px; border-radius:2px; }
+  [contenteditable="true"]:focus { outline:2px solid var(--primary); background:#fbfdff; }
+  .optrow .ornum { min-width:20px; }
+  .ohtml { display:block; margin-left:26px; overflow-wrap:anywhere; }
+  /* G2: the ghost texts moved to the 00-i18n dictionary — the sheet reads
+     attr(data-ph), stamped by the render site per locale; en text is the
+     same string, now localized. */
+  .ohtml:empty::before { content:attr(data-ph); color:var(--muted); }
+  .orichEdit { margin-left:26px; }
+  /* K/Round K: the empty answer region a flagged SAQ renders in edit mode —
+     same idiom as .ohtml:empty::before, its own missing-answer wording. */
+  .grader-missing:empty { min-height:1.7em; }
+  .grader-missing:empty::before { content:attr(data-ph); color:var(--muted); }
+  .chip.edited { background:#e8f6ec; color:#0c6b34; }
+  .editrow { margin:4px 0 6px; }
+  button.editadd { font:inherit; font-size:.82rem; padding:4px 12px; border:1px dashed var(--line);
+                   background:#fff; border-radius:6px; cursor:pointer; color:#24435c;
+                   margin-right:10px; }   /* D/Round D2: the inline add/restore rows get the same real gap */
+  button.optdel { border:0; background:none; color:var(--bad); cursor:pointer; font-size:1rem;
+                  padding:0 4px; margin-left:6px; }
+  button.optdel[disabled] { color:#c8ccd2; cursor:not-allowed; }
+  .editnote { font-size:.8rem; color:var(--muted); margin:4px 0 8px; }
+  /* ── G/Round G2 (D-36): trilingual chrome — the picker, the Persian
+     webfont, and the ONE scoped RTL mirror block. ── */
+  /* The language picker (word-to-moodle.html): plain label + fixed-option
+     select, under the intro and above the drop zone. */
+  #lang-picker { display:flex; align-items:center; gap:8px; margin:0 0 18px; }
+  #lang-picker label { font-size:.85rem; color:var(--muted); }
+  #lang-picker select { font:inherit; font-size:.85rem; padding:3px 8px; color:var(--ink);
+               background:var(--card); border:1px solid var(--line); border-radius:6px; cursor:pointer; }
+  /* Vazirmatn (SIL OFL 1.1 — fonts/vendor/ + THIRD-PARTY-NOTICES.md): the
+     ONE webfont the app ships, scoped to the Persian locale only. English
+     and Polish never match the @font-face user, so they never fetch it;
+     the fa fallback stays Segoe UI. */
+  @font-face { font-family:"Vazirmatn";
+               src:url("../fonts/vendor/vazirmatn-33.003-Regular.woff2") format("woff2");
+               font-weight:400; font-style:normal; font-display:swap; }
+  html[lang="fa-IR"] body { font:15px/1.5 "Vazirmatn","Segoe UI",system-ui,sans-serif; }
+  /* THE RTL mechanism (additive only): fa alone sets dir="rtl" on the root
+     (00-i18n i18nApplyDocumentLocale). This block mirrors every physical
+     margin/padding/border/corner the base sheet states on the left side.
+     Rewriting the base rules as logical properties was rejected — en and
+     pl pixels must stay byte-identical — so these selectors are inert
+     unless <html dir="rtl"> is live: no pinned surface can ever see them. */
+  [dir="rtl"] .banner { border-left:1px solid var(--line); border-right:6px solid var(--warn); }
+  [dir="rtl"] table.assert th, [dir="rtl"] table.assert td { text-align:right; }
+  [dir="rtl"] #settings summary .customised { margin-left:0; margin-right:8px; }
+  [dir="rtl"] .ctl input[type=checkbox], [dir="rtl"] .ctl input[type=radio] { margin-left:6px; margin-right:0; }
+  [dir="rtl"] .ctl .hint { margin-left:0; margin-right:20px; }
+  [dir="rtl"] .swatches { margin:2px 20px 4px 0; }
+  [dir="rtl"] .swatch .dot { margin-left:5px; margin-right:0; }
+  [dir="rtl"] .chip { margin:0 0 6px 6px; }
+  [dir="rtl"] .grip { padding:0 0 0 4px; }
+  [dir="rtl"] details.qgroup .qgroup-body { margin:2px 14px 6px 0; }
+  [dir="rtl"] .picrow .note { margin-left:10px; margin-right:0; }
+  [dir="rtl"] button.editadd { margin-left:10px; margin-right:0; }
+  [dir="rtl"] #back-to-top { left:18px; right:auto; }
+  [dir="rtl"] .ohtml, [dir="rtl"] .orichEdit { margin-left:0; margin-right:26px; }
+  [dir="rtl"] button.optdel { margin-left:0; margin-right:6px; }
+  /* math runs are LTR by construction (LaTeX source + KaTeX's internal
+     layout): isolate them inside the RTL flow so mixed-direction prose and
+     the typeset internals never scramble. */
+  [dir="rtl"] .w2m-math { direction:ltr; unicode-bidi:isolate; }

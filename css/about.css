@@ -1,0 +1,17 @@
+/* ═══ F2b (Round F, 29 Nov): the About & license panel — page-level chrome
+   only. app.css stays byte-intact (the F1 extract-only contract), so this
+   panel's few rules live in their own file, loaded after app.css. The
+   D5 discipline: #about hides whole whenever any card is in student view
+   (syncAboutChrome in the app section), and the panel never mounts on
+   the self-test surface. ═══ */
+
+#about { margin:14px 0; }
+
+#about .about-panel { margin-top:10px; max-width:720px; padding:12px 16px;
+  border:1px solid var(--line); border-radius:10px; background:var(--card); }
+
+#about .about-panel h2 { font-size:1.05rem; margin:0 0 8px; }
+
+#about .about-panel p { margin:0 0 8px; font-size:.9rem; line-height:1.45; max-width:62ch; }
+
+#about .about-panel .about-close { margin-top:2px; }

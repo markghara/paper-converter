@@ -1,0 +1,28 @@
+paper-converter — Word exam papers → Moodle XML
+Copyright (c) 2026 Mark Ghara. All rights reserved.
+
+1. OWNERSHIP. This software — source code, build scripts,
+   interface text, documentation and assets — is the exclusive
+   property of its author, Mark Ghara.
+
+2. FREE USE — no permission needed:
+   (a) personal, educational and other non-commercial use by anyone;
+   (b) internal use by the staff and students of King's College
+       London.
+
+3. RESERVED — the author's prior written permission is required
+   for: copying or redistributing the software or any part of it;
+   republishing it in any form; building, distributing or selling
+   products derived from it; and any commercial use.
+   Permission requests: Mark Ghara — <author contact, to be set in
+   the Round-P public repository; do not invent an address>.
+
+4. THIRD-PARTY COMPONENTS. JSZip (with pako) and KaTeX ship inside
+   this project under their own licences (MIT; KaTeX fonts under
+   the SIL Open Font License 1.1) — see THIRD-PARTY-NOTICES.md.
+   This licence governs the rest of the project only and never
+   limits the rights those licences grant.
+
+5. NO WARRANTY. This software is provided "as is", without
+   warranty of any kind, express or implied. The author is not
+   liable for any claim, loss or damage arising from its use.
