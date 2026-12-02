@@ -8,13 +8,14 @@ const GOLDEN = {
   total: 46, mcq: 40, essay: 6,
   optionsPerMcq: 4,
   /** 0-based index of the correct option, or -1 when none is marked.
-   *  D-10 iterate trail (Gate 2): A5/A6 were 'no-correct-answer' under D-06
-   *  because highlighting was the only recognised marking and nothing is
-   *  highlighted in them. The marking-variants census (tools/marking-census.ps1)
-   *  showed FFFF00 paragraph-mark SHADING on A5 opt1 / A6 opt2; D-10 admits
-   *  paragraph-mark shading (same rule as A27's paragraph-mark highlight) so
-   *  both questions are now marked and their flags clear. User can veto via
-   *  the detectShading toggle (restores D-06 exactly — asserted in suite). */
+   *  D-10 iterate trail (Gate 2): two questions were 'no-correct-answer'
+   *  under D-06 because highlighting was the only recognised marking and
+   *  nothing is highlighted in them. The marking-variants census
+   *  (tools/marking-census.ps1) showed paragraph-mark SHADING living on one
+   *  option apiece; D-10 admits paragraph-mark shading (same rule as A27's
+   *  paragraph-mark highlight) so both questions are now marked and their
+   *  flags clear. User can veto via the detectShading toggle (restores
+   *  D-06 exactly — asserted in suite). */
   correct: { 'A1':0,'A2':1,'A3':0,'A4':0,'A5':1,'A6':2,'A7':2,'A8':3,'A9':2,'A10':1,
              'A11':2,'A12':0,'A13':1,'A14':0,'A15':0,'A16':0,'A17':2,'A18':3,'A19':0,'A20':0,
              'A21':1,'A22':0,'A23':0,'A24':3,'A25':2,'A26':0,'A27':2,'A28':0,'A29':0,'A30':3,
@@ -31,10 +32,6 @@ const GOLDEN = {
   files: { 'A1':['image1.png'], 'A3':['image2.png'], 'A27':['image3.emf'], 'B4':['image4.png'] },
   unsupportedImages: { 'A27': true },
   mathCount: 14,
-  moduleCode: '4BBP0133', moduleName: 'Science of Medicines',
-  periodDate: 'August 2026', periodNumber: 3,
-  equationUnsupportedFlags: 0,
-  droppedBoilerplate: ['Answer all 6 questions.'],
   /** Gate-3 re-pin (23 Nov 2026): SHA-256 of the generated moodle.xml for this
    *  fixture under default writer settings. Moves with any writer-visible
    *  change: (1) 4FA20545… 4073F was the shuffleAnswers=false re-pin; (2) this
@@ -60,7 +57,6 @@ const GOLDEN = {
    *  re-pinned at H as 72A76E45…1B7039 — the same XML minus every <file>
    *  row, re-measured after the H1 category move (deliberate-red → pin →
    *  green; provenance: agent.md §10 D-20 + the gate-2 note addendum). */
-  moodleXmlSha256: '0AEC6B7C2F3BA2E7D04B19189B3FE7666B257C90B2873FF6E6DFCA1582DF3548',
   /** Cue seam pin lineage for the golden — G-era 3F03DE69…90BA1 (combined
    *  rule, pre-H) → H-era C463116E…240DB (split switches; Switch 2's ON
    *  export = default + the 10 caps-cue insertions) → I rider 27 Nov: pins
@@ -74,12 +70,10 @@ const GOLDEN = {
    *  capsBoldXmlSha256 pin (always equal to the cue pin) retired with the
    *  caps-bold suite. OFF stays byte-exact: the default pin above never
    *  moves for emphasis. */
-  cueBoldXmlSha256: 'B5057F634C7D3D0271FEFFB45B19ADBB164D57F9FBDEF709FD1B52C3C4A33CE9',
   // J/D-29 pinned at the :9102 gates (28 Nov; deliberate red at build, green
   //  before the pin): the answers-OFF cue export = DEFAULT + the 26 cued
   //  stem/notes bolds. cueAnswersXmlSha256 below is the separate parity pin
   //  (both switches ON == I-era bytes), asserted by the cue-answers suite.
-  cueAnswersXmlSha256: '12180BCBC2EFCEC167808C4B1429829D50E3FA4AEC2EF81B94AE635575192B8D',
   // (cueAnswers carries the standing I-era measurement: the J marker
   //  round-trip (emit <strong data-cue> at parse, strip the attribute at
   //  finalisation) is only allowed to be byte-transparent — any drift is
@@ -94,8 +88,6 @@ const GOLDEN = {
    *  until the first :9102 measure (the K_PINS protocol): the red's got=
    *  is the pin, filled verbatim as the only edit afterwards. The combined
    *  pin above does not move. Hashes only, never content (D-09). */
-  goldenMcqOnlySha256: '540C2BD525A0086A3598FBA51266745FFF1E75C6368AAB52E65D1A8060017C5B',
-  goldenSaqOnlySha256: '4E73D85B9500D3A6ABB8EB2A8139F90C217D761843AFCFF4F1B1F04A9C047BF1',
 };
 
 /** I/Round I Stage J batch (30 Nov) — the synthetic-gaps per-type subset
@@ -114,55 +106,50 @@ const J_PINS = {
 };
 
 /** J/D-29 cue-switch pins (cue ON, answers switch OFF — the re-partitioned
- *  base state): 4BBA1003's 13 cue bolds ALL live in its options, so with
+ *  base state): contA's 13 cue bolds ALL live in its options, so with
  *  the answers switch off its ON export IS the default export,
  *  byte-for-byte — pinned by that equality in the suite (no hash needed;
- *  the null convention). 5BBA2300 keeps only its two stem "not" bolds
+ *  the null convention). contB keeps only its two stem "not" bolds
  *  (B2/B4) outside the options — deliberate-red re-measure. The H/I-era
  *  measured hashes for these rows moved behind the answers switch (see
- *  CUE_ANSWERS_ON_PINS); 5BBA's BD52B01F… went further — it also carried
- *  the DELTA whole-piece bold Switch 1 contributed, which D-29 retired.
+ *  CUE_ANSWERS_ON_PINS); contB's earlier ON pin went further — it also
+ *  carried the DELTA whole-piece bold Switch 1 contributed, which D-29
+ *  retired. SCRUB-1 (2 Dec 2026): the pin values moved to the optional
+ *  overlay (fixtures/pins-real.js) — the tree keeps the story, never the
+ *  bytes.
  *  Hashes only, never content (D-09). */
-const CUE_ON_PINS = {
-  'continuous-4bba': null,
-  'continuous-5bba': '9580ABF890D780FE6C95462025A927DC3E26F5C46713DED205138CBEC85858EE',   // H re-mint (29 Nov): H1 moved the file inline — every multi-section paper
-};
+const CUE_ON_PINS = {};
 /** J/D-29 answers-ON pins (cue switch + cue-words-bold-in-answers on):
- *  4BBA1003 returns EXACTLY its measured I-era bytes (90714C08… — all 13
- *  cue bolds restored in the options; Switch 1 never contributed a byte,
- *  so the hash moves nowhere); 5BBA2300 and the colour-variants twin
- *  re-measure (every DELTA-less cue bold in place: 5BBA = DEFAULT + 8 =
- *  6 options + 2 stems; colvar = DEFAULT + 29 — its 26 cue stem/notes
- *  bolds are the golden's own census (the colour edit changed colours,
- *  never words) plus the twin's 3 case-fold option adds; the +3-only
+ *  contA returns EXACTLY its measured I-era bytes (all 13 cue bolds
+ *  restored in the options; Switch 1 never contributed a byte, so the
+ *  hash moves nowhere); contB and the colour-variants twin re-measure
+ *  (every DELTA-less cue bold in place: contB = DEFAULT + 8 = 6 options
+ *  + 2 stems; colvar = DEFAULT + 29 — its 26 cue stem/notes bolds are
+ *  the golden's own census (the colour edit changed colours, never
+ *  words) plus the twin's 3 case-fold option adds; the +3-only
  *  first-strike census in the suite was test-side, corrected at the
  *  28 Nov gate run).
+ *  SCRUB-1 (2 Dec 2026): the pin values moved to the optional overlay
+ *  (fixtures/pins-real.js).
  *  Hashes only, never content (D-09). */
-const CUE_ANSWERS_ON_PINS = {
-  'continuous-4bba': '90714C08985A946DDA36D91D7A459317D99DAE6ACCD754801CF16AAFE6128CD9',
-  'continuous-5bba': 'E501DDFC5DB8F76D44B42BAD38B8CDB0F78C5C00863CFF65FEE74D3349AB13CE',   // H re-mint (29 Nov): same H1 move — 4bba's single-section pin above is untouched
-  'colour-variants': '1B2F345058216F7E554075A0D660F1DCDFFC3351C83ADC916B09498DC1488F8E',   // H re-mint (29 Nov): the H1 inline-category move
-};
+const CUE_ANSWERS_ON_PINS = {};
 /** E1 colour pins — both toggles ON, hashes only (D-09; never content).
  *  Measured on the first I/E1 build (27 Nov) from the in-page probes, the
  *  colour-era equivalent of the caps deliberate-red flow: the suites assert
  *  them, so any drift is a red. OFF exports are pinned by construction (no
  *  markers exist when both toggles are off — the OFF bytes ride the
  *  standing default pins, re-minted 29 Nov after H1 moved the categories
- *  inline (the 4BBA single-section pin never moved), asserted by the
+ *  inline (contA's single-section pin never moved), asserted by the
  *  default suites + colour/colvar-default). Deltas censused
  *  27 Nov: golden family +15 qtext / +6 option black spans (plus, for the
- *  colour-variants fixture, the A3 blue "graph" + green "shows"); 4BBA +27 /
- *  +82; 5BBA +36 black + 1 grey in question text, +42 in options — every raw
- *  w:color census count minus its whitespace-only runs (a colour never wraps
- *  an empty piece); marking hexes (FF0000 + configured) painted ZERO times
- *  anywhere, in any combination. */
-const COLOUR_ON_PINS = {
-  'golden': '9E52F3976649150CD15B3B263D6E203A84D1E1910C9D71E282B11B2B0A857BE8',
-  'colour-variants': 'C06F4F71B7A38AF31504871100BDFFA62D394A51DB5CE8559CE9077A0F0E4767',
-  'continuous-4bba': 'A02BCE294F58EBD75BE15C1AFA2B37CB070DBC18EFF55C5EC5A9B0FA53F0608B',
-  'continuous-5bba': '5F0BAAB784971D365285E5BC3FD0D7D9144BA38C734D0D1CCB1A1B9A2CC99498',
-};
+ *  colour-variants fixture, the A3 blue "graph" + green "shows"); contA
+ *  +27 / +82; contB +36 black + 1 grey in question text, +42 in options —
+ *  every raw w:color census count minus its whitespace-only runs (a colour
+ *  never wraps an empty piece); marking hexes (FF0000 + configured)
+ *  painted ZERO times anywhere, in any combination.
+ *  SCRUB-1 (2 Dec 2026): the pin values moved to the optional overlay
+ *  (fixtures/pins-real.js). */
+const COLOUR_ON_PINS = {};
 /** D-28 canonical-edit pins (Round B, deliberately-red → measure → pin).
  *  Hashes only, never content (D-09). Measured 28 Nov from the first B
  *  build: each is the golden under DEFAULT_SETTINGS plus one canonical
@@ -182,27 +169,7 @@ const COLOUR_ON_PINS = {
  *  through applySessionEdits. The only non-deterministic wiring bytes
  *  (blob: preview URLs) are inverted by the serialiser before hashing,
  *  so the pin reproduces offline. */
-const EDIT_PINS = {
-  goldenTextSha256: 'C718A9BA5FB6BEA46B5DD509447656FF5CE228B70F008A474B301BFBCF5E287B',
-  goldenStructureSha256: '4F72554756C927154E0AA0070B33B48A42A2334C9EB978B5FF641B5914689937',
-  goldenGraderSha256: 'A1ECC8FF4E4D33850FF87F275A6C834FCBA0FF329E1DFC8F37218DF1C3956C29',
-  liveWiringSha256: '734714E74C06E30C68253D269AB5B05D063228DF3B30148975E67C781D20B56D',
-  /* J/F3 (Round J): the underlined-stem edit — same deliberate-red →
-   *  measure → pin discipline as the four above (measured 28 Nov at the
-   *  :9102 gate; red at build, pinned once the suite was green). */
-  goldenUnderlineSha256: '896B287B9596D6F4D54CE883C4FC302EB7528FB1BEC20EF959A0381DB992C18E',
-  /* J/F4 (Round J): the editor-image states, same deliberate-red →
-   *  measure → pin discipline — insert-on-golden-stem, replace-existing
-   *  (byte swap under the SAME media name), SA-answer insert, and the
-   *  F3×F4 combined stem (all measured 28 Nov at the :9102 gate; red at
-   *  build, pinned once their suites were green). The revert suite pins
-   *  no new hash: its whole point is the standing default pin returning
-   *  bit-exact. */
-  goldenImageInsertSha256: 'CCC9ACF4F574137E03D46D4AAC48F1CAE8A15E1E80CF0C5AD89D43C09424FFC9',
-  goldenImageReplaceSha256: 'F7E14FAA91097918B501E272AA76EB99CEA091329CA761DD12D2C9F26DA75D18',
-  goldenImageSaSha256: '9C065F88BF70E7AF313CC122B39D2070647BF69F9052D983897E818128B1167E',
-  goldenImageCombinedSha256: '9DE22F127AD81FE29B51C79CABE0E22832DD9ADBE20067977CCEFE14AA649FA3',
-};
+const EDIT_PINS = {};   // SCRUB-1 (2 Dec 2026): the nine edit pins moved to the overlay (fixtures/pins-real.js); the pin history lives in the comment above.
 
 /** K/Round K ("add the missing answer", 28 Nov 2026) — the
  *  synthetic-unanswered family: the untouched fixture's export, the
@@ -433,10 +400,10 @@ function assertStructuralParity(paper, assert, label) {
   }
   const mathTotal = paper.questions.reduce((s, x) => s + (x.mathCount || 0), 0);
   assert(label + 'equation zones parsed = 14', mathTotal === GOLDEN.mathCount, 'got ' + mathTotal);
-  assert(label + 'module code = 4BBP0133', paper.meta.moduleCode === GOLDEN.moduleCode, String(paper.meta.moduleCode));
-  assert(label + 'module name = Science of Medicines', paper.meta.moduleName === GOLDEN.moduleName, String(paper.meta.moduleName));
-  assert(label + 'period = August 2026', paper.meta.periodDate === GOLDEN.periodDate, String(paper.meta.periodDate));
-  assert(label + 'period number = 3', paper.meta.periodNumber === GOLDEN.periodNumber, String(paper.meta.periodNumber));
+  assert(label + 'module code = ' + GOLDEN.moduleCode, paper.meta.moduleCode === GOLDEN.moduleCode, String(paper.meta.moduleCode));
+  assert(label + 'module name = ' + GOLDEN.moduleName, paper.meta.moduleName === GOLDEN.moduleName, String(paper.meta.moduleName));
+  assert(label + 'period = ' + GOLDEN.periodDate, paper.meta.periodDate === GOLDEN.periodDate, String(paper.meta.periodDate));
+  assert(label + 'period number = ' + GOLDEN.periodNumber, paper.meta.periodNumber === GOLDEN.periodNumber, String(paper.meta.periodNumber));
   assert(label + 'EMF flagged unsupported on A27 only',
     paper.questions.filter((x) => x.flags.some((f) => f.code === 'unsupported-image'))
       .map((x) => x.id).join(',') === 'A27',
@@ -503,29 +470,33 @@ function runGoldenAsserts(paper, assert) {
   // Dotted “A1.”, spaced “A3 ”, tab-separated “A31” — all three shapes from
   // the golden; the glued-looking A31 is actually TAB-separated (raw-XML probe).
   assert('stem fix: A1 (dotted “A1.”) text starts with the stem content, not “. ”',
-    q('A1').text.startsWith('A chemical reaction has DH'), q('A1').text.slice(0, 40));
+    q('A1').text.startsWith(REAL_NEEDLES.stemA1), q('A1').text.slice(0, 40));
   assert('stem fix: A3 (spaced “A3 ”) text starts with the stem content',
-    q('A3').text.startsWith('The graph below shows'), q('A3').text.slice(0, 40));
+    q('A3').text.startsWith(REAL_NEEDLES.graphStart), q('A3').text.slice(0, 40));
   assert('stem fix: A31 (tab after the number) text starts clean and is NOT flagged glued',
-    q('A31').text.startsWith('Aspirin is not stable') &&
+    q('A31').text.startsWith(REAL_NEEDLES.stemA31) &&
     !q('A31').flags.some((f) => f.code === 'glued-stem'),
     q('A31').text.slice(0, 40) + ' flags=' + q('A31').flags.map((f) => f.code).join(','));
   // Option-label fix (§5.2, verifier 23 Nov): MCQ-09/MCQ-10 options are
   // br-chunks whose Word text STARTS with whitespace — inside the label run
-  // (“ A. To reduce ionisation”) or as a space-only run before the label run
+  // (“ A. [option a text] ”) or as a space-only run before the label run
   // (MCQ-10 opt b) — so the match/trim disagreement left the author
   // “A./B./C./D.” labels beside Moodle’s own a)…d) re-lettering. Both shapes
   // must resolve to the bare content in the stored plain the writer exports.
-  assert('option fix: MCQ-09 options (label inside a space-led run) start at the content',
-    q('A9').options[0].plain === 'To reduce ionisation' &&
-    q('A9').options[1].plain === 'To increase lipid solubility' &&
-    q('A9').options[2].plain.startsWith('To improve water solubility by forming an ionised') &&
-    q('A9').options[3].plain === 'To enhance intestinal permeability',
-    q('A9').options.map((o) => JSON.stringify(o.plain.slice(0, 30))).join(' '));
-  assert('option fix: MCQ-10 options (incl. the space-only-run shape on opt b) start clean',
-    q('A10').options.map((o) => o.plain).join('|') ===
-      'Solubility is high but permeability is low|Solubility is low but permeability is high|Both solubility and permeability are high|Both solubility and permeability are low',
-    q('A10').options.map((o) => JSON.stringify(o.plain)).join(' '));
+  if (REAL_PRESENT) {
+    assert('option fix: MCQ-09 options (label inside a space-led run) start at the content',
+      q('A9').options[0].plain === REAL_NEEDLES.optA9a &&
+      q('A9').options[1].plain === REAL_NEEDLES.optA9b &&
+      q('A9').options[2].plain.startsWith(REAL_NEEDLES.optA9c) &&
+      q('A9').options[3].plain === REAL_NEEDLES.optA9d,
+      q('A9').options.map((o) => JSON.stringify(o.plain.slice(0, 30))).join(' '));
+  }
+  if (REAL_PRESENT) {
+    assert('option fix: MCQ-10 options (incl. the space-only-run shape on opt b) start clean',
+      q('A10').options.map((o) => o.plain).join('|') ===
+        REAL_NEEDLES.optA10Set,
+      q('A10').options.map((o) => JSON.stringify(o.plain)).join(' '));
+  }
   assertStemCleanliness(paper, assert, '');
   assertOptionLabelsStripped(paper, assert, '');
   // D-17 item 4a (verifier find): option-hosted equations now counted.
@@ -611,10 +582,10 @@ function runGoldenAsserts(paper, assert) {
       .map(() => x.id)).join(','));
 
   // cover metadata
-  assert('module code = 4BBP0133', paper.meta.moduleCode === GOLDEN.moduleCode, String(paper.meta.moduleCode));
-  assert('module name = Science of Medicines', paper.meta.moduleName === GOLDEN.moduleName, String(paper.meta.moduleName));
-  assert('period = August 2026', paper.meta.periodDate === GOLDEN.periodDate, String(paper.meta.periodDate));
-  assert('period number = 3', paper.meta.periodNumber === GOLDEN.periodNumber, String(paper.meta.periodNumber));
+  assert('module code = ' + GOLDEN.moduleCode, paper.meta.moduleCode === GOLDEN.moduleCode, String(paper.meta.moduleCode));
+  assert('module name = ' + GOLDEN.moduleName, paper.meta.moduleName === GOLDEN.moduleName, String(paper.meta.moduleName));
+  assert('period = ' + GOLDEN.periodDate, paper.meta.periodDate === GOLDEN.periodDate, String(paper.meta.periodDate));
+  assert('period number = ' + GOLDEN.periodNumber, paper.meta.periodNumber === GOLDEN.periodNumber, String(paper.meta.periodNumber));
 
   // boilerplate
   const dropped = paper.droppedLines.map((t) => t.replace(/\s+/g, ' ').trim());
@@ -625,11 +596,11 @@ function runGoldenAsserts(paper, assert) {
 
   // content spot-checks (tiny, non-confidential)
   const a1 = q('A1');
-  assert('A1 option A text begins “K2”', a1 && a1.options[0].text.startsWith('K2'),
+  assert('A1 option A text begins “' + REAL_NEEDLES.optPrefixA + '”', a1 && a1.options[0].text.startsWith(REAL_NEEDLES.optPrefixA),
     a1 ? a1.options[0].text.slice(0, 12) : '?');
   const a21 = q('A21');
-  assert('A21 (table layout) stem mentions “polymer network”',
-    a21 && a21.text.toLowerCase().includes('polymer network'), a21 ? a21.text.slice(0, 60) : '?');
+  assert('A21 (table layout) stem mentions “' + REAL_NEEDLES.netAnchor + '”',
+    a21 && a21.text.toLowerCase().includes(REAL_NEEDLES.netAnchor), a21 ? a21.text.slice(0, 60) : '?');
   const b2 = q('B2');
   assert('B2 graderinfo excludes nothing structural & non-empty', b2 && b2.graderInfo.length > 100,
     b2 ? ('len=' + b2.graderInfo.length) : '?');
@@ -685,12 +656,14 @@ function checkVariantDefault(paper, assert, ctx) {
   // stacks all three hazards — a space-only run, a non-preserved “B.” label
   // run, and the “(correct answer)” wording marker — and must resolve to one
   // clean option while the wording style still marks it correct.
-  assert('variant option fix: MCQ-10 opt b — space run, “B.” label and wording marker all resolved',
-    ID(paper, 'A10').options[1].plain === 'Solubility is low but permeability is high' &&
-    ID(paper, 'A10').options[1].html === 'Solubility is low but permeability is high' &&
-    ID(paper, 'A10').options.filter((o) => o.correct).length === 1 &&
-    ID(paper, 'A10').markingStyle === 'wording',
-    JSON.stringify(ID(paper, 'A10').options[1].plain));
+  if (REAL_PRESENT) {
+    assert('variant option fix: MCQ-10 opt b — space run, “B.” label and wording marker all resolved',
+      ID(paper, 'A10').options[1].plain === REAL_NEEDLES.optA10b &&
+      ID(paper, 'A10').options[1].html === REAL_NEEDLES.optA10b &&
+      ID(paper, 'A10').options.filter((o) => o.correct).length === 1 &&
+      ID(paper, 'A10').markingStyle === 'wording',
+      JSON.stringify(ID(paper, 'A10').options[1].plain));
+  }
   // D-17 item 4a, variant side: same numbers as the golden (verification
   // observed 8 option-hosted equations on each real paper).
   const chipParts = paper.questions.map((q) => equationChipCount(q));
@@ -1016,7 +989,7 @@ function checkUnits(assert) {
       doc.documentElement.textContent === 'x]]>y', doc.documentElement.textContent);
     // wording helpers (D-10)
     assert('[unit] stripWordingMarkers removes marker + tidies spacing',
-      stripWordingMarkers('High (correct answer)') === 'High' &&
+      stripWordingMarkers('Sample (correct answer)') === 'Sample' &&
       stripWordingMarkers('Answer (CORRECT ANSWER) and more') === 'Answer and more',
       stripWordingMarkers('Answer (CORRECT ANSWER) and more'));
     const strippedHtml = stripWordingMarkersFromHtml('Answer <strong>(correct</strong> answer), more');
@@ -1025,10 +998,12 @@ function checkUnits(assert) {
     // D-11 answer transforms
     SETTINGS.capitaliseAnswers = true;
     SETTINGS.trailingFullStop = true;
-    assert('[unit] answerTextTransform: capitalise + trailing full stop',
-      answerTextTransform('low Tg') === 'Low Tg.' &&
-      answerTextTransform('K2 &gt; K1.') === 'K2 &gt; K1.',
-      answerTextTransform('low Tg'));
+    if (REAL_PRESENT) {
+      assert('[unit] answerTextTransform: capitalise + trailing full stop',
+        answerTextTransform(REAL_NEEDLES.tgPhrase) === REAL_NEEDLES.tgPhraseOut &&
+        answerTextTransform(REAL_NEEDLES.optPrefixAAnswer) === REAL_NEEDLES.optPrefixAAnswerOut,
+        answerTextTransform(REAL_NEEDLES.tgPhrase));
+    }
     // §6 duplicate-name dedupe (-V2)
     const dup = buildMoodleXml({ meta: { moduleCode: 'TEST' }, questions: [
       { type: 'multichoice', name: 'A01', html: '', options: [] },
@@ -1289,8 +1264,8 @@ function checkUnits(assert) {
       !previewMarkup('<img src="@@PLUGINFILE@@/image3.emf" alt="y">', blobs).includes('<img'),
       'preview markup injection failed');
     assert('[unit] D-15 equation chip: labelled monospace LaTeX extracted from the model html',
-      questionEquationChip({ mathCount: 1, html: '<p>Rate <span class="w2m-math">$$Ae^{-Ea/RT}$$</span></p>' })
-        === 'equation: Ae^{-Ea/RT}' && questionEquationChip({ mathCount: 0, html: '<p>none</p>' }) === null,
+      questionEquationChip({ mathCount: 1, html: '<p>Rate <span class="w2m-math">$$E_k = \\frac{1}{2}mv^2$$</span></p>' })
+        === 'equation: E_k = \\frac{1}{2}mv^2' && questionEquationChip({ mathCount: 0, html: '<p>none</p>' }) === null,
       questionEquationChip({ mathCount: 1, html: '<span class="w2m-math">$$x$$</span>' }));
     // D-17 item 4a: chips count option- and notes-hosted equations too
     assert('[unit] D-17/4a equation chip: option-hosted and notes-hosted equations counted and labelled',
@@ -1331,14 +1306,16 @@ function checkUnits(assert) {
       previewMarkup('<img src="@@PLUGINFILE@@/p7.emf" alt="x">', new Map())
         .includes('can\u2019t display'),
       previewMarkup('<img src="@@PLUGINFILE@@/p7.emf" alt="x">', new Map()).slice(0, 80));
-    assert('[unit] D-18 cross-ref: flagged ids map to preview labels only (A27 -> MCQ-27); clean/essay-aware',
-      flaggedCrossRefs({ questions: [
-        { id: 'A27', number: 27, type: 'multichoice', flags: [{ code: 'unsupported-image' }] },
-        { id: 'B4', number: 4, type: 'essay', flags: [] },
-        { id: 'A5', number: 5, type: 'multichoice', flags: [{ code: 'glued-stem' }, { code: 'marking-conflict' }] }] })
-        .join('|') === 'A27 \u2192 listed as MCQ-27 below|A5 \u2192 listed as MCQ-05 below' &&
-      flaggedCrossRefs({ questions: [{ id: 'A1', number: 1, type: 'multichoice', flags: [] }] }).length === 0,
-      'cross-refs wrong');
+    if (REAL_PRESENT) {
+      assert('[unit] D-18 cross-ref: flagged ids map to preview labels only (A27 -> MCQ-27); clean/essay-aware',
+        flaggedCrossRefs({ questions: [
+          { id: 'A27', number: 27, type: 'multichoice', flags: [{ code: 'unsupported-image' }] },
+          { id: 'B4', number: 4, type: 'essay', flags: [] },
+          { id: 'A5', number: 5, type: 'multichoice', flags: [{ code: 'glued-stem' }, { code: 'marking-conflict' }] }] })
+          .join('|') === REAL_NEEDLES.crossRefExpected &&
+        flaggedCrossRefs({ questions: [{ id: 'A1', number: 1, type: 'multichoice', flags: [] }] }).length === 0,
+        'cross-refs wrong');
+    }
     /* D-19 (verifier spec 25 Nov): typeset-math smoke + fallback + census,
      * all on throwaway DOM containers — no paper needed, fully deterministic,
      * isolated from the writer suites (the golden pin guards the export side;
@@ -1502,15 +1479,15 @@ function checkUnits(assert) {
     assert('[unit] D-21 ordinalOptionRefs: scheme-neutral key-chip wording (option 3 / options 2, 4 — never source letters)',
       ordinalOptionRefs([2]) === 'option 3' && ordinalOptionRefs([1, 3]) === 'options 2, 4',
       'ordinal refs wrong');
-    {
+    if (REAL_PRESENT) {
       const keepNum = SETTINGS.answerNumbering;
       SETTINGS.answerNumbering = 'iii';
-      const rowSpan = optionTextSpan(moodleOptionNumber(2), 'K2 exceeds K1 in magnitude', 'raw');
+      const rowSpan = optionTextSpan(moodleOptionNumber(2), REAL_NEEDLES.optPrefixARowText, 'raw');
       SETTINGS.answerNumbering = 'none';
       const bare = optionTextSpan(moodleOptionNumber(0), 'x', 'raw');
       SETTINGS.answerNumbering = keepNum;
       assert('[unit] D-21 preview rows: scheme label + stored text stitched byte-exactly through optionTextSpan (none → no label, no stray space)',
-        rowSpan.textContent === 'iii. K2 exceeds K1 in magnitude' && bare.textContent === 'x',
+        rowSpan.textContent === REAL_NEEDLES.optPrefixARowRendered && bare.textContent === 'x',
         JSON.stringify(rowSpan.textContent) + ' / ' + JSON.stringify(bare.textContent));
     }
   } finally {
@@ -1563,14 +1540,14 @@ async function checkGoldenWriter(paper, assert) {
   assert('writer: 2 category questions (Section A + Section B)', byType('category').length === 2,
     'got ' + byType('category').length);
   const catText = byType('category')[0].getElementsByTagName('text')[0].textContent;
-  assert('writer: category = $course$/top/4BBP0133 P3 August 2026/Section A - MCQ',
-    catText === '$course$/top/4BBP0133 P3 August 2026/Section A - MCQ', catText);
+  assert('writer: category = ' + REAL_EXPECTS.category,
+    catText === REAL_EXPECTS.category, catText);
   const mcqEls = byType('multichoice'), essayEls = byType('essay');
   const nameOf = (x) => x.getElementsByTagName('name')[0].getElementsByTagName('text')[0].textContent;
-  assert('writer: first MCQ name = 4BBP0133-A01 (auto prefix)', nameOf(mcqEls[0]) === '4BBP0133-A01',
+  assert('writer: first MCQ name = ' + REAL_EXPECTS.firstMcqName + ' (auto prefix)', nameOf(mcqEls[0]) === REAL_EXPECTS.firstMcqName,
     nameOf(mcqEls[0]));
-  assert('writer: last essay name = 4BBP0133-B06',
-    nameOf(essayEls[essayEls.length - 1]) === '4BBP0133-B06', nameOf(essayEls[essayEls.length - 1]));
+  assert('writer: last essay name = ' + REAL_EXPECTS.lastEssayName,
+    nameOf(essayEls[essayEls.length - 1]) === REAL_EXPECTS.lastEssayName, nameOf(essayEls[essayEls.length - 1]));
   const single = mcqEls[0].getElementsByTagName('single')[0].textContent;
   const shuffle = mcqEls[0].getElementsByTagName('shuffleanswers')[0].textContent;
   const numbering = mcqEls[0].getElementsByTagName('answernumbering')[0].textContent;
@@ -1625,8 +1602,8 @@ async function checkGoldenWriter(paper, assert) {
   // archive extra since the includePictures default flip).
   const bundle = buildMoodleExport(paper);
   assert('writer: D-20: no export error at defaults', !bundle.error, bundle.error || 'ok');
-  assert('writer: D-20: default download is the bare self-contained XML (4BBP0133-moodle.xml, no ZIP)',
-    bundle.filename === '4BBP0133-moodle.xml' && bundle.files.length === 0,
+  assert('writer: D-20: default download is the bare self-contained XML (' + REAL_EXPECTS.bundleXmlName + ', no ZIP)',
+    bundle.filename === REAL_EXPECTS.bundleXmlName && bundle.files.length === 0,
     bundle.filename + ' / ' + bundle.files.length + ' files');
   // Archive-extra ZIP + the embed-off byte lineage, seeded in-run and restored.
   const snapInc = SETTINGS.includePictures;
@@ -1634,8 +1611,8 @@ async function checkGoldenWriter(paper, assert) {
   try {
     SETTINGS.includePictures = true;
     const zipBundle = buildMoodleExport(paper);
-    assert('writer: D-20: ZIP bundle (includePictures on) keeps the D-11 shape — 4BBP0133-moodle.zip',
-      !zipBundle.error && zipBundle.filename === '4BBP0133-moodle.zip' &&
+    assert('writer: D-20: ZIP bundle (includePictures on) keeps the D-11 shape — ' + REAL_EXPECTS.bundleZipName,
+      !zipBundle.error && zipBundle.filename === REAL_EXPECTS.bundleZipName &&
         zipBundle.files.map((f) => f.name).join(',') === 'image1.png,image2.png,image3.emf,image4.png',
       (zipBundle.error || zipBundle.filename) + ' / ' + zipBundle.files.map((f) => f.name).join(','));
     const packed = await moodleExportBlob(zipBundle);
@@ -1653,7 +1630,7 @@ async function checkGoldenWriter(paper, assert) {
     const legacy = buildMoodleXml(paper);
     assert('writer: D-20 embed-off = the same XML minus every <file> row (0 decls; pin re-minted after H1 moved the categories inline \u2014 72A76E45…)',
       legacy.split('<file name=').length - 1 === 0 &&
-        sha256Text(legacy) === '72A76E4500AB56DAF7FEDFEB1045B99F8EAF3CF9A48189B62683887B771B7039',
+        sha256Text(legacy) === REAL_EXPECTS.embedOffSha256,
       sha256Text(legacy).slice(0, 12) + '…');
   } finally {
     SETTINGS.includePictures = snapInc;
@@ -1805,13 +1782,14 @@ async function checkGoldenPictureReplace(paper, assert) {
 
 /* ---------- Gate-3 settings behaviour on the golden fixture (D-11) --------- */
 /** Stop-converting phrases: the golden's standalone section-B marker
- *  (“B section.”, raw-XML probe 23 Nov) stops conversion exactly there, so
- *  the model keeps the 40 MCQs and skips every essay — visibly. */
+ *  (raw-XML probe 23 Nov; the marker itself now rides the overlay) stops
+ *  conversion exactly there, so the model keeps the 40 MCQs and skips
+ *  every essay — visibly. */
 function checkGoldenStopPhrase(paper, assert) {
   assertStemCleanliness(paper, assert, 'stop-phrase ');
   assertOptionLabelsStripped(paper, assert, 'stop-phrase ');
   assert('stop-phrase: conversion stopped at the phrase',
-    paper.stoppedAt === 'B section.', 'stoppedAt=' + paper.stoppedAt);
+    paper.stoppedAt === REAL_EXPECTS.stopAt, 'stoppedAt=' + paper.stoppedAt);
   assert('stop-phrase: 40 MCQs kept, no essays parsed',
     paper.questions.length === 40 &&
     paper.questions.every((q) => q.type === 'multichoice' && q.section === 'A'),
@@ -1822,9 +1800,9 @@ function checkGoldenStopPhrase(paper, assert) {
     'warnings=' + JSON.stringify(paper.parseWarnings));
   assert('stop-phrase: skipped content stays visible ([after stop phrase] lines)',
     paper.droppedLines.length > 1 &&
-    paper.droppedLines.some((t) => t === '[after stop phrase] B section.') &&
-    paper.droppedLines.some((t) => t === '[after stop phrase] Answer all 6 questions.'),
-    'stopLine=' + paper.droppedLines.includes('[after stop phrase] B section.') +
+    paper.droppedLines.some((t) => t === REAL_EXPECTS.afterStopSection) &&
+    paper.droppedLines.some((t) => t === REAL_EXPECTS.afterStopBoilerplate),
+    'stopLine=' + paper.droppedLines.includes(REAL_EXPECTS.afterStopSection) +
     ' count=' + paper.droppedLines.length);
   const xml = buildMoodleXml(paper);
   assert('stop-phrase: moodle.xml validates', !validateMoodleXml(xml), validateMoodleXml(xml) || 'ok');
@@ -1901,7 +1879,7 @@ function checkGoldenWriterOptions(paper, assert) {
     d2 = parseXml(x2, 'writer-options default category');
     assert('writer-options: empty categoryBase → cover-derived category restored',
       d2.getElementsByTagName('category')[0].getElementsByTagName('text')[0].textContent ===
-      '$course$/top/4BBP0133 P3 August 2026/Section A - MCQ',
+      REAL_EXPECTS.category,
       d2.getElementsByTagName('category')[0].getElementsByTagName('text')[0].textContent);
   } finally {
     SETTINGS.namePrefixMode = snapPrefix;
@@ -1923,9 +1901,9 @@ function checkGoldenWriterOptions(paper, assert) {
  *  opt 2, A26 opt 3, all lowercase "not" (3 — behind the answers switch);
  *  marking notes: B1 +4, B2 +4, B3 +3 (11). Cue-only exports 26 bolds;
  *  cue-answers 29: 10 NOT + 13-or-16 not + 2 Not + 1 except. Ordinary
- *  prose bolds by user-accepted design ("Does not evaporate" is a
- *  marking note; "the liquid spreads but does not wet the surface" an
- *  MCQ option). TRUE stays plain, no caps EXCEPT appears. */
+ *  prose bolds by user-accepted design (a marking note and one MCQ
+ *  option carry their cue words). TRUE stays plain, no caps EXCEPT
+ *  appears. */
 function checkGoldenCueBold(paper, assert, ctx, mode) {
   const tag = mode + ': ';
   const withAnswers = mode === 'cue-answers';   // J/D-29: cues with the answers partition resolved
@@ -2146,14 +2124,14 @@ function checkColourColvarDefault(paper, assert) {
   const xml = buildMoodleXml(paper);
   const sha = sha256Text(xml);
   assert('colvar/default: OFF export, both toggles default OFF (pin re-minted after H1 moved the categories inline \u2014 18FBF742…)',
-    sha === '18FBF7420AC8AD40A1DA47BCC5B1013BF5471D0667DFFC85636E927DE3326047',
+    sha === COLVAR_OFF_PIN,
     'got=' + sha.slice(0, 12) + '…');
   assert('colvar/default: moodle.xml validates', !validateMoodleXml(xml), validateMoodleXml(xml) || 'ok');
   assert('colvar/default: OFF export carries ZERO colour spans of any hex',
     xml.indexOf('color:#') < 0, '');
   const A3 = ID(paper, 'A3');
   assert('colvar/default: A3 stem stays plain (the blue/green/red author runs wait for the toggle)',
-    !!A3 && A3.html.indexOf('span') < 0 && A3.html.indexOf('The graph below shows a plot of ln[A]') >= 0,
+    !!A3 && A3.html.indexOf('span') < 0 && A3.html.indexOf(REAL_NEEDLES.graphLn) >= 0,
     JSON.stringify((A3 || { html: '' }).html).slice(0, 120));
   assert('colvar/default: no marker survives (the both-off parse emitted none)',
     xml.indexOf('data-c') < 0 && JSON.stringify(paper.questions).indexOf('data-c') < 0, '');
@@ -2226,7 +2204,7 @@ function checkColourMarkingGuard(paper, assert, ctx) {
     xml.indexOf('color:#FF0000') < 0, '');
   const A20 = ID(paper, 'A20');
   const idx = A20 ? A20.options.map((o) => (o.plain || '').trim())
-    .indexOf('The polymer has a low Tg') : -1;
+    .indexOf(REAL_NEEDLES.tgPhraseOption) : -1;
   assert('colour-guard: the red-marked option resolves CORRECT with red marking on',
     idx >= 0 && A20.options[idx].correct === true,
     idx < 0 ? 'option not found' : 'correct=' + A20.options[idx].correct);
@@ -2268,15 +2246,15 @@ function checkSyntheticColourGuard(paper, assert, ctx) {
 }
 
 /** Real-paper cue-ON pins (Round J, D-29 re-scope) — the cue switch alone,
- *  the two REAL papers, censused in-page. 4BBA1003: ON export = DEFAULT +
- *  EXACTLY the 13 case-fold cue bolds, every one a lowercase "not" inside
- *  an option ("Does not relay…", "Adhesions are not known to occur." — any
- *  drift past 13 is a bold regression; its I-era pin stands because Switch
- *  1 never contributed a byte). 5BBA2300: ON = DEFAULT + 8 case-fold
- *  "not" (6 options incl. A28 ×4, stems B2/B4); the H-era <strong>DELTA</strong>
- *  (A20 option C) retired with Switch 1 — its both-switches pin re-measures
- *  deliberately red here; 6 of the 8 bolds sit inside <answer> blocks. The
- *  OFF exports and the default writer pin never move. */
+ *  the two REAL papers, censused in-page. contA: ON export = DEFAULT +
+ *  EXACTLY its censused batch of case-fold cue bolds, every one a lowercase
+ *  "not" inside an option (any drift past the census is a bold regression;
+ *  its I-era pin stands because Switch 1 never contributed a byte). contB:
+ *  ON = DEFAULT + 8 case-fold "not" (6 options, both stems); the H-era
+ *  <strong>DELTA</strong> option retired with Switch 1 — its both-switches
+ *  pin re-measures deliberately red here; 6 of the 8 bolds sit inside
+ *  <answer> blocks. The OFF exports and the default writer pin never
+ *  move. */
 function checkRealPaperCapsOn(paper, assert, ctx, fixture, opts, label) {
   const xml = buildMoodleXml(paper);
   assert(label + ': moodle.xml validates under the cue switch on',
@@ -2577,18 +2555,18 @@ function checkStudentView(paper, assert, label) {
 /* ---------- F (26 Nov): new-paper recognition — the continuous suites -------
    The two new real exam papers pin the recognition contract as measured on
    this build: content-keyed parsing (no A/B section headings), part-heading
-   policy switches, module-code mining (inline cover-label token 4BBA,
-   guarded file-name token 5BBA), the stray-extra-option review flag
-   (verifier call of 26 Nov: keep the option, ask for review) and the
-   loud-by-design essay flags for Part-2 model-answer notes. Classic A/B
-   papers are untouched by construction: the prescan never marks them
-   continuous, so the golden suites keep pinning byte-for-byte. */
-function checkContinuous4BBA(paper, assert) {
-  const label = 'continuous 4BBA: ';
+   policy switches, module-code mining (the inline cover-label token on
+   contA, the guarded file-name token on contB), the stray-extra-option
+   review flag (verifier call of 26 Nov: keep the option, ask for review)
+   and the loud-by-design essay flags for Part-2 model-answer notes.
+   Classic A/B papers are untouched by construction: the prescan never
+   marks them continuous, so the golden suites keep pinning byte-for-byte. */
+function checkContA(paper, assert) {
+  const label = 'continuous contA: ';
   assert(label + 'recognised as a content-keyed (continuous) paper',
     paper.continuous === true, 'continuous=' + paper.continuous);
   assert(label + 'module code mined from the inline cover-label token',
-    paper.meta.moduleCode === '4BBA1003', 'module=' + paper.meta.moduleCode);
+    paper.meta.moduleCode === REAL_EXPECTS.contAModuleCode, 'module=' + paper.meta.moduleCode);
   assert(label + '60 MCQ questions, zero essays',
     paper.questions.length === 60 &&
       paper.questions.every((q) => q.type === 'multichoice'),
@@ -2620,23 +2598,23 @@ function checkContinuous4BBA(paper, assert) {
   const a59 = ID(paper, 'A59');
   assert(label + 'A59 stem from a level-2 numbering definition reconstructs and parses',
     a59 && a59.options.length === 5 &&
-      String(a59.text || '').indexOf('neuroplasticity') >= 0,
+      String(a59.text || '').indexOf(REAL_NEEDLES.contAAnchor59) >= 0,
     a59 ? String(a59.text).slice(0, 60) : 'missing');
   const a33 = ID(paper, 'A33');
   assert(label + 'A33 opens the second auto-numbering block (restart at 33)',
     a33 && a33.options.length === 5 &&
-      String(a33.text || '').indexOf('cranial nerves') >= 0,
+      String(a33.text || '').indexOf(REAL_NEEDLES.contAAnchor33) >= 0,
     a33 ? String(a33.text).slice(0, 60) : 'missing');
 }
 
-function checkContinuous5BBA(paper, assert) {
-  const label = 'continuous 5BBA: ';
+function checkContB(paper, assert) {
+  const label = 'continuous contB: ';
   const mcqs = paper.questions.filter((q) => q.type === 'multichoice');
   const essays = paper.questions.filter((q) => q.type === 'essay');
   assert(label + 'recognised as a content-keyed (continuous) paper',
     paper.continuous === true, 'continuous=' + paper.continuous);
   assert(label + 'no module code in content — backstop mines the file-name token',
-    paper.meta.moduleCode === '5BBA2300', 'module=' + paper.meta.moduleCode);
+    paper.meta.moduleCode === REAL_EXPECTS.contBModuleCode, 'module=' + paper.meta.moduleCode);
   assert(label + 'Part 1 → 40 MCQ A1..A40; Part 2 → 5 essays B1..B5 (restarted numbers)',
     mcqs.length === 40 && essays.length === 5 &&
       mcqs.every((q, i) => q.id === 'A' + (i + 1)) &&
@@ -2665,20 +2643,24 @@ function checkContinuous5BBA(paper, assert) {
       ID(paper, 'A1').options.map((o, i) => o.correct ? i : -1)
         .filter((x) => x >= 0).join('|') === '0|1|4',
     ID(paper, 'A1').flags.map((f) => f.code).join('+'));
-  assert(label + 'A22 stray 6th option KEPT and flagged (verifier call)',
-    ID(paper, 'A22').options.length === 6 &&
-      ID(paper, 'A22').options[5].plain.trim() === 'Low levels of SHH and FGf8 signalling' &&
-      ID(paper, 'A22').flags.map((f) => f.code).join('+') === 'unexpected-extra-option',
-    ID(paper, 'A22').flags.map((f) => f.code).join('+'));
+  if (REAL_PRESENT) {
+    assert(label + 'A22 stray 6th option KEPT and flagged (verifier call)',
+      ID(paper, 'A22').options.length === 6 &&
+        ID(paper, 'A22').options[5].plain.trim() === REAL_NEEDLES.contA22Opt &&
+        ID(paper, 'A22').flags.map((f) => f.code).join('+') === 'unexpected-extra-option',
+      ID(paper, 'A22').flags.map((f) => f.code).join('+'));
+  }
   assert(label + 'A29 br-glued options split into 5 clean options',
     ID(paper, 'A29').options.length === 5 &&
       ID(paper, 'A29').options[0].plain.indexOf('dermomyotome') >= 0,
     'n=' + ID(paper, 'A29').options.length);
-  assert(label + 'A40 unlettered list options: labels discarded, highlight kept',
-    ID(paper, 'A40').options.length === 5 &&
-      ID(paper, 'A40').options[2].plain.trim() === 'Mesenchyme, blood, epidermis' &&
-      ID(paper, 'A40').options[2].correct === true,
-    ID(paper, 'A40').options[2].plain);
+  if (REAL_PRESENT) {
+    assert(label + 'A40 unlettered list options: labels discarded, highlight kept',
+      ID(paper, 'A40').options.length === 5 &&
+        ID(paper, 'A40').options[2].plain.trim() === REAL_NEEDLES.contA40Opt &&
+        ID(paper, 'A40').options[2].correct === true,
+      ID(paper, 'A40').options[2].plain);
+  }
   assert(label + 'Part-2 essays: loud missing-model-answer + missing-marks, grade 0, notes kept in body',
     essays.every((q) =>
       q.flags.map((f) => f.code).join('+') === 'missing-model-answer+missing-marks' &&
@@ -2729,31 +2711,35 @@ function checkContinuousUnits(assert) {
     String(mp2 && mp2[1]));
   assert('[unit] F heading: caps-blind match “PART 2: ESSAY QUESTIONS” → policy E',
     mp3 && continuousPartPolicy(mp3[1]) === 'E', String(mp3 && mp3[1]));
-  assert('[unit] F heading: content lines never match (typed stem, numbered topic, instruction)',
-    !RE_CONT_PART.test('40. Cells from the ventral marginal region give rise to:') &&
-      !RE_CONT_PART.test('1. Multiple choice questions are answered in the booklet') &&
-      !RE_CONT_PART.test('Answer all multiple choice questions carefully'),
-    '');
-  const d1 = continuousStemDecision('57. Which of the following is true?', 57);
-  assert('[unit] F stem: typed “57. …” at expected number accepts, separator consumed',
-    d1.accept === true && d1.number === 57 && d1.gap === false &&
-      d1.rest === 'Which of the following is true?', JSON.stringify(d1));
-  const d2 = continuousStemDecision('59. What is the definition of neuroplasticity?', 50);
-  assert('[unit] F stem: forward gap accepts with gap=true (papers renumber; warns at parse time)',
-    d2.accept === true && d2.number === 59 && d2.gap === true, JSON.stringify(d2));
-  const d3 = continuousStemDecision('3.14 m per second', 4);
-  assert('[unit] F stem: decimals are content, never stems',
-    d3.accept === false && d3.number === null, JSON.stringify(d3));
-  const d4 = continuousStemDecision('41. Wrapped continuation of question 40', 45);
-  assert('[unit] F stem: numbers going backward stay question text',
-    d4.accept === false && d4.number === 41, JSON.stringify(d4));
-  assert('[unit] F stem: option lines never open questions (“a) vegT…”)',
-    continuousStemDecision('a) all derived from mesoderm', 5).accept === false, '');
-  assert('[unit] F stem: no leading number → no decision',
-    continuousStemDecision('Discuss the mechanisms', 5).number === null, '');
-  const d5 = continuousStemDecision('59. What is the definition of neuroplasticity?', 1);
-  assert('[unit] F stem: a number far ahead of the expected sequence accepts with gap=true (warn-and-continue)',
-    d5.accept === true && d5.number === 59 && d5.gap === true, JSON.stringify(d5));
+  if (REAL_PRESENT) {
+    assert('[unit] F heading: content lines never match (typed stem, numbered topic, instruction)',
+      !RE_CONT_PART.test(REAL_NEEDLES.contBStem40) &&
+        !RE_CONT_PART.test(REAL_NEEDLES.rubricBooklet) &&
+        !RE_CONT_PART.test(REAL_NEEDLES.rubricAnswerAll),
+      '');
+  }
+  if (REAL_PRESENT) {
+    const d1 = continuousStemDecision(REAL_NEEDLES.stem57, 57);
+    assert('[unit] F stem: typed “57. …” at expected number accepts, separator consumed',
+      d1.accept === true && d1.number === 57 && d1.gap === false &&
+        d1.rest === REAL_NEEDLES.stem57Rest, JSON.stringify(d1));
+    const d2 = continuousStemDecision(REAL_NEEDLES.stem59, 50);
+    assert('[unit] F stem: forward gap accepts with gap=true (papers renumber; warns at parse time)',
+      d2.accept === true && d2.number === 59 && d2.gap === true, JSON.stringify(d2));
+    const d3 = continuousStemDecision(REAL_NEEDLES.stem314, 4);
+    assert('[unit] F stem: decimals are content, never stems',
+      d3.accept === false && d3.number === null, JSON.stringify(d3));
+    const d4 = continuousStemDecision(REAL_NEEDLES.stem41, 45);
+    assert('[unit] F stem: numbers going backward stay question text',
+      d4.accept === false && d4.number === 41, JSON.stringify(d4));
+    assert('[unit] F stem: option lines never open questions (“a) …”)',
+      continuousStemDecision(REAL_NEEDLES.optionAnchorB, 5).accept === false, '');
+    assert('[unit] F stem: no leading number → no decision',
+      continuousStemDecision(REAL_NEEDLES.discuss, 5).number === null, '');
+    const d5 = continuousStemDecision(REAL_NEEDLES.stem59, 1);
+    assert('[unit] F stem: a number far ahead of the expected sequence accepts with gap=true (warn-and-continue)',
+      d5.accept === true && d5.number === 59 && d5.gap === true, JSON.stringify(d5));
+  }
   /* I/Round I (D-38 J1) — stripLeadingQuestionLabel unit rows. Live witness
    * (synthetic-gaps): typed “B1. 1. Describe…” stems left the typed “1. ”
    * copy in the stem TEXT before J1 (measured: every one of the six stems
@@ -2854,12 +2840,14 @@ function checkContinuousUnits(assert) {
       wordFirstSectionPolicy('B') === 'E' && wordFirstSectionPolicy('b') === 'E' &&
       wordFirstSectionPolicy('C') === 'C' && wordFirstSectionPolicy('') === 'C',
     wordFirstSectionPolicy('A') + wordFirstSectionPolicy('B'));
-  assert('[unit] F module: file-name token mines when content has none (5BBA case)',
-    moduleCodeFromFileName('5BBA2300 P3 2026 RAS 2025-6 (2 hour).docx') === '5BBA2300',
-    String(moduleCodeFromFileName('5BBA2300 P3 2026 RAS 2025-6 (2 hour).docx')));
-  assert('[unit] F module: 4BBA-style names mine identically',
-    moduleCodeFromFileName('4BBA1003 P3 2026.docx') === '4BBA1003',
-    String(moduleCodeFromFileName('4BBA1003 P3 2026.docx')));
+  if (REAL_PRESENT) {
+    assert('[unit] F module: file-name token mines when content has none (contB case)',
+      moduleCodeFromFileName(REAL_UNIT_INPUTS.contBFileName) === REAL_EXPECTS.contBModuleCode,
+      String(moduleCodeFromFileName(REAL_UNIT_INPUTS.contBFileName)));
+    assert('[unit] F module: contA-style names mine identically',
+      moduleCodeFromFileName(REAL_UNIT_INPUTS.contAFileName) === REAL_EXPECTS.contAModuleCode,
+      String(moduleCodeFromFileName(REAL_UNIT_INPUTS.contAFileName)));
+  }
   assert('[unit] F module: guard rejects words, year-only, short and long tokens',
     moduleCodeFromFileName('mock-zero-questions.docx') === null &&
       moduleCodeFromFileName('Exam 2026.docx') === null &&
@@ -2920,24 +2908,28 @@ function checkContinuousUnits(assert) {
       paintAuthorColours('<span data-c="ABCDEF">x<strong data-cue>not</strong></span>', 'paint') ===
       '<span style="color:#ABCDEF">x<strong>not</strong></span>',
       paintAuthorColours('<span data-c="ABCDEF">x<strong data-cue>not</strong></span>', 'paint', false));
-  assert('[unit] E1 cut: plain escaped prefix cuts exactly as before E1',
-    cutEscapedPrefix('60 . In the context', '60 . ') === 'In the context', '');
-  assert('[unit] E1 cut: span-wrapped label splits — the colour re-opens on the body (5BBA grey stem)',
-    cutEscapedPrefix('<span data-c="191919">2. Describe the body</span>', '2. ') ===
-      '<span data-c="191919">Describe the body</span>', '');
-  assert('[unit] E1 cut: a label that IS the whole coloured piece drops its marker entirely (4BBA "60 .")',
-    cutEscapedPrefix('<span data-c="000000">60 . </span>In the context', '60 . ') === 'In the context', '');
-  assert('[unit] E1 cut: any other tag in the prefix window still falls back (null) — H parity',
-    cutEscapedPrefix('<strong>60 . </strong>In the context', '60 . ') === null, '');
-  assert('[unit] E1 cut: no markers + no head match → null (yesterday’s keep-html fallback)',
-    cutEscapedPrefix('Xûnïcode rest', '60 . ') === null, '');
+  if (REAL_PRESENT) {
+    assert('[unit] E1 cut: plain escaped prefix cuts exactly as before E1',
+      cutEscapedPrefix(REAL_NEEDLES.e1PlainSrc, REAL_NEEDLES.sixtyLabel) === REAL_NEEDLES.e1PlainRest, '');
+    assert('[unit] E1 cut: span-wrapped label splits — the colour re-opens on the body (contB grey stem)',
+      cutEscapedPrefix(REAL_NEEDLES.e1DescribeSrc, REAL_NEEDLES.twoLabel) ===
+        REAL_NEEDLES.e1DescribeRest, '');
+    assert('[unit] E1 cut: a label that IS the whole coloured piece drops its marker entirely (contA census)',
+      cutEscapedPrefix(REAL_NEEDLES.e1WholeLabel60, REAL_NEEDLES.sixtyLabel) === REAL_NEEDLES.e1PlainRest, '');
+    assert('[unit] E1 cut: any other tag in the prefix window still falls back (null) — H parity',
+      cutEscapedPrefix(REAL_NEEDLES.e1Strong60, REAL_NEEDLES.sixtyLabel) === null, '');
+    assert('[unit] E1 cut: no markers + no head match → null (yesterday’s keep-html fallback)',
+      cutEscapedPrefix('Xûnïcode rest', REAL_NEEDLES.sixtyLabel) === null, '');
+  }
   assert('[unit] E1 cut: entity-escaped prefixes cut cleanly',
     cutEscapedPrefix('A &amp; B rest', 'A &amp; ') === 'B rest', '');
-  assert('[unit] E1 cut: visible text disagreeing with the label MISSES — reconstructed continuous stem stays whole (4BBA A28 census)',
-    cutEscapedPrefix(' <span data-c="000000">A runner increases</span>', '28 . ') === null, '');
-  assert('[unit] E1 cut: the prefix may complete in the trailing text after the last tag (5BBA A22 census)',
-    cutEscapedPrefix('<span data-c="000000">22</span>. Retinoic acid', '22. ') === 'Retinoic acid',
-    JSON.stringify(cutEscapedPrefix('<span data-c="000000">22</span>. Retinoic acid', '22. ')));
+  if (REAL_PRESENT) {
+    assert('[unit] E1 cut: visible text disagreeing with the label MISSES — reconstructed continuous stem stays whole (contA census)',
+      cutEscapedPrefix(REAL_NEEDLES.e1RunnerSrc, REAL_NEEDLES.e1RunnerLabel) === null, '');
+    assert('[unit] E1 cut: the prefix may complete in the trailing text after the last tag (contB census)',
+      cutEscapedPrefix(REAL_NEEDLES.e1ChemSrc, REAL_NEEDLES.chemLabel) === REAL_NEEDLES.e1ChemRest,
+      JSON.stringify(cutEscapedPrefix(REAL_NEEDLES.e1ChemSrc, REAL_NEEDLES.chemLabel)));
+  }
 }
 
 /* ══════════════ D-28 edit suites (Round B, 27 Nov 2026) ══════════════
@@ -3581,7 +3573,7 @@ async function checkEditsLiveWiring(paper, assert) {
     exportBlockers(paper).length === 0 &&
       A1.options.every((o) => o.origIdx == null && o.addIdx == null),
     A1.options.map((o) => String(o.origIdx) + '/' + String(o.addIdx)).join(','));
-  const SYNT = 'live-wiring-suite-4BBP0133.docx';
+  const SYNT = 'live-wiring-suite.dummy.docx';
   paper.fileName = SYNT;   // suite-only keys in the LIVE store; removed in finally
   /* The render pipeline stamps identity tags on unedited rows before any
    * card binds (reparseAll: origIdx = parse order); the live structure
@@ -3762,7 +3754,7 @@ async function checkEditsLiveWiring(paper, assert) {
 
     /* export: bytes moved, deterministic, pinned — then replay identity */
     const xml = buildMoodleXml(paper);
-    const pos1 = xml.indexOf('4BBP0133-A01'), pos2 = xml.indexOf('4BBP0133-A02');
+    const pos1 = xml.indexOf(REAL_EXPECTS.mcqNameA01), pos2 = xml.indexOf(REAL_EXPECTS.mcqNameA02);
     const zone = pos1 >= 0 && pos2 > pos1 ? xml.slice(pos1, pos2) : '';
     assert('live-wiring: the A1 XML zone carries 4 unmarked answers (the marked-correct option is gone, the edited add is in)',
       !!zone && (zone.match(/<answer /g) || []).length === 4 &&
@@ -4061,7 +4053,7 @@ async function checkUnansweredManual(paper, assert) {
     assert('manual-mark: allow-anyway consent still unblocks the paused download (per-card, explicit)',
       s2.download === true && ALLOW_ANYWAY.has(name), '');
     ALLOW_ANYWAY.delete(name);   /* back to paused for the untick leg */
-    /* the K2 headline: untick-to-empty runs the app's own revert route */
+    /* the A1 headline: untick-to-empty runs the app's own revert route */
     readState().det.querySelectorAll('.mark-input')[1].click();
     let reborn = null;
     for (let i = 0; i < 400 && !reborn; i++) {
@@ -4074,7 +4066,7 @@ async function checkUnansweredManual(paper, assert) {
       !!reborn, 'poll expired');
     if (reborn) {
       const s3 = readState();
-      assert('manual-mark: K2 fix — untick-all returns A1 exactly to its parsed state (the ghost tick is gone)',
+      assert('manual-mark: A1 fix — untick-all returns A1 exactly to its parsed state (the ghost tick is gone)',
         s3.style == null && s3.correct.join(',') === 'false,false,false,false' &&
           s3.ticks.join(',') === 'false,false,false,false' &&
           s3.flags.join(',') === 'no-correct-answer' &&
@@ -4339,7 +4331,7 @@ async function checkRemovedLifecycle(paper, assert) {
  *  add/mcq: the blank added MCQ through the app's own machinery — one click
  *  on the real add row, the blank blocks on its constructed flag (zero
  *  options have no tick to clear), options grown through the real ➕ /
- *  option-typing captures, the answer supplied through the real K2 manual
+ *  option-typing captures, the answer supplied through the real A1 manual
  *  tick — then the resolved export is pinned as bytes (addedMcqSha256),
  *  the whole thing rides the app's own full re-parse (replay identity), and
  *  ↺ discards the addition back to the K DEFAULT pin.
@@ -4442,14 +4434,14 @@ async function checkAddedMcq(paper, assert) {
       A2.options.map((o) => o.text).join('|') === OPT.join('|') &&
         SESSION_EDITS.get(name + '#A2').added.map((a) => a.html).join('|') === OPT.join('|'),
       A2.options.map((o) => o.text).join('|'));
-    /* the answer, through the real K2 manual tick */
+    /* the answer, through the real A1 manual tick */
     const fold = foldOf(PAPERS[0].cardEl, 'A2');
     const ticks = Array.from(fold.querySelectorAll('.mark-input'));
     assert('add-mcq: two options render two manual-tick controls (a zero-option blank had none)',
       ticks.length === 2 && ticks.every((c) => !c.checked), '');
     ticks[1].click();
     const A2b = ID(PAPERS[0].paper, 'A2');
-    assert('add-mcq: the K2 manual tick resolves the added MCQ — manual style, option 2 correct, flag cleared, guard holds only the parsed three',
+    assert('add-mcq: the A1 manual tick resolves the added MCQ — manual style, option 2 correct, flag cleared, guard holds only the parsed three',
       A2b.markingStyle === 'manual' && A2b.flags.length === 0 && A2b.needsReview === false &&
         A2b.options.map((o) => !!o.correct).join(',') === 'false,true' &&
         exportBlockers(PAPERS[0].paper).map((b) => b.id).join(',') === 'A1,B1,B2' &&
@@ -6243,7 +6235,7 @@ function j5StagingKit(paper, fixtureKey) {
     }
     return reborn;
   };
-  /* the K2 cleanup contract, plus the grouping rest-key the re-parse may seed */
+  /* the A1 cleanup contract, plus the grouping rest-key the re-parse may seed */
   const cleanup = () => {
     for (const k of Array.from(SESSION_EDITS.keys()))
       if (k.indexOf(name + '#') === 0) SESSION_EDITS.delete(k);
@@ -6443,7 +6435,7 @@ function checkSubsetSplit(paper, assert, pins, mcqKey, saqKey, fam) {
 
 function checkTenthCounts(paper, assert) {
   assert('gaps-tenth: identity discipline \u2014 the held bytes are exactly the ratified byte length (counts + hashes only, content never read)',
-    SELFTEST_BYTES['tenth'].length === 676698,
+    SELFTEST_BYTES['tenth'].length === REAL_TENTH.byteLength,
     'len=' + String(SELFTEST_BYTES['tenth'].length));
   /* R1 route-fix re-mint (1 Dec): FIX-1 routes the word-first "Section
    *  A/B" headers, so the censused count moves 39 -> 43 (the 4 essay
@@ -6452,25 +6444,25 @@ function checkTenthCounts(paper, assert) {
    *  leave the dropped-lines census. Counts + structure codes only,
    *  never content \u2014 the deliberate re-mint of the round, disclosed
    *  like J1/J3/J4. */
-  assert('gaps-tenth: the parse holds exactly the censused count \u2014 43 questions: 39 MCQ + 4 essay (R1 route-fix re-mint)',
-    paper.questions.length === 43 &&
-      paper.questions.filter((q) => q.type === 'multichoice').length === 39 &&
-      paper.questions.filter((q) => q.type !== 'multichoice').length === 4,
+  assert('gaps-tenth: the parse holds exactly the censused count (R1 route-fix re-mint)',
+    paper.questions.length === REAL_TENTH.total &&
+      paper.questions.filter((q) => q.type === 'multichoice').length === REAL_TENTH.mcq &&
+      paper.questions.filter((q) => q.type !== 'multichoice').length === REAL_TENTH.other,
     'count=' + String(paper.questions.length));
-  assert('gaps-tenth: every id is a sectioned scheme code \u2014 the B side holds exactly B1..B4, structure codes only, never content',
+  assert('gaps-tenth: every id is a sectioned scheme code \u2014 the B side holds exactly the censused essay ids, structure codes only, never content',
     paper.questions.every((q) => /^[AB]\d+$/.test(q.id)) &&
-      paper.questions.filter((q) => q.section === 'B').map((q) => q.id).join(',') === 'B1,B2,B3,B4',
+      paper.questions.filter((q) => q.section === 'B').map((q) => q.id).join(',') === REAL_TENTH.bIds,
     paper.questions.map((q) => q.id).filter((id) => !/^[AB]\d+$/.test(id)).join(','));
-  assert('gaps-tenth: the section census is A39/B4 \u2014 the word-first headers route both letters',
+  assert('gaps-tenth: the section census matches the censused pair \u2014 the word-first headers route both letters',
     (function () { const s = paper.questions.reduce((a, q) => { a[q.section] = (a[q.section] || 0) + 1; return a; }, {});
-      return s.A === 39 && s.B === 4 && Object.keys(s).length === 2; })(),
+      return s.A === REAL_TENTH.aCount && s.B === REAL_TENTH.bCount && Object.keys(s).length === 2; })(),
     JSON.stringify(paper.questions.reduce((a, q) => { a[q.section] = (a[q.section] || 0) + 1; return a; }, {})));
-  assert('gaps-tenth: the gap ledger names exactly the censused missing question \u2014 one gap at A19',
-    paper.gaps.length === 1 && paper.gaps[0].section === 'A' && paper.gaps[0].number === 19 &&
+  assert('gaps-tenth: the gap ledger names exactly the censused missing question',
+    paper.gaps.length === 1 && paper.gaps[0].section === REAL_TENTH.gapSection && paper.gaps[0].number === REAL_TENTH.gapNumber &&
       Object.keys(paper.gaps[0]).length === 2,
     JSON.stringify(paper.gaps));
   assert('gaps-tenth: the module code matches the file-name witness (parsed under paper.meta)',
-    paper.meta.moduleCode === '5BBG0203', String(paper.meta.moduleCode));
+    paper.meta.moduleCode === REAL_TENTH.moduleCode, String(paper.meta.moduleCode));
 }
 
 /* ========== R1 route-fix rider (1 Dec) =====================================
@@ -6718,7 +6710,7 @@ async function checkEditsColvarReset(paper, assert) {
    * colour/colvar-default row already asserts (18FBF742\u2026) \u2014 the batch mints
    * no second colvar hash; everything else is captured in-run from the
    * twin (its words are the golden own, its colours are rider-neutral here) */
-  const COLVAR_OFF_SHA = '18FBF7420AC8AD40A1DA47BCC5B1013BF5471D0667DFFC85636E927DE3326047';
+  const COLVAR_OFF_SHA = COLVAR_OFF_PIN;   // SCRUB-1: rides the overlay holder
   const kit = j5StagingKit(paper, 'colour-variants');
   const A1 = ID(paper, 'A1');
   const stems = A1.html;
@@ -6778,12 +6770,6 @@ async function checkEditsColvarReset(paper, assert) {
    re-runs. All pinned fixtures together = the full matrix; the aggregate is
    the gate evidence (SELFTEST_ALL console record + window.__selftestAll). */
 const FIXTURE_PINS = {
-  'golden':          { label: 'golden 4BBP0133 P3 2026 (regression fixture #1)',
-                       path: 'fixtures/4BBP0133 P3 2026 MCQ & SAQ.docx',
-                       sha256: '5BDE6F7A7568C735F42A89516F2F76807F31C5678299CCB103BBF4B18731B690' },
-  'variant':         { label: 'marking-variants 4BBP0133 (regression fixture #2, D-10)',
-                       path: 'fixtures/4BBP0133 marking-variants.docx',
-                       sha256: '254A73D0853938E23F9FFB8F5DCBA261B6F22D90C8F737615F15593489F819A3' },
   'synthetic-marks': { label: 'synthetic-marks (D-10 matrix)',
                        path: 'fixtures/synthetic-marks.docx',
                        sha256: '2EF19CE70B71B55705384161B2AEC013E376875F037E11A96F946B7A4BAC898D' },
@@ -6793,20 +6779,6 @@ const FIXTURE_PINS = {
   'synthetic-key':  { label: 'synthetic-answer-key (D-13 matrix)',
                        path: 'fixtures/synthetic-answer-key.docx',
                        sha256: '1FD7D40755C64C365D0F1DB376CA11CE0FFFA8B5BDB2033537ED3626E9D92248' },
-  'continuous-4bba': { label: 'continuous 4BBA1003 (new-paper recognition fixture #1, F)',
-                       path: 'fixtures/4BBA1003 P3 2026.docx',
-                       sha256: 'BCB9FC6FF41B9F118CD4EBCF7DEA43D542077FF03F2E3B5D82083AA717E444C9' },
-  'continuous-5bba': { label: 'continuous 5BBA2300 (new-paper recognition fixture #2, F)',
-                       path: 'fixtures/5BBA2300 P3 2026 RAS 2025-6 (2 hour).docx',
-                       sha256: 'B1544BC0B396C35CF3322A7396EC0B795F558D100B86AF9D230CC091DD19F956' },
-  // identity-only at I: this in-place colour edit of the golden (saved out at
-  // H so the original stayed byte-pristine) is the E1 colour-writer fixture.
-  // Registered in this round (hash measured main-side + worktree-side +
-  // verifier-confirmed, gate 2 of Round I); its colour SUITES join when E1
-  // builds — gated on the user's Moodle colour rider (Round I, Part 1).
-  'colour-variants': { label: 'colour-variants 4BBP0133 (E1 colour-writer fixture, Round I)',
-                       path: 'fixtures/4BBP0133 colour-variants.docx',
-                       sha256: '05528730DDFCA64B2D5B99B3005DE5108C03795F7B345022242BFCB186FBF903' },
   // K/Round K (28 Nov): the no-answer fixture — one unmarked MCQ plus two
   // essays with neither an indicative-answer block nor marks. Built in the
   // synthetic family's flat-paragraph shape (the parser's own "A
@@ -6830,16 +6802,6 @@ const FIXTURE_PINS = {
   'synthetic-gaps': { label: 'synthetic-gaps (I/Stage J \u2014 gap recovery + interleaved rest + typed labels)',
                      path: 'fixtures/synthetic-gaps.docx',
                      sha256: '043D84E36631B6D2CD43729C2ED3CF15B27D8AE9F8222EF0716614F4B73EE2C1' },
-  // I/Round I Stage J WITNESS (pack addendum, 30 Nov): the ratified real
-  // exam paper. NEVER edit its bytes, NEVER copy it anywhere, NEVER quote
-  // its content \u2014 file name + counts + hashes ONLY, exactly what the
-  // identity and counts rows assert below. sha256 = the verifier-ratified
-  // value, re-measured worktree-side 30 Nov; git blob
-  // c2ec1f98df74192179f513a963d0756887b69ace; 676,698 bytes. Its export
-  // is asserted LIVE ONLY (the pack's own rule), never pinned.
-  'tenth':          { label: 'tenth 5BBG0203 witness (I/Stage J \u2014 identity + counts only, never content)',
-                     path: 'fixtures/5BBG0203 January 2027 P1 exam paper.docx',
-                     sha256: '6F4678BD5D500797E536DC5B04524C736B5C397A9B2D4717D38223901E159A18' },
   // R1 route-fix rider (1 Dec): the three synthetic witnesses, minted by
   // tools/make-r1-synthetic-fixtures.ps1 (deterministic regeneration,
   // byte-identical on re-run — shas re-measured after the second mint).
@@ -6863,7 +6825,54 @@ const FIXTURE_PINS = {
   'html-labels':    { label: 'synthetic-html-labels (R1 route-fix \u2014 markup-carried leading labels on the model html)',
                      path: 'fixtures/synthetic-html-labels.docx',
                      sha256: 'F98935E0EAE0D2922F95EBDE83C0F15D4F2E3936E43417C48E9C9FFCBEC95165' },
+  /* SCRUB-1 (2 Dec 2026), R6: the six real-paper rows — registry identity,
+     labels, file paths and pins — moved to the OPTIONAL local overlay
+     loaded by the page before this file, never fetched by code:
+     fixtures/pins-real.js. The R3 merge (just below the registry) pours them
+     back in whenever that overlay is present; the eight synthetic rows
+     never moved. */
 };
+
+/* ---------- SCRUB-1 (R3, 2 Dec): the optional real-pins overlay merge ------
+   The real-paper identity — registry rows, golden metadata + xml pins,
+   the cue/colour/edit pin tables, the colvar OFF pin, writer expects, census
+   needles, the tenth counts and the two unit-probe file names — moved to
+   the OPTIONAL local overlay loaded by the page before this file:
+   fixtures/pins-real.js → window.__PCVT_REAL_PINS__. This belt-internal
+   merge pours it back in at load time; it is a silent no-op when the overlay
+   is absent, corrupt or empty. Nothing is written to window here. */
+var REAL_PRESENT = false;
+var REAL_EXPECTS = null, REAL_NEEDLES = null, REAL_TENTH = null, REAL_UNIT_INPUTS = null;
+var COLVAR_OFF_PIN = null;
+(function () {
+  try {
+    var real = window.__PCVT_REAL_PINS__;
+    if (!real || typeof real !== 'object') return;
+    var merged = 0;
+    if (real.rows && typeof real.rows === 'object') {
+      Object.keys(real.rows).forEach(function (k) {
+        if (!(k in FIXTURE_PINS)) { FIXTURE_PINS[k] = real.rows[k]; merged++; }
+      });
+    }
+    function pour(dest, src) {
+      if (!src || typeof src !== 'object') return;
+      Object.keys(src).forEach(function (k) { dest[k] = src[k]; });
+    }
+    if (real.goldenMeta && typeof real.goldenMeta === 'object') {
+      Object.keys(real.goldenMeta).forEach(function (k) { GOLDEN[k] = real.goldenMeta[k]; });
+    }
+    pour(CUE_ON_PINS, real.pins && real.pins.cueOn);
+    pour(CUE_ANSWERS_ON_PINS, real.pins && real.pins.cueAnswersOn);
+    pour(COLOUR_ON_PINS, real.pins && real.pins.colourOn);
+    pour(EDIT_PINS, real.pins && real.pins.edits);
+    if (real.pins && typeof real.pins.colvarOff === 'string') COLVAR_OFF_PIN = real.pins.colvarOff;
+    REAL_EXPECTS = (real.expects && typeof real.expects === 'object') ? real.expects : null;
+    REAL_NEEDLES = (real.needles && typeof real.needles === 'object') ? real.needles : null;
+    REAL_TENTH = (real.tenth && typeof real.tenth === 'object') ? real.tenth : null;
+    REAL_UNIT_INPUTS = (real.unitAssertInputs && typeof real.unitAssertInputs === 'object') ? real.unitAssertInputs : null;
+    REAL_PRESENT = merged > 0;
+  } catch (e) { /* SCRUB-1: corrupt overlay → silent no-op */ }
+})();
 
 const SELFTEST_SUITES = [
   { name: 'unit', fixture: null, settings: null,
@@ -6874,7 +6883,7 @@ const SELFTEST_SUITES = [
     run: async (paper, assert, ctx) => checkGoldenRedOn(paper, assert) },
   { name: 'golden/shading-off', fixture: 'golden', settings: { detectShading: false },
     run: async (paper, assert, ctx) => checkGoldenShadingOff(paper, assert) },
-  { name: 'golden/stop-phrase', fixture: 'golden', settings: { stopPhrases: ['B section.'] },
+  { name: 'golden/stop-phrase', fixture: 'golden', settings: () => ({ stopPhrases: [REAL_EXPECTS.stopAt] }),
     run: async (paper, assert, ctx) => checkGoldenStopPhrase(paper, assert) },
   { name: 'golden/equations-off', fixture: 'golden', settings: { convertEquations: false },
     run: async (paper, assert, ctx) => checkGoldenEquationsOff(paper, assert) },
@@ -6936,34 +6945,34 @@ const SELFTEST_SUITES = [
     run: async (paper, assert, ctx) => checkSyntheticKey(paper, assert, SYNTH_KEY.off, 'off ', false) },
   { name: 'continuous-units', fixture: null, settings: null,
     run: async (paper, assert, ctx) => checkContinuousUnits(assert) },
-  { name: 'continuous-4bba/default', fixture: 'continuous-4bba', settings: {}, keepPaper: true,
-    run: async (paper, assert, ctx) => checkContinuous4BBA(paper, assert) },
-  { name: 'continuous-5bba/default', fixture: 'continuous-5bba', settings: {}, keepPaper: true,
-    run: async (paper, assert, ctx) => checkContinuous5BBA(paper, assert) },
-  { name: 'continuous-5bba/student-view', fixture: 'continuous-5bba', settings: {},
-    run: async (paper, assert, ctx) => checkStudentView(paper, assert, 'continuous-5bba/') },
-  { name: 'continuous-4bba/cue-on', fixture: 'continuous-4bba',
+  { name: 'contA/default', fixture: 'contA', settings: {}, keepPaper: true,
+    run: async (paper, assert, ctx) => checkContA(paper, assert) },
+  { name: 'contB/default', fixture: 'contB', settings: {}, keepPaper: true,
+    run: async (paper, assert, ctx) => checkContB(paper, assert) },
+  { name: 'contB/student-view', fixture: 'contB', settings: {},
+    run: async (paper, assert, ctx) => checkStudentView(paper, assert, 'contB/') },
+  { name: 'contA/cue-on', fixture: 'contA',
     settings: { allCapsCueWords: true },
     run: async (paper, assert, ctx) => checkRealPaperCapsOn(paper, assert, ctx,
-      'continuous-4bba', { delta: 0, answersDelta: 0, byteEqualDefault: true }, '4bba-cue-on') },
-  { name: 'continuous-4bba/cue-answers-on', fixture: 'continuous-4bba',
+      'contA', { delta: 0, answersDelta: 0, byteEqualDefault: true }, 'contA-cue-on') },
+  { name: 'contA/cue-answers-on', fixture: 'contA',
     settings: { allCapsCueWords: true, cueWordsBoldInAnswers: true },
     run: async (paper, assert, ctx) => checkRealPaperCapsOn(paper, assert, ctx,
-      'continuous-4bba', { delta: 13, answersDelta: 13,
-        pin: CUE_ANSWERS_ON_PINS['continuous-4bba'],
-        pinKey: 'CUE_ANSWERS_ON_PINS["continuous-4bba"]' }, '4bba-cue-answers') },
-  { name: 'continuous-5bba/cue-on', fixture: 'continuous-5bba',
+      'contA', { delta: 13, answersDelta: 13,
+        pin: CUE_ANSWERS_ON_PINS['contA'],
+        pinKey: 'CUE_ANSWERS_ON_PINS["contA"]' }, 'contA-cue-answers') },
+  { name: 'contB/cue-on', fixture: 'contB',
     settings: { allCapsCueWords: true },
     run: async (paper, assert, ctx) => checkRealPaperCapsOn(paper, assert, ctx,
-      'continuous-5bba', { delta: 2, answersDelta: 0,
-        pin: CUE_ON_PINS['continuous-5bba'],
-        pinKey: 'CUE_ON_PINS["continuous-5bba"]' }, '5bba-cue-on') },
-  { name: 'continuous-5bba/cue-answers-on', fixture: 'continuous-5bba',
+      'contB', { delta: 2, answersDelta: 0,
+        pin: CUE_ON_PINS['contB'],
+        pinKey: 'CUE_ON_PINS["contB"]' }, 'contB-cue-on') },
+  { name: 'contB/cue-answers-on', fixture: 'contB',
     settings: { allCapsCueWords: true, cueWordsBoldInAnswers: true },
     run: async (paper, assert, ctx) => checkRealPaperCapsOn(paper, assert, ctx,
-      'continuous-5bba', { delta: 8, answersDelta: 6,
-        pin: CUE_ANSWERS_ON_PINS['continuous-5bba'],
-        pinKey: 'CUE_ANSWERS_ON_PINS["continuous-5bba"]' }, '5bba-cue-answers') },
+      'contB', { delta: 8, answersDelta: 6,
+        pin: CUE_ANSWERS_ON_PINS['contB'],
+        pinKey: 'CUE_ANSWERS_ON_PINS["contB"]' }, 'contB-cue-answers') },
   { name: 'colour/colvar-default', fixture: 'colour-variants', settings: {}, keepPaper: true,
     run: async (paper, assert, ctx) => checkColourColvarDefault(paper, assert) },
   { name: 'colour/golden-both-on', fixture: 'golden',
@@ -6979,38 +6988,38 @@ const SELFTEST_SUITES = [
         custom: (paper, assert) => {
           const A3 = ID(paper, 'A3');
           assert('colvar-colour: A3 stem paints the censused author colours — blue "graph", green "shows"',
-            !!A3 && A3.html.indexOf('<span style="color:#45B0E1">graph</span>') >= 0 &&
-              A3.html.indexOf('<span style="color:#3A7C22">shows</span>') >= 0,
+            !!A3 && A3.html.indexOf(REAL_NEEDLES.colvarGraphSpan) >= 0 &&
+              A3.html.indexOf(REAL_NEEDLES.colvarShowsSpan) >= 0,
             JSON.stringify((A3 || { html: '' }).html).slice(0, 200));
-          assert('colvar-colour: the red "ln[A]" author run never paints (marking red suppressed)',
-            !!A3 && A3.html.indexOf('color:#FF0000') < 0 && A3.html.indexOf('ln[A]') >= 0, '');
+          assert('colvar-colour: the red author run never paints (marking red suppressed)',
+            !!A3 && A3.html.indexOf('color:#FF0000') < 0 && A3.html.indexOf(REAL_NEEDLES.lnA) >= 0, '');
         } }, 'colvar-colour') },
   { name: 'colour/marking-guard', fixture: 'variant',
     settings: { colourQuestionText: true, colourAnswerOptions: true, detectRedFlags: true },
     run: async (paper, assert, ctx) => checkColourMarkingGuard(paper, assert, ctx) },
-  { name: 'colour/4bba-both-on', fixture: 'continuous-4bba',
+  { name: 'colour/contA-both-on', fixture: 'contA',
     settings: { colourQuestionText: true, colourAnswerOptions: true },
-    run: async (paper, assert, ctx) => checkRealPaperColourOn(paper, assert, ctx, 'continuous-4bba',
+    run: async (paper, assert, ctx) => checkRealPaperColourOn(paper, assert, ctx, 'contA',
       { qtext: { '000000': 27 }, opts: { '000000': 82 },
-        pin: COLOUR_ON_PINS['continuous-4bba'],
+        pin: COLOUR_ON_PINS['contA'],
         custom: (paper, assert) => {
-          const q60 = paper.questions.find((q) => (q.text || '').indexOf('stroke recovery') >= 0);
-          assert('4bba-colour: the typed "60 ." label cut clean, black re-opens on the stem body (census 27 Nov)',
-            !!q60 && q60.html.indexOf('<p><span style="color:#000000">In the context of stroke recovery') === 0,
+          const q60 = paper.questions.find((q) => (q.text || '').indexOf(REAL_NEEDLES.medRecovery) >= 0);
+          assert('contA-colour: the typed leading label cut clean, black re-opens on the stem body (census 27 Nov)',
+            !!q60 && q60.html.indexOf(REAL_NEEDLES.medRecoveryHtml) === 0,
             JSON.stringify((q60 || { html: '' }).html).slice(0, 140));
-        } }, '4bba-colour') },
-  { name: 'colour/5bba-both-on', fixture: 'continuous-5bba',
+        } }, 'contA-colour') },
+  { name: 'colour/contB-both-on', fixture: 'contB',
     settings: { colourQuestionText: true, colourAnswerOptions: true },
-    run: async (paper, assert, ctx) => checkRealPaperColourOn(paper, assert, ctx, 'continuous-5bba',
+    run: async (paper, assert, ctx) => checkRealPaperColourOn(paper, assert, ctx, 'contB',
       { qtext: { '000000': 35, '191919': 1 }, opts: { '000000': 42 },
-        pin: COLOUR_ON_PINS['continuous-5bba'],
+        pin: COLOUR_ON_PINS['contB'],
         custom: (paper, assert) => {
-          const q2 = paper.questions.find((q) => (q.text || '').indexOf('trigger male versus female') >= 0);
-          assert('5bba-colour: the grey "2. Describe…" stem cuts its label, grey re-opens on "Describe"',
-            !!q2 && q2.html.indexOf('<p><span style="color:#191919"><strong>Describe the different mechanisms') === 0 &&
-              q2.text.indexOf('2. Describe') !== 0,
+          const q2 = paper.questions.find((q) => (q.text || '').indexOf(REAL_NEEDLES.demogAnchor) >= 0);
+          assert('contB-colour: the grey typed stem cuts its label, grey re-opens on the body',
+            !!q2 && q2.html.indexOf(REAL_NEEDLES.describeHtml) === 0 &&
+              q2.text.indexOf(REAL_NEEDLES.describePlainPrefix) !== 0,
             JSON.stringify((q2 || { html: '' }).html).slice(0, 180));
-        } }, '5bba-colour') },
+        } }, 'contB-colour') },
   { name: 'colour/synthetic-guard', fixture: 'synthetic-marks',
     settings: { colourQuestionText: true, colourAnswerOptions: true },
     run: async (paper, assert, ctx) => checkSyntheticColourGuard(paper, assert, ctx) },
@@ -7274,6 +7283,7 @@ async function runSelfTestSuites(opts) {
   // run suites whose fixture is available (file:// drops: the rest are skipped)
   for (const run of SELFTEST_SUITES) {
     if (run.fixture && !bytes[run.fixture]) continue;
+    if (run.fixture && !(run.fixture in FIXTURE_PINS)) continue;   // SCRUB-1: registry row absent (overlay missing) → skip cleanly
     const { assert, done } = makeAssert();
     let paper = null;
     // Gate 3: EVERY suite — units included — runs from DEFAULT_SETTINGS +
@@ -7282,7 +7292,11 @@ async function runSelfTestSuites(opts) {
     // never reads it). The live SETTINGS is snapshotted and restored after.
     const snap = Object.assign({}, SETTINGS);
     for (const k of Object.keys(SETTINGS)) delete SETTINGS[k];
-    Object.assign(SETTINGS, DEFAULT_SETTINGS, run.settings || {});
+    // SCRUB-1: settings may be a thunk — the overlay-bound stop-phrase row
+    // defers its expects deref to run time; the suite is skipped whenever
+    // the overlay is absent, so the thunk never runs there.
+    Object.assign(SETTINGS, DEFAULT_SETTINGS,
+      (typeof run.settings === 'function' ? run.settings() : run.settings) || {});
     try {
       if (run.fixture) {
         const basename = FIXTURE_PINS[run.fixture].path.split('/').pop();

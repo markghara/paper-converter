@@ -40,7 +40,7 @@ function runProps(rPr) {
  * switch into two independent ones; D-29 (Round J, user ask 28 Nov) RETIRES
  * Switch 1 (allCapsRunsBold) — the whole-piece ALL-CAPS rule, its
  * words-not-numbers fence, its D-11 length floor and the fence/length
- * machinery below are deleted; 5BBA's "DELTA" was the corpus's only
+ * machinery below are deleted; contB's "DELTA" was the corpus's only
  * surviving whole-piece bold, so the switch outlived its use. Default
  * bytes never contained any Switch-1 bold, so their pins never move. What
  * remains is the cue-words switch (allCapsCueWords): SETTINGS.emphasisWords,
@@ -160,18 +160,18 @@ function paintAuthorColours(html, mode, cueAnswers) {
 
 /** Cut an escaped PLAIN prefix (a stripped label) from the head of html even
  *  when those characters sit inside author-colour markers — real typed
- *  labels carry coloured runs (5BBA's grey "2. Describe…" essay stem, 4BBA's
- *  "60 ." stems, lettered options "A. …"). Marker tags are transparent for
+ *  labels carry coloured runs (contB's grey typed essay stem, contA's
+ *  typed stems, lettered options "A. …"). Marker tags are transparent for
  *  the match; a marker still open at the cut point re-opens around the
  *  remainder, so the label loses its colour with its text and the body keeps
  *  it. PARITY (census-driven, Round I — both classes bit real bytes):
  *  (a) CONTENT: every visible segment is checked byte-for-byte against the
  *      prefix. A reconstructed continuous-paper label ("28 . " prepended to
- *      eff0 while the typed html starts " A runner…", 4BBA A28/A31/A35)
+ *      eff0 while the typed html starts with a coloured spacer run (contA census)
  *      must MISS exactly as yesterday's plain startsWith did — length-blind
  *      accounting carved four live stem bytes out of the first coloured run.
  *  (b) TAIL: the prefix may complete in the text after the LAST tag — the
- *      marker-wrapped "22" followed by unmarked ". Retinoic acid" (5BBA
+ *      marker-wrapped "22" followed by unmarked text (contB
  *      A22) cuts the whole "22. " and keeps the html equal to the plain parse.
  *  Any other tag inside the prefix window (bold label, math) fails exactly
  *  as today's plain startsWith did — fallback keeps the html.
@@ -204,8 +204,8 @@ function cutEscapedPrefix(html, esc) {
     last = re.lastIndex;
   }
   if (cutSrc < 0) {
-    /* the prefix may complete in the text after the LAST tag — 5BBA A22:
-       the marker-wrapped "22" then the unmarked ". Retinoic acid" */
+    /* the prefix may complete in the text after the LAST tag — contB:
+       the marker-wrapped "22" then the unmarked trailing text */
     const rest = html.slice(last);
     const need = needLeft();
     if (need > 0 && rest.length >= need && rest.slice(0, need) === esc.slice(viewLen)) {
@@ -227,7 +227,7 @@ function cutEscapedPrefix(html, esc) {
 /** R1 route-fix rider (FIX-2) — cut the SAME escaped label window as
  *  cutEscapedPrefix, but through inline MARKUP: bold labels (“<strong>1.
  *  </strong> Which…”), bold-SPLIT label runs (“<strong>2</strong><strong>
- *  1.</strong> Which…” — the 5BBG0203 witness carries all of these), cue
+ *  1.</strong> Which…” — the tenth real-paper witness carries all of these), cue
  *  bolds, underlines, subscript/superscript and colour spans interleaved
  *  with them. The strict cut above is marker-transparent for colour spans
  *  only and declines any other tag mid-window; this tolerant twin accepts
@@ -238,7 +238,7 @@ function cutEscapedPrefix(html, esc) {
  *  WHITESPACE-TOLERANT, only when the byte window cannot align and only
  *  for the measured divergence family (the line builder keeps
  *  run-boundary spaces in the plain that the model html never carries —
- *  the 5BBG0203 witness opens 12 stems with plain-held label spaces the
+ *  the tenth real-paper witness opens 12 stems with plain-held label spaces the
  *  html dropped): the window's NON-whitespace bytes must still match
  *  exactly and in order, and the html may lose at most the window's own
  *  whitespace count — surplus spaces stay in the tail. Either way the html

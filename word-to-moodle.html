@@ -13,10 +13,10 @@
   CSP: 'self' (script-src/style-src) for the local css/js; still zero network requests (rules.md §4).
 -->
 <meta http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src data: blob:; font-src data: 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'; object-src 'none'">
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data: blob:; font-src data: 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'; object-src 'none'">
 <!-- font-src 'self' added at G/Round G2 (30 Nov): the live self-test fa cycle
      caught the block verbatim — console: "Loading the font
-     'http://localhost:9102/fonts/vendor/vazirmatn-33.003-Regular.woff2'
+     '…/fonts/vendor/vazirmatn-33.003-Regular.woff2'
      violates the following Content Security Policy directive: \"font-src
      data:\". The action has been blocked." 'self' admits exactly that one
      vendored woff2, scoped to the fa locale by css/app.css; everything else
@@ -84,6 +84,7 @@
 <!-- app — SECTION 0 (i18n dictionary, Round G) + SECTIONS 1-12, extracted-only (Round F):
      plain scripts, same shared global scope, original execution order;
      each file repeats the one 'use strict'. -->
+<script src="fixtures/pins-real.js"></script>
 <script src="js/app/00-i18n.js"></script>
 <script src="js/app/01-constants-namespaces.js"></script>
 <script src="js/app/02-utilities.js"></script>

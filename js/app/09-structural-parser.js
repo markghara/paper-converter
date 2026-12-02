@@ -644,7 +644,7 @@ async function parseDocx(file) {
      the separator is part of the consumed prefix since the 23 Nov fix) from
      the FIRST text of an html line. E1: author-colour markers on typed label
      runs are made transparent (cutEscapedPrefix) so a colour can never keep
-     a stripped label alive — 5BBA's grey "2. Describe…" essay stem cuts the
+     a stripped label alive — contB's grey typed essay stem cuts the
      "2." and keeps the grey on the body, exactly as the census predicted. */
   function stripStemHtmlPrefix(html, plain, restPlain) {
     const consumed = plain.length - restPlain.length;
@@ -658,7 +658,7 @@ async function parseDocx(file) {
     if (cut !== null) return cut;
     /* R1 route-fix rider (FIX-2) — the STRICT cut above is unchanged; this
        fallback alone widens, and only when BOTH toggles allow it. Measured
-       defect (5BBG0203 witness): the typed label lives inside bold/bold-split
+       defect (the tenth real-paper witness): the typed label lives inside bold/bold-split
        runs and the line builder keeps run-boundary spaces the model html
        never carries, so the strict cut declines and the html surfaces kept
        the label while the plain had already lost it. The window is still
@@ -674,7 +674,7 @@ async function parseDocx(file) {
        label windows. The standing pins caught the ungated twin cutting two
        families it was never commissioned for: the golden's
        '<strong>B1.</strong> ' letter-scheme echo (a 21-byte drift inside
-       the sectioned golden's first essay) and 5BBA's '<strong>1. ' digit
+       the sectioned golden's first essay) and contB's '<strong>1. ' digit
        echo on the classic Part-header route (3 bytes, first essay) — both
        measured as pure twin cuts before this fence, both back to
        yesterday's whole-html bytes under it, so every standing pin holds
@@ -781,7 +781,7 @@ async function parseDocx(file) {
       if (q.options.length < SETTINGS.minOptions) q.flags.push({ code:'too-few-options',
         message: uiT('flagmsg.too-few-options', q.options.length, SETTINGS.minOptions) });
       /* F (verifier 26 Nov): continuous-paper MCQs carrying MORE options than
-         the standard five — 5BBA A22 has a stray duplicate “e)” line pasted
+         the standard five — contB has a stray duplicate “e)” line pasted
          from Q19 — keep every option (nothing silently dropped) and ask for
          a review. Classic papers never reach this (no capture beyond “e”
          exists; unlettered goldens stay byte-pinned). */

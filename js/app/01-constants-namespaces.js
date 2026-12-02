@@ -72,7 +72,7 @@ const DEFAULT_SETTINGS = {
                               // “3 - 4”) never match the recognizer by construction. OFF =
                               // every label stays exactly as typed (the pre-J1 behavior).
   stripQuestionNumbersThroughMarkup: true, // R1 route-fix rider (FIX-2): the SAME strip, html side.
-                              // Measured defect (5BBG0203 witness): 39/39 stems keep their
+                              // Measured defect (the tenth real-paper witness): all stems keep their
                               // typed label in the model html while the plain already lost it —
                               // the label runs are bold/bold-split, and the strict cut
                               // (cutEscapedPrefix) declines any non-marker tag inside the
@@ -334,7 +334,7 @@ function matchesStopPhrase(text) {
 const RE_KEY_ENTRY   = /^\s*(?:question\s+)?(?:([AB])\s*)?(\d{1,3})\s*[.):\]]?\s*(?:[-–—]\s+)?((?:[A-Ea-e])(?:(?:\s*[,&+]\s*|\s+and\s+|\s+)[A-Ea-e])*)\s*[.)]?\s*$/i;
 const RE_KEY_QREF    = /^\s*(?:q(?:uestion)?\s*)?([AB])?\s*(\d{1,3})\s*[.):]?\s*$/i;
 const RE_KEY_LETTERS = /^\s*((?:[A-Ea-e])(?:(?:\s*[,&+]\s*|\s+and\s+|\s+)[A-Ea-e])*)\s*[.)]?\s*$/i;
-/** Boilerplate dropped from the B preamble (e.g. "Answer all 6 questions."). */
+/** Boilerplate dropped from the B preamble (e.g. "Answer all questions."). */
 const RE_BOILERPLATE = /^\s*answer\s+(?:all|any|the)\b/i;
 /** Trailing paper furniture ("End of examination", "END OF SECTION" …). */
 const RE_END = /^\s*(?:[\*\s]*)end\s+of\s+(?:the\s+)?(?:exam(?:ination)?|paper|section|questions)\b/i;
@@ -352,7 +352,7 @@ const RE_CONT_PART = /^\s*(?:part\s*\d+\s*)?(?:[:.)\-]\s*)?(mcqs?|multiple\s*cho
 
 /** R1 route-fix rider (FIX-1) — word-first section headers: “Section A …” /
  *  “Section B …” (the section word FIRST, then the letter, then a short
- *  family-word tail). Measured on the 5BBG0203 witness: the paper carries
+ *  family-word tail). Measured on the tenth real-paper witness: the paper carries
  *  exactly two such full-line headers — section word + letter A with an
  *  mcq-family tail, and section word + letter B with an essay-family tail —
  *  and today NEITHER recognizer sees them: RE_SECTION wants the letter
@@ -596,7 +596,7 @@ function classifyPastedQuestion(text, paperContext) {
 /** F (verifier 26 Nov) — module-code backstop from the file name. Papers
  *  with no module code anywhere in their CONTENT (cover-less papers: no
  *  cover table, code absent from every paragraph) still carry it as the
- *  leading token the lecturer typed into the file name (“SAMPLE001 P3 2026 ….docx”). Guarded:
+ *  leading token the lecturer typed into the file name (“SAMPLE001 ….docx”). Guarded:
  *  alphanumerics only, 5–8 chars, at least one letter AND one digit — so
  *  “Exam”, “2026”, “mock-zero-questions” never mine. */
 function moduleCodeFromFileName(name) {
