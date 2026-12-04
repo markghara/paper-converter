@@ -15,15 +15,10 @@
    dictionary via uiT (en values = the Round-F ratified set byte-for-byte);
    title = the spec's. ═══════════════════════════════════════════════════════════════ */
 function buildAboutPanel() {
-  const wrap = el('section');
+  const wrap = el('dialog');   /* V4: a native dialog owns the open state \u2014 the in-flow section and its toggle button retire with the app bar's trigger */
   wrap.id = 'about';
 
-  const toggle = el('button', 'svbtn about-toggle', uiT('about.toggle'));
-  toggle.type = 'button';
-  toggle.title = uiT('about.toggleTitle');
-
-  const panel = el('div', 'about-panel');
-  panel.hidden = true;
+  const panel = el('div', 'about-panel');   /* no hidden carry \u2014 the dialog above owns the open state now */
   panel.append(el('h2', '', uiT('about.h2')));
   panel.append(el('p', '', uiT('about.p1')));
   panel.append(el('p', '', uiT('about.p2')));
@@ -33,14 +28,18 @@ function buildAboutPanel() {
 
   const close = el('button', 'svbtn about-close', uiT('about.close'));
   close.type = 'button';
-  toggle.addEventListener('click', () => { panel.hidden = !panel.hidden; });
-  close.addEventListener('click', () => { panel.hidden = true; });
+  close.addEventListener('click', () => { barDialogShut(wrap); });   /* V4: the shared dialog chrome's shut route \u2014 close + the opener restore */
 
   panel.append(close);
-  wrap.append(toggle, panel);
-  /* The decided mount pin: one-time boot mount, normal mode only, in the
-     same slot the settings section occupies — immediately above #cards. */
-  $('#cards').before(wrap);
+  wrap.append(panel);
+  /* The decided mount pin (V4): body-level chrome \u2014 the bar's overlay
+     route (openBarOverlay, 12-ui) lazily opens it in BOTH shells, it
+     still self-mounts on the normal-mode tail below, and the self-test
+     surface builds it only when a row drives it there. Esc + the
+     backdrop click + the opener restore ride wireDialogChrome. */
+  document.body.append(wrap);
+  wireDialogChrome(wrap);
+  return wrap;
 }
 
 /* F2b (29 Nov): the D5 sweep for page chrome — renderAllCards calls this
@@ -58,14 +57,12 @@ function syncAboutChrome() {
 function registerAboutRerenderer() {
   registerUiRerenderer(function () {
     const old = document.getElementById('about');
-    const oldPanel = old ? old.querySelector('.about-panel') : null;
-    const wasOpen = !!(oldPanel && !oldPanel.hidden);
+    const wasOpen = !!(old && old.open);
     if (old) old.remove();
     buildAboutPanel();
     if (wasOpen) {
       const sec = document.getElementById('about');
-      const p = sec ? sec.querySelector('.about-panel') : null;
-      if (p) p.hidden = false;   /* an open panel survives the re-mount */
+      if (sec) sec.showModal();   /* V4: an open overlay survives the re-mount, the modal layer and all */
     }
     syncAboutChrome();   /* D5 stays intact across a switch: never visible while any card is in student view */
   });

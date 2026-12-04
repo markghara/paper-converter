@@ -15,3 +15,29 @@
 #about .about-panel p { margin:0 0 8px; font-size:.9rem; line-height:1.45; max-width:62ch; }
 
 #about .about-panel .about-close { margin-top:2px; }
+
+/* V/Round V part 2 (v4, 3 Dec) -- the About surface and the bar's Help
+   overlay ride native <dialog>: the dialog owns open/close (Esc + the
+   backdrop click + the opener-refocus live in wireDialogChrome,
+   js/app/12-ui.js), while the in-flow rules above stay sealed for the
+   .about-panel family the dialog still carries inside. Zero [dir=rtl]
+   mirror lines, zero :focus-visible additions (app.css's ONE shared
+   ring covers the close buttons), and closed, a dialog leaves no flow
+   footprint at all. */
+
+dialog#about { margin:auto; padding:0; border:1px solid var(--line);
+  border-radius:10px; background:var(--card);
+  max-width:min(720px, calc(100vw - 32px)); }
+
+dialog#about .about-panel { margin:0; max-width:none; padding:12px 16px;
+  border:0; border-radius:0; background:transparent; }
+
+dialog#help { margin:auto; padding:12px 16px; border:1px solid var(--line);
+  border-radius:10px; background:var(--card);
+  width:min(480px, calc(100vw - 32px)); }
+
+dialog#help h2 { font-size:1.05rem; margin:0 0 8px; }
+
+dialog#help p { margin:0 0 8px; font-size:.9rem; line-height:1.45; }
+
+dialog::backdrop { background:rgba(21,32,43,.35); }

@@ -16,6 +16,18 @@ function updateSelftestHint() {
   hint.textContent = got < keys.length
     ? got + ' of ' + keys.length + ' pinned fixtures loaded — still needed: ' + missing.join(' · ')
     : 'All ' + keys.length + ' pinned fixtures loaded — full matrix ran below this line.';
+  /* U/Rider U9: the self-test banner's live blurb paints HERE with the hint
+     (the same FIXTURE_PINS count), so the selftest-only overlay loader in
+     11-selftest-suites can repaint both the moment its dynamic merge lands
+     — the boot chrome can never sit stale at a pre-merge count. Harness
+     English both, by mandate. */
+  const banner = $('#selftest-banner');
+  const blurb = (banner && !banner.hidden) ? banner.querySelector('p') : null;
+  if (blurb) blurb.textContent =
+    'Drop the pinned fixture .docx files below, in any order \u2014 ' + keys.length +
+    ' of them are pinned files. Every dropped file is hash-matched to its pinned SHA-256, ' +
+    'then every suite whose fixture is held re-runs automatically (a summary and full checklist ' +
+    'appear, and log to the console). Load all ' + keys.length + ' for the full matrix.';
 }
 
 function el(tag, cls, textContent) {
@@ -514,6 +526,57 @@ function buildGapsBanner(paper) {
   banner.append(actions);
   return banner;
 }
+/** U2 (Round U): the paste-content applier — ONE site, two surfaces. The
+ *  J4 gap recovery and U2's paste-to-add dialog both write the classified
+ *  paste through the standing editors' own transport (re-parse survival by
+ *  construction): stem/grader html, options as the added-option shape,
+ *  cue letters as a manual correct-answer override. The caller owns
+ *  identity (the gap rec's fix or the C2 next-number rule) and placement
+ *  (the gap slot or the click path's tail); nothing here invents marks,
+ *  touches the export or reaches anywhere off the device. */
+function storeParsedQuestion(file, rec, c, chosenType) {
+  const e = sessionEditEntry(file + '#' + rec.id);
+  const htmlOf = (t) => '<p>' + escapeHtml(String(t == null ? '' : t)) + '</p>';
+  if (c.stem) e.stem = htmlOf(c.stem);
+  if (chosenType !== 'multichoice' && c.modelAnswer) e.grader = htmlOf(c.modelAnswer);
+  if (chosenType === 'multichoice' && c.options.length) {
+    e.added = c.options.map((o) => ({ html: htmlOf(o.text), marks: null }));
+    const idx = c.options.map((o, i) => (o.correct ? i : -1)).filter((i) => i >= 0);
+    if (idx.length) MANUAL_OVERRIDES.set(file + '#' + rec.id, idx);
+  }
+  return e;   // the confirm's mount composes the live twin from this row
+}
+
+/** U2 fix: the LIVE twin of the parsed row — the click path's own pattern
+ *  (mutate the model; the stores carry the re-parse replay). The edit
+ *  replay is a reparse-only applier (parsed-state semantics: its e.added
+ *  branch APPENDS onto whatever options are live), so a live confirm that
+ *  ran it re-appended earlier rows' added options on every pass — the U2
+ *  suite caught a pasted MCQ reaching twelve options after three dialogs
+ *  on one paper. This composes field-for-field what the replay rebuilds
+ *  from the same row (stem html + plain text, grader html + the typed
+ *  answer re-resolve, the added-option shape with addIdx provenance), so
+ *  live and replayed stay identical by construction. applyManualOverrides
+ *  stays live-safe to call beside it: it only re-sets the same marks
+ *  and correct answers (idempotent). */
+function mountParsedQuestion(rec, e) {
+  const q = buildAddedQuestion(rec);
+  if (typeof e.stem === 'string') { q.html = e.stem; q.text = plainFromModelHtml(q.html); }
+  if (typeof e.grader === 'string' && q.type !== 'multichoice') {
+    q.graderInfo = e.grader;
+    resolveModelAnswer(q);
+  }
+  if (q.type === 'multichoice' && Array.isArray(e.added) && e.added.length) {
+    q.options = e.added.map((a, k) => {
+      const plain = plainFromModelHtml(a.html);
+      return { html: a.html, plain, text: normSpace(plain),
+        marks: a.marks == null ? null : a.marks, correct: false, flags: [],
+        origIdx: null, addIdx: k };
+    });
+  }
+  return q;
+}
+
 /** J4: the recovery dialog — the app's first <dialog>. Plain-text paste
  *  (rich paste flattens: the browser delivers text/plain on .value), a
  *  LIVE preview of the classified question via the PURE classifier, one
@@ -603,29 +666,136 @@ function openGapRecovery(entry, gap) {
       number: gap.number, type: chosenType, gap: gap.section };
     ADDED_QUESTIONS.set(file + '#' + rec.id, rec);
     /* content rides the standing editors' own transport (re-parse survival
-     *  by construction) — stem/grader html, options as the added-option
-     *  shape, cue letters as a manual correct-answer override. */
-    const e = sessionEditEntry(file + '#' + rec.id);
-    const htmlOf = (t) => '<p>' + escapeHtml(String(t == null ? '' : t)) + '</p>';
-    if (c.stem) e.stem = htmlOf(c.stem);
-    if (chosenType !== 'multichoice' && c.modelAnswer) e.grader = htmlOf(c.modelAnswer);
-    if (chosenType === 'multichoice' && c.options.length) {
-      e.added = c.options.map((o) => ({ html: htmlOf(o.text), marks: null }));
-      const idx = c.options.map((o, i) => (o.correct ? i : -1)).filter((i) => i >= 0);
-      if (idx.length) MANUAL_OVERRIDES.set(file + '#' + rec.id, idx);
-    }
-    const q = buildAddedQuestion(rec);
-    insertGapQuestion(paper, q);
-    /* the live hand-off: the app's own re-parse appliers apply the stores
-     *  to the live model — the exact code path every settings change runs,
-     *  no bespoke recovery replay exists. */
-    applySessionEdits(SESSION_EDITS, file, paper);
+     *  by construction) — U2: one applier, two callers; this confirm and
+     *  the paste-to-add dialog share the single content site. */
+    const e = storeParsedQuestion(file, rec, c, chosenType);
+    insertGapQuestion(paper, mountParsedQuestion(rec, e));
+    /* U2 fix: the replay applier (applySessionEdits) is parsed-state
+     *  semantics only — the mount above already composed its exact output
+     *  onto the live question; overrides re-set the same marks (idempotent). */
     applyManualOverrides(MANUAL_OVERRIDES, file, paper);
     console.log('GAP_RECOVERED', JSON.stringify({ file, question: rec.id, type: rec.type }));
     dlg.close();
     rerenderPaper(entry);
     const det = entry.cardEl.querySelector('details.q[data-qid="' + rec.id + '"]');
     if (det) { det.open = true; det.scrollIntoView({ block: 'center' }); }
+  });
+  cancelBtn.addEventListener('click', () => dlg.close());
+  update();
+  pasteBox.focus();
+}
+
+/** U2 (Round U): paste-to-add — the add-question row's third path. The J4
+ *  recovery dialog's own shape (one paste box, a live preview through the
+ *  PURE classifier, one detected-or-picked type override, confirm/cancel)
+ *  minus the gap: identity comes from the C2 next-number rule
+ *  (nextAddedIdentity — the click path's own), the classifier runs with a
+ *  STUB context (this path owns identity; the paste never supplies it)
+ *  and the question lands at the tail like every clicked addition. Zero
+ *  network, zero AI: the parse is the same module-level pure function and
+ *  everything happens on this device. The paste splits into the SAME
+ *  existing fields through the one applier the J4 recovery shares
+ *  (storeParsedQuestion), so editing stays exactly as today — the fold
+ *  that opens is an ordinary added question with the ordinary chip, audit
+ *  line, undo and validation. Mounted on <body>, modal, removed on close,
+ *  so the one-#settings invariants never see it. */
+function openPasteAdd(paper) {
+  const file = paper.fileName;
+  const dlg = document.createElement('dialog');
+  dlg.className = 'recovery pasteadd';
+  const title = el('h2', '', uiT('ui.pasteadd.dialog-title'));
+  const stamp = String(Date.now());
+  const pasteLabel = el('label', '', uiT('ui.gaps.paste-label'));
+  const pasteBox = document.createElement('textarea');
+  pasteBox.rows = 10;
+  pasteBox.id = 'pasteadd-paste-' + stamp;
+  pasteLabel.setAttribute('for', pasteBox.id);
+  const hint = el('div', 'recovery-hint', uiT('ui.gaps.paste-hint'));
+  const typeLabel = el('label', '', uiT('ui.gaps.type-label'));
+  const typeSel = document.createElement('select');
+  typeSel.id = 'pasteadd-type-' + stamp;
+  typeLabel.setAttribute('for', typeSel.id);
+  const optMcq = document.createElement('option');
+  optMcq.value = 'multichoice'; optMcq.textContent = uiT('ui.gaps.type-mcq');
+  const optSaq = document.createElement('option');
+  optSaq.value = 'essay'; optSaq.textContent = uiT('ui.gaps.type-saq');
+  typeSel.append(optMcq, optSaq);
+  const preview = el('div', 'recovery-preview');
+  const confirmBtn = el('button', 'gapbtn confirm', uiT('ui.gaps.confirm', ''));
+  confirmBtn.type = 'button';
+  confirmBtn.disabled = true;
+  const cancelBtn = el('button', 'gapbtn', uiT('ui.gaps.cancel'));
+  cancelBtn.type = 'button';
+  const stage = el('div', 'recovery-stage');
+  stage.append(pasteLabel, pasteBox, hint);
+  const typerow = el('div', 'recovery-typerow');
+  typerow.append(typeLabel, typeSel);
+  const actionsRow = el('div', 'recovery-actions');
+  actionsRow.append(confirmBtn, cancelBtn);
+  dlg.append(title, stage, typerow, preview, actionsRow);
+  document.body.append(dlg);
+  dlg.showModal();
+  dlg.addEventListener('close', () => dlg.remove());
+  let overridden = false;
+  const update = () => {
+    /* a STUB context: the classifier reads the paste only. The identity
+     *  the preview shows is the C2 rule's own, recomputed live under the
+     *  detected/picked type — exactly what confirm will freeze. */
+    const c = classifyPastedQuestion(pasteBox.value, {});
+    if (!overridden) typeSel.value = c.detectedType;
+    const chosen = typeSel.value === 'multichoice' ? 'multichoice' : 'essay';
+    const ident = nextAddedIdentity(paper, chosen);
+    confirmBtn.textContent = uiT('ui.gaps.confirm', ident.name);
+    preview.textContent = '';
+    const hasText = String(pasteBox.value || '').trim().length > 0;
+    confirmBtn.disabled = !hasText;
+    if (!hasText) {
+      preview.append(el('div', 'recovery-empty', uiT('ui.gaps.preview-empty')));
+      return;
+    }
+    const row = (k, v) => {
+      const line = el('div', 'recovery-line', v == null ? '\u2014' : v);
+      if (k != null) line.prepend(el('span', 'recovery-k', k));
+      return line;
+    };
+    preview.append(row(null, uiT('ui.gaps.preview-code', ident.name)));
+    preview.append(row(uiT('ui.gaps.preview-stem'), c.stem || null));
+    if (chosen === 'multichoice' && c.options.length) {
+      preview.append(row(uiT('ui.gaps.preview-options'), ''));
+      for (const o of c.options)
+        preview.append(el('div', 'recovery-opt',
+          o.label + '. ' + (o.text || uiT('ui.noText')) +
+          (o.correct ? ' ' + uiT('ui.gaps.option-correct') : '')));
+      preview.append(row(uiT('ui.gaps.preview-keys'),
+        c.correctLetters.length ? c.correctLetters.join(', ') : null));
+    } else if (chosen === 'multichoice') {
+      preview.append(row(uiT('ui.gaps.preview-keys'), null));
+    } else if (c.modelAnswer) {
+      preview.append(row(uiT('ui.gaps.preview-model'), c.modelAnswer));
+    }
+  };
+  pasteBox.addEventListener('input', update);
+  typeSel.addEventListener('change', () => { overridden = true; update(); });
+  confirmBtn.addEventListener('click', () => {
+    const c = classifyPastedQuestion(pasteBox.value, {});
+    const chosenType = typeSel.value === 'multichoice' ? 'multichoice' : 'essay';
+    const rec = nextAddedIdentity(paper, chosenType);   // fresh at confirm, exactly the click path's freeze
+    ADDED_QUESTIONS.set(file + '#' + rec.id, rec);
+    const e = storeParsedQuestion(file, rec, c, chosenType);
+    paper.questions.push(mountParsedQuestion(rec, e));
+    /* U2 fix: the replay applier (applySessionEdits) is parsed-state
+     *  semantics only — the mount above already composed its exact output
+     *  onto the live question; overrides re-set the same marks (idempotent). */
+    applyManualOverrides(MANUAL_OVERRIDES, file, paper);
+    console.log('QUESTION_ADDED', JSON.stringify({ file, question: rec.id,
+      type: rec.type }));   // the same record the click path logs
+    dlg.close();
+    const entry = PAPERS.find((e) => e.paper === paper);
+    if (entry && entry.cardEl) {
+      rerenderPaper(entry);
+      const det = entry.cardEl.querySelector('details.q[data-qid="' + rec.id + '"]');
+      if (det) { det.open = true; det.scrollIntoView({ block: 'center' }); }
+    } else renderAllCards();
   });
   cancelBtn.addEventListener('click', () => dlg.close());
   update();
@@ -1084,9 +1254,34 @@ function onDeleteOption(paper, q, where) {
     e.deleted.add(where.origIdx);
     if (e.optTexts) delete e.optTexts[where.origIdx];
   }
-  q.options.splice(q.options.indexOf(where.opt), 1);
+  const at = q.options.indexOf(where.opt);
+  q.options.splice(at, 1);
   let k = 0;
   for (const o of q.options) if (o.origIdx == null) o.addIdx = k++;
+  /* U3 (Round U): a manual override stores the RENDER rows it was ticked
+   *  on (the reparseAll contract: edits replay first so override indices
+   *  stay consistent with the arrangement the user saw — until now that
+   *  contract held only across RE-parses, because this, the one live
+   *  option-splice site, left the stored indices pointing past the
+   *  splice: the next override touch re-applied the deleted row's index
+   *  onto a SURVIVOR (a marking jump), and a fresh click on a survivor
+   *  unticked instead of ticking (the stale index read "already
+   *  marked"). The remap keeps the store in the rendered rows' own
+   *  frame: survivors below the splice pull down one, the deleted
+   *  position drops out — and when the option carried the ONLY mark the
+   *  entry empties and takes the K-28 route: the override goes, the
+   *  parsed marking returns (the re-parse replays the store). The
+   *  addIdx renormaliser above is the same discipline for added rows. */
+  const ov = MANUAL_OVERRIDES.get(key);
+  if (Array.isArray(ov)) {
+    const kept = ov.filter((j) => j !== at)
+      .map((j) => (j > at ? j - 1 : j)).sort((a, b) => a - b);
+    if (kept.length) MANUAL_OVERRIDES.set(key, kept);
+    else {
+      MANUAL_OVERRIDES.delete(key);   // the last mark went with the option
+      reparseAll();                   // the K-28 empty-untick route, verbatim
+    }
+  }
   if (!entryHasEdits(e)) SESSION_EDITS.delete(key);
   console.log('EDIT_STRUCTURE', JSON.stringify({ file: paper.fileName, question: q.id,
     deleted: where.addIdx != null ? 'added#' + where.addIdx : 'original#' + where.origIdx }));
@@ -1448,9 +1643,44 @@ function settingsEcho() {
 }
 
 /** Gate-3 settings panel (D-11 usability: plain-English labels + one-line
- *  hints, progressive disclosure via “Show advanced” folds, live re-parse on
- *  every change, localStorage persistence + “Restore defaults”). Built only in
- *  normal mode — the self-test page never shows it nor reads localStorage. */
+ *  hints, progressive disclosure by part-folds + "Show advanced" folds,
+ *  live re-parse on every change, localStorage persistence + "Restore
+ *  defaults"). V2 builds the PANEL in both modes (pure chrome over
+ *  SETTINGS plus the QOG home; only the persisted load stays normal-mode
+ *  \u2014 the suites read its DOM directly); V4 (Round V part 2) homes it as
+ *  the Settings dropdown's content inside the sticky app bar: a DIV,
+ *  hidden at birth, parented to the bar, swap never stack. */
+/** V4 (Round V part 2): the three section folds rest COLLAPSED now \u2014 the
+ *  v2 OPEN-at-rest carry inverts. A user-OPENED section survives every
+ *  panel rebuild (the setUiLang swap route) exactly like the dropdown's
+ *  own hidden carry. Keyed by the section's title key, session-only,
+ *  gone on reload. */
+const PART_FOLD_OPEN = new Set();
+/** V/Round V2: the QOG home \u2014 the third settings section's own render:
+ *  ONE block per staged paper (the file-name lead + the verbatim E3 fold)
+ *  and no other home any more (cards mount nothing). Re-run by every
+ *  buildSettingsPanel / renderAllCards / rerenderPaper pass; swap, never
+ *  stack. The empty state is a one-line hint \u2014 the round's One minted
+ *  key, never an error. */
+function renderGroupingSection() {
+  const host = document.getElementById('settings-grouping');
+  if (!host) return;   /* the panel is not mounted \u2014 nothing to keep in sync */
+  host.textContent = '';
+  if (!PAPERS.length) {
+    host.append(el('div', 'hint', uiT('ui.settings.grouping-empty')));
+    return;
+  }
+  for (const entry of PAPERS) {
+    const p = entry.paper;
+    if (!p) continue;   /* an error entry owns no question order to set */
+    const block = el('div', 'qgroup-per');
+    block.setAttribute('data-file', p.fileName);
+    block.append(el('div', 'qgroup-file', p.fileName));
+    block.append(buildGroupingControls(p));
+    host.append(block);
+  }
+}
+
 function buildSettingsPanel() {
   const PANEL_SCHEMA = [
     { part: 'ui.settings.part-marking' },
@@ -1549,27 +1779,37 @@ function buildSettingsPanel() {
         hint: 'ui.settings.minOptions-hint' } ] },
   ];
 
-  const wrap = el('section');
+  const wrap = el('div');   /* V4 (Round V part 2): the settings home becomes the dropdown's
+                              content \u2014 a DIV hidden at birth, parented to the sticky bar;
+                              the retired gear drawer owns no flow footprint any more. */
   wrap.id = 'settings';
-  const box = el('details');
-  const summary = el('summary', '', uiT('ui.settings.summary'));
+  /* V2's gear tile retires with the drawer: the mint list keeps the
+     ui.settings.summary key (its words never re-pinned), while the ONE
+     customised chip moves seat \u2014 created here as ever, re-synced by
+     syncCustomised, landed in the .panel-actions footer below. */
   const customised = el('span', 'customised', '');
-  summary.append(customised);
-  box.append(summary);
   const body = el('div', 'panel-body');
-  box.append(body);
-  wrap.append(box);
+  wrap.append(body);
   /* G2: the panel-rebuild rerenderer (every setUiLang switch, normal mode)
-   * calls this a second+ time — 13-about-panel taught the pattern: swap,
-   * never stack. The outgoing panel's <details> open state carries over so
-   * an open settings drawer survives a language switch; the chip re-syncs
-   * at build end (syncCustomised below) and every refresher re-registers
-   * with the fresh closure. */
+   * calls this a second+ time \u2014 13-about-panel taught the pattern: swap,
+   * never stack. V4: the outgoing panel's HIDDEN state carries now, so an
+   * open dropdown survives a language switch like the old drawer's open
+   * tab once did. */
   const prev = $('#settings');
-  const prevOpen = prev && prev.querySelector('details') ? prev.querySelector('details').open : false;
+  const prevOpen = prev ? !prev.hidden : false;
+  /* V2 (the v-row's carry lesson): a close click and a panel rebuild can
+   * land inside ONE task \u2014 the fold's own toggle event (which records
+   * the Set row) only runs in the NEXT task, so a rebuild in the same
+   * task as the click would lose the close. The LIVE open property of
+   * the outgoing folds read HERE is the one truth that survives an
+   * in-task rebuild; the Set stays as the first-build fallback. */
+  const prevFoldOpen = prev
+    ? Array.from(prev.querySelectorAll('.panel-body > details.part-fold')).map((f) => f.open)
+    : [];
   if (prev) prev.remove();
-  $('#cards').before(wrap);
-  if (prevOpen) box.open = true;
+  const barHost = document.getElementById('app-bar');   /* V4: built already by the wireUi order; the defensive main fall-back keeps a lone rebuild honest */
+  (barHost || document.querySelector('main')).appendChild(wrap);
+  wrap.hidden = !prevOpen;   /* V4: hidden at birth \u2014 a rebuild while open stays open across the swap */
 
   const refreshers = [];
   const syncCustomised = () => {
@@ -1657,12 +1897,33 @@ function buildSettingsPanel() {
     if (item.hint) parentEl.append(el('div', 'hint', uiT(item.hint)));
   };
 
+  /* V/Round V4: the two main sections stay native details.part-folds
+   * (COLLAPSED at rest now; a VIEW row carries a user's OPEN across every
+   * swap-rebuild, the dropdown's own hidden discipline). The titles ride
+   * the existing { part } schema markers + the standing .panel-part class,
+   * byte-identical \u2014 only the rest state changes: each section's rows
+   * land inside its own fold, one activation away behind the bar trigger. */
+  let partFoldIdx = 0;
+  const makePartFold = (titleKey) => {
+    const idx = partFoldIdx++;
+    const fold = el('details', 'part-fold');
+    fold.append(el('summary', 'panel-part', uiT(titleKey)));
+    const inner = el('div', 'part-body');
+    fold.append(inner);
+    fold.open = idx < prevFoldOpen.length ? prevFoldOpen[idx]   /* V4: the LIVE carry stays \u2014 see the prevFoldOpen note above */
+      : PART_FOLD_OPEN.has(titleKey);   /* V4: the rest inverts \u2014 the folds are born COLLAPSED now */
+    fold.addEventListener('toggle', () => {
+      if (!fold.isConnected) return;   /* a queued toggle on a swapped-out fold is never a state source (the qgroup idiom) */
+      if (fold.open) PART_FOLD_OPEN.add(titleKey);
+      else PART_FOLD_OPEN.delete(titleKey);
+    });
+    body.append(fold);
+    return inner;   /* the fold's own content root \u2014 the schema's rows land inside their section */
+  };
   let parent = null;
   for (const row of PANEL_SCHEMA) {
     if (row.part) {
-      parent = el('div');
-      parent.append(el('div', 'panel-part', uiT(row.part)));
-      body.append(parent);
+      parent = makePartFold(row.part);
       continue;
     }
     if (row.type === 'check') {
@@ -1771,7 +2032,7 @@ function buildSettingsPanel() {
           advBody.append(label);
         }
       }
-      body.append(adv);
+      parent.append(adv);   /* V2: the advanced folds ride INSIDE their own section's fold */
     }
   }
   const actions = el('div', 'panel-actions');
@@ -1783,9 +2044,328 @@ function buildSettingsPanel() {
     for (const f of refreshers) f();
     commit();
   });
-  actions.append(restore);
-  body.append(actions);
+  actions.append(restore, customised);   /* V4: the carried chip rides beside its restore pointer \u2014 .panel-actions is the dropdown's own footer now */
+  /* V4: the footer hoists OUT of every section fold \u2014 appended at the panel tail below (body.append), so no details.part-fold ever owns it */
+  /* V2: the THIRD section \u2014 "Question order and grouping" moves HOME
+   *  here verbatim (the per-card fold the quiet-page scope retires): one
+   *  block per staged paper, data-file keyed, built by buildGroupingControls
+   *  itself. renderGroupingSection owns the fill: swap, never stack. */
+  const groupingInner = makePartFold('ui.grouping.summary');
+  const qhost = el('div');
+  qhost.id = 'settings-grouping';
+  groupingInner.append(qhost);
+  body.append(actions);   /* V4 (A-repair, 4 Dec): the footer rides the panel tail \u2014 the restore pointer +
+     the carried chip land OUTSIDE every part-fold, exactly where the leg pins them */
   syncCustomised();
+  renderGroupingSection();
+  if (!wrap.hidden) positionSettingsMenu();   /* V4: an open dropdown re-anchors under its own trigger after its own rebuild (the setUiLang route) */
+  syncSettingsTrigger();   /* V4: the bar trigger's aria face stays in step with every build */
+}
+
+/* ========== V/Round V part 2 (v4, 3 Dec): the sticky app bar family ========
+ * The page-level chrome. buildAppBar mounts the sticky header as main's
+ * first child (wireUi, BEFORE buildSettingsPanel, so the panel can parent
+ * itself into the bar at its own build tail) and re-builds on every
+ * setUiLang (registered after the btt chrome). The row order is the
+ * author's own: brand, Settings, the adopted language picker, About &
+ * License, Help & FAQ, and Donate LAST, accent-tinted. The ONE #settings
+ * panel is the Settings dropdown's content: a DIV born hidden, parented
+ * to the bar so the bar's own focusout rule sees the menu inside the bar
+ * subtree, its geometry set per-open by positionSettingsMenu (ONE logical
+ * inset for both flows, zero [dir=rtl] mirror lines). About + Help ride
+ * native <dialog> through openBarOverlay: lazily built when absent (the
+ * self-test surface mounts #about only through that route), Esc + the
+ * backdrop click close them, focus returns to the opener (__opener). The
+ * global close rules (wireAppBarGlobalRules, once-flagged) close the
+ * dropdown on an outside pointer, Esc, focus leaving the bar subtree, the
+ * trigger's re-toggle, or another bar popup opening (the language
+ * select's own native dropdown included \u2014 the single-pick family);
+ * Alt+S toggles it, inert over text entry and open dialogs alike. Pure
+ * chrome everywhere: no export path, no SETTINGS writer, no localStorage.
+ * ========================================================================== */
+let APP_BAR_RULES_WIRED = false;
+
+/** V4: the trigger's aria face never drifts from the panel's hidden state
+ *  \u2014 every build (buildSettingsPanel's tail) and every open/close route
+ *  lands here, so re-toggles and rebuilds desync nothing. */
+function syncSettingsTrigger() {
+  const trig = document.getElementById('bar-settings');
+  const panel = document.getElementById('settings');
+  if (!trig || !panel) return;
+  trig.setAttribute('aria-expanded', String(!panel.hidden));
+}
+
+/** V4: the dropdown's per-open geometry \u2014 inline-start pins the menu under
+ *  its own trigger by ONE logical property (dir=rtl reads the mirrored
+ *  side from the same rule: no second geometry, no mirror line; the sheet
+ *  rule carries no physical side either), and the live max-height ties the
+ *  open box to the window minus the bar and its gap, so a tall menu
+ *  scrolls INTERNALLY, never the page. */
+function positionSettingsMenu() {
+  const panel = document.getElementById('settings');
+  const trig = document.getElementById('bar-settings');
+  const bar = document.getElementById('app-bar');
+  if (!panel || !trig || !bar || panel.hidden) return;
+  const tr = trig.getBoundingClientRect();
+  const br = bar.getBoundingClientRect();
+  const rtl = document.documentElement.getAttribute('dir') === 'rtl';
+  panel.style.insetInlineStart = (rtl ? br.right - tr.right : tr.left - br.left) + 'px';
+  panel.style.maxHeight = (window.innerHeight - (br.height + 24)) + 'px';
+}
+
+/** V4: the open route \u2014 unhide, re-anchor, sync, then park focus ON the
+ *  trigger itself: the bar's focusout rule needs the focus inside the bar
+ *  subtree, so the dropzone taking focus right after a real open measures
+ *  as the close it genuinely is. */
+function openSettingsMenu() {
+  const panel = document.getElementById('settings');
+  const trig = document.getElementById('bar-settings');
+  if (!panel || !trig) return;
+  panel.hidden = false;
+  positionSettingsMenu();
+  syncSettingsTrigger();
+  trig.focus();
+}
+
+/** V4: the close route \u2014 every managed closer lands here, so the hidden
+ *  state and the trigger aria move as one. */
+function closeSettingsMenu() {
+  const panel = document.getElementById('settings');
+  if (!panel || panel.hidden) return;
+  panel.hidden = true;
+  syncSettingsTrigger();
+}
+
+/** V4: the trigger's own toggle \u2014 one control: a closed menu opens, an
+ *  open one closes (the re-toggle is a close, never a re-anchor). */
+function toggleSettingsMenu() {
+  const panel = document.getElementById('settings');
+  if (!panel) return;
+  if (panel.hidden) openSettingsMenu();
+  else closeSettingsMenu();
+}
+
+/** V4: the Help & FAQ overlay \u2014 the bar's small native <dialog>: the
+ *  heading re-uses the round's own ui.help.label mint, the five short
+ *  paragraphs ride the help.body.* set, and the close button re-uses the
+ *  existing about.close word (reuse where one truly fits \u2014 no mint).
+ *  Lazily built once; the setUiLang routes never stack it. */
+function buildHelpDialog() {
+  let wrap = document.getElementById('help');
+  if (wrap) return wrap;
+  wrap = el('dialog');
+  wrap.id = 'help';
+  wrap.append(el('h2', '', uiT('ui.help.label')));
+  wrap.append(el('p', '', uiT('help.body.what')));
+  wrap.append(el('p', '', uiT('help.body.local')));
+  wrap.append(el('p', '', uiT('help.body.review-flags')));
+  wrap.append(el('p', '', uiT('help.body.moodle-path')));
+  wrap.append(el('p', '', uiT('help.body.selftest')));
+  const close = el('button', 'svbtn', uiT('about.close'));
+  close.type = 'button';
+  close.addEventListener('click', () => { barDialogShut(wrap); });
+  wrap.append(close);
+  document.body.append(wrap);
+  wireDialogChrome(wrap);
+  return wrap;
+}
+
+/** V4: the overlay shut route \u2014 one close gate; the 'close' listener
+ *  (wireDialogChrome) returns focus to the opener. */
+function barDialogShut(dlg) {
+  /* V4 (D2, 4 Dec): the sync restore comes AFTER close() \u2014 while a modal
+     dialog is open the rest of the document is inert, and an inert element
+     is not a focusable area, so restoring BEFORE close() would be a silent
+     no-op and focus would fall to <body>. close() flips dlg.open false
+     synchronously, the document un-inerts, and the restore lands in the
+     same tick \u2014 the zero close-event-dependence route. The close-listener restore
+     (wireDialogChrome) stays as the belt: idempotent, and it covers any
+     route that shuts without this gate (the native Esc in a focused window). */
+  const op = dlg && dlg.__opener;
+  if (dlg && dlg.open) dlg.close();
+  if (op && typeof op.focus === 'function') op.focus();
+}
+
+/** V4: the two dialogs' shared chrome \u2014 Esc closes only the TOP overlay
+ *  (the native cancel lands on the same close), a click outside the
+ *  dialog rect (the backdrop \u2014 the suite's zero-coordinate synthetic
+ *  click included) closes it, and the 'close' event hands focus back to
+ *  the bar item that opened it (__opener), so a keyboard user never
+ *  falls to <body> after a close. */
+function wireDialogChrome(dlg) {
+  if (!dlg || dlg.__barChrome) return;
+  dlg.__barChrome = true;
+  dlg.addEventListener('keydown', (ev) => {
+    if (ev.key !== 'Escape') return;
+    const open = document.querySelectorAll('dialog[open]');
+    if (open[open.length - 1] !== dlg) return;
+    ev.preventDefault();
+    barDialogShut(dlg);
+  });
+  dlg.addEventListener('click', (ev) => {
+    const rect = dlg.getBoundingClientRect();
+    if (ev.clientX < rect.left || ev.clientX > rect.right ||
+        ev.clientY < rect.top || ev.clientY > rect.bottom) barDialogShut(dlg);
+  });
+  dlg.addEventListener('close', () => {
+    const op = dlg.__opener;
+    if (op && typeof op.focus === 'function') op.focus();   /* the explicit __opener restore */
+  });
+}
+
+/** V4: the bar's ONE overlay route \u2014 lazily builds the surface when
+ *  absent (13-about-panel's own tail gate is normal-mode, so on the
+ *  self-test page #about mounts only through this route; #help likewise),
+ *  records the opener for the close-time focus restore, shows it modally. */
+function openBarOverlay(id, buildFn, opener) {
+  let dlg = document.getElementById(id);
+  if (!dlg && typeof buildFn === 'function') dlg = buildFn();
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  dlg.__opener = opener || null;
+  dlg.showModal();
+}
+
+/** V4: the sticky header \u2014 main's first child, built at boot (before its
+ *  dropdown content) and on every setUiLang. Swap, never stack: the ONE
+ *  #settings panel (with its live hidden state), the ONE #lang-picker and
+ *  the trigger aria all carry across \u2014 the carried nodes are ADOPTED
+ *  into the fresh bar before the old bar leaves the DOM \u2014 and a
+ *  carried-open menu re-anchors + re-syncs after the swap. Every label
+ *  re-renders at the current locale (the brand rides the round's own
+ *  shell.brand mint; the About item re-uses the existing about.toggle; the
+ *  Donate anchor is named at every tier by its aria-label). */
+function buildAppBar() {
+  const mainEl = document.querySelector('main');
+  if (!mainEl) return;
+  const settings = document.getElementById('settings');   /* adopted below \u2014 swap, never stack */
+  const openCarried = !!(settings && !settings.hidden);
+  const picker = document.getElementById('lang-picker');
+  const oldBar = document.getElementById('app-bar');
+  const bar = el('header');
+  bar.id = 'app-bar';
+  const row = el('div', 'bar-row');
+  const brandEl = el('span', '', uiT('shell.brand'));
+  brandEl.id = 'bar-brand';
+  row.append(brandEl);
+  const trig = el('button', 'bar-item');
+  trig.id = 'bar-settings';
+  trig.type = 'button';
+  trig.setAttribute('aria-haspopup', 'true');
+  trig.setAttribute('aria-expanded', 'false');
+  trig.append(el('span', 'pic', '\u2699\uFE0F'));
+  trig.append(el('span', 'lbl', uiT('ui.settings.label')));
+  trig.append(el('span', 'caret', '\u25BE'));
+  trig.addEventListener('click', () => { toggleSettingsMenu(); });
+  row.append(trig);
+  const langSlot = el('div', 'bar-lang');
+  langSlot.id = 'bar-lang';
+  /* V4 design-parity (4 Dec, user-ruled): the language item gains the
+   *  mock\u2019s globe pictograph beside the picker\u2019s OWN static label \u2014 the ONE
+   *  #lang-picker wrapper ships the <label data-i18n="shell.lang.label">
+   *  markup in word-to-moodle.html, rendered per-locale by the standing
+   *  data-i18n hydration, so the visible label needs nothing new here:
+   *  zero mints, zero added spans, and the census and the key-set freeze
+   *  hold their measured values. The ONE adopted wrapper and its select
+   *  stay the SAME nodes (never cloned); the globe line was the v4-parity
+   *  presentation \u2014 the R4 rider right below belts the select's name. */
+  langSlot.append(el('span', 'pic', '\uD83C\uDF10'));
+  if (picker) langSlot.append(picker);   /* the ONE picker node moves, never clones */
+  if (picker) {
+    const pickSelEl = picker.querySelector('select');
+    /* V4 (R4, user-ruled): the select's accessible-name belt -- the
+     *  Donate-anchor precedent (the anchor is named at every tier by its
+     *  aria-label): the label WORD joins the 900px .lbl tier with its
+     *  siblings, so the name rides the EXISTING shell.lang.label key,
+     *  per-locale; buildAppBar re-runs on every setUiLang AFTER the
+     *  data-i18n-aria-label hydration (00-i18n setUiLang: hydrate, then
+     *  the rerenderer walk), so the belt wins deterministically at every
+     *  tier and locale. ZERO new i18n keys, zero [dir] mirror lines. */
+    if (pickSelEl) pickSelEl.setAttribute('aria-label', uiT('shell.lang.label'));
+  }
+  row.append(langSlot);
+  const aboutBtn = el('button', 'bar-item');
+  aboutBtn.id = 'bar-about';
+  aboutBtn.type = 'button';
+  aboutBtn.append(el('span', 'pic', '\u2139\uFE0F'));
+  aboutBtn.append(el('span', 'lbl', uiT('about.toggle')));
+  aboutBtn.addEventListener('click', () => { openBarOverlay('about', buildAboutPanel, aboutBtn); });
+  row.append(aboutBtn);
+  const helpBtn = el('button', 'bar-item');
+  helpBtn.id = 'bar-help';
+  helpBtn.type = 'button';
+  helpBtn.append(el('span', 'pic', '\u2753'));   /* V4 design-parity: the mock\u2019s natively-coloured mark, not a bare ASCII question */
+  helpBtn.append(el('span', 'lbl', uiT('ui.help.label')));
+  helpBtn.addEventListener('click', () => { openBarOverlay('help', buildHelpDialog, helpBtn); });
+  row.append(helpBtn);
+  const donate = el('a', 'bar-item');   /* the ONE anchor: joins the house ring's a[href] family */
+  donate.id = 'bar-donate';
+  donate.href = 'https://ko-fi.com/markghara';
+  donate.target = '_blank';
+  donate.rel = 'noopener';
+  donate.setAttribute('aria-label', uiT('ui.donate.label'));
+  donate.append(el('span', 'pic', '\u2764'));
+  row.append(donate);   /* Donate LAST \u2014 no tier ever hides it */
+  bar.append(row);
+  if (settings) bar.append(settings);   /* a DIRECT child: the menu belongs to the bar subtree */
+  if (oldBar) oldBar.remove();
+  mainEl.prepend(bar);
+  /* V4 (G-repair, 4 Dec): the focus law \u2014 leaving the whole subtree
+   *  toward a REAL element closes the menu. A body/null landing is
+   *  inside-click residue (a click on checkbox hint text or any
+   *  non-focusable label settles focus back to body) or a rebuild-time
+   *  focus withdrawal \u2014 never an exit; those close paths belong to
+   *  Esc, the outside pointer, the re-toggle and the other popups (the
+   *  user field report: every settings interaction ate the dropdown). */
+  bar.addEventListener('focusout', (ev) => {
+    const panel = document.getElementById('settings');
+    if (!panel || panel.hidden) return;
+    const rt = ev.relatedTarget;
+    if (!rt || rt === document.body || rt === document.documentElement) return;   /* G: body/null residue \u2014 never an exit */
+    if (bar.contains(rt)) return;   /* still inside the bar or its dropdown */
+    closeSettingsMenu();
+  });
+  if (openCarried) positionSettingsMenu();
+  syncSettingsTrigger();
+}
+
+/** V4: the global close rules \u2014 wired once (the flag guards a re-run): the
+ *  pointer rule keeps an inside-menu interaction, keeps an on-bar
+ *  interaction EXCEPT the language select's own native popup (never two
+ *  bar popups deep), and closes on any outside pointer; the key rule
+ *  closes on Esc (unless a dialog owns the moment) and toggles on Alt+S,
+ *  inert over text-entry surfaces and open dialogs alike. */
+function wireAppBarGlobalRules() {
+  if (APP_BAR_RULES_WIRED) return;
+  APP_BAR_RULES_WIRED = true;
+  document.addEventListener('pointerdown', (ev) => {
+    const panel = document.getElementById('settings');
+    if (!panel || panel.hidden) return;
+    const t = ev.target;   /* an untrusted dispatch lands here the same way */
+    if (t && panel.contains(t)) return;   /* inside the dropdown: its own world */
+    const bar = document.getElementById('app-bar');
+    if (bar && t && bar.contains(t)) {
+      const sel = document.getElementById('ui-lang-select');
+      if (sel && (sel === t || sel.contains(t))) closeSettingsMenu();
+      return;   /* the bar keeps everything but the language select's own popup */
+    }
+    closeSettingsMenu();
+  });
+  document.addEventListener('keydown', (ev) => {
+    const anyDialog = document.querySelector('dialog[open]');
+    if (ev.key === 'Escape') {
+      const panel = document.getElementById('settings');
+      if (!panel || panel.hidden) return;
+      if (anyDialog) return;   /* an open overlay outranks the dropdown */
+      closeSettingsMenu();
+      return;
+    }
+    if (!ev.altKey || ev.ctrlKey || ev.metaKey || ev.key !== 's' || ev.code !== 'KeyS') return;
+    if (anyDialog) return;   /* inert while an overlay is open */
+    const a = document.activeElement;
+    if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.isContentEditable)) return;   /* never a typing surface */
+    ev.preventDefault();
+    toggleSettingsMenu();
+  });
 }
 
 /** Manual override click (D-11): toggle the clicked option within the FULL
@@ -2003,6 +2583,7 @@ function rerenderPaper(entry) {
     .map((d) => d.dataset.qid));
   entry.cardEl = renderPaperCard(null, entry.paper, null,
     { reopen: openIds, replaceCard: entry.cardEl });
+  renderGroupingSection();   /* V2: a grouping click re-renders one card \u2014 its own QOG block must restate too (swap, never stack) */
 }
 
 /** D-19 fold-retention fix (verifier find, 25 Nov): the reopen pipeline has
@@ -2044,6 +2625,7 @@ function renderAllCards() {
   }
   renderCombinedCard(host);
   syncAboutChrome();   /* F2b (29 Nov): D5 for page chrome — #about never shows while any card is in student view */
+  renderGroupingSection();   /* V2: the QOG home restates its blocks after every full render \u2014 the panel owns the only details.qgroup left */
 }
 
 /** Live re-parse (D-11): parse every held file from the CURRENT settings,
@@ -2273,9 +2855,11 @@ function onGroupingChange(paper, on, first, detEl) {
     on: !!on, first: on ? (first || 'mcq') : null, userOff: !on }));
   rerenderQuestions(paper);
 }
-/** E3: the per-card controls — author card only, read and edit mode alike.
- *  EASE: one obvious click (the checkbox), the state is visible on the
- *  card (chip + headers), and every choice is one click back. */
+/** E3: the per-PAPER grouping controls \u2014 V2 moved them HOME: the settings'
+ *  third section renders this exact surface once per paper (the cards
+ *  mount nothing now); same keys, same wiring, same bytes, new address.
+ *  EASE: one obvious click (the checkbox), the state stays visible on the
+ *  paper's own card (chip + headers), and every choice is one click back. */
 function buildGroupingControls(paper) {
   const name = paper.fileName;
   const on = PAPER_GROUPING.has(name);
@@ -2348,7 +2932,16 @@ function buildAddQuestionRow(paper, extra) {
   addSaq.type = 'button';
   addSaq.title = grouped ? uiT('ui.add.essay-title-grouped') : uiT('ui.add.essay-title');
   addSaq.addEventListener('click', () => onAddQuestion(paper, 'essay'));
-  row.append(addMcq, addSaq);
+  /* U2 (Round U): the third path — paste-to-add. One dialog sibling of the
+   *  J4 recovery: the same pure classifier, the same preview grammar, the
+   *  same store transport. The two pick-type buttons above stay untouched
+   *  (labels, titles, order), so every standing find-by-text contract —
+   *  the quick-add row's own included — holds byte for byte. */
+  const addPaste = el('button', 'editadd', uiT('ui.add.paste'));
+  addPaste.type = 'button';
+  addPaste.title = grouped ? uiT('ui.add.paste-title-grouped') : uiT('ui.add.paste-title');
+  addPaste.addEventListener('click', () => openPasteAdd(paper));
+  row.append(addMcq, addSaq, addPaste);
   return row;
 }
 
@@ -2374,7 +2967,9 @@ function renderPaperCard(host, paper, error, prefs) {
     for (const f of (paper.flags || []))
       card.append(chip(f.code + ': ' + f.message, 'bad'));
     if (paper.droppedLines.length || paper.parseWarnings.length) {
-      const det = el('details', 'q');
+      /* U/Rider U6: the fold carries .reviewfold and its ⚠-prefixed rows
+       *  .note-warn — the css voice hooks (the colour lives in the sheet). */
+      const det = el('details', 'q reviewfold');
       const summary = el('summary');
       summary.append(el('span', 'qname', uiT('ui.folds.review-list')));
       summary.append(el('span', 'note',
@@ -2382,7 +2977,7 @@ function renderPaperCard(host, paper, error, prefs) {
       det.append(summary);
       const rbody = el('div', 'body');
       for (const t of paper.droppedLines) rbody.append(el('div', 'note', t));
-      for (const t of paper.parseWarnings) rbody.append(el('div', 'note', uiT('ui.picknote.prefix') + t));
+      for (const t of paper.parseWarnings) rbody.append(el('div', 'note note-warn', uiT('ui.picknote.prefix') + t));
       det.append(rbody);
       card.append(det);
     }
@@ -2481,18 +3076,25 @@ function renderPaperCard(host, paper, error, prefs) {
    *  the folds stays; author card only (never the student surface). */
   if (!student && EDITING_ON.has(paper.fileName))
     card.append(buildAddQuestionRow(paper, 'quickadd'));
-  /* E/Round E3: the per-paper grouping fold — the app's own
-   *  settings-vocabulary surface (a details fold under the card-top
-   *  controls, rows shaped like the global panel's: label.ctl + .hint).
-   *  Author card only, READ and EDIT mode alike (showing a live choice is
-   *  not an edit); never a student-surface member (D5). */
-  if (!student)
-    card.append(buildGroupingControls(paper));
+  /* V/Round V2: the per-paper grouping fold moved HOME \u2014 the settings
+   *  panel's third section renders it per paper (renderGroupingSection);
+   *  cards mount zero details.qgroup now (the card-top noise the scope
+   *  retires; student surfaces never did see it, D5). */
   /* D/Round D5: gates with the rest — the editing note never renders on
    *  the student surface either (the toggle above it is never there to
    *  have turned it on). */
-  if (!student && EDITING_ON.has(paper.fileName))
-    card.append(el('div', 'editnote', uiT('ui.editnote')));
+  if (!student && EDITING_ON.has(paper.fileName)) {
+    /* V/Round V (part 1): the one busy strip of the quieter-page scope
+     *  folds behind a NATIVE collapsed details \u2014 the minted short
+     *  caption stays visible, the full rules ride the body one
+     *  activation away. Both texts via uiT (the body byte-frozen to
+     *  ui.editnote); the mount point, the D5 gate and the note\u2019s own
+     *  information are untouched. */
+    const enote = el('details', 'editnote');
+    enote.append(el('summary', '', uiT('ui.editnote.summary')));
+    enote.append(el('div', '', uiT('ui.editnote')));
+    card.append(enote);
+  }
   if (student) {
     card.append(renderStudentPaper(paper, PAPER_BLOBS.get(paper.fileName) || new Map()));
     if (prefs && prefs.replaceCard) prefs.replaceCard.replaceWith(card);
@@ -2717,6 +3319,13 @@ function renderPaperCard(host, paper, error, prefs) {
           del.type = 'button';
           del.title = q.options.length <= 1 ? uiT('ui.folds.optdel-keep')
             : uiT('ui.folds.optdel');
+          /* U3 (Round U): the row's own control declares itself to the
+           *  accessibility tree - the H-rider aria-label = title the
+           *  edit-bar buttons use, so the state-appropriate name (the
+           *  disabled keep-note included) is what assistive tech hears.
+           *  A native <button> keeps the keyboard path implicit (Tab +
+           *  Enter/Space); zero new keys, the i18n freeze stands. */
+          del.setAttribute('aria-label', del.title);
           del.disabled = q.options.length <= 1;
           del.addEventListener('click', () => onDeleteOption(paper, q, where));
           rowWrap.append(del);
@@ -2925,7 +3534,8 @@ function renderPaperCard(host, paper, error, prefs) {
   /* Gate-3 review list (D-13 wording): dropped boilerplate, [after stop
    *  phrase] lines and parse notes stay reviewable — never silently deleted. */
   if (paper.droppedLines.length || paper.parseWarnings.length) {
-    const det = el('details', 'q');
+    /* U/Rider U6: .reviewfold on the fold, .note-warn on the ⚠ rows. */
+    const det = el('details', 'q reviewfold');
     const summary = el('summary');
     summary.append(el('span', 'qname', uiT('ui.folds.review-list')));
     summary.append(el('span', 'note',
@@ -2933,7 +3543,7 @@ function renderPaperCard(host, paper, error, prefs) {
     det.append(summary);
     const body = el('div', 'body');
     for (const t of paper.droppedLines) body.append(el('div', 'note', t));
-    for (const t of paper.parseWarnings) body.append(el('div', 'note', uiT('ui.picknote.prefix') + t));
+    for (const t of paper.parseWarnings) body.append(el('div', 'note note-warn', uiT('ui.picknote.prefix') + t));
     det.append(body);
     card.append(det);
   }
@@ -3145,15 +3755,13 @@ function wireUi() {
   if (SELFTEST_MODE) {
     const banner = $('#selftest-banner');
     banner.hidden = false;
-    /* K/Round K (copy rider): the banner count derives from FIXTURE_PINS —
-       it can never go stale again as fixtures join the pinned set. */
-    const pinnedCount = Object.keys(FIXTURE_PINS).length;
     const blurb = banner.querySelector('p');
-    if (blurb) blurb.textContent =
-      'Drop the pinned fixture .docx files below, in any order \u2014 ' + pinnedCount +
-      ' of them live in fixtures/. Every dropped file is hash-matched to its pinned SHA-256, ' +
-      'then every suite whose fixture is held re-runs automatically (a summary and full checklist ' +
-      'appear, and log to the console). Load all ' + pinnedCount + ' for the full matrix.';
+    /* K/Round K (copy rider): the banner count derives from FIXTURE_PINS —
+       it can never go stale again as fixtures join the pinned set.
+       U/Rider U9: the blurb itself now paints inside updateSelftestHint
+       (called just below, and again by 11's loader when its dynamic
+       merge lands), so the count follows the overlay instead of the
+       stale boot-time snapshot. */
     zone.querySelector('.big').textContent = 'Self-test: drop the fixture .docx files here — any order';
     updateSelftestHint();
     /* G2: the three nodes above are the self-test's own harness chrome —
@@ -3167,18 +3775,22 @@ function wireUi() {
     const selftestHint = zone.querySelector('.hint');
     if (selftestHint) selftestHint.removeAttribute('data-i18n');
   } else {
-    /* Gate-3 settings panel (D-11) — normal mode only: the self-test page
-     * never reads localStorage and always runs suites from DEFAULT_SETTINGS. */
+    /* Gate-3 settings panel (D-11): persisted settings stay NORMAL-MODE
+     *  only \u2014 the self-test page never reads localStorage and always runs
+     *  suites from DEFAULT_SETTINGS. V2 builds the PANEL itself in both
+     *  modes though: it is pure chrome over SETTINGS plus the QOG home,
+     *  and the suites read its DOM directly. */
     loadPersistedSettings();
-    buildSettingsPanel();
   }
+  buildAppBar();   /* V4 (Round V part 2): the bar mounts BEFORE its content \u2014 the ONE picker is adopted here, the ONE #settings panel parents itself into the bar at its own tail below, and the trigger is born truthful by that same tail */
+  buildSettingsPanel();   /* V2: BOTH modes \u2014 the panel mounts everywhere; V4 homes it inside the bar (the retired drawer's gear tab and tile are past) */
   /* G/Round G2 (D-36): the language selector is live in BOTH modes (the
    * suites drive setUiLang too); a switch persists 'ui.lang' (normal mode
    * only — 00-i18n's rule) and runs the registered rerenderers. Registered
    * here, in order: (1) the selector value sync (a programmatic switch keeps
    * the <select> honest); (2) the settings panel rebuild — SETTING_LABELS and
    * the built panel cache uiT at build time, so the panel must re-build at
-   * the new locale (normal mode only: self-test never builds it); (3)
+   * the new locale (normal mode only: self-test builds the panel once at boot, English, and its own rows keep the language explicit); (3)
    * reparseAll, the DEEP rerenderer — it re-composes every card at the new
    * locale from the same stored bytes and re-applies picture replacements,
    * added questions, session edits and manual overrides (reparseAll's own
@@ -3236,6 +3848,8 @@ function wireUi() {
     btt.textContent = uiT('ui.btt.label');
     btt.title = uiT('ui.btt.title');
   });
+  registerUiRerenderer(() => { buildAppBar(); });   /* V4: the bar re-builds on every setUiLang \u2014 after the btt chrome, so the rerenderer order ends ...btt, bar, about (13 registers its own at load); the carried nodes re-home into the fresh bar before the old one leaves */
+  wireAppBarGlobalRules();   /* V4: the once-flagged document chrome (the pointer + key close rules live in the bar family block above) */
 }
 
 wireUi();

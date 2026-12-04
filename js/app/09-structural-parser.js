@@ -26,6 +26,13 @@ async function parseDocx(file) {
      *  banner) can never disagree. Numbers whose question later exists in
      *  the model never appear here, by construction. */
     gaps: [],
+    /* Round U (U1, 2 Dec) - the parse auto-admit audit ledger: every
+     *  question admitted AT PARSE TIME by the blank-lead pattern class,
+     *  { section: 'A'|'B' (model letters, as the gap ledger), number,
+     *  cause }, in admission order. The parseWarnings review note and
+     *  this ledger record the same fact at the same site - never two
+     *  truths; the twin's suite asserts both surfaces agree. */
+    autoAdmits: [],
   };
   // per-question shared collectors. Each paragraph's content is built into a
   // scratch ctx first; when the paragraph turns out to START a question, the
@@ -434,6 +441,70 @@ async function parseDocx(file) {
           await processLine(built, built.lines[li], li);
         }
         continue;
+      }
+    }
+
+    /* Round U (U1, 2 Dec) - parse auto-admit for the KNOWN gap pattern
+     *  class, measured on the tenth real-paper witness (the historical
+     *  {A,19} gap): a stem paragraph that OPENS with a blank first
+     *  line-chunk (a leading <w:br/>), its label + stem text arriving on
+     *  a later chunk. The blank lead made the (1y) precondition false,
+     *  so the stem never reached the decision: the question's lines
+     *  strayed onto the review list and the NEXT stem's forward jump
+     *  recorded it into the J4 gap ledger. U1 admits the paragraph AT
+     *  PARSE TIME when - and only when - its first non-blank chunk
+     *  carries EXACTLY the sequence's own next number (dec.accept &&
+     *  !dec.gap: never a backward, decimal, unlabelled or forward-jumping
+     *  lead). Any other blank-led paragraph keeps today's path instead:
+     *  it stays content/stray and the J4 gap banner + paste recovery
+     *  unchanged (the u1/autoadmit twin asserts both sides). The
+     *  admission records its audit fact on BOTH surfaces at once - the
+     *  paper.autoAdmits ledger and the parseWarnings review note - one
+     *  fact, never two truths. */
+    if (paper.continuous && (sectionState.current === null ||
+        sectionState.current === 'C' || sectionState.current === 'E') &&
+        built.lines.length > 1 && isBlankish(built.lines[0])) {
+      let lead = 0;
+      while (lead < built.lines.length && isBlankish(built.lines[lead])) lead++;
+      if (lead > 0 && lead < built.lines.length) {
+        const effA = (built.isListItem ? built.listPrefix : '') + built.lines[lead].plain;
+        const seqKeyA = sectionState.current || 'C';
+        const decA = continuousStemDecision(effA, sectionState.expectedNumber[seqKeyA] + 1);
+        if (decA.accept && !decA.gap) {
+          if (sectionState.current === null) sectionState.current = seqKeyA;
+          paper.autoAdmits.push({ section: sectionState.current === 'E' ? 'B' : 'A',
+            number: decA.number, cause: 'blankLead' });
+          paper.parseWarnings.push(uiT('parse.note.autoAdmit', decA.number,
+            sectionState.current === 'E' ? 'B' : 'A'));
+          flushCurrent();
+          /* Model letters stay 'A' (MCQ) / 'B' (essay), exactly as the (1y)
+             accept site maps them - downstream sees the standing shapes. */
+          cur = (sectionState.current === 'E')
+            ? newEssay('B', decA.number, decA.glued)
+            : newMcq('A', decA.number, decA.glued);
+          sectionState.expectedNumber[seqKeyA] = decA.number;
+          cur.ctx = scratch;
+          if (sectionState.current === 'E' && preamble.length) {
+            for (const part of preamble) cur.bodyParts.push(part);
+            mergeCtx(cur.ctx, preambleCtx);
+            preambleCtx = blankCtx();
+            preamble = [];
+          }
+          const restPlainA = decA.rest;
+          /* typed leads: effA === the lead line's text, so the prefix
+             strips off the html too; reconstructed leads: the label exists
+             only in effA, the strip probe misses and the html passes
+             through whole - the same contract the (1y) site holds. */
+          const restHtmlA = stripStemHtmlPrefix(built.lines[lead].html, effA, decA.rest);
+          if (restPlainA.trim() || restHtmlA.trim()) {
+            const target = (cur.kind === 'mcq') ? cur.stemParts : cur.bodyParts;
+            target.push(stripLeadingQuestionLabel({ html: restHtmlA, plain: restPlainA }));
+          }
+          for (let li = lead + 1; li < built.lines.length; li++) {
+            await processLine(built, built.lines[li], li);
+          }
+          continue;
+        }
       }
     }
 
