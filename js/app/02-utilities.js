@@ -82,3 +82,57 @@ function sha256Text(str) {
   return sha256Bytes(new TextEncoder().encode(String(str)));
 }
 
+/* == v4h (Round V10, 6 Dec -- word-crop): the picture-crop seam =============
+ * Word stores a drawn crop rectangle (a:srcRect -- l/t/r/b in 100000ths of
+ * the source bitmap) with a picture; 05 records the raw integers on the
+ * file entry that already flows to the model. THIS module owns the three
+ * pure pieces: the decode, the crop + PNG re-encode, and the ONE shared
+ * consult consumed by BOTH the preview markup (12-ui) and the writer's
+ * <file> embed (10) -- never by the ZIP manifest or the student view
+ * (disclosed boundaries). The cache home is PICTURE_CROPS (01), keyed
+ * fileName#name by the reparseAll warm fill. */
+function decodeBitmapBase64(base64, mime) {
+  return new Promise((resolve, reject) => {
+    const im = new Image();
+    im.onload = () => resolve(im);
+    im.onerror = () => reject(new Error('bitmap-decode-fail'));
+    im.src = 'data:' + (mime || 'image/png') + ';base64,' + base64;
+  });
+}
+/** One fact-bearing file entry -> { why, srcRect, crop } (crop null on
+ *  any failure, so identity never breaks a page: DEFAULT secrecy is the
+ *  consult's job, failure-specific identity is this worker's). Missing
+ *  sides read as 0; the edges crop per side: round(W * frac / 100000). */
+async function pictureCropFromFacts(f) {
+  const rect = f && f.srcRect ? f.srcRect : null;
+  if (!rect) return { why: 'no-facts', srcRect: null, crop: null };
+  let img = null;
+  try { img = await decodeBitmapBase64(f.base64, f.mime); }
+  catch (e) { return { why: 'decode-fail', srcRect: rect, crop: null }; }
+  const w = img.naturalWidth, h = img.naturalHeight;
+  if (!w || !h) return { why: 'decode-fail', srcRect: rect, crop: null };
+  const x0 = Math.round(w * (rect.l || 0) / 100000);
+  const y0 = Math.round(h * (rect.t || 0) / 100000);
+  const x1 = w - Math.round(w * (rect.r || 0) / 100000);
+  const y1 = h - Math.round(h * (rect.b || 0) / 100000);
+  const cw = x1 - x0, ch = y1 - y0;
+  if (cw <= 0 || ch <= 0) return { why: 'degenerate', srcRect: rect, crop: null };
+  try {
+    const cv = document.createElement('canvas');
+    cv.width = cw; cv.height = ch;
+    cv.getContext('2d').drawImage(img, x0, y0, cw, ch, 0, 0, cw, ch);
+    const url = cv.toDataURL('image/png');
+    return { why: 'cropped', srcRect: rect,
+      crop: { base64: url.slice(url.indexOf(',') + 1), mime: 'image/png', width: cw, height: ch } };
+  } catch (e) { return { why: 'decode-fail', srcRect: rect, crop: null }; }
+}
+/** THE consult (the round's one runtime seam): the cropped record for a
+ *  paper's file name, or null -- at DEFAULT, absent/degenerate facts or
+ *  a decode failure the callers serve today's bytes exactly, so the
+ *  OFF state is byte-identical through the whole app. */
+function pictureCropFor(fileName, name) {
+  if (!SETTINGS.applyWordCrops) return null;   /* the ONE toggle consult (v4h) */
+  const rec = PICTURE_CROPS.get(fileName + '#' + name);
+  return rec && rec.crop ? rec.crop : null;
+}
+

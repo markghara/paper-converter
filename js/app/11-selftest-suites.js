@@ -399,7 +399,107 @@ const G2_PINS = {
    *  V4 got=5C8601DC05B23D3301747CE3D2BFEB21D7433D3348FC1E4E3440CAF3D59E4550
    *  (that run's only reds: this freeze, the census count and the two
    *  rows that read the freeze - u7/about-fa and u8/addcolour). */
-  localeKeySetsSha256: '5C8601DC05B23D3301747CE3D2BFEB21D7433D3348FC1E4E3440CAF3D59E4550',
+  /* Round V part 5 (V5, 5 Dec): the marks ladder mints THIRTEEN keys to
+   *  every culture (the marking fold's quartet - four label/hint pairs -
+   *  the toolbar marks pair, the card total/zero pair: TWELVE strings in
+   *  all, plus the export audit's own marks part as ONE parameterised
+   *  function) - so the en census moves 387 to 400 (strings 279 to 291;
+   *  fns 108 to 109) and the pl+fa key-set freeze re-mints down the same
+   *  cut, the same tandem discipline as V1/V2/V4. The faComposeSample
+   *  freeze stays unmoved (the sample composes none of the new keys; the
+   *  cycle row green on the same matrix). Measured on the pre-fill mid
+   *  run (:9100, dpr 1, vw 1000) - two-wave drops over the nine
+   *  synthetics, poll-freeze at 1.6 s, console error-level 0 - the got
+   *  recorded verbatim before filling, and byte-verified live against a
+   *  node-side vm ground truth of the same canonical join (the harness
+   *  first reproducing the standing V4 pin off git HEAD):
+   *  V5 got=43C5A1C074B3794A8AA9FD57EE46713B406CFA94669A9DF4A3488942ADB27CEF
+   *  (that run's only reds: this freeze and the two rows that read the
+   *  freeze - u7/about-fa and u8/addcolour; the census count assert
+   *  already green at its filled literal 400/291/109, confirmed live;
+   *  v4e/marks-ladder itself 4/4 and v2/settings-gear 15/15 on the
+   *  same run). */
+   /* Round V part 6 (V6, 5 Dec - the clean-workspace broom): the bar
+    *  family's clears-papers item mints TWO plain string keys to every
+    *  culture (the aria belt that names the icon-only item at every
+    *  tier, and the two-step disarm's toast line) - so the en census
+    *  moves 400 to 402 (strings 291 to 293; fns 109 unchanged) and the
+    *  pl+fa key-set freeze re-mints down the same cut, the same tandem
+    *  discipline as V4/V5. The faComposeSample freeze stays unmoved
+    *  (the sample composes none of the new keys). Measured on the
+    *  pre-fill mid run (:9100, dpr 1, vw 1000) - two-wave drops over
+    *  the nine synthetics, poll-freeze at 1.6 s, console error-level 0
+    *  - the got recorded verbatim before filling, and byte-verified
+    *  live against a node-side vm ground truth of the same canonical
+    *  join (the harness first reproducing the standing V5 pin off git
+    *  HEAD):
+    *  V6 got=C84DC24055E78E0789317969AAE061110FC6E08E20DC24513B0F0BCB69C21A6A
+    *  (that run's only reds: this freeze and the two rows that read the
+    *  freeze - u7/about-fa and u8/addcolour; the census count assert
+    *  already green at its filled literal 402/293/109, confirmed live;
+    *  v5/broom-clean itself 4/4 and v2/settings-gear 15/15 on the same
+    *  run - the settings shape never moved, so v2 stays 15/15 with no
+    *  re-pin, both states disclosed in the round's stop report. The
+    *  first pre-fill draw had also reddened the v5 row's (c) leg on a
+    *  store expectation that reached past the prescribed sweep - the
+    *  name-scoped repair and the banked got live with the round's
+    *  evidence). */
+   /* Round V part 7 (V7, 5 Dec - the marks-display amendment, dispatch
+    *  v4f): the MCQ fold summary's marks chip mints ONE parameterised
+    *  fn to every culture (ui.folds.marks-chip; the fa value PROVISIONAL,
+    *  the house word from essay-qtype) - so the en census moves
+    *  402/293/109 to 403/293/110 and the pl+fa key-set freeze re-mints
+    *  down the same cut, the same tandem discipline as V5/V6. The
+    *  faComposeSample freeze STAYS: the sample composes
+    *  ui.folds.essay-qtype's own fn bytes - the summary's call-site
+    *  re-point (q.grade to the resolver) never enters the sample.
+    *  Measured node-side first (a vm ground truth of the same canonical
+    *  join), byte-verified live on the pre-fill mid run (:9100, vw
+    *  1000, two-wave drops over the nine synthetics, poll-freeze at
+    *  1.6 s, console error-level 0) - the got recorded verbatim before
+    *  filling:
+    *  V7 got=012061D73B49D9B3CB2524591787FB5DEEC814B2504013DD1A4F96C300BC87D3 */
+   /* Round V part 9 (V9, 6 Dec - the marks-provenance voices): the summary
+  *  voices' default-rung restatement mints ONE parameterised fn to every
+  *  culture (ui.folds.marks-assumed, the title/aria line naming the assumed
+  *  mark beside the dashed cue; the fa value PROVISIONAL) - so the en
+  *  census moves 407/296/111 to 408/296/112 and the pl+fa key-set freeze
+  *  re-mints down the same cut, the same tandem discipline as V4/V5/V7.
+  *  The faComposeSample freeze STAYS: the sample composes no new key.
+  *  Measured node-side first (a vm ground truth of the same canonical
+  *  join), byte-verified live at first-red on both worlds (:9100/:9101,
+  *  vw 1000, two-wave drops over the nine synthetics, poll-freeze at
+  *  1.6 s, console error-level 0) - the got recorded verbatim before
+  *  filling:
+  *  V9 got=C94FD5D96B71B9765A0B2078E2D88BBF1585722B95B3B2A2E07B1E2B73356707
+  *  (that run's only reds: this freeze and the two rows that read the
+  *  freeze - u7/about-fa and u8/addcolour; the census count assert
+  *  already green at its filled literal 408/296/112, confirmed node-side
+  *  before any draw; v4g/marks-provenance itself 4/4 from birth and
+  *  v2/settings-gear 15/15 on the same draws). */
+   /* Round V part 10 (V10, 6 Dec - Word picture crops + the guardbox
+  *  dark pair): the applyWordCrops setting row mints TWO string keys to
+  *  every culture (ui.settings.applyWordCrops-label + -hint; the fa
+  *  values PROVISIONAL) - so the en census moves 408/296/112 to
+  *  410/298/112 and the pl+fa key-set freeze re-mints down the same
+  *  cut, the same tandem discipline as V4/V5/V7/V9. The
+  *  faComposeSample freeze STAYS: the sample composes no new key.
+  *  Measured node-side first (a vm ground truth of the same canonical
+  *  join), byte-verified live at first-red on both worlds (:9100/:9101,
+  *  vw 1000, two-wave drops over the nine synthetics, poll-freeze at
+  *  1.6 s, console error-level 0) - the got recorded verbatim before
+  *  filling:
+  *  V10 got=DB98C548984415D6E133505D7286451E254EF1B04CE535C73827271230D0E6EF
+  *  (that run's only reds: this freeze and the two rows that read the
+  *  freeze - u7/about-fa and u8/addcolour; the census count assert
+  *  already green at its filled literal 410/298/112, confirmed node-side
+  *  before any draw; v4h/word-crop itself 4/4 at the pre-amendment A
+  *  draw and 5/5 post-amendment at the B draw, all from birth, and
+  *  v2/settings-gear 15/15 on the same draws after the disclosed
+  *  sibling-layer wedge fix; the round's mid-flight verifier amendment
+  *  (iv) re-aimed 05's srcRect read at its SIBLING home and grew the
+  *  row to 5 asserts - disclosed in the stop report). */
+  localeKeySetsSha256: 'DB98C548984415D6E133505D7286451E254EF1B04CE535C73827271230D0E6EF',
   faComposeSampleSha256: '1F94266E863F221C158AAF3FBFF1FE49573C69959CBE733DBFA7880C8D20B55C',
 };
 
@@ -6075,8 +6175,45 @@ function checkI18nCompleteness(assert) {
     *  378\u2192387 (strings 270\u2192279; fns 108 unchanged). Same tandem
     *  discipline: the G2 freeze above re-mints with them (its comment
     *  records the measured got). */
-  assert('i18n/completeness: the en universe holds the census (387 keys: 279 strings + 108 parameterised functions; J1/J3/J4 + the R1 rider the prior cuts, U1 the auto-admit audit fn, U2 the paste-to-add set, V1 the folded-rules caption, V2 the QOG-home empty line, V4 the app bar\\u2019s nine)',
-    enKeys.length === 387 && fnCount === 108, 'got=' + enKeys.length + ' keys / ' + fnCount + ' fns');
+   /* Round V part 5 (V5, 5 Dec): the marks ladder mints THIRTEEN keys to
+    *  every culture - the marking fold's quartet (its four label/hint
+    *  pairs = eight strings), the toolbar marks pair and the card
+    *  total/zero pair TWELVE strings in all, plus the export audit's
+    *  own part as ONE parameterised function - moving the census 387 to
+    *  400 (strings 279 to 291; fns 108 to 109). Same tandem discipline:
+    *  the G2 freeze above re-mints with them (its comment records the
+    *  measured got). */
+   /* Round V part 6 (V6, 5 Dec - the clean-workspace broom): the
+    *  clears-papers bar item mints TWO string keys to every culture -
+    *  the aria belt that names the icon-only item at every tier, and
+    *  the two-step disarm's toast line - moving the census
+    *  400\u2192402 (strings 291\u2192293; fns 109 unchanged). Same
+    *  tandem discipline: the G2 freeze above re-mints with them (its
+    *  comment records the measured got). */
+   /* Round V part 7 (V7, 5 Dec - the marks-display amendment): the fold
+    *  summary's MCQ marks chip mints ONE parameterised fn to every
+    *  culture - 'ui.folds.marks-chip', the same resolved reading the
+    *  marks box and the card total take - moving the census
+    *  402\u2192403 (strings 293 unchanged; fns 109\u2192110). Same
+    *  tandem discipline: the G2 freeze above re-mints with it (its
+    *  comment records the measured got). */
+    /* Round VI (V8, 5 Dec \u2014 the theme trio): the light/dark/auto bar
+     *  item mints FOUR keys to every culture \u2014 the ONE parameterised
+     *  label restating the CURRENT state (the aria belt + the
+     *  self-hide toast) plus the three state words \u2014 moving the
+     *  census 403\u2192407 (strings 293\u2192296; fns 110\u2192111). Same
+     *  tandem discipline: the G2 freeze above re-mints with them
+     *  (its comment records the measured got). */
+    /* Round V part 9 (V9, 6 Dec \u2014 the marks-provenance voices): the
+     *  default rung of the summary voices mints ONE parameterised fn to
+     *  every culture \u2014 'ui.folds.marks-assumed', the title/aria
+     *  restatement that names the assumed mark beside the dashed cue
+     *  (colour never alone) \u2014 moving the census 407\u2192408 (strings
+     *  296 unchanged; fns 111\u2192112). Same tandem discipline: the G2
+     *  freeze above re-mints with it (its comment records the
+     *  measured got). */
+  assert('i18n/completeness: the en universe holds the census (410 keys: 298 strings + 112 parameterised functions; J1/J3/J4 + the R1 rider the prior cuts, U1 the auto-admit audit fn, U2 the paste-to-add set, V1 the folded-rules caption, V2 the QOG-home empty line, V4 the app bar\\u2019s nine, V5 the marks ladder\\u2019s thirteen, V6 the workspace broom\\u2019s two, V7 the marks display\\u2019s one, V8 the theme trio\\u2019s four, V9 the marks-provenance restatement\\u2019s one, V10 the word-crop pair)',
+    enKeys.length === 410 && fnCount === 112, 'got=' + enKeys.length + ' keys / ' + fnCount + ' fns');
   for (const lang of ['pl', 'fa']) {
     const table = I18N[lang];
     const keys = Object.keys(table);
@@ -7520,15 +7657,21 @@ async function checkU5OptLayout(paper, assert) {
  *  parse-warning rows carry .note-warn \u2014 a FOUR-LINE structural delta
  *  in 12-ui.js, disclosed, because the \u26A0 marker is ui.picknote.prefix
  *  TEXT, which no CSS selector can see; everything else lives in
- *  css/app.css. V3 RE-PIN (Round V part 1, the author's ask: "the
- *  Review list must use a colour clearly different from the question
- *  highlights"): the review voice LEAVES the blue-info and warm
- *  houses for the TEAL family \u2014 plain-distinct paints the #E2F3F0
- *  field with the 4px #0F766E edge, and the escalated state DEEPENS
- *  WITHIN the family via :has(.note-warn) (the #C9E6E1 field, the
- *  #0B5D57 edge DOUBLED to 8px, the .qname in the same deepened
- *  teal ink \u2014 structural cues beside the hue, never colour-alone;
- *  no question highlight wears teal). Probe method: three staged folds
+ *  css/app.css. V3 (Round V part 1) found the teal voice; V4B (Round V
+ *  part 2, the author's ruled re-voice) INVERTS it: the review tiles
+ *  paint the STRONG amber family now \u2014 plain-distinct paints the
+ *  #F9EECC field with the 4px var(--warn) edge (the DISCLOSED house
+ *  reuse: an edge, never a field), and the escalated state DEEPENS
+ *  WITHIN the family via :has(.note-warn) (the #F3DCA8 field, the
+ *  #6B4500 edge DOUBLED to 8px, the .qname + note re-inked together)
+ *  \u2014 structural cues beside the hue, never colour-alone; the retired
+ *  teal quartet (#E2F3F0/#C9E6E1/#0F766E/#0B5D57) becomes the
+ *  NEVER-PAINT set on review tiles; the question-side amber surfaces
+ *  keep their own var(--warnbg)/var(--warn) untouched; and v4b also
+ *  births the folds OPEN (12-ui, both build sites) with a >=8px
+ *  .qname<->.note computed gap (flow-native margin-inline-start,
+ *  asserted in the v3 row \u2014 v-rows are corpus-exempt). Probe
+ *  method: three staged folds
  *  render through the app's real card path (a zero-question paper with
  *  a dropped line only = plain-distinct; one with a \u26A0 parse warning
  *  = escalated; the handed seed with a site-2 dropped line = the normal
@@ -7597,34 +7740,44 @@ async function checkU6ReviewVoice(paper, assert) {
      *  neutral reads as a clean scratch node\u2019s own background, the
      *  expected hues as the very tokens and literals of the house. */
     const expNoBg = getComputedStyle(probe).backgroundColor;
-    /* V3 re-pin: the review voice leaves the blue-info and warm houses for
-     *  the TEAL family \u2014 the author's "clearly different from the
-     *  question highlights" ask. The local names keep their roles below:
-     *  expDistinct/expEscalate are the tile FIELDS, expPrimary the plain
-     *  EDGE ink, expWarn the escalated edge+title ink \u2014 while the two
-     *  amber probes stay THE ENEMY: tokens the review tiles never paint. */
-    const expDistinct = resolveColor('#E2F3F0');        /* V3: the plain teal field */
-    const expEscalate = resolveColor('#C9E6E1');       /* V3: the deepened escalated field */
-    const expPrimary = resolveColor('#0F766E');        /* V3: the teal edge ink, plain */
-    const expWarn = resolveColor('#0B5D57');           /* V3: the deepened teal ink, escalated */
-    const expAmberBg = resolveColor('var(--warnbg)');  /* V3: the question-side amber house \u2014 never the review's */
-    const expAmberInk = resolveColor('var(--warn)');   /* V3: ditto, its ink */
+    /* V4B re-voice: the amber family owns the review tiles now. The local
+     *  names keep their roles below: expDistinct/expEscalate are the tile
+     *  FIELDS, expPrimary the plain EDGE ink (now the DISCLOSED house
+     *  var(--warn) reuse \u2014 an edge, never a field), expWarn the
+     *  escalated edge+title ink \u2014 while the two warn-house probes
+     *  re-purpose as the QUESTION-side separation refs: fields must
+     *  differ from var(--warnbg), the escalated ink from var(--warn),
+     *  the plain edge MAY equal it; the four retired teal values join
+     *  as the NEVER-PAINT probes folded into the two tile asserts. */
+    const expDistinct = resolveColor('#F9EECC');       /* V4B: the plain strong-amber field */
+    const expEscalate = resolveColor('#F3DCA8');       /* V4B: the deepened escalated field */
+    const expPrimary = resolveColor('var(--warn)');    /* V4B: the plain edge \u2014 the DISCLOSED house reuse */
+    const expWarn = resolveColor('#6B4500');            /* V4B: the deep amber ink, escalated */
+    const expAmberBg = resolveColor('var(--warnbg)');  /* V4B: the QUESTION-side field ref \u2014 review fields must differ */
+    const expAmberInk = resolveColor('var(--warn)');   /* V4B: the QUESTION-side ink ref \u2014 escalated ink must differ */
+    const expRetiredField = resolveColor('#E2F3F0');   /* V4B: retired teal \u2014 NEVER-PAINT, plain field */
+    const expRetiredDeep = resolveColor('#C9E6E1');    /* V4B: retired teal \u2014 NEVER-PAINT, escalated field */
+    const expRetiredEdge = resolveColor('#0F766E');    /* V4B: retired teal \u2014 NEVER-PAINT, edges */
+    const expRetiredInk = resolveColor('#0B5D57');     /* V4B: retired teal \u2014 NEVER-PAINT, inks */
     const expMuted = resolveColor('var(--muted)');     /* V3: the standing note voice, kept on the plain tile */
     const comp = (n2) => getComputedStyle(n2);
     const nooks = 'the .reviewfold/.note-warn hooks are absent \u2014 the 12-ui stamps are this unit\u2019s still-unlanded delta';
     const plainSum = sumOf(plainFold);
     const warnSum = sumOf(warnFold);
     const neutralBg = comp(neutralSum).backgroundColor;
-    assert('u6-reviewvoice: PLAIN reads DISTINCT off the page-neutral \u2014 the review fold\u2019s summary paints the TEAL review tile (the #E2F3F0 field with the 4px #0F766E edge, a family no question highlight ever wears \u2014 the V3 re-pin) while the very page\u2019s own question-fold summary keeps NO background beside it (the relation the author asked for; each side a resolved computed string, any notation)',
+    assert('u6-reviewvoice: PLAIN reads DISTINCT off the page-neutral \u2014 the review fold\u2019s summary paints the STRONG AMBER review tile (the #F9EECC field, DEEPER than the question-side warnbg surfaces, with the 4px var(--warn) edge \u2014 the DISCLOSED house reuse, an edge never a field; the V4B re-voice) while the very page\u2019s own question-fold summary keeps NO background beside it (the relation the author asked for; each side a resolved computed string, any notation)',
       !!plainSum &&
         comp(plainSum).backgroundColor === expDistinct &&
         comp(plainSum).backgroundColor !== neutralBg &&
         neutralBg === expNoBg &&
         parseFloat(comp(plainSum).borderLeftWidth) === 4 &&
-        comp(plainSum).borderLeftColor === expPrimary,
+        comp(plainSum).backgroundColor !== expAmberBg &&
+        comp(plainSum).backgroundColor !== expRetiredField &&
+        comp(plainSum).borderLeftColor === expPrimary &&
+        comp(plainSum).borderLeftColor !== expRetiredEdge,
       plainSum ? JSON.stringify({ got: comp(plainSum).backgroundColor, neutral: neutralBg,
         edge: comp(plainSum).borderLeftWidth + '/' + comp(plainSum).borderLeftColor }) : nooks);
-    assert('u6-reviewvoice: ESCALATED outranks plain-distinct \u2014 the fold holding a \u26A0-marked warning DEEPENS WITHIN the teal family (the #C9E6E1 field, the #0B5D57 edge DOUBLED to 8px, the fold title AND its note line both re-inked in the same deepened teal \u2014 structural cues beside the hue, so the escalation never rides colour alone) and never paints amber (the warm tokens resolve to other colours entirely), a DIFFERENT colour from its plain-distinct sibling, whose teal family holds still (its note keeps the standing muted voice)',
+    assert('u6-reviewvoice: ESCALATED outranks plain-distinct \u2014 the fold holding a \u26A0-marked warning DEEPENS WITHIN the amber family (the #F3DCA8 field, the #6B4500 edge DOUBLED to 8px, the fold title AND its note line both re-inked in the same deep amber \u2014 structural cues beside the hue, so the escalation never rides colour alone), stays OFF the question-side warn surfaces and the retired teal quartet alike, and reads as a DIFFERENT colour from its plain-distinct sibling, whose strong-amber tile holds still (its note keeps the standing muted voice)',
       !!plainSum && !!warnSum &&
         comp(warnSum).backgroundColor === expEscalate &&
         comp(warnSum).backgroundColor !== comp(plainSum).backgroundColor &&
@@ -7634,6 +7787,8 @@ async function checkU6ReviewVoice(paper, assert) {
         parseFloat(comp(warnSum).borderLeftWidth) === 8 &&
         comp(warnSum).backgroundColor !== expAmberBg &&
         comp(warnSum).borderLeftColor !== expAmberInk &&
+        comp(warnSum).backgroundColor !== expRetiredDeep &&
+        comp(warnSum.querySelector('.qname')).color !== expRetiredInk &&
         comp(warnSum.querySelector('.qname')).color === expWarn &&
         comp(warnSum.querySelector('.note')).color === expWarn &&
         comp(plainSum.querySelector('.qname')).color === comp(neutralSum.querySelector('.qname')).color &&
@@ -7656,7 +7811,7 @@ async function checkU6ReviewVoice(paper, assert) {
         if (t.textContent.trim())
           tilePairs.push((t.className || 'span') + ':' + ratio(comp(t).color, comp(sum).backgroundColor).toFixed(2));
     }
-    assert('u6-reviewvoice: WCAG-AA measured LIVE on both new tiles \u2014 every text span the folded headers paint (the fold title and its note) holds 4.5:1 or better against its own tile, teal plain-distinct and deepened-teal escalated alike (the V3 re-pin family, the resolved computed colours of today\u2019s sheet)',
+    assert('u6-reviewvoice: WCAG-AA measured LIVE on both new tiles \u2014 every text span the folded headers paint (the fold title and its note) holds 4.5:1 or better against its own tile, strong-amber plain and deepened-amber escalated alike (the V4B re-voice family, the resolved computed colours of today\u2019s sheet)',
       !!plainSum && !!warnSum && tilePairs.length >= 4 &&
         tilePairs.every((tag) => parseFloat(tag.split(':')[1]) >= 4.5),
       tilePairs.length ? JSON.stringify(tilePairs) : nooks);
@@ -7680,7 +7835,7 @@ async function checkU6ReviewVoice(paper, assert) {
      *  mirror line in the sheet; the attribute is restored in the
      *  finally. */
     html.setAttribute('dir', 'rtl');
-    assert('u6-reviewvoice: dir=rtl MIRRORS both tiles honestly \u2014 the flow-native inline edge moves to the right on both (the 4px teal edge on plain, the DOUBLED 8px deepened-teal edge on escalated) while both colour relations still hold (distinct still off the page-neutral, escalated still apart from plain and still inside the teal family), the flip riding the same border-inline-start as the U5 pair',
+    assert('u6-reviewvoice: dir=rtl MIRRORS both tiles honestly \u2014 the flow-native inline edge moves to the right on both (the 4px var(--warn) edge on plain, the DOUBLED 8px deep-amber edge on escalated) while both colour relations still hold (distinct still off the page-neutral, escalated still apart from plain and still inside the amber family), the flip riding the same border-inline-start as the U5 pair',
       !!plainSum && !!warnSum &&
         parseFloat(comp(plainSum).borderRightWidth) === 4 &&
         parseFloat(comp(plainSum).borderLeftWidth) === 0 &&
@@ -8400,6 +8555,79 @@ async function checkV2SettingsGear(paper, assert) {
         sha256Text(buildMoodleXml(paperB)) === bBefore,
       JSON.stringify({ menu: panelOf() ? panelOf().hidden : null,
         folds: foldsOf().map((f) => f.open), a: radioValue(nameA), b: radioValue(nameB) }));
+    /* V/Round V part 5 (v4e): the marks quartet's own panel shape - a READ
+     *  at rest, never a flip (the interactions live in v4e/marks-ladder's
+     *  own row): the marking section gains the ladder's four rows in the
+     *  ladder's own order, and the v4 rest (three sections, all collapsed,
+     *  the third owning the grouping host) holds around them. */
+    const ladderKeys = ['marksFromTextMcq', 'marksFromTextSaq', 'marksMcqDefault', 'marksSaqDefault'];
+    const ladderRows = ladderKeys.map((k) => {
+      const p = panelOf();
+      if (!p || !SETTING_LABELS[k]) return null;
+      return Array.from(p.querySelectorAll('label.ctl'))
+        .find((l) => l.textContent.indexOf(SETTING_LABELS[k]) >= 0) || null; });
+    const fL = foldsOf();
+    const fml = fL.length ? fL[0] : null;
+    const ladderIn = !!fml && ladderRows.every((r) => r && fml.contains(r)) &&
+      fL.length === 3 && !!(fL[2].querySelector('#settings-grouping'));
+    const ladderShapes = ladderIn &&
+      !!ladderRows[0].querySelector('input[type=checkbox]') &&
+      !!ladderRows[1].querySelector('input[type=checkbox]') &&
+      !!ladderRows[2].querySelector('input[type=number]') &&
+      !!ladderRows[3].querySelector('input[type=number]');
+    const ladderOrder = ladderShapes
+      ? ladderRows.map((r) => Array.from(fml.querySelectorAll('label.ctl')).indexOf(r)) : [];
+    const ladderValues = ladderShapes &&
+      ladderRows[0].querySelector('input[type=checkbox]').checked === false &&
+      ladderRows[1].querySelector('input[type=checkbox]').checked === true &&
+      ladderRows[2].querySelector('input[type=number]').value === '1' &&
+      ladderRows[3].querySelector('input[type=number]').value === '0' &&
+      SETTINGS.marksFromTextMcq === false && SETTINGS.marksFromTextSaq === true &&
+      SETTINGS.marksMcqDefault === 1 && SETTINGS.marksSaqDefault === 0;
+    /* V/Round V10 (v4h wedge, pre-authorised, extend-never-weaken): the
+     *  round's ONE checked setting enumerates in the SECOND fold, right
+     *  beside the export guard - a READ at rest, the flips are
+     *  v4h/word-crop's own. */
+    const wcrRow = (() => { const p = panelOf();
+      if (!p || !SETTING_LABELS.applyWordCrops) return null;
+      return Array.from(p.querySelectorAll('label.ctl'))
+        .find((l) => l.textContent.indexOf(SETTING_LABELS.applyWordCrops) >= 0) || null; })();
+    const wcrFold = fL.find((f) => wcrRow && f.contains(wcrRow)) || null;
+    const wcrCb = wcrRow ? wcrRow.querySelector('input[type=checkbox]') : null;
+    const wcrHint = wcrRow ? wcrRow.querySelector('span.hint') : null;
+    let wcrAdj = -1; let wcrAdvAt = -1; let wcrAt = -1; let wcrRowAt = -1;
+    /* born-red fix (the v4g QIDS precedent, test-side only, disclosed): the
+     *  advanced fold is the row's own SIBLING inside the part-fold's
+     *  content root, never a direct child of the part-fold itself - the
+     *  first-run probe read the fold's own children, measured wcrAdvAt
+     *  -1 and reddened; the sibling layer holds. */
+    if (wcrFold) {
+      const ctlsF = Array.from(wcrFold.querySelectorAll('label.ctl'));
+      const guardRow = ctlsF.find((l) => SETTING_LABELS.exportGuard &&
+        l.textContent.indexOf(SETTING_LABELS.exportGuard) >= 0) || null;
+      wcrAt = ctlsF.indexOf(wcrRow);
+      wcrAdj = guardRow ? ctlsF.indexOf(guardRow) : -1;
+      const kids = wcrRow && wcrRow.parentNode ? Array.from(wcrRow.parentNode.children) : [];
+      const adv = kids.find((k) => k.classList && k.classList.contains('adv')) || null;
+      wcrRowAt = kids.indexOf(wcrRow);
+      wcrAdvAt = adv ? kids.indexOf(adv) : -1;
+    }
+    const wcrEnumOk = !!wcrRow && !!wcrCb && wcrCb.checked === false && !!wcrHint &&
+      wcrHint.textContent === uiT('ui.settings.applyWordCrops-hint') &&
+      fL.length === 3 && fL.indexOf(wcrFold) === 1 &&
+      wcrAt === wcrAdj + 1 && wcrRowAt > -1 && wcrAdvAt > wcrRowAt &&
+      SETTINGS.applyWordCrops === false;
+    assert('v2-settingsgear: THE MARKS LADDER\u2019S QUARTET (re-pinned \u2014 v4e): the marking section gains FOUR rows \u2014 the MCQ text toggle, the SAQ text toggle, then the two per-type default numbers, the ladder\u2019s own order \u2014 every row a label.ctl findable by its minted SETTING_LABELS text with its own checkbox / number shape like the section\u2019s standing rows, all four inside the FIRST part-fold, and the panel\u2019s v4 rest holds around them (still THREE sections, all collapsed, the third still owning the grouping host) while the settled values are the DEFAULT quartet (MCQ text off, SAQ text on, defaults 1 / 0) \u2014 the shape moves, nothing else does; the interactions are v4e/marks-ladder\u2019s own, never this row\u2019s \u2014 and (the v4h wedge, extend-never-weaken) the SECOND fold gains the round\u2019s ONE word-crop row in the conversion family: findable by its own minted SETTING_LABELS text, an UNCHECKED checkbox (the DEFAULT OFF), the minted one-line hint beside it, sitting DIRECTLY after the export guard row and before the same section\u2019s advanced fold',
+      ladderIn && ladderShapes &&
+        ladderOrder.length === 4 && ladderOrder.every((v) => v >= 0) &&
+        ladderOrder[0] < ladderOrder[1] && ladderOrder[1] < ladderOrder[2] && ladderOrder[2] < ladderOrder[3] &&
+        ladderValues && wcrEnumOk,
+      JSON.stringify({ rows: ladderRows.map((r) => !!r), order: ladderOrder,
+        values: [SETTINGS.marksFromTextMcq, SETTINGS.marksFromTextSaq,
+                 SETTINGS.marksMcqDefault, SETTINGS.marksSaqDefault],
+        wcrRow: !!wcrRow, wcrFold: fL.indexOf(wcrFold), wcrAt: wcrAt, wcrAdj: wcrAdj,
+        wcrRowAt: wcrRowAt, wcrAdvAt: wcrAdvAt, wcrChecked: !!(wcrCb && wcrCb.checked),
+        wcrHint: !!(wcrHint && wcrHint.textContent === uiT('ui.settings.applyWordCrops-hint')) }));
   } finally {
     if (hadDir === null) html.removeAttribute('dir');
     else html.setAttribute('dir', hadDir);
@@ -8466,21 +8694,26 @@ async function checkV2SettingsGear(paper, assert) {
     JSON.stringify(trail));
 }
 
-/* ========== V/Round V part 1 (v3, 3 Dec): the review voice's teal re-pin ====
- * The author's scope: "the Review list must use a colour clearly
- *  different from the question highlights". The palette delta is the css
- *  (teal fields + edges on all three .reviewfold mounts, the escalated
- *  DEEPENING inside the family); the u6 row re-pinned its own asserts to
- *  the same hexes in tandem \u2014 THIS row locks the author's three-way ask
- *  and the cue contract around it, designed red first: every product
- *  assert below reads a world only the v3 palette builds. Probe method:
- *  u6's staging verbatim \u2014 a zero-question plain card, a \u26A0-warning
- *  card, and the handed seed with a site-2 dropped line (its review fold
- *  = the normal card's own); every colour a RELATION on resolved
- *  computed strings, WCAG the live u4 lum/ratio idiom. 7 asserts.
- *  World B runs this row too (staged synthetics, no REAL_PRESENT
- *  gate). */
-async function checkV3ReviewTeal(paper, assert) {
+/* ====== V/Round V part 2 (v4b, 3 Dec): the review voice's AMBER re-voice ====
+ * The author's ruled re-voice: the teal quartet RETIRES as the
+ *  NEVER-PAINT set; the review tiles paint the STRONG amber family
+ *  (plain #F9EECC + the 4px var(--warn) edge \u2014 the DISCLOSED house
+ *  reuse, an edge never a field; escalated #F3DCA8 + the #6B4500 edge
+ *  DOUBLED to 8px, the title + note re-inked together), the folds birth
+ *  OPEN at both 12-ui build sites, and the .qname title keeps a >=8px
+ *  computed gap from its .note counts (one flow-native margin). The u6
+ *  row re-pins its own asserts in tandem \u2014 THIS row (renamed
+ *  v3/review-amber, the v-rows are corpus-exempt) locks the three-way
+ *  ask as ramp + structure, the open-by-default birth, the gap law and
+ *  the cue contract around them, designed red first: every product
+ *  assert below reads a world only the v4b re-voice builds. Probe
+ *  method: u6's staging verbatim \u2014 a zero-question plain card, a
+ *  \u26A0-warning card, and the handed seed with a site-2 dropped line
+ *  (its review fold = the normal card's own); every colour a RELATION
+ *  on resolved computed strings, WCAG the live u4 lum/ratio idiom.
+ *  9 asserts. Zero export bytes. World B runs this row too (staged
+ *  synthetics, no REAL_PRESENT gate). */
+async function checkV3ReviewAmber(paper, assert) {
   const cards = $('#cards');
   const saved = Array.from(cards.children);
   const html = document.documentElement;
@@ -8527,7 +8760,7 @@ async function checkV3ReviewTeal(paper, assert) {
       return q ? q.querySelector(':scope > summary') : null; })();
     const warnRow = cardOf(fB) ?
       cardOf(fB).querySelector('.reviewfold .note-warn') : null;
-    assert('v3-reviewteal: the delta is COLOUR ALONE \u2014 the export still equals BOTH standing seed pins (the J2 byte-silence pair) and the three staged review folds mount through the app\u2019s real card path (the plain zero-question card, the \u26A0-escalated card, the normal card\u2019s own bottom fold) with exactly the one \u26A0 row carrying .note-warn, the U6 hooks unchanged beside its question folds \u2014 the v3 palette rides the same stamps, zero motion in 12-ui or the writer',
+    assert('v3-reviewamber: the model is UNMOVED \u2014 the export still equals BOTH standing seed pins (the J2 byte-silence pair) and the three staged review folds mount through the app\u2019s real card path (the plain zero-question card, the \u26A0-escalated card, the normal card\u2019s own bottom fold) with exactly the one \u26A0 row carrying .note-warn, the U6 hooks unchanged beside its question folds \u2014 the v4b re-voice rides the css palette, the OPEN birth and the two builder sites\u2019 own stamp, and the writer stays zero-motion',
       !!plainSum && !!warnSum && !!site2Sum && !!neutralSum && !!warnRow &&
         /\u26A0/.test(warnRow.textContent) &&
         cardOf(fA).querySelectorAll('.reviewfold .note-warn').length === 0 &&
@@ -8538,35 +8771,60 @@ async function checkV3ReviewTeal(paper, assert) {
         sha === E_PINS.groupedMcqFirstSha256 &&
         sha === sha256Text(buildMoodleXml(paper)),
       JSON.stringify({ p: !!plainSum, w: !!warnSum, s: !!site2Sum, sha: sha.slice(0, 12) }));
-    /* the author's ask as relations: apart from every question-highlight
-     *  house (warm warn, ok, bad \u2014 the marking palette), the retired
-     *  blue-info stripe, and the page-neutral. */
-    const expTealField = resolveColor('#E2F3F0');
-    const expTealEdge = resolveColor('#0F766E');
-    const expDeepField = resolveColor('#C9E6E1');
-    const expDeepInk = resolveColor('#0B5D57');
+    assert('v3-reviewamber: OPEN BY DEFAULT at both build sites \u2014 all three staged review folds mount already open (the zero-question card\u2019s own, the \u26A0-escalated card\u2019s, the normal card\u2019s bottom fold), so the review counts and rows read without a click \u2014 the ruled v4b ask: the review list never hides behind a collapsed header at birth',
+      !!plainSum && !!warnSum && !!site2Sum &&
+        plainSum.parentElement.open === true &&
+        warnSum.parentElement.open === true &&
+        site2Sum.parentElement.open === true,
+      JSON.stringify({ p: plainSum ? plainSum.parentElement.open : null,
+        w: warnSum ? warnSum.parentElement.open : null,
+        s: site2Sum ? site2Sum.parentElement.open : null }));
+    assert('v3-reviewamber: the COUNTS KEEP THEIR DISTANCE \u2014 the .qname title and its .note counts never collide on any mount: the flow-native margin between the pair computes 8px or more on all three review folds (ONE logical property, zero [dir=rtl] mirror lines; the dir=rtl leg below re-measures it under the flipped flow)',
+      !!plainSum && !!warnSum && !!site2Sum &&
+        [plainSum, warnSum, site2Sum].every((s) =>
+          parseFloat(comp(s.querySelector('.note')).marginInlineStart) >= 8),
+      JSON.stringify([plainSum, warnSum, site2Sum].map((s) =>
+        s ? comp(s.querySelector('.note')).marginInlineStart : 'none')));
+    /* the v4b ask as relations: the FIELDS apart from every question-
+     *  highlight house (warnbg especially) plus the retired blue-info
+     *  stripe, the page-neutral and the never-paint teal quartet; the
+     *  plain edge is the DISCLOSED var(--warn) house reuse (an edge
+     *  never a field), the escalated edge + ink their own deep amber
+     *  apart from the question warn ink. */
+    const expAmberField = resolveColor('#F9EECC');
+    const expAmberEdge = resolveColor('var(--warn)');
+    const expDeepField = resolveColor('#F3DCA8');
+    const expDeepInk = resolveColor('#6B4500');
+    const expRetiredField = resolveColor('#E2F3F0');   /* NEVER-PAINT quartet, retired by v4b */
+    const expRetiredDeep = resolveColor('#C9E6E1');
+    const expRetiredEdge = resolveColor('#0F766E');
+    const expRetiredInk = resolveColor('#0B5D57');
     const expRetiredBlue = resolveColor('#edf4fc');
     const houses = ['var(--warn)', 'var(--warnbg)', 'var(--ok)',
       'var(--okbg)', 'var(--bad)', 'var(--badbg)'].map(resolveColor);
     const neutralBg = neutralSum ? comp(neutralSum).backgroundColor : '';
-    assert('v3-reviewteal: THREE-WAY DISTINCT \u2014 every review surface paints the teal family (the plain + normal-card tiles the #E2F3F0 field, the escalated the #C9E6E1 deepening) while the page\u2019s own question-fold summary stays background-free, and neither field nor edge ink resolves to ANY question-highlight house colour (the warm warn pair, the ok pair, the bad pair \u2014 the marking-highlight palette), nor the retired blue-info stripe, nor the neutral \u2014 the author\u2019s "clearly different from the question highlights", read as computed strings',
+    assert('v3-reviewamber: THREE-WAY DISTINCT \u2014 every review surface paints the strong amber family (the plain + normal-card tiles the #F9EECC field, the escalated the #F3DCA8 deepening) while the page\u2019s own question-fold summary stays background-free, BOTH fields stand apart from every question-highlight house colour (the warm warn pair \u2014 warnbg especially \u2014 the ok pair, the bad pair), the retired blue-info stripe, the page-neutral and the retired teal quartet alike, and the edges read as ramp + structure: the plain edge is the DISCLOSED house reuse \u2014 it MAY equal var(--warn) exactly; the escalated edge + ink their own deep amber apart from the question warn ink \u2014 the author\u2019s "clearly different from the question highlights", read as computed strings',
       !!plainSum && !!warnSum && !!site2Sum &&
-        comp(plainSum).backgroundColor === expTealField &&
-        comp(site2Sum).backgroundColor === expTealField &&
+        comp(plainSum).backgroundColor === expAmberField &&
+        comp(site2Sum).backgroundColor === expAmberField &&
         comp(warnSum).backgroundColor === expDeepField &&
         neutralBg === comp(probe).backgroundColor &&
         [comp(plainSum).backgroundColor, comp(warnSum).backgroundColor].every((f) =>
-          houses.every((h) => f !== h) && f !== expRetiredBlue && f !== neutralBg) &&
-        [comp(plainSum).borderLeftColor, comp(warnSum).borderLeftColor].every((k) =>
-          houses.every((h) => k !== h) && k !== expRetiredBlue),
+          houses.every((h) => f !== h) && f !== expRetiredBlue && f !== neutralBg &&
+          f !== expRetiredField && f !== expRetiredDeep) &&
+        comp(plainSum).borderLeftColor === expAmberEdge &&
+        comp(plainSum).borderLeftColor !== expRetiredEdge &&
+        comp(warnSum).borderLeftColor === expDeepInk &&
+        comp(warnSum).borderLeftColor !== expAmberEdge &&
+        comp(warnSum).borderLeftColor !== expRetiredInk,
       JSON.stringify({ plain: plainSum ? comp(plainSum).backgroundColor : 'none',
         deep: warnSum ? comp(warnSum).backgroundColor : 'none',
         neutral: neutralBg, houses: houses }));
-    assert('v3-reviewteal: NEVER COLOUR-ALONE \u2014 the \u26A0 escalation carries its cues beside the hue, every one readable with colour off: the inline edge DOUBLES 4\u21928px, the field DEEPENS within the family, the title qname AND its note line both re-ink to the deepened teal, and the \u26A0 marker itself stays TEXT inside the fold, while the plain tile keeps the page\u2019s standing voices (the qname in the neutral ink, the note in the muted)',
+    assert('v3-reviewamber: NEVER COLOUR-ALONE \u2014 the \u26A0 escalation carries its cues beside the hue, every one readable with colour off: the inline edge DOUBLES 4\u21928px, the field DEEPENS within the family, the title qname AND its note line both re-ink to the deep amber, and the \u26A0 marker itself stays TEXT inside the fold, while the plain tile keeps the page\u2019s standing voices (the qname in the neutral ink, the note in the muted)',
       !!plainSum && !!warnSum && !!neutralSum &&
         parseFloat(comp(plainSum).borderLeftWidth) === 4 &&
         parseFloat(comp(warnSum).borderLeftWidth) === 8 &&
-        comp(plainSum).borderLeftColor === expTealEdge &&
+        comp(plainSum).borderLeftColor === expAmberEdge &&
         comp(warnSum).borderLeftColor === expDeepInk &&
         comp(warnSum.querySelector('.qname')).color === expDeepInk &&
         comp(warnSum.querySelector('.note')).color === expDeepInk &&
@@ -8581,11 +8839,11 @@ async function checkV3ReviewTeal(paper, assert) {
         if (t.textContent.trim())
           tilePairs.push((t.className || 'span') + ':' + ratio(comp(t).color, comp(sum).backgroundColor).toFixed(2));
     }
-    assert('v3-reviewteal: WCAG-AA measured LIVE on every teal tile \u2014 every text span all three summaries paint (the titles and the note lines) holds 4.5:1 or better against its own resolved field, ltr first (u4\u2019s lum/ratio idiom verbatim, no authored constants)',
+    assert('v3-reviewamber: WCAG-AA measured LIVE on every amber tile \u2014 every text span all three summaries paint (the titles and the note lines) holds 4.5:1 or better against its own resolved field, ltr first (u4\u2019s lum/ratio idiom verbatim, no authored constants)',
       !!plainSum && !!warnSum && !!site2Sum && tilePairs.length >= 6 &&
         tilePairs.every((tag) => parseFloat(tag.split(':')[1]) >= 4.5),
       tilePairs.length ? JSON.stringify(tilePairs) : 'no tiles staged');
-    assert('v3-reviewteal: the EDGES clear the 1.4.11 non-text bar \u2014 each teal edge ink holds 3:1 or better against BOTH surfaces it touches, its own field behind the summary text and the card white the tile sits on, plain and escalated alike',
+    assert('v3-reviewamber: the EDGES clear the 1.4.11 non-text bar \u2014 each amber edge ink holds 3:1 or better against BOTH surfaces it touches, its own field behind the summary text and the card white the tile sits on, plain and escalated alike',
       !!plainSum && !!warnSum &&
         ratio(comp(plainSum).borderLeftColor, comp(plainSum).backgroundColor) >= 3 &&
         ratio(comp(warnSum).borderLeftColor, comp(warnSum).backgroundColor) >= 3 &&
@@ -8593,7 +8851,7 @@ async function checkV3ReviewTeal(paper, assert) {
         ratio(comp(warnSum).borderLeftColor, resolveColor('var(--card)')) >= 3,
       JSON.stringify({ pOwn: plainSum ? ratio(comp(plainSum).borderLeftColor, comp(plainSum).backgroundColor).toFixed(2) : '-1',
         wOwn: warnSum ? ratio(comp(warnSum).borderLeftColor, comp(warnSum).backgroundColor).toFixed(2) : '-1' }));
-    assert('v3-reviewteal: FORCED-COLOURS-SAFE \u2014 the distinction rides a real border and real text only: no background-image, no box-shadow, no text-shadow on either summary, the edges resolve as solid non-zero borders, and forced-color-adjust stays auto on both (nothing opts out of the user agent\u2019s colours), so a forced-colours mode keeps the border and the system ink \u2014 the \u26A0 marker, the doubled edge and the re-inked title all survive the flattening by construction',
+    assert('v3-reviewamber: FORCED-COLOURS-SAFE \u2014 the distinction rides a real border and real text only: no background-image, no box-shadow, no text-shadow on either summary, the edges resolve as solid non-zero borders, and forced-color-adjust stays auto on both (nothing opts out of the user agent\u2019s colours), so a forced-colours mode keeps the border and the system ink \u2014 the \u26A0 marker, the doubled edge and the re-inked title all survive the flattening by construction',
       !!plainSum && !!warnSum &&
         [plainSum, warnSum].every((s) =>
           comp(s).backgroundImage === 'none' && comp(s).boxShadow === 'none' &&
@@ -8609,14 +8867,16 @@ async function checkV3ReviewTeal(paper, assert) {
         if (t.textContent.trim())
           rtlPairs.push(ratio(comp(t).color, comp(sum).backgroundColor).toFixed(2));
     }
-    assert('v3-reviewteal: dir=rtl keeps the whole contract \u2014 the teal edges move to the RIGHT under the flipped flow (4px plain, the DOUBLED 8px escalated, the resolved physicals), the fields and the inks hold their ltr values untouched, and the AA leg re-measures 4.5:1 or better on every span of both tiles under rtl (colour natives; no mirror lines anywhere in this unit)',
+    assert('v3-reviewamber: dir=rtl keeps the whole contract \u2014 the amber edges move to the RIGHT under the flipped flow (4px plain, the DOUBLED 8px escalated, the resolved physicals), the fields and the inks hold their ltr values untouched, the counts gap re-measures 8px or better (the flow-native margin flips with the pair), and the AA leg re-measures 4.5:1 or better on every span of both tiles under rtl (colour natives; no mirror lines anywhere in this unit)',
       !!plainSum && !!warnSum &&
         parseFloat(comp(plainSum).borderRightWidth) === 4 &&
         parseFloat(comp(warnSum).borderRightWidth) === 8 &&
-        comp(plainSum).borderRightColor === expTealEdge &&
+        comp(plainSum).borderRightColor === expAmberEdge &&
         comp(warnSum).borderRightColor === expDeepInk &&
-        comp(plainSum).backgroundColor === expTealField &&
+        comp(plainSum).backgroundColor === expAmberField &&
         comp(warnSum).backgroundColor === expDeepField &&
+        parseFloat(comp(plainSum.querySelector('.note')).marginInlineStart) >= 8 &&
+        parseFloat(comp(warnSum.querySelector('.note')).marginInlineStart) >= 8 &&
         rtlPairs.length >= 4 && rtlPairs.every((r) => parseFloat(r) >= 4.5),
       JSON.stringify({ pw: plainSum ? comp(plainSum).borderRightWidth : -1,
         ww: warnSum ? comp(warnSum).borderRightWidth : -1, r: rtlPairs }));
@@ -9268,6 +9528,544 @@ async function checkV4AppBar(paper, assert) {
   assert('v4-appbar: NO TRACE \u2014 the finally closed the dropdown (its trigger\u2019s aria back at rest), collapsed every part-fold back to the v4 rest, shut any open dialog and removed the #about this row lazily mounted on the self-test surface (the normal-mode boot panel was never this row\u2019s to remove), restored the card list verbatim, unstaged the seed paper, and set the dir attribute + the scroll position back exactly as it found them',
     Object.keys(trail).every((k) => trail[k]),
     JSON.stringify(trail));
+}
+
+/* ========== V/Round V part 2 (v4c, 4 Dec)-the editnote caption badge =======
+ * The relayed fa adjudication, its one fact: ui.editnote.summary keeps its
+ * TEXT in all three cultures and swaps its leading '\u270e ' pencil run
+ * for a house-drawn BLUE INFORMATION BADGE. The strings ride 00-i18n's
+ * three value lines alone (the texts stay byte-identical minus the run;
+ * the body ui.editnote, the \u270e ACTION pens and every key universe stay
+  * byte-frozen - this round mints no new keys and moves no hash pin (the
+  * key-set freeze hashes KEY universes only, the fa compose sample never
+  * composed the caption); the later v4e marks-ladder mint moves the
+  * census to 400/291/109 and re-mints the key-set freeze (its own ledger
+  * in G2_PINS carries the measured got). The badge is 12-ui's
+ * disclosed prepend (ONE inline svg as the summary's first child:
+ * outline circle with its i-stem, one evenodd-knockout path, legible at
+ * 1em, aria-hidden AND focusable both, fill=currentColor - never a
+ * colour literal in the markup, never a dir-conditional line); the colour
+ * lives in css/app.css alone (ONE new scoped family - the badge ALONE
+ * resolves var(--primary); the summary's own text ink keeps the muted
+ * flow it inherits; em-based sizing for every culture, ONE logical gap
+ * for both flows, zero new hex, zero [dir] lines, and no other summary
+ * in the app may gain it). DESIGNED RED FIRST: stash the 12-ui mount
+ * alone and legs (a)+(b) red through the app's real card path while the
+ * standing rows stay green around them (leg (c) rides the dictionary,
+ * green either way); unstash and everything greens with zero assertion
+ * edits. The mount legs take v1's double render and stage ONLY after
+ * leg (c)'s language sweeps - every sweep fires the app's own
+ * re-parse, which would drop a staged entry before any card mounts -
+ * so only the severed badge reddens them. 4 asserts. World B runs
+ * this row too (staged synthetics, no REAL_PRESENT gate). */
+async function checkV4CEditnoteIcon(paper, assert) {
+  const cards = $('#cards');
+  const saved = Array.from(cards.children);
+  const html = document.documentElement;
+  const hadDir = html.getAttribute('dir');
+  const name = paper.fileName;
+  const file = new File([SELFTEST_BYTES['synthetic-unanswered']], UNANSWERED_FILE);
+  const scratch = [];
+  const probe = document.createElement('div');
+  document.body.append(probe); scratch.push(probe);
+  const resolveColor = (val) => { probe.style.color = val;
+    return getComputedStyle(probe).color; };
+  /* leg (c)'s expectations live in-source (the u7 provenance rule): each
+   * entry is the banked caption minus its leading '\u270e ' run. */
+  const wants = [
+    ['en', 'Editing is ON \u2014 the editing rules'],
+    ['pl', 'Edycja W\u0141\u0104CZONA \u2014 zasady edycji'],
+    ['fa', '\u0648\u06cc\u0631\u0627\u06cc\u0634 \u0631\u0648\u0634\u0646 \u0627\u0633\u062a \u2014 \u0642\u0648\u0627\u0639\u062f \u0648\u06cc\u0631\u0627\u06cc\u0634'],
+  ];
+  /* the u3 lesson verbatim: the runner hands a RAW parseDocx result -
+   * mirror reparseAll's option-tag stamp so the card rides the same
+   * honest route every real card does. */
+  for (const q of paper.questions)
+    (q.options || []).forEach((o, i) => { if (o.origIdx == null && o.addIdx == null) o.origIdx = i; });
+  try {
+    /* leg (c) first - the dictionary reads ride the setUiLang idiom
+     * (u7's: uiT-anchored per locale, en restored before the mount
+     * legs) - and NOTHING is staged yet, because EVERY language sweep
+     * fires the app's own locale-driven re-parse (12-ui registers
+     * reparseAll as a ui rerenderer), which rebuilds PAPERS from FILES
+     * and would drop a staged entry before any card mounts. */
+    const culture = {};
+    for (const w of wants) {
+      setUiLang(w[0]);
+      culture[w[0]] = uiT('ui.editnote.summary');
+    }
+    setUiLang('en');
+    assert('v4c-editnote-icon: (c) the pencil returns to the pens - all three cultures keep the caption text byte-identical minus ONLY the leading \u270e run (uiT-anchored per locale through setUiLang), so the swapped badge never rewords the disclosure; the body ui.editnote and the \u270e action pens stay byte-frozen, the key universes hold their census, and BOTH G2 hash pins keep their v4 values (the key-set freeze hashes keys only; the fa compose sample never composed the caption)',
+      wants.every((w) => culture[w[0]] === w[1] &&
+        culture[w[0]].indexOf('\u270e') !== 0),
+      JSON.stringify(culture));
+    FILES.push(file);
+    PAPERS.push({ file, paper, freshParse: true });
+    /* the v1 idiom, staged after the sweeps: one render per mode -
+     * settle the fresh entry read-mode first, the edit pass second -
+     * so only the severed badge can redden legs (a)/(b). */
+    renderAllCards();
+    EDITING_ON.add(name);
+    renderAllCards();
+    const en = PAPERS.find((e) => e.file === file);
+    const card = en && en.cardEl ? en.cardEl : null;
+    const det = card ? card.querySelector('details.editnote') : null;
+    const sum = det ? det.querySelector(':scope > summary') : null;
+    const badge = sum ? sum.querySelector(':scope > svg:first-child') : null;
+    const badgePath = badge ? badge.querySelector('path') : null;
+    assert('v4c-editnote-icon: (a) every mounted details.editnote summary carries exactly ONE badge as its FIRST child - the house-drawn svg (one evenodd-knockout path: outline circle with its i-stem, legible at 1em) with BOTH accessibility attrs present, aria-hidden="true" AND focusable="false": decorative by construction, the css alone resolves its colour',
+      !!det && !!sum && !!badge &&
+        sum.querySelectorAll(':scope > svg').length === 1 &&
+        sum.firstElementChild === badge &&
+        !!badgePath && badgePath.getAttribute('fill-rule') === 'evenodd' &&
+        badge.getAttribute('aria-hidden') === 'true' &&
+        badge.getAttribute('focusable') === 'false' &&
+        badge.getAttribute('fill') === 'currentColor',
+      JSON.stringify({ mounted: !!det, svgs: sum ? sum.querySelectorAll(':scope > svg').length : -1 }));
+    const blue = resolveColor('var(--primary)');
+    const fillLtr = badge ? getComputedStyle(badge).fill : '';
+    html.setAttribute('dir', 'rtl');
+    const fillRtl = badge ? getComputedStyle(badge).fill : '';
+    assert('v4c-editnote-icon: (b) the badge ALONE resolves blue - its computed fill equals the resolved var(--primary) in BOTH directions (the u4/v3 probe idiom, never an authored hex): ltr measured, dir=rtl re-measured, no flip, no mirror line, no dir-conditional anywhere - while the summary\'s own text ink keeps the muted flow it inherits (only the scoped svg child carries the family)',
+      !!badge && fillLtr === blue && fillRtl === blue && fillLtr === fillRtl,
+      JSON.stringify({ ltr: fillLtr, rtl: fillRtl, blue: blue }));
+    const allBadges = Array.from(document.querySelectorAll('svg.ibadge'));
+    const posterSums = Array.from(document.querySelectorAll('details.editnote > summary'));
+    assert('v4c-editnote-icon: (d) SCOPE, never presence - every svg.ibadge on the live page sits inside a details.editnote poster summary and no editnote summary ever carries more than one (presence itself is leg (a), so a badgeless world keeps the scope vacuously green - by design the red hunt severs the mount and reddens legs (a)+(b) alone), so no summary outside details.editnote carries any badge: nothing else in the app gains the blue',
+      allBadges.every((b) => b.parentElement === b.closest('details.editnote > summary')) &&
+        posterSums.every((s) => s.querySelectorAll(':scope > svg.ibadge').length <= 1),
+      JSON.stringify({ badges: allBadges.length, editnoteSums: posterSums.length }));
+  } finally {
+    if (hadDir === null) html.removeAttribute('dir');
+    else html.setAttribute('dir', hadDir);
+    setUiLang('en');
+    EDITING_ON.delete(name);
+    const fi = FILES.indexOf(file);
+    if (fi >= 0) FILES.splice(fi, 1);
+    for (let i = PAPERS.length - 1; i >= 0; i--)
+      if (PAPERS[i] && PAPERS[i].file === file) PAPERS.splice(i, 1);
+    for (const node of scratch) node.remove();
+    for (const node of Array.from(cards.children)) node.remove();
+    for (const node of saved) cards.append(node);
+  }
+}
+
+/* ========== V/Round V part 4 (v4d, 5 Dec - the essay marks derivation
+ *  goes LIVE) ==================================================
+ *  The parse-time derivation is ONE shared helper now (09, beside its own
+ *  summation) and every live essay-stem write re-derives grade +
+ *  missing-marks from the (edited) text: the stem blur capture, the born
+ *  and pasted additions, the edit-store replay. Every string quoted below
+ *  is this suite's own self-authored prose or the standing synthetics'
+ *  pinned content (synthetic-autoadmit's marked essays B1/B2/B3; synthetic-
+ *  unanswered's unmarked pair, parsed in-row) - nothing quotes real
+ *  material. 4 asserts, one per leg: (a) parity - the helper's live-input
+ *  road (derive from the joined [q.text]) re-derives byte-equal to the
+ *  landed per-part parse for every staged essay, marked and unmarked
+ *  alike; (b) the real card path - a born blank's stem region through the
+ *  app's own bindEditable blur: putting a "(7 marks)" run re-derives
+ *  grade 7 and lifts the flag, removing it restores grade 0 with the
+ *  parser's own flag back on; (c) born-derived - the real add-SAQ click
+ *  births the blank with today's exact bytes (derived from its own empty
+ *  text), and the real paste dialog births a marks-bearing essay ALREADY
+ *  derived at mount - never grade 0 + missing-marks when the text carries
+ *  marks; (d) export readback - after one further real blur re-put, the
+ *  standing writer exports defaultgrade at the live re-derived values
+ *  (B04 7, the pasted B05 6, the parsed B01 5) while every MCQ keeps the
+ *  writer's own hardcode 1.0000000 byte-frozen (the marks ladder unit's
+ *  target, never v4d's). */
+async function checkV4dEssayLiveMarks(paper, assert) {
+  const cards = $('#cards');
+  const saved = Array.from(cards.children);
+  const name = paper.fileName;
+  const file = new File([SELFTEST_BYTES['autoadmit']],
+    FIXTURE_PINS['autoadmit'].path.split('/').pop());
+  const fire = (n, t) => n.dispatchEvent(new Event(t, { bubbles: t === 'input' }));
+  const settle = () => new Promise((r) => setTimeout(r, 12));
+  const FLAGS = (q) => q.flags.map((f) => f.code).join('+');
+  const essays = (p) => p.questions.filter((q) => q.type === 'essay');
+  const parity = (p) => essays(p).every((q) => {
+    const c = { ...q, flags: q.flags.slice() };
+    deriveEssayMarks(c);   // the live-input road: no per-part plains, derive from the text
+    return c.grade === q.grade && FLAGS(c) === FLAGS(q) && c.needsReview === q.needsReview;
+  });
+  try {
+    /* ---- (a) parity first, before any staging - the marked side is
+     * autoadmit's three parsed essays (grades pinned 5/4/6 so the leg
+     * can never pass vacuously), the unmarked side is synthetic-
+     * unanswered's own in-row parse (grade 0, the pair standing). */
+    const un = await parseDocx(new File([SELFTEST_BYTES['synthetic-unanswered']], UNANSWERED_FILE));
+    const markedGrades = essays(paper).map((q) => q.grade).join(',');
+    const unmarkedOk = essays(un).length === 2 &&
+      essays(un).every((q) => q.grade === 0 && FLAGS(q).indexOf('missing-marks') >= 0);
+    assert('v4d-essay-live-marks: (a) parity - every staged essay re-derives BYTE-EQUAL to its landed parse through the live-input road (deriveEssayMarks over the joined text, no per-part plains, the exact call shape every live site makes): same grade, same flag codes in the same push order, same needsReview - autoadmit\u2019s marked B1/B2/B3 (pinned 5/4/6) and synthetic-unanswered\u2019s unmarked pair parsed in-row alike, so as long as a text carries its marks the born and replay roads can never disagree with the parse',
+      markedGrades === '5,4,6' && unmarkedOk && parity(paper) && parity(un),
+      JSON.stringify({ marked: markedGrades, unmarked: essays(un).map((q) => FLAGS(q)) }));
+    /* ---- staging: the v4c skeleton - stage the paper, settle it
+     * read-mode first, then the edit-mode pass; stamp the option rows
+     * exactly like reparseAll (the u3/v4c idiom). */
+    FILES.push(file);
+    PAPERS.push({ file, paper, freshParse: true });
+    renderAllCards();
+    EDITING_ON.add(name);
+    renderAllCards();
+    for (const q of paper.questions)
+      (q.options || []).forEach((o, i) => { if (o.origIdx == null && o.addIdx == null) o.origIdx = i; });
+    const entry = () => PAPERS.find((e) => e.file === file);
+    const foldOf = (c, qid) => c.querySelector('details.q[data-qid="' + qid + '"]');
+    const stemRegion = (qid) => foldOf(entry().cardEl, qid).querySelector('[data-edrole="stem"]');
+    /* ---- (b) the born blank + the real stem blur, both ways. */
+    const addSaq = Array.from(entry().cardEl.querySelectorAll('.editrow .editadd'))
+      .find((b) => b.textContent === '\u271A Add SAQ / essay');
+    addSaq.click();
+    const B4 = ID(paper, 'B4');
+    const bornRec = ADDED_QUESTIONS.get(name + '#B4');
+    /* the born snapshot - taken at the click, before any blur, for leg (c) */
+    const born = [B4.grade, B4.text, FLAGS(B4), String(B4.needsReview),
+      B4.flags.some((f) => f.message === MISSING_MODEL_ANSWER_MESSAGE),
+      B4.flags.some((f) => f.message ===
+        'No \u201c(N marks)\u201d found in the question body \u2014 defaultgrade would be 0.')];
+    const region1 = stemRegion('B4');
+    region1.textContent = 'Discuss how the delta channel pattern migrates each season. (7 marks)';
+    fire(region1, 'input'); fire(region1, 'blur');
+    await settle();
+    const putStore = SESSION_EDITS.get(name + '#B4');
+    const put = { grade: B4.grade, flags: FLAGS(B4),
+      marks: B4.text.indexOf('(7 marks)') >= 0,
+      stem: !!(putStore && typeof putStore.stem === 'string' && putStore.stem === B4.html) };
+    const region2 = stemRegion('B4');   // the rebuilt card's own freshly-bound region
+    region2.textContent = 'Discuss how the delta channel pattern migrates each season.';
+    fire(region2, 'input'); fire(region2, 'blur');
+    await settle();
+    const removed = { grade: B4.grade, flags: FLAGS(B4),
+      marks: B4.text.indexOf('(7 marks)') >= 0 };
+    assert('v4d-essay-live-marks: (b) the real card path both ways - the born blank\u2019s own stem region through the app\u2019s bindEditable blur capture: putting a "(7 marks)" run re-derives grade 7 and lifts missing-marks (missing-model-answer alone stays - typing a stem never invents an answer either), the store carries the model bytes the live model now holds, and removing the run returns grade 0 with the parser\u2019s own flag back ON in the parse\u2019s push order',
+      put.grade === 7 && put.flags === 'missing-model-answer' && put.marks && put.stem &&
+        removed.grade === 0 && removed.flags === 'missing-model-answer+missing-marks' && !removed.marks,
+      JSON.stringify({ put, removed }));
+    /* ---- (c) born-derived: today's blank bytes + the paste path born
+     * derived at mount (the u2 dialog idiom, self-authored paste). */
+    const rows = Array.from(entry().cardEl.querySelectorAll('.editrow.addq'));
+    const pasteBtn = rows.length >= 2 ? Array.from(rows[rows.length - 1]
+        .querySelectorAll('button.editadd'))
+      .find((b) => b.textContent === uiT('ui.add.paste')) : null;
+    pasteBtn.click();
+    const dlgs = document.querySelectorAll('dialog.recovery.pasteadd');
+    const dlg = dlgs.length ? dlgs[dlgs.length - 1] : null;
+    const ta = dlg ? dlg.querySelector('textarea') : null;
+    ta.value = 'Explain how the delta flood pulse renews the side channels. (6 marks)\n' +
+      'Model answer: The flood pulse reconnects the channels and resets succession.';
+    fire(ta, 'input');
+    dlg.querySelector('button.confirm').click();
+    const B5 = ID(paper, 'B5');
+    const pasteStore = SESSION_EDITS.get(name + '#B5');
+    assert('v4d-essay-live-marks: (c) born-derived - the real add-SAQ click births the blank with TODAY\u2019S exact bytes (deriveEssayMarks over its own empty text: grade 0, empty stem, the parser\u2019s pair in the parse\u2019s push order, both verbatim messages, review-on, the C2 identity rec), and the real paste dialog births a marks-bearing essay ALREADY derived at mount - auto-detected essay, grade 6 from its own text, NO missing-marks, the model answer resolving missing-model-answer through the standing resolver - never grade 0 + flag when the text carries marks',
+      born[0] === 0 && born[1] === '' && born[2] === 'missing-model-answer+missing-marks' &&
+        born[3] === 'true' && born[4] && born[5] &&
+        !!bornRec && bornRec.id === 'B4' && bornRec.name === 'B04' && bornRec.type === 'essay' &&
+        !!B5 && B5.type === 'essay' && B5.sessionAdded === true && B5.grade === 6 &&
+        FLAGS(B5) === '' && B5.text.indexOf('(6 marks)') >= 0 &&
+        JSON.stringify(ADDED_QUESTIONS.get(name + '#B5')) ===
+          '{"id":"B5","name":"B05","number":5,"type":"essay"}' &&
+        !!pasteStore && typeof pasteStore.stem === 'string' &&
+        pasteStore.stem === B5.html && typeof pasteStore.grader === 'string',
+      JSON.stringify({ born, B5: B5 ? [B5.grade, FLAGS(B5)] : null }));
+    /* ---- (d) export readback: one further real blur re-put, then the
+     * standing writer over the live model. */
+    const region3 = stemRegion('B4');
+    region3.textContent = 'Discuss how the delta channel pattern migrates each season. (7 marks)';
+    fire(region3, 'input'); fire(region3, 'blur');
+    await settle();
+    const xml = buildMoodleXml(paper);
+    const doc = parseXml(xml, 'v4d-readback');
+    const dg = {};
+    for (const qel of Array.from(doc.getElementsByTagName('question'))) {
+      const nameEl = qel.getElementsByTagName('name')[0];
+      if (!nameEl) continue;   // the writer's inline category banners carry no name/defaultgrade (H1's inline filing)
+      dg[nameEl.getElementsByTagName('text')[0].textContent] =
+        qel.getElementsByTagName('defaultgrade')[0].textContent;
+    }
+    const mcqNames = paper.questions.filter((q) => q.type === 'multichoice').map((q) => q.name);
+    const dgk = (nm) => ((paper.meta && paper.meta.moduleCode) ? paper.meta.moduleCode + '-' : '') + nm;
+    /* the writer's own DEFAULT 'auto' prefix (D-11): the model name B04 exports
+     * as SYNTHU1-B04, so the readback keys on the composed export name */
+    assert('v4d-essay-live-marks: (d) export readback - after one further real blur re-put, the standing writer exports the LIVE re-derived values through its own defaultgrade line: the edited B04 carries 7.0000000, the pasted B05 6.0000000, the parsed marked B01 5.0000000, while every MCQ keeps the writer\u2019s own hardcode 1.0000000 byte-frozen (the queued marks-ladder unit\u2019s target, never v4d\u2019s) and the document stays valid',
+      B4.grade === 7 && dg[dgk('B04')] === '7.0000000' && dg[dgk('B05')] === '6.0000000' &&
+        dg[dgk('B01')] === '5.0000000' && mcqNames.length === 4 &&
+        mcqNames.every((nm) => dg[dgk(nm)] === '1.0000000') && !validateMoodleXml(xml),
+      JSON.stringify(dg));
+  } finally {
+    for (const k of Array.from(ADDED_QUESTIONS.keys()))
+      if (k.indexOf(name + '#') === 0) ADDED_QUESTIONS.delete(k);
+    for (const k of Array.from(SESSION_EDITS.keys()))
+      if (k.indexOf(name + '#') === 0) SESSION_EDITS.delete(k);
+    for (const k of Array.from(MANUAL_OVERRIDES.keys()))
+      if (k.indexOf(name + '#') === 0) MANUAL_OVERRIDES.delete(k);
+    for (const d of Array.from(document.querySelectorAll('dialog.recovery'))) d.remove();
+    EDITING_ON.delete(name);
+    const fi = FILES.indexOf(file);
+    if (fi >= 0) FILES.splice(fi, 1);
+    for (let i = PAPERS.length - 1; i >= 0; i--)
+      if (PAPERS[i] && PAPERS[i].file === file) PAPERS.splice(i, 1);
+    for (const node of Array.from(cards.children)) node.remove();
+    for (const node of saved) cards.append(node);
+  }
+}
+
+/* ========== V/Round V part 5 (v4e, 5 Dec) — the marks ladder ================
+ *  checkV4eMarksLadder (the 4 asserts below). Card A = synthetic-marks
+ *  re-parsed IN-ROW (11 MCQs, stems deliberately marks-free — the per-type
+ *  DEFAULT rung's world at DEFAULT settings), because the row REGISTERS on
+ *  the autoadmit fixture (the runner's presence gate: both cards' bytes held
+ *  before it ever runs); card B = autoadmit parsed
+ *  in-row (4 MCQs + essays B1/B2/B3 pinned 5/4/6 by the v4d derivation — the
+ *  TEXT rung for essays, SAQ toggle ON as it stands at DEFAULT). Every
+ *  SETTINGS flip rides the REAL settings DOM — the #bar-settings dropdown,
+ *  the marking part-fold's own summary click, label.ctl rows found by their
+ *  SETTING_LABELS text, checkbox clicks and number 'change' fires — the
+ *  commit route re-parses, so every paper/q reference is re-fetched through
+ *  the PAPERS entry after each flip (the row's parsed args go stale exactly
+ *  there), and every export claim walks the writer's defaultgrade lines. */
+async function checkV4eMarksLadder(paper, assert) {
+  const cards = $('#cards');
+  const saved = Array.from(cards.children);
+  const fileA = new File([SELFTEST_BYTES['synthetic-marks']], 'synthetic-marks.docx');
+  const fileB = new File([SELFTEST_BYTES['autoadmit']],
+    FIXTURE_PINS['autoadmit'].path.split('/').pop());
+  /* the registration keys the runner's presence gate on the AUTOADMIT
+   * fixture (the v4d staging law: every battery draw stages the eight
+   * non-admit synthetics first and autoadmit LAST, so the row only ever
+   * runs when BOTH cards' bytes are held - a W1-only staging leaves it
+   * dormant, never crashed), so the runner's own pre-parse arg is the
+   * wrong card: card A re-parses its own marks bytes in-row here. */
+  paper = await parseDocx(fileA);
+  const paper0 = paper;   // the row's own marks parse — valid until the first commit re-parse
+  const nameA = paper.fileName;
+  const paperB = await parseDocx(fileB);
+  const nameB = fileB.name;
+  const fire = (n, t) => n.dispatchEvent(new Event(t, { bubbles: t === 'input' }));
+  const settle = () => new Promise((r) => setTimeout(r, 40));
+  const FLAGS = (q) => q.flags.map((f) => f.code).join('+');
+  const essays = (p) => p.questions.filter((q) => q.type === 'essay');
+  const mcqs = (p) => p.questions.filter((q) => q.type === 'multichoice');
+  const stamp = (p) => { for (const q of p.questions)
+    (q.options || []).forEach((o, i) => { if (o.origIdx == null && o.addIdx == null) o.origIdx = i; }); };
+  const panelOf = () => $('#settings');
+  const foldsOf = () => { const s = panelOf();
+    return s ? Array.from(s.querySelectorAll('.panel-body > details.part-fold')) : []; };
+  /* the rowOf lookup law: SETTING_LABELS holds the culture's live row text,
+   * and the hint span shares the label.ctl element, so a startsWith would
+   * over-match - indexOf on the label text is the honest needle. */
+  const rowOf = (key) => { const s = panelOf(); if (!s) return null;
+    return Array.from(s.querySelectorAll('label.ctl'))
+      .find((l) => l.textContent.indexOf(SETTING_LABELS[key]) >= 0) || null; };
+  const flipCheck = async (key, wantOn) => {
+    const row = rowOf(key); const cb = row ? row.querySelector('input[type=checkbox]') : null;
+    if (cb && cb.checked !== wantOn) { cb.click(); await settle(); }
+    return !!(row && cb && cb.checked === wantOn);
+  };
+  const setNum = async (key, want) => {
+    const row = rowOf(key); const inp = row ? row.querySelector('input[type=number]') : null;
+    if (inp) { inp.value = String(want); fire(inp, 'change'); await settle(); }
+    return SETTINGS[key] === want;
+  };
+  const entryA = () => PAPERS.find((e) => e.file === fileA);
+  const entryB = () => PAPERS.find((e) => e.file === fileB);
+  const liveA = () => { const e = entryA(); return e && e.paper ? e.paper : paper0; };
+  const liveB = () => { const e = entryB(); return e && e.paper ? e.paper : paperB; };
+  const cardA = () => { const e = entryA(); return e && e.cardEl ? e.cardEl : null; };
+  const cardB = () => { const e = entryB(); return e && e.cardEl ? e.cardEl : null; };
+  const dkey = (p, nm) => ((p.meta && p.meta.moduleCode) ? p.meta.moduleCode + '-' : '') + nm;
+  const dgMap = (p) => { const xml = buildMoodleXml(p);
+    const out = { valid: !validateMoodleXml(xml), map: {} };
+    for (const qel of Array.from(parseXml(xml, 'v4e-readback').getElementsByTagName('question'))) {
+      const nameEl = qel.getElementsByTagName('name')[0];
+      if (!nameEl) continue;   // the writer's inline category banners (H1's inline filing)
+      out.map[nameEl.getElementsByTagName('text')[0].textContent] =
+        qel.getElementsByTagName('defaultgrade')[0].textContent;
+    }
+    return out; };
+  const totalLine = (c) => { const t = c ? c.querySelector('.marks-total') : null;
+    return t ? t.textContent : null; };
+  try {
+    /* ---- (a) the DEFAULT world + parity, before any staging or flip: the
+     * quartet sits at its DEFAULT values, synthetic-marks' 11 MCQs resolve
+     * through the per-type default (1 - the retired hardcode's own bytes),
+     * the autoadmit essays resolve through the live v4d derivation's OWN
+     * product (SAQ text ON at DEFAULT), and the writer's defaultgrade lines
+     * read every one of them back. No rung invented a flag, an answer or a
+     * text edit anywhere in this leg. */
+    const dflt = SETTINGS.marksFromTextMcq === false && SETTINGS.marksFromTextSaq === true &&
+      SETTINGS.marksMcqDefault === 1 && SETTINGS.marksSaqDefault === 0;
+    const aOk = mcqs(paper).length === 11 && mcqs(paper).every((q) => resolvedQuestionMarks(q) === 1);
+    const bGrades = essays(paperB).map((q) => q.grade).join(',');
+    const bOk = essays(paperB).length === 3 && bGrades === '5,4,6' &&
+      essays(paperB).every((q) => resolvedQuestionMarks(q) === q.grade) &&
+      mcqs(paperB).length === 4 && mcqs(paperB).every((q) => resolvedQuestionMarks(q) === 1);
+    const da = dgMap(paper), db = dgMap(paperB);
+    const exported = mcqs(paper).every((q) => da.map[dkey(paper, q.name)] === '1.0000000') &&
+      essays(paperB).every((q) => db.map[dkey(paperB, q.name)] === q.grade + '.0000000') &&
+      mcqs(paperB).every((q) => db.map[dkey(paperB, q.name)] === '1.0000000');
+    assert('v4e-marks-ladder: (a) the DEFAULT world + parity — the quartet rests at DEFAULT (MCQ text OFF, SAQ text ON, per-type 1/0), every synthetic-marks MCQ resolves through the per-type default to the retired hardcode\u2019s own 1 (so a DEFAULT export can byte-equal yesterday\u2019s), every autoadmit essay resolves through the live v4d derivation\u2019s OWN product (grade in lockstep with the text at DEFAULT), and the standing writer\u2019s defaultgrade lines read the whole story back on both papers',
+      dflt && aOk && bOk && exported && da.valid && db.valid,
+      JSON.stringify({ dflt, a: mcqs(paper).map(resolvedQuestionMarks),
+        b: essays(paperB).map((q) => [q.grade, resolvedQuestionMarks(q)]) }));
+    /* ---- staging: both papers through the row's own honest route, then the
+     * settings chrome opened through the REAL bar clicks (the v4 idiom). */
+    stamp(paper); stamp(paperB);
+    FILES.push(fileA, fileB);
+    PAPERS.push({ file: fileA, paper, freshParse: true },
+                { file: fileB, paper: paperB, freshParse: true });
+    EDITING_ON.add(nameA); EDITING_ON.add(nameB);
+    renderAllCards(); await settle();
+    if (panelOf() && panelOf().hidden) { document.getElementById('bar-settings').click(); await settle(); }
+    if (foldsOf().length && !foldsOf()[0].open)
+      { foldsOf()[0].querySelector(':scope > summary').click(); await settle(); }
+    /* ---- (b) the quartet rows + the two lower rungs through real flips. */
+    const quartet = ['marksFromTextMcq', 'marksFromTextSaq', 'marksMcqDefault', 'marksSaqDefault'];
+    const rowsOf = quartet.map((k) => rowOf(k));
+    const f0 = foldsOf()[0] || null;
+    const inFold = !!f0 && rowsOf.every((r) => r && f0.contains(r));
+    const shapeOk = inFold &&
+      !!rowsOf[0].querySelector('input[type=checkbox]') &&
+      !!rowsOf[1].querySelector('input[type=checkbox]') &&
+      !!rowsOf[2].querySelector('input[type=number]') &&
+      !!rowsOf[3].querySelector('input[type=number]');
+    const ordIdxs = inFold
+      ? rowsOf.map((r) => Array.from(f0.querySelectorAll('label.ctl')).indexOf(r)) : [];
+    const ordOk = ordIdxs.length === 4 && ordIdxs.every((v) => v >= 0) &&
+      ordIdxs[0] < ordIdxs[1] && ordIdxs[1] < ordIdxs[2] && ordIdxs[2] < ordIdxs[3];
+    const tglOn = await flipCheck('marksFromTextMcq', true);
+    const numThree = await setNum('marksMcqDefault', 3);
+    const numHalf = await setNum('marksSaqDefault', 3.5);
+    const saqOff = await flipCheck('marksFromTextSaq', false);
+    const essayDefault = essays(liveB()).every((q) => resolvedQuestionMarks(q) === 3.5) &&
+      mcqs(liveB()).every((q) => resolvedQuestionMarks(q) === 3) &&
+      mcqs(liveA()).every((q) => resolvedQuestionMarks(q) === 3);
+    const saqBack = await flipCheck('marksFromTextSaq', true);
+    const essayTextBack = essays(liveB()).every((q) => resolvedQuestionMarks(q) === q.grade);
+    /* the MCQ text rung: a real stem capture on A1 (plain content preserved
+     * plus one RE_MARKS run) — the K-edge holds at the parse too: an MCQ
+     * stem write moves marks and NOTHING else. */
+    const qA1 = ID(liveA(), 'A1');
+    const a1Before = [qA1.text, FLAGS(qA1), qA1.markingStyle].join('|');
+    const region1 = cardA().querySelector('details.q[data-qid="A1"] [data-edrole="stem"]');
+    const put1 = (region1 && (() => { region1.textContent = qA1.text + ' (2 marks)';
+      fire(region1, 'input'); fire(region1, 'blur'); return true; })()) || false;
+    await settle();
+    const qA1b = ID(liveA(), 'A1');
+    const stemPutOk = put1 && qA1b.text.indexOf('(2 marks)') >= 0 &&
+      [qA1b.text.replace(' (2 marks)', ''), FLAGS(qA1b), qA1b.markingStyle].join('|') === a1Before &&
+      resolvedQuestionMarks(qA1b) === 2;
+    const d1 = dgMap(liveA());
+    const readb = d1.map[dkey(liveA(), 'A01')] === '2.0000000' &&
+      mcqs(liveA()).filter((q) => q.id !== 'A1').every((q) => d1.map[dkey(liveA(), q.name)] === '3.0000000');
+    assert('v4e-marks-ladder: (b) the quartet lives in the marking fold (labels findable by SETTING_LABELS text, MCQ toggle first, then SAQ toggle, then the two defaults - the ladder\u2019s own order, checkbox and number shapes like their neighbours), and real DOM flips walk the lower rungs: MCQ text ON + default 3 moves every marks-free MCQ to the per-type default (no-run falls back by design), SAQ OFF + default 3.5 moves the essays to the default then back to their texts on one live click, and one real stem capture on A01 - plain content preserved plus a single "(2 marks)" run - flips ITS text-derived mark to 2 while the parse\u2019s own flags, marking style and MCQ grade never move (the K-edge at the parse), the writer reading 2.0000000 against the other ten\u2019s 3.0000000',
+      shapeOk && ordOk && tglOn && numThree && numHalf && saqOff && essayDefault && saqBack &&
+        essayTextBack && stemPutOk && readb && d1.valid,
+      JSON.stringify({ shapeOk, ordOk, tglOn, numThree, numHalf, saqOff, saqBack,
+        essayDefault, essayTextBack, stemPutOk, readb }));
+    /* ---- (c) MANUAL wins: the per-question edit-bar number input writes
+     * the single `marks` field through the same file#qid entry, the ladder
+     * renders it above every lower rung, and a blank deletes the field AND
+     * the entry. The audit part names the rung (never silent). */
+    const restNum = await setNum('marksMcqDefault', 1);
+    const restSaq = await setNum('marksSaqDefault', 0);
+    const tglOff = await flipCheck('marksFromTextMcq', false);
+    const gateOk = resolvedQuestionMarks(ID(liveA(), 'A1')) === 1;   // toggle OFF gates the text rung
+    const foldElA2 = cardA().querySelector('details.q[data-qid="A2"]');
+    const inpA2 = foldElA2 ? foldElA2.querySelector('.editbar input.marks-input') : null;
+    const Q2 = ID(liveA(), 'A2');
+    const a2Before = [Q2.text, FLAGS(Q2), Q2.markingStyle].join('|');
+    if (inpA2) { inpA2.value = '7'; fire(inpA2, 'change'); }
+    await settle();
+    const foldElB2 = cardB().querySelector('details.q[data-qid="B2"]');
+    const inpB2 = foldElB2 ? foldElB2.querySelector('.editbar input.marks-input') : null;
+    const b2Before = [ID(liveB(), 'B2').text, FLAGS(ID(liveB(), 'B2'))].join('|');
+    if (inpB2) { inpB2.value = '9'; fire(inpB2, 'change'); }
+    await settle();
+    const q2 = ID(liveA(), 'A2'), qb2 = ID(liveB(), 'B2');
+    const eA2 = SESSION_EDITS.get(nameA + '#A2'), eB2 = SESSION_EDITS.get(nameB + '#B2');
+    const manualOk = !!eA2 && eA2.marks === 7 && q2.sessionMarks === 7 &&
+      resolvedQuestionMarks(q2) === 7 &&
+      [q2.text, FLAGS(q2), q2.markingStyle].join('|') === a2Before &&   // the K-edge: ONLY the mark moved
+      !!eB2 && eB2.marks === 9 && qb2.sessionMarks === 9 &&
+      resolvedQuestionMarks(qb2) === 9 &&
+      [qb2.text, FLAGS(qb2)].join('|') === b2Before;   // the K-edge holds on the essay too
+    const d2 = dgMap(liveA()), d3 = dgMap(liveB());
+    const readc = d2.map[dkey(liveA(), 'A02')] === '7.0000000' &&
+      mcqs(liveA()).filter((q) => q.id !== 'A2').every((q) => d2.map[dkey(liveA(), q.name)] === '1.0000000') &&
+      d3.map[dkey(liveB(), 'B02')] === '9.0000000' &&
+      d3.map[dkey(liveB(), 'B01')] === '5.0000000' &&
+      d3.map[dkey(liveB(), 'B03')] === '6.0000000' &&
+      mcqs(liveB()).every((q) => d3.map[dkey(liveB(), q.name)] === '1.0000000');
+    const auditOk = editsAuditList(liveA()).some((l) => l.indexOf(uiT('ui.audit.marks', 7)) >= 0) &&
+      editsAuditList(liveB()).some((l) => l.indexOf(uiT('ui.audit.marks', 9)) >= 0);
+    /* the blank: ONE 'change' deletes field + entry + override together. */
+    const blankA2 = cardA().querySelector('details.q[data-qid="A2"] .editbar input.marks-input');
+    const e2 = SESSION_EDITS.get(nameA + '#A2');
+    const canBlankA = !!(blankA2 && e2 && Object.keys(e2).length === 1 && e2.marks === 7);   // the entry holds ONLY the marks field - the blank must kill the entry itself
+    if (blankA2) { blankA2.value = ''; fire(blankA2, 'change'); }
+    await settle();
+    const qA2c = ID(liveA(), 'A2');
+    const blankOk = SESSION_EDITS.has(nameA + '#A2') === false &&
+      !('sessionMarks' in qA2c) && resolvedQuestionMarks(qA2c) === 1 &&
+      editsAuditList(liveA()).every((l) => l.indexOf(uiT('ui.audit.marks', 7)) < 0);
+    const gateLive = restNum && restSaq && tglOff && gateOk;
+    assert('v4e-marks-ladder: (c) MANUAL wins and never reaches beyond the mark — the per-question edit-bar number input writes the same file#qid entry\u2019s single `marks` field (A02: 7 over the per-type default\u2019s 1, B02: 9 over the live derivation\u2019s 4), the resolved mark alone moves (text, flags and marking style byte-hold - the K-edge), the writer reads 7.0000000 / 9.0000000 against the untouched neighbours, the export audit carries the manual-marks part per paper (never silent), and going OFF (the MCQ text toggle gates the stem\u2019s run back to the default: the ladder\u2019s own precedence) plus ONE blank deletes the field, the entry and the override together - the entry dies when it holds nothing else',
+      gateLive && manualOk && readc && auditOk && canBlankA && blankOk,
+      JSON.stringify({ gateLive, manualOk, readc, auditOk, canBlankA, blankOk }));
+    /* ---- (d) the card reads the ladder too: the marks-total line + the
+     * effective-zero alert (gaps-banner family, never a dialog), vanish-on-
+     * restore, and the second paper's 15 proves no false banner. */
+    const blankB2 = cardB().querySelector('details.q[data-qid="B2"] .editbar input.marks-input');
+    if (blankB2) { blankB2.value = ''; fire(blankB2, 'change'); }
+    await settle();
+    const zeroOn = await setNum('marksMcqDefault', 0);
+    await settle(); await settle();   // one extra beat: the card must re-read every resolved mark
+    const zbA = cardA().querySelector('.zero-banner');
+    const zbB = cardB().querySelector('.zero-banner');
+    const restA = totalLine(cardA()), restB = totalLine(cardB());
+    const zeroOk = zeroOn && !!zbA &&
+      zbA.tagName === 'DIV' && zbA.getAttribute('role') === 'alert' &&
+      zbA.className.indexOf('gaps-banner') >= 0 &&
+      zbA.querySelector('strong').textContent === uiT('ui.card.marks-zero') &&
+      !!cardB() && zbB === null &&
+      restA === uiT('ui.card.marks-total') + ' 0' && restB === uiT('ui.card.marks-total') + ' 15';
+    const backOne = await setNum('marksMcqDefault', 1);
+    const zeroGone = cardA().querySelector('.zero-banner') === null &&
+      totalLine(cardA()) === uiT('ui.card.marks-total') + ' 11';
+    const gridHome = SETTINGS.marksFromTextMcq === false && SETTINGS.marksFromTextSaq === true &&
+      SETTINGS.marksMcqDefault === 1 && SETTINGS.marksSaqDefault === 0;
+    assert('v4e-marks-ladder: (d) the CARD reads the same ladder — the author card\u2019s own marks-total line (kept questions only) and, when the rungs\u2019 effective sum hits 0 with questions kept (the MCQ default run all the way down), the effective-zero alert arrives in the standing gaps-banner family (a role=alert DIV with the minted ui.card.marks-zero strong text — never a dialog, never a blocking message) while the second paper\u2019s essays keep a live 15 and NO banner (no false alarms across papers), and one real settings change (the default back to 1) clears the banner and returns the line — the grid resting at DEFAULT again',
+      zeroOk && zeroGone && backOne && gridHome,
+      JSON.stringify({ zeroOn, zeroOk, zeroGone, backOne, gridHome,
+        a: restA, b: restB }));
+  } finally {
+    /* the settings home: fold the part-folds back, close the dropdown */
+    const folds = foldsOf();
+    for (const f of folds) if (f.open) f.open = false;
+    const pnl = panelOf(), tg = document.getElementById('bar-settings');
+    if (pnl && tg && pnl.hidden === false) tg.click();
+    for (const nm of [nameA, nameB]) {
+      for (const k of Array.from(ADDED_QUESTIONS.keys()))
+        if (k.indexOf(nm + '#') === 0) ADDED_QUESTIONS.delete(k);
+      for (const k of Array.from(SESSION_EDITS.keys()))
+        if (k.indexOf(nm + '#') === 0) SESSION_EDITS.delete(k);
+      for (const k of Array.from(MANUAL_OVERRIDES.keys()))
+        if (k.indexOf(nm + '#') === 0) MANUAL_OVERRIDES.delete(k);
+      EDITING_ON.delete(nm);
+    }
+    for (const d of Array.from(document.querySelectorAll('dialog.recovery'))) d.remove();
+    for (const f of [fileA, fileB]) {
+      const fi = FILES.indexOf(f);
+      if (fi >= 0) FILES.splice(fi, 1);
+      for (let i = PAPERS.length - 1; i >= 0; i--)
+        if (PAPERS[i] && PAPERS[i].file === f) PAPERS.splice(i, 1);
+    }
+    for (const node of Array.from(cards.children)) node.remove();
+    for (const node of saved) cards.append(node);
+  }
 }
 
 /* ========== R1 route-fix rider (1 Dec) =====================================
@@ -10189,13 +10987,13 @@ const SELFTEST_SUITES = [
    *  which no CSS selector can see \u2014 a FOUR-LINE structural delta in
    *  12-ui.js, disclosed; the parse banner\u2019s own \u26A0 rows stay out
    *  of scope, they already wear the u4 banner chrome). The colour
-   *  lives in css/app.css alone, RE-PINNED by Round V part 1 v3 (the
-   *  author's ask: a colour clearly different from the question
-   *  highlights): the whole voice = the TEAL family \u2014 plain = the
-   *  #E2F3F0 tile with the 4px #0F766E inline edge, escalated DEEPENS
-   *  WITHIN it via :has(.note-warn) (the #C9E6E1 tile, the #0B5D57
-   *  edge DOUBLED to 8px, the fold title in the same deepened teal
-   *  ink \u2014 structural cues beside the hue). Every
+   *  lives in css/app.css alone, re-pinned by Round V part 1 v3 then
+   *  RE-VOICED by v4b (the ruled amber round): the whole voice = the
+   *  STRONG amber family \u2014 plain = the #F9EECC tile with the 4px
+   *  var(--warn) inline edge (the DISCLOSED house reuse), escalated
+   *  DEEPENS WITHIN it via :has(.note-warn) (the #F3DCA8 tile, the
+   *  #6B4500 edge DOUBLED to 8px, the fold title in the same deep
+   *  amber ink \u2014 structural cues beside the hue). Every
    *  colour assert is a RELATION on resolved computed strings (any
    *  notation \u2014 the U4 lesson), WCAG-AA is measured LIVE on both
    *  tiles (u4\u2019s lum/ratio idiom verbatim), the isolation assert
@@ -10278,24 +11076,27 @@ const SELFTEST_SUITES = [
    *  (synthetic seeds, no REAL_PRESENT gate). */
   { name: 'v2/settings-gear', fixture: 'synthetic-unanswered', settings: {},
     run: async (paper, assert, ctx) => checkV2SettingsGear(paper, assert) },
-  /* V/Round V part 1 (v3, 3 Dec \u2014 the author's scope: "the Review list
-   *  must use a colour clearly different from the question
-   *  highlights"): the review voice re-pins to the TEAL family
-   *  (checkV3ReviewTeal above), 7 asserts \u2014 the author's three-way
-   *  ask reads live: the teal fields on all three .reviewfold mounts
-   *  hold apart from every question-highlight house (the warn/ok/bad
-   *  tokens), the retired blue-info stripe and the page-neutral; the
-   *  escalation never rides colour alone (the 4\u21928px edge, the
-   *  deepened field, the re-inked title + note, the \u26A0 marker TEXT
-   *  inside); WCAG-AA 4.5:1 measured live ltr and rtl, the 1.4.11
-   *  3:1 edge bar on both surfaces, and forced-colours safety by
-   *  construction (a real border + real text, nothing opts out) \u2014
-   *  with u6's own 7 asserts re-pinned to the same palette in tandem.
-   *  Zero export bytes: the headline pins BOTH standing seed pins.
-   *  World B runs this row too (staged synthetics, no REAL_PRESENT
-   *  gate). */
-  { name: 'v3/review-teal', fixture: 'synthetic-unanswered', settings: {},
-    run: async (paper, assert, ctx) => checkV3ReviewTeal(paper, assert) },
+  /* V/Round V part 2 (v4b, 3 Dec \u2014 the ruled re-voice + open birth):
+   *  the review voice leaves the retired teal quartet for the STRONG
+   *  amber family (checkV3ReviewAmber above, renamed from the v3 row
+   *  \u2014 v-rows are corpus-exempt), now 9 asserts \u2014 both new legs
+   *  this unit: the folds birth OPEN at both 12-ui build sites, and
+   *  the .qname<->.note computed gap holds 8px+ ltr and rtl alike;
+   *  the plain #F9EECC field + the 4px var(--warn) edge (the
+   *  DISCLOSED house reuse) and the escalated #F3DCA8 + 8px #6B4500
+   *  read live on all three .reviewfold mounts; the FIELDS hold apart
+   *  from every question-highlight house (warnbg especially), the
+   *  retired blue-info stripe, the page-neutral and the teal quartet
+   *  (the never-paint set); the escalation never rides colour alone
+   *  (the 4\u21928px edge, the deepened field, the re-inked title +
+   *  note, the \u26A0 marker TEXT inside); WCAG-AA 4.5:1 measured live
+   *  ltr and rtl, the 1.4.11 3:1 edge bar on both surfaces, and
+   *  forced-colours safety by construction \u2014 with u6's own 7 asserts
+   *  re-pinned to the same palette in tandem. Zero export bytes: the
+   *  headline pins BOTH standing seed pins. World B runs this row
+   *  too (staged synthetics, no REAL_PRESENT gate). */
+  { name: 'v3/review-amber', fixture: 'synthetic-unanswered', settings: {},
+    run: async (paper, assert, ctx) => checkV3ReviewAmber(paper, assert) },
   /* V/Round V part 2 (v4, 3 Dec \u2014 the app bar round): the page gets a
    *  sticky bar (checkV4AppBar above), 24 asserts \u2014 legs A-P + the N2 parity pair + the five
    *  trail: order brand \u2192 Settings \u2192 Language \u2192 About &
@@ -10315,7 +11116,1419 @@ const SELFTEST_SUITES = [
    *  this row too (staged synthetics, no REAL_PRESENT gate). */
   { name: 'v4/app-bar', fixture: 'synthetic-unanswered', settings: {},
     run: async (paper, assert, ctx) => checkV4AppBar(paper, assert) },
+  /* V/Round V part 2 (v4c, 4 Dec - the fa adjudication's one-fact rider,
+   *  the 6th and last): the editnote caption swaps its pencil RUNE for a
+   *  house-drawn BLUE INFORMATION BADGE (checkV4CEditnoteIcon above),
+   *  4 asserts - the run alone leaves each ui.editnote.summary value
+   *  (texts byte-identical minus it, all three cultures; the body, the
+    *  \u270e action pens and every key universe byte-frozen, so this round
+    *  alone moves neither hash pin; the later v4e marks-ladder mint moves
+    *  the census to 400/291/109 and re-mints the key-set freeze (its own
+    *  ledger carries the measured got),
+   *  12-ui prepends ONE inline svg as the summary's first child (outline
+   *  circle + its i-stem, one evenodd-knockout path, aria-hidden AND
+   *  focusable both, fill=currentColor, legible at 1em - never a colour
+   *  literal in the markup, never a dir-conditional line), and css paints
+   *  the badge ALONE blue through ONE new scoped family
+   *  (details.editnote > summary > svg, em-sized, ONE logical gap, zero
+   *  new hex, zero [dir] lines; the summary's own text ink keeps the
+   *  muted flow). Legs: exactly-one badge + both a11y attrs; resolved
+   *  fill = resolved var(--primary) ltr AND rtl (no flip); uiT-anchored
+   *  banked-minus-run text per culture; scope - the badge lives on
+   *  editnote summaries only. World B runs this row too (staged
+   *  synthetics, no REAL_PRESENT gate). */
+  { name: 'v4c/editnote-icon', fixture: 'synthetic-unanswered', settings: {},
+    run: async (paper, assert, ctx) => checkV4CEditnoteIcon(paper, assert) },
+  /* V/Round V part 4 (v4d, 5 Dec - the essay marks derivation goes live):
+   *  the parse-time grade + missing-marks derivation lands as ONE shared
+   *  helper (09, beside its own summation) and every essay-stem write
+   *  site re-derives through it - the stem blur capture (12-ui), the
+   *  born and pasted additions (buildAddedQuestion/mountParsedQuestion),
+   *  the edit-store replay (applySessionEdits) - so grade + flag always
+   *  describe the live text. Behavior byte-frozen where nothing changed:
+   *  the parse passes the per-part plains and keeps its own push order;
+   *  a born blank keeps today's exact flag pair; a markless paste keeps
+   *  grade 0 + missing-marks (u2's pins); typing an answer still never
+   *  fabricates marks (K's edge rides the grader lane). MCQ stays the
+   *  writer's own 1.0000000 - the marks ladder is its own relay.
+   *  checkV4dEssayLiveMarks above, 4 asserts - (a) parser parity both
+   *  roads, marked and unmarked alike; (b) the real card blur both
+   *  ways; (c) born + paste derived at birth; (d) export readback at
+   *  the live values, MCQ hardcode frozen. World B runs this row too
+   *  (staged synthetics, no REAL_PRESENT gate). */
+  { name: 'v4d/essay-live-marks', fixture: 'autoadmit', settings: {},
+    run: async (paper, assert, ctx) => checkV4dEssayLiveMarks(paper, assert) },
+  /* V/Round V part 5 (v4e, 5 Dec - the marks ladder): ONE resolver
+   *  (09, resolvedQuestionMarks) now walks every exported <defaultgrade> and
+   *  the card's own total read of it - MANUAL (the per-question edit-bar
+   *  number input, the single `marks` field on the same file#qid entry,
+   *  replayed by applySessionEdits; a typed mark never touches flags,
+   *  answers or text - the K-edge) over TEXT (per-type toggles, the marking
+   *  fold's own rows; essays through the v4d derivation's own product, MCQs
+   *  through their stem-only plain - RE_MARKS the only text law) over
+   *  PER-TYPE DEFAULTS (the quartet in 01's DEFAULT_SETTINGS) - parse
+   *  behaviour outside the ladder byte-frozen, so a DEFAULT export
+   *  byte-equals yesterday's (the retired MCQ hardcode's own 1). The card
+   *  adds the marks-total line (kept questions only) and the effective-zero
+   *  alert in the standing gaps-banner family (role=alert, never a dialog).
+   *  checkV4eMarksLadder above, 4 asserts - (a) the DEFAULT world + parity
+   *  (writer readback on both papers); (b) the quartet rows + the two lower
+   *  rungs through real DOM flips + one real stem capture (the K-edge at the
+   *  parse); (c) MANUAL wins + the blank cleanup + the audit part; (d) the
+   *  card's total line + the zero banner + no false banner across papers.
+   *  The round mints THIRTEEN keys to every culture (twelve strings + the
+   *  audit fn) - the census moves 387/279/108 to 400/291/109 and the pl+fa
+   *  key-set freeze re-mints with it (both records live in the i18n rows'
+   *  own notes). World B runs this row too (staged synthetics, no
+   *  REAL_PRESENT gate). The row registers on the AUTOADMIT fixture - the
+   *  v4d staging law: W1-only draws leave it dormant, never crashed, and
+   *  card A re-parses synthetic-marks in-row once the pair is held (the
+   *  first measure drew it 0/1 crashed - SELFTEST_BYTES['autoadmit'] read
+   *  undefined at a W1-only staging - forcing this repair, disclosed
+   *  here). */
+  { name: 'v4e/marks-ladder', fixture: 'autoadmit', settings: {},
+    run: async (paper, assert, ctx) => checkV4eMarksLadder(paper, assert) },
+  /* V/Round V part 6 (v5, 5 Dec - the clean-workspace broom): ONE bar-
+   *  family item in the v4 manifest\u2019s own open slot (between Help and
+   *  Donate; Donate LAST keeps its law, the v4 subsequence order and
+   *  the tier laws untouched), icon-only like the Donate anchor (named
+   *  at every tier by the aria-label belt, the round\u2019s ui.broom.label
+   *  mint), carrying the v4c chrome discipline: scoped css families
+   *  only, the standing warn pair paints the armed look (zero new hex,
+   *  zero [dir] lines), and the ONE status toast is non-blocking chrome
+   *  (role=status, fixed, pointer-events none, never a dialog). The
+   *  disarm protocol: click-1 arms + the toast states the rule; click-2
+   *  within 4 seconds clears; expiry re-arms (a stale click is a fresh
+   *  click-1, the timestamp law - the cosmetic timer only restates
+   *  chrome). The clear sweeps every file-keyed session store row by
+   *  the onResetPaper family list, releases the PAPER_BLOBS rows\u2019
+   *  object URLs exactly the rebuild idiom\u2019s own way, empties FILES
+   *  and PAPERS and re-renders, so the page returns to its papers
+   *  surface (#cards empty, the standing dropzone untouched, the
+   *  grouping host on its own empty hint) - the .docx files on disk
+   *  are never touched. checkV5BroomClean above, 4 asserts - (a) the
+   *  slot + the arm (the v4 order intact, the 44px floor, the toast
+   *  chrome, zero byte motion); (b) the expiry law over an honest
+   *  4.3-second wait (no seam, no fake time); (c) the click-2 sweep
+   *  (every row the swept files own, gone across all twelve collections
+   *  including the five file-keyed overlays and the blob columns, the
+   *  surface back, the toast dismissed); (d) the empty-workspace no-op (never
+   *  a false alarm). The row plants its store witnesses directly (the
+   *  write paths are other rows\u2019 business; the sweep owns this unit)
+   *  and the finally restores the model verbatim (the eleven
+   *  snapshotted stores) with the blobs rebuilt fresh. The row
+   *  registers on the AUTOADMIT fixture - the v4d/v4e staging law:
+   *  W1-only draws leave it dormant, never crashed. The round mints
+   *  TWO keys to every culture (fa PROVISIONAL) so the en census moves
+   *  400/291/109 to 402/293/109 and the pl+fa key-set freeze
+   *  re-mints again (the G2 ledger\u2019s dated line carries the measured
+   *  got; the settings shape never moved, so v2/settings-gear stays
+   *  byte-frozen at 15/15 - no re-pin, disclosed). World B runs this
+   *  row too (staged synthetics, no REAL_PRESENT gate). */
+  { name: 'v5/broom-clean', fixture: 'autoadmit', settings: {},
+    run: async (paper, assert, ctx) => checkV5BroomClean(paper, assert) },
+  /* V/Round V part 7 (v4f, 5 Dec - the marks-display amendment, the
+   *  author-reported defect fix): display-only, in three surfaces. (i)
+   *  The per-question marks box PREFILLS the ladder's own resolved mark
+   *  (09's resolver, quantised the card-total 1e7 way) - display only, so the byte-
+   *  frozen 'change' handler keeps sole write authority and a blank
+   *  commit re-fills the resolved rung on the rerender. (ii) An empty
+   *  live value paints the standing warn pair on the box (the v5
+   *  .armed precedent: one input listener toggles the class + the
+   *  aria-invalid belt, cosmetic and non-blocking; zero never warns) -
+   *  one scoped css rule, zero new hex. (iii) The MCQ fold summary
+   *  gains ONE neutral marks chip after the snippet, before the
+   *  marked-via chip (ONE new parameterised key per culture,
+   *  fa PROVISIONAL), and the existing essay qtype chip re-points its
+   *  grade argument from the parse-time q.grade to the same resolver -
+   *  byte-identical at DEFAULT, ladder-true under quartet flips. The
+   *  faComposeSample freeze stays (the sample composes essay-qtype's
+   *  own fn bytes). checkV4fMarksDisplay above, 4 asserts - (a) the
+   *  prefill (init + manual + blank refills), (b) the empty-warn law,
+   *  (c) the chips + the flip pin (the resolver's 10 against the stale
+   *  parse grade 5, round-tripped home), (d) the write lane +
+   *  K-edge byte-holds under the display. The round mints ONE fn key
+   *  per culture so the en census moves 402/293/109 to 403/293/110
+   *  and the pl+fa key-set freeze re-mints again (the G2 ledger's
+   *  dated line carries the measured got; the settings shape never
+   *  moved, so v2/settings-gear stays byte-frozen at 15/15 - no
+   *  re-pin, disclosed). Registers on the AUTOADMIT fixture, LAST in
+   *  this battery (the v4d/v4e/v5 staging law: W1-only draws leave it
+   *  dormant, never crashed); world B runs this row too (staged
+   *  synthetics, no REAL_PRESENT gate). */
+  { name: 'v4f/marks-display', fixture: 'autoadmit', settings: {},
+    run: async (paper, assert, ctx) => checkV4fMarksDisplay(paper, assert) },
+  /* Round VI (v6, 5 Dec \u2014 the theme trio): ONE bar item cycles light
+   *  (DEFAULT) / dark / auto; the resolved theme writes ONE attribute
+   *  (html data-theme) through ONE live resolver; 'auto' resolves
+   *  through the page's own matchMedia and ONE media listener
+   *  re-resolves a system flip without a reload; every load boots
+   *  light (no persistence seam exists in this house \u2014 disclosed in
+   *  the round report). checkV6ThemeAuto below, 4 asserts \u2014 (a) the
+   *  mount + the real-click cycle (the slot after the broom before
+   *  the LAST Donate anchor, icon-only, the belt restating the
+   *  CURRENT state, the standing singleton toast), (b) the dark
+   *  computed-style road with every re-valued TEXT pair >= 4.5:1 and
+   *  the light round-trip home, (c) the auto road through the
+   *  in-row matchMedia stand-in driven by the page's OWN re-bind
+   *  door (spiked live: Chromium mints a fresh MediaQueryList per
+   *  call, so the stand-in re-binds initUiTheme's ONE listener
+   *  rather than dispatching at a boot-captured object), (d) the
+   *  byte-holds reading the SURVIVORS (amended at first-red, 6 Dec:
+   *  v5/broom-clean's own standing (c) sweep clears the record host
+   *  mid-battery, so a row registered after it reads what stands -
+   *  v5's own and v4f's record cards, every surviving card outside
+   *  the DISCLOSED freeze trio green; v2/settings-gear's 15/15 is
+   *  witnessed at DRAW LEVEL with the rest of the earlier-record
+   *  census: the settled aggregate plus the gate's rowdiff;
+   *  DEFAULT_SETTINGS untouched in-row). Registers
+   *  on the AUTOADMIT fixture, LAST in this battery (the v4d..v4f
+   *  staging law: W1-only draws leave it dormant); world B runs this
+   *  row too. The round mints FOUR keys per culture so the en
+   *  census moves 403/293/110 to 407/296/111 and the pl+fa key-set
+   *  freeze re-mints again (the G2 ledger's dated line carries the
+   *  measured got). */
+  { name: 'v6/theme-auto', fixture: 'autoadmit', settings: {},
+    run: async (paper, assert, ctx) => checkV6ThemeAuto(paper, assert) },
+  /* Round V part 9 (v4g, 6 Dec \u2014 the marks-provenance voices): the
+   *  summary\u2019s marks voice paints the rung that PRODUCED the displayed
+   *  value \u2014 ONE canonical order on both types (qname -> [grip in
+   *  edit mode] -> snippet -> THE MARKS VOICE -> the standing chips;
+   *  the essay qtype voice moves after the snippet), ONE shared rung
+   *  decision wiring both voices through the new resolvedMarksSource
+   *  helper (text -> the standing ok family, default -> the standing
+   *  warn family + ONE dashed cue + the title/aria restatement from
+   *  the ONE new ui.folds.marks-assumed fn per culture (fa
+   *  PROVISIONAL), manual -> the standing manual family; texts
+   *  byte-identical, essays still never gain a second chip, the
+   *  parser\u2019s own flag chips untouched beside the new paint), the
+   *  three summary gaps ride ONE logical property each (8px, >= 4px
+   *  computed, MCQ/SAQ identical, zero [dir] lines), and the D4 dark
+   *  editor pair rides the D2 token pass: the edit surface\u2019s THREE
+   *  value-conserved tokens plus the dark aliases, so editing text is
+   *  the colour opposite of its background in BOTH themes (light
+   *  bytes identical by construction; the v6 row\u2019s (b) enumeration
+   *  extends to the trio through its standing amendment).
+   *  checkV4gMarksProvenance below, 4 asserts \u2014 (a) the helper names
+   *  the resolver\u2019s producing rung across the real quartet flips
+   *  (the K-edge gated-out case pinned both ways, the settings home
+   *  re-ensured in the finally), (b) the MCQ paint + the gap law
+   *  (class/cue/title-aria per rung, the typed-7 manual repaint +
+   *  the card total following), (c) the essay voice AFTER the snippet
+   *  on the real DOM, painted by the same rung map, never a second
+   *  chip (the staged-flag gap witness disclosed in-row), (d) the
+   *  byte-holds (the export at DEFAULT byte-equal through the whole
+   *  row, DEFAULT_SETTINGS untouched; the neighbours\u2019 census \u2014 the
+   *  v4f/v6 amendment wedges aside, v2/settings-gear 15/15 included
+   *  \u2014 is witnessed at DRAW LEVEL: the settled aggregate plus the
+   *  gate\u2019s rowdiff). The round mints ONE fn key per culture so the
+   *  en census moves 407/296/111 to 408/296/112 and the pl+fa key-set
+   *  freeze re-mints again (the G2 ledger\u2019s dated line carries the
+   *  measured got). Registers on the AUTOADMIT fixture, LAST in this
+   *  battery (the v4d..v6 staging law: W1-only draws leave it
+   *  dormant); world B runs this row too. */
+  { name: 'v4g/marks-provenance', fixture: 'autoadmit', settings: {},
+    run: async (paper, assert, ctx) => checkV4gMarksProvenance(paper, assert) },
+  /* v4h (Round V10, word-crop - the round's ONE row, registered
+   *  LAST): ONE checked setting, applyWordCrops (DEFAULT OFF,
+   *  DEFAULT_SETTINGS' one new key), ONE shared consult in 02
+   *  (pictureCropFor) consumed by BOTH the preview markup and the
+   *  writer's <file> embed, a toggle-INDEPENDENT warm cache
+   *  (warmPictureCrops in 12-ui, the same election as the blob map),
+   *  and 05 recording Word's a:srcRect facts on the file entries
+   *  that already flow. The ZIP manifest and the student view keep
+   *  today's bytes (disclosed boundaries); the picture NAME never
+   *  moves. The round mints TWO string keys per culture (label +
+   *  hint, fa PROVISIONAL) so the en census moves 408/296/112 to
+   *  410/298/112 and the pl+fa key-set freeze re-mints (the G2
+   *  ledger's dated line will carry the measured got; first-red runs
+   *  the stale pin, the pre-authorised trio). The dark-walk pass
+   *  rides the same round: the guardbox pair + the preview tile +
+   *  both hover flashes + the recovery hint read the five new
+   *  value-conserved tokens, dark aliases at STANDING tokens (zero
+   *  new dark hex), with the v2/settings-gear quartet extended by
+   *  the round's drawer enumeration and the v6/theme-auto (b)
+   *  computed-style road extended to the guard pair (both
+   *  pre-authorised wedges, extend-never-weaken).
+   *  checkV4hWordCrop below, 5 asserts (verifier amendment (iv), 6
+   *  Dec: the round's 4 grew by exactly +1) - (a) DEFAULT inertness
+   *  over the staged srcRect-free + srcRect-bearing set (export +
+   *  preview byte-identical, warm verified computed), (b) the REAL
+   *  panel ON flip with post-flip re-staging (preview serves the
+   *  crop, dims the exact fraction math, the K-edge identity across
+   *  both questions), (c) the writer's embed swapping exactly the
+   *  cropped bytes (name held, refs untouched, the plain entry
+   *  byte-held), (d) the byte-holds (DEFAULT_SETTINGS verbatim, the
+   *  drawer enumeration, staging dying with the home flip's
+   *  re-parse, the export back at standing bytes), (e) the PARSE
+   *  axis amendment: a row-built, DOMParser-parsed,
+   *  namespace-declared paragraph with the REAL DrawingML shapes
+   *  (a:srcRect the SIBLING of a:blip inside pic:blipFill, never
+   *  staged inside the blip) drives REAL paragraphToLines through a
+   *  stub package into a ROW-LOCAL ctx - the fact-bearing sibling
+   *  records the planted facts, the empty self-closing sibling and
+   *  the absent shape both record null - the axis's ONE watchdog,
+   *  severable at exactly the recording line. Registers on the
+   *  AUTOADMIT fixture, LAST in this battery (W1-only draws leave it
+   *  dormant); world B runs this row too. */
+  { name: 'v4h/word-crop', fixture: 'autoadmit', settings: {},
+    run: async (paper, assert, ctx) => checkV4hWordCrop(paper, assert) },
 ];
+
+async function checkV5BroomClean(paper, assert) {
+  const cards = $('#cards');
+  const savedFiles = FILES.slice();
+  const savedPapers = PAPERS.slice();
+  const name = paper.fileName;
+  const file = new File([SELFTEST_BYTES['autoadmit']],
+    FIXTURE_PINS['autoadmit'].path.split('/').pop());
+  const snapMap = (m) => Array.from(m.entries());
+  const snapSet = (s) => Array.from(s);
+  const snapEdits = snapMap(SESSION_EDITS), snapManual = snapMap(MANUAL_OVERRIDES),
+    snapRemoved = snapMap(REMOVED_QUESTIONS), snapAdded = snapMap(ADDED_QUESTIONS),
+    snapMedia = snapMap(EDITOR_MEDIA), snapPictures = snapMap(PICTURE_REPLACEMENTS),
+    snapOrder = snapMap(QUESTION_ORDER), snapGrouping = snapMap(PAPER_GROUPING);
+  const snapUserOff = snapSet(GROUPING_USER_OFF), snapAllow = snapSet(ALLOW_ANYWAY),
+    snapEditing = snapSet(EDITING_ON);
+  try {
+    for (const q of paper.questions)
+      (q.options || []).forEach((o, i) => { if (o.origIdx == null && o.addIdx == null) o.origIdx = i; });   /* the u3 lesson: every staged card rides the honest route */
+    FILES.push(file);
+    PAPERS.push({ file, paper, freshParse: true });
+    applyGroupingDefaults(name);
+    renderAllCards();
+    /* the store witnesses - planted DIRECTLY (the write paths are other
+     *  rows' own business; this round owns the sweep, and the sweep is
+     *  what these rows prove) */
+    SESSION_EDITS.set(name + '#B1', { stem: 'planted witness' });
+    MANUAL_OVERRIDES.set(name + '#A1', [0]);
+    REMOVED_QUESTIONS.set(name + '#A2', 'planted witness');
+    ADDED_QUESTIONS.set(name + '#Z9', { id: 'Z9', name: 'Z09', number: 9, type: 'essay' });
+    QUESTION_ORDER.set(name, ['A1', 'A2']);
+    GROUPING_USER_OFF.add(name);
+    ALLOW_ANYWAY.add(name);
+    EDITING_ON.add(name);
+    const filesBefore = FILES.length, papersBefore = PAPERS.length;
+    const shaBefore = sha256Text(buildMoodleXml(paper));
+    const dlgBefore = document.querySelectorAll('dialog[open]').length;
+    const btn = document.getElementById('bar-broom');
+    const barRow = document.getElementById('app-bar');
+    const orderIds = barRow ? Array.from(barRow.querySelector(':scope > .bar-row').children)
+      .map((c) => c.id || '') : [];
+    const helpAt = orderIds.indexOf('bar-help');
+    const broomAt = orderIds.indexOf('bar-broom');
+    const donAt = orderIds.indexOf('bar-donate');
+    const rect = btn ? btn.getBoundingClientRect() : null;
+    btn.click();   /* click-1: THE ARM */
+    const toast = document.getElementById('app-toast');
+    const tst = toast ? getComputedStyle(toast) : null;
+    /* v6 wedge amendment (theme trio, 6 Dec): the round\u2019s ONE bar
+     *  item claims the open slot between the broom and the Donate
+     *  anchor, so this clause\u2019s v4-era broom\u2192donate ADJACENCY is
+     *  retired in favour of Donate-LAST ordering (the broom still
+     *  follows bar-help directly, Donate still terminates the row);
+     *  v6\u2019s own row asserts the between-slot itself. */
+    assert('v5-broom-clean: (a) THE SLOT + THE ARM - the broom is the bar\u2019s ONE new member: a button.bar-item in the v4 manifest\u2019s own open slot (immediately after bar-help, before bar-donate with Donate still LAST \u2014 the v6 amendment, 6 Dec: the theme trio\u2019s own icon-only bar item now owns the slot between the broom and the Donate anchor, so the v4-era broom\u2192donate ADJACENCY retired; the sequence spirit \u2014 help, broom, \u2026, Donate LAST \u2014 stands), icon-only like the Donate anchor and named at every tier by the round\u2019s ui.broom.label aria belt, resting un-armed and clearing the 44px floor, and click-1 ARMS ONLY: the armed look class, aria-pressed true, ONE non-blocking status toast (role=status, hidden off, the round\u2019s ui.broom.toast verbatim, fixed and pointer-events none, never a dialog, the open-dialog count unmoved) while not one byte moves (the files, the papers and the staged export all unchanged - pure chrome until the second click)',
+      !!btn && btn.tagName === 'BUTTON' && btn.type === 'button' &&
+        btn.classList.contains('bar-item') &&
+        btn.getAttribute('aria-label') === uiT('ui.broom.label') &&
+        helpAt >= 0 && broomAt === helpAt + 1 && donAt > broomAt &&
+        orderIds[orderIds.length - 1] === 'bar-donate' &&
+        !!rect && rect.width >= 43.5 && rect.height >= 43.5 &&
+        FILES.length === filesBefore && PAPERS.length === papersBefore &&
+        sha256Text(buildMoodleXml(paper)) === shaBefore &&
+        btn.classList.contains('armed') && btn.getAttribute('aria-pressed') === 'true' &&
+        !!toast && toast.getAttribute('role') === 'status' && toast.hidden === false &&
+        toast.textContent === uiT('ui.broom.toast') &&
+        document.querySelectorAll('#app-toast').length === 1 &&
+        !!tst && tst.position === 'fixed' && tst.pointerEvents === 'none' &&
+        document.querySelectorAll('dialog[open]').length === dlgBefore,
+      JSON.stringify({ btn: !!btn, order: orderIds,
+        rect: rect ? [rect.width, rect.height] : null,
+        toast: toast ? { role: toast.getAttribute('role'), hidden: toast.hidden } : null }));
+    /* (b) the expiry law - the honest clock, no seam, no fake time: the
+     *  window truly lapses (4.3s), then one more click is a FRESH
+     *  click-1: it re-arms and clears nothing. */
+    await new Promise((res) => setTimeout(res, 4300));
+    btn.click();
+    assert('v5-broom-clean: (b) EXPIRY RE-ARMS - after the disarm window lapses (a real 4.3-second wait, the honest clock), one more click NEVER clears: the files and papers stand untouched while the broom RE-ARMS with fresh evidence (the armed class back, the toast stating the rule again after its cosmetic retirement at the 4-second mark) - a stale click is exactly a fresh click-1, the timestamp law',
+      FILES.length === filesBefore && PAPERS.length === papersBefore &&
+        btn.classList.contains('armed') && btn.getAttribute('aria-pressed') === 'true' &&
+        !!toast && toast.hidden === false &&
+        toast.textContent === uiT('ui.broom.toast'),
+      JSON.stringify({ files: FILES.length, papers: PAPERS.length,
+        armed: btn.classList.contains('armed'), toastHidden: toast ? toast.hidden : null }));
+    /* (c) click-2, still inside the fresh window: THE SWEEP. The store
+     *  check follows the B1 sweep letter: delete every cleared file's
+     *  rows by the onResetPaper family list - never a raw map wipe. A
+     *  row a swept file never owned is none of the broom's business
+     *  (the first pre-fill draw reddened this leg on a raw all-maps
+     *  emptiness that reached further than the prescribed sweep; the
+     *  got is banked with this round's evidence). */
+    btn.click();
+    const sixMaps = [SESSION_EDITS, MANUAL_OVERRIDES, REMOVED_QUESTIONS,
+      ADDED_QUESTIONS, EDITOR_MEDIA, PICTURE_REPLACEMENTS];
+    const sixRowsGone = sixMaps.every((m) => Array.from(m.keys())
+      .every((k) => k.indexOf(name + '#') !== 0));
+    const overlaysGone = !QUESTION_ORDER.has(name) && !PAPER_GROUPING.has(name) &&
+      !GROUPING_USER_OFF.has(name) && !ALLOW_ANYWAY.has(name) &&
+      !EDITING_ON.has(name) && !PAPER_BLOBS.has(name) &&
+      !ALLOW_ANYWAY.has('__combined__');
+    const host = $('#settings-grouping');
+    const emptyHint = host ? Array.from(host.childNodes).some((n) =>
+      n.nodeType === 1 && n.textContent === uiT('ui.settings.grouping-empty')) : false;
+    assert('v5-broom-clean: (c) CLICK-2 CLEARS EVERYTHING - the click inside the fresh window sweeps the whole workspace: FILES and PAPERS empty, every row the swept files own gone (the six file#qid maps carry none of their file# rows; their QUESTION_ORDER, PAPER_GROUPING, GROUPING_USER_OFF, ALLOW_ANYWAY and EDITING_ON rows gone; the PAPER_BLOBS row released and the combined allow row with them - the planted witnesses included), the cards host back to empty space, the grouping host on its OWN empty hint line, the standing dropzone still the #file-input surface, the armed look retired and the toast dismissed, and still never a dialog',
+      FILES.length === 0 && PAPERS.length === 0 && sixRowsGone &&
+        overlaysGone && cards.children.length === 0 && emptyHint &&
+        !!document.getElementById('file-input') &&
+        !btn.classList.contains('armed') && btn.getAttribute('aria-pressed') === 'false' &&
+        (toast ? toast.hidden === true : false) &&
+        document.querySelectorAll('dialog[open]').length === dlgBefore,
+      JSON.stringify({ files: FILES.length, papers: PAPERS.length,
+        sixRowsGone: sixRowsGone, overlays: overlaysGone,
+        cards: cards.children.length,
+        hint: emptyHint, armed: btn.classList.contains('armed') }));
+    /* (d) the empty workspace: never a false alarm. */
+    btn.click();
+    assert('v5-broom-clean: (d) THE EMPTY NO-OP - with every paper gone the broom stays silent (a click arms NOTHING: no toast, no armed look, the swept workspace unmoved) - the two-step disarm never spends a false alarm on an already-clean page; the finally\u2019s own restore law then re-stages the live draw at exit (the model verbatim across the eleven snapshotted stores, the blob columns rebuilt fresh - the sweep released the old URLs per the house rebuild idiom, so node identity is the one thing the finally trades, its own disclosure)',
+      FILES.length === 0 && PAPERS.length === 0 &&
+        !btn.classList.contains('armed') && btn.getAttribute('aria-pressed') === 'false' &&
+        (toast ? toast.hidden === true : false) &&
+        cards.children.length === 0,
+      JSON.stringify({ files: FILES.length, papers: PAPERS.length,
+        toastHidden: toast ? toast.hidden : null }));
+  } finally {
+    broomArmedAt = 0;
+    dismissAppToast();
+    syncBroomChrome();
+    FILES.length = 0;
+    for (const f of savedFiles) FILES.push(f);
+    PAPERS.length = 0;
+    for (const e of savedPapers) PAPERS.push(e);
+    SESSION_EDITS.clear(); for (const [k, v] of snapEdits) SESSION_EDITS.set(k, v);
+    MANUAL_OVERRIDES.clear(); for (const [k, v] of snapManual) MANUAL_OVERRIDES.set(k, v);
+    REMOVED_QUESTIONS.clear(); for (const [k, v] of snapRemoved) REMOVED_QUESTIONS.set(k, v);
+    ADDED_QUESTIONS.clear(); for (const [k, v] of snapAdded) ADDED_QUESTIONS.set(k, v);
+    EDITOR_MEDIA.clear(); for (const [k, v] of snapMedia) EDITOR_MEDIA.set(k, v);
+    PICTURE_REPLACEMENTS.clear(); for (const [k, v] of snapPictures) PICTURE_REPLACEMENTS.set(k, v);
+    QUESTION_ORDER.clear(); for (const [k, v] of snapOrder) QUESTION_ORDER.set(k, v);
+    PAPER_GROUPING.clear(); for (const [k, v] of snapGrouping) PAPER_GROUPING.set(k, v);
+    GROUPING_USER_OFF.clear(); for (const v of snapUserOff) GROUPING_USER_OFF.add(v);
+    ALLOW_ANYWAY.clear(); for (const v of snapAllow) ALLOW_ANYWAY.add(v);
+    EDITING_ON.clear(); for (const v of snapEditing) EDITING_ON.add(v);
+    /* the sweep released the PAPER_BLOBS rows\u2019 object URLs (the rebuild
+     *  idiom\u2019s own revoke, applied to the rows that leave), so the
+     *  columns rebuild FRESH over the restored model - node identity is
+     *  the one thing this finally trades, disclosed in the registration. */
+    for (const entry of PAPERS) if (entry && entry.paper)
+      rebuildPaperBlobs(entry.file.name, entry.paper);
+    renderAllCards();
+  }
+}
+
+/* V/Round V part 7 (v4f, 5 Dec - the marks-display amendment): the
+ *  author-reported defect, restituted: the per-question marks box never
+ *  showed the mark the conversion would use (it sat EMPTY at every
+ *  parse-only rung of the v4e ladder, so only the card total told the
+ *  truth), and the fold summary gave an MCQ no marks line at all while
+ *  the essay chip parroted the parse-time grade - stale under every
+ *  quartet flip. The amendment is display-only: the byte-frozen
+ *  'change' handler stays the one write path, the new 'input' listener
+ *  paints the empty-box truth and never writes. The box PREFILLS the
+ *  ladder's own resolved mark (the same resolver + the card-total
+ *  quantisation); ONE neutral marks chip lands after the MCQ snippet
+ *  (essays keep exactly their one qtype chip, never a second); that
+ *  essay chip re-points from q.grade to the same resolver -
+ *  byte-identical at DEFAULT (resolved == grade there), ladder-true
+ *  under flips. checkV4fMarksDisplay below keeps the v4d/v4e staging
+ *  laws (a real autoadmit card, editing on through the store, honest
+ *  settings flips through the real panel, a finally that restores every
+ *  store row the row touched). Registers on the AUTOADMIT fixture (a
+ *  W1-only draw leaves it dormant); world B runs it too (staged
+ *  synthetics, no REAL_PRESENT gate). */
+async function checkV4fMarksDisplay(paper, assert) {
+  const cards = $('#cards');
+  const saved = Array.from(cards.children);
+  const name = paper.fileName;
+  const file = new File([SELFTEST_BYTES['autoadmit']],
+    FIXTURE_PINS['autoadmit'].path.split('/').pop());
+  const fire = (n, t) => n.dispatchEvent(new Event(t, { bubbles: t === 'input' }));
+  const settle = () => new Promise((r) => setTimeout(r, 40));
+  const FLAGS = (q) => q.flags.map((f) => f.code).join('+');
+  const stamp = (p) => { for (const q of p.questions)
+    (q.options || []).forEach((o, i) => { if (o.origIdx == null && o.addIdx == null) o.origIdx = i; }); };
+  const panelOf = () => $('#settings');
+  const foldsOf = () => { const s = panelOf();
+    return s ? Array.from(s.querySelectorAll('.panel-body > details.part-fold')) : []; };
+  const rowOf = (key) => { const s = panelOf(); if (!s) return null;
+    return Array.from(s.querySelectorAll('label.ctl'))
+      .find((l) => l.textContent.indexOf(SETTING_LABELS[key]) >= 0) || null; };
+  const flipCheck = async (key, wantOn) => {
+    const row = rowOf(key); const cb = row ? row.querySelector('input[type=checkbox]') : null;
+    if (cb && cb.checked !== wantOn) { cb.click(); await settle(); }
+    return !!(row && cb && cb.checked === wantOn);
+  };
+  const setNum = async (key, want) => {
+    const row = rowOf(key); const inp = row ? row.querySelector('input[type=number]') : null;
+    if (inp) { inp.value = String(want); fire(inp, 'change'); await settle(); }
+    return SETTINGS[key] === want;
+  };
+  const paper0 = paper;   /* the runner's parse, live until the first flip re-parse */
+  const entry = () => PAPERS.find((e) => e.file === file);
+  const live = () => { const e = entry(); return e && e.paper ? e.paper : paper0; };
+  const cardEl = () => { const e = entry(); return e && e.cardEl ? e.cardEl : null; };
+  const byid = (id, type) => live().questions.find((q) => q.id === id && (!type || q.type === type));
+  const inputOf = (qid) => { const c = cardEl(); return c
+    ? c.querySelector('details.q[data-qid="' + qid + '"] .editbar input.marks-input') : null; };
+  const summaryOf = (qid) => { const c = cardEl(); const f = c
+    ? c.querySelector('details.q[data-qid="' + qid + '"]') : null;
+    return f ? f.querySelector('summary') : null; };
+  try {
+    /* staging: the v4d skeleton - the read-mode pass first, then editing
+     * on through the store. */
+    stamp(paper);
+    FILES.push(file);
+    PAPERS.push({ file, paper, freshParse: true });
+    renderAllCards();
+    EDITING_ON.add(name);
+    renderAllCards();
+    await settle(); await settle();
+    /* ---- (a) the prefill: the box shows the resolved mark at init, and
+     * after every commit-rerender - a typed 7, then the blank kill. */
+    const qB2 = byid('B2', 'essay'), qA1 = byid('A1', 'multichoice');
+    const inpB2 = inputOf('B2'), inpA1 = inputOf('A1');
+    const preEssay = !!inpB2 && inpB2.value === String(resolvedDisplayMarks(qB2)) &&
+      qB2.grade === 4 && resolvedDisplayMarks(qB2) === 4;
+    const preMcq = !!inpA1 && inpA1.value === String(resolvedDisplayMarks(qA1)) &&
+      resolvedDisplayMarks(qA1) === 1;
+    inpB2.value = '7'; fire(inpB2, 'change'); await settle(); await settle();
+    const qB2m = byid('B2', 'essay');
+    const manOk = inputOf('B2').value === '7' && qB2m.sessionMarks === 7 &&
+      resolvedDisplayMarks(qB2m) === 7;
+    const inpBlank = inputOf('B2');
+    inpBlank.value = ''; fire(inpBlank, 'change'); await settle(); await settle();
+    const qB2k = byid('B2', 'essay');
+    const eB2 = SESSION_EDITS.get(name + '#B2');
+    const blankOk = inputOf('B2').value === String(resolvedDisplayMarks(qB2k)) &&
+      !eB2 && !('sessionMarks' in qB2k) && resolvedDisplayMarks(qB2k) === 4;
+    assert('v4f-marks-display: (a) the marks box PREFILLS the ladder\u2019s own resolved mark \u2014 the same resolver + the card-total quantisation the export reads: the parse-only init (essay 4, MCQ 1), a typed 7 committing and the rerender re-reading the manual rung, and a blank commit re-filling the resolved text rung with the edit entry and the session override honestly gone (the v4e blank-capture law)',
+      preEssay && preMcq && manOk && blankOk,
+      JSON.stringify({ preEssay: preEssay, preMcq: preMcq, manOk: manOk, blankOk: blankOk,
+        preB2: inpB2 ? inpB2.value : null, preA1: inpA1 ? inpA1.value : null,
+        kill: qB2k ? resolvedDisplayMarks(qB2k) : null }));
+    /* ---- (b) the empty-box truth: the render paints once, the ONE live
+     * listener keeps it - the empty string warns, a typed number clears,
+     * ZERO is a value and never warns. */
+    const inpB3 = inputOf('B3');
+    const initClean = !!inpB3 && !inpB3.classList.contains('mk-empty') &&
+      inpB3.getAttribute('aria-invalid') === 'false';
+    inpB3.value = ''; fire(inpB3, 'input');
+    const emptyWarn = inpB3.classList.contains('mk-empty') &&
+      inpB3.getAttribute('aria-invalid') === 'true';
+    inpB3.value = '9'; fire(inpB3, 'input');
+    const typedClean = !inpB3.classList.contains('mk-empty') &&
+      inpB3.getAttribute('aria-invalid') === 'false';
+    inpB3.value = '0'; fire(inpB3, 'input');
+    const zeroClean = !inpB3.classList.contains('mk-empty') &&
+      inpB3.getAttribute('aria-invalid') === 'false';
+    assert('v4f-marks-display: (b) the empty-box truth \u2014 the rendered box paints its own state once (a filled box clean, aria-invalid false), and the ONE live input listener toggles the standing warn look live: the empty string paints .mk-empty with aria-invalid true, a typed finite number clears it, and ZERO is a VALUE that never warns \u2014 cosmetic only, the write lane never moves',
+      initClean && emptyWarn && typedClean && zeroClean,
+      JSON.stringify({ initClean: initClean, emptyWarn: emptyWarn,
+        typedClean: typedClean, zeroClean: zeroClean }));
+    /* ---- (c) the chips: ONE neutral marks chip on the MCQ summary, after
+     * the snippet and before the style chip; essays keep their one qtype
+     * chip and gain no marks chip; the real-DOM quartet flip proves the
+     * re-point (the resolver's 10 against the stale parse grade 5), and
+     * the round-trip home restores the DEFAULT byte-line. */
+    const qB1 = byid('B1', 'essay');
+    const resB1 = resolvedDisplayMarks(qB1);
+    const sA1 = summaryOf('A1'), sB1 = summaryOf('B1');
+    const chipsA1 = sA1 ? Array.from(sA1.children).filter((n) => n.classList.contains('chip')) : [];
+    const chipsB1 = sB1 ? Array.from(sB1.children).filter((n) => n.classList.contains('chip')) : [];
+    const chipOrderOk = chipsA1.length >= 2 &&
+      chipsA1[0].textContent === uiT('ui.folds.marks-chip', resolvedDisplayMarks(byid('A1', 'multichoice'))) &&
+      chipsA1[0].previousElementSibling === sA1.querySelector('.note') &&
+      chipsA1[0].nextElementSibling === chipsA1[1] &&
+      chipsA1[1].getAttribute('class') !== 'chip';
+    const qtypeOk = resB1 === qB1.grade && !!sB1.querySelector('.qtype') &&
+      sB1.querySelector('.qtype').textContent === uiT('ui.folds.essay-qtype', resB1);
+    const noEssayChip = chipsB1.every((n) => n.textContent !== uiT('ui.folds.marks-chip', resB1));
+    if (panelOf() && panelOf().hidden) { document.getElementById('bar-settings').click(); await settle(); }
+    if (foldsOf().length && !foldsOf()[0].open)
+      { foldsOf()[0].querySelector(':scope > summary').click(); await settle(); }
+    const f0 = foldsOf()[0] || null;
+    const inFold = !!f0 && !!rowOf('marksFromTextSaq') && !!rowOf('marksSaqDefault') &&
+      f0.contains(rowOf('marksFromTextSaq')) && f0.contains(rowOf('marksSaqDefault'));
+    const saqOff = await flipCheck('marksFromTextSaq', false);
+    const defTen = await setNum('marksSaqDefault', 10);
+    await settle(); await settle();
+    const qB1f = byid('B1', 'essay');
+    const chipFlip = !!summaryOf('B1') &&
+      summaryOf('B1').querySelector('.qtype').textContent === uiT('ui.folds.essay-qtype', 10) &&
+      qB1f.grade === 5 && resolvedDisplayMarks(qB1f) === 10;
+    const saqBack = await flipCheck('marksFromTextSaq', true);
+    const defZero = await setNum('marksSaqDefault', 0);
+    await settle(); await settle();
+    const qB1r = byid('B1', 'essay');
+    const chipBack = !!summaryOf('B1') &&
+      summaryOf('B1').querySelector('.qtype').textContent ===
+        uiT('ui.folds.essay-qtype', resolvedDisplayMarks(qB1r)) &&
+      resolvedDisplayMarks(qB1r) === 5;
+    const gridHome = SETTINGS.marksFromTextSaq === true && SETTINGS.marksSaqDefault === 0 &&
+      SETTINGS.marksFromTextMcq === false && SETTINGS.marksMcqDefault === 1;
+    assert('v4f-marks-display: (c) the fold summary reads the same ladder \u2014 every MCQ summary carries ONE marks chip right after the snippet and before the style chip (the box\u2019s own resolved reading \u2014 the v4g provenance amendment re-voiced this chip: it now PAINTS the source rung through the standing families, and the essay\u2019s qtype voice sits AFTER the snippet on both types; this row\u2019s order + agreement law held byte-for-byte under the amendment\u2019s disclosed wedges), essays keep exactly ONE qtype chip and never a second marks chip, and the quartet\u2019s real-DOM flip (marksFromTextSaq OFF, marksSaqDefault 10) turns the essay chip to the RESOLVER\u2019s 10 while the parse-time grade stays 5 \u2014 the stale feed this round retired \u2014 the round-trip home restoring the DEFAULT byte-line and the grid',
+      chipOrderOk && qtypeOk && noEssayChip && inFold && saqOff && defTen &&
+        chipFlip && saqBack && defZero && chipBack && gridHome,
+      JSON.stringify({ chipOrderOk: chipOrderOk, qtypeOk: qtypeOk, noEssayChip: noEssayChip,
+        inFold: inFold, saqOff: saqOff, defTen: defTen, chipFlip: chipFlip,
+        saqBack: saqBack, defZero: defZero, chipBack: chipBack, gridHome: gridHome }));
+    /* ---- (d) the byte-holds under the display: ONE typed commit through
+     * the unchanged 'change' handler lands the v4e lane (entry marks,
+     * sessionMarks, the resolved 7, the writer readback) and the K-edge
+     * tuple stays byte-frozen - the display round moves nothing. */
+    const qB1d = byid('B1', 'essay');
+    const tupleBefore = [qB1d.text, FLAGS(qB1d), qB1d.markingStyle].join('|');
+    const inpD = inputOf('B1');
+    inpD.value = '7'; fire(inpD, 'change'); await settle(); await settle();
+    const qB1s = byid('B1', 'essay');
+    const eB1 = SESSION_EDITS.get(name + '#B1');
+    const tupleAfter = [qB1s.text, FLAGS(qB1s), qB1s.markingStyle].join('|');
+    const xml = buildMoodleXml(live());
+    const validXml = !validateMoodleXml(xml);
+    let dgB1 = null;
+    for (const qel of Array.from(parseXml(xml, 'v4f-readback').getElementsByTagName('question'))) {
+      const nameEl = qel.getElementsByTagName('name')[0];
+      if (!nameEl) continue;   /* the writer's inline category banners */
+      if (nameEl.getElementsByTagName('text')[0].textContent ===
+        ((live().meta && live().meta.moduleCode ? live().meta.moduleCode + '-' : '') + qB1s.name))
+        dgB1 = qel.getElementsByTagName('defaultgrade')[0].textContent;
+    }
+    const laneOk = !!eB1 && eB1.marks === 7 && qB1s.sessionMarks === 7 &&
+      resolvedDisplayMarks(qB1s) === 7 && validXml && dgB1 === '7.0000000' &&
+      tupleBefore === tupleAfter;
+    assert('v4f-marks-display: (d) the write lane under the display stays byte-frozen \u2014 ONE typed 7 through the unchanged change handler lands the v4e manual-walk lane (the edit entry\u2019s marks, q.sessionMarks, the resolved 7) and the standing writer\u2019s readback defaultgrade 7.0000000, while the K-edge tuple (text + flag codes + marking style) is byte-identical before and after \u2014 the display round moves nothing underneath',
+      laneOk,
+      JSON.stringify({ entry: eB1 ? eB1.marks : null, session: qB1s.sessionMarks,
+        dg: dgB1, valid: validXml, tupleHeld: tupleBefore === tupleAfter }));
+  } finally {
+    /* the settings home: fold the part-folds back, close the dropdown */
+    const folds = foldsOf();
+    for (const f of folds) if (f.open) f.open = false;
+    const pnl = panelOf(), tg = document.getElementById('bar-settings');
+    if (pnl && tg && pnl.hidden === false) tg.click();
+    for (const k of Array.from(ADDED_QUESTIONS.keys()))
+      if (k.indexOf(name + '#') === 0) ADDED_QUESTIONS.delete(k);
+    for (const k of Array.from(SESSION_EDITS.keys()))
+      if (k.indexOf(name + '#') === 0) SESSION_EDITS.delete(k);
+    for (const k of Array.from(MANUAL_OVERRIDES.keys()))
+      if (k.indexOf(name + '#') === 0) MANUAL_OVERRIDES.delete(k);
+    EDITING_ON.delete(name);
+    for (const d of Array.from(document.querySelectorAll('dialog.recovery'))) d.remove();
+    const fi = FILES.indexOf(file);
+    if (fi >= 0) FILES.splice(fi, 1);
+    for (let i = PAPERS.length - 1; i >= 0; i--)
+      if (PAPERS[i] && PAPERS[i].file === file) PAPERS.splice(i, 1);
+    for (const node of Array.from(cards.children)) node.remove();
+    for (const node of saved) cards.append(node);
+  }
+}
+
+/** v6 (Round VI part 1, 5 Dec): the theme trio row \u2014 light is the
+ *  DEFAULT; dark and auto live behind ONE icon-only bar item. Runs
+ *  LAST in this battery, so every earlier row computed under the
+ *  light default. Every drive is the real path: real button clicks,
+ *  the real singleton toast host, the live resolver and the page\u2019s
+ *  own re-bind door (initUiTheme \u2014 the Chromium fact, spiked live:
+ *  window.matchMedia mints a fresh MediaQueryList per call, so a
+ *  boot-captured object is unreachable and the stand-in drive
+ *  re-binds the ONE listener through the house\u2019s own boot seam).
+ *  The freeze trio (i18n/completeness, u7/about-fa, u8/addcolour)
+ *  sits OUTSIDE the (d) neighbour sweep on purpose: its two-state
+ *  law (red under the stale pin at first-red, green once the
+ *  minted pin lands) is witnessed at draw level, never here. The
+ *  finally restores the media seam, re-binds the real media and
+ *  cycles the state home to LIGHT with the belt restated in step. */
+async function checkV6ThemeAuto(paper, assert) {
+  const probe = document.createElement('div');
+  document.body.append(probe);
+  const resolveColor = (val) => { probe.style.color = val;
+    return getComputedStyle(probe).color; };
+  const lum = (c) => {
+    const m = c.match(/\((\d+),\s*(\d+),\s*(\d+)/);
+    const lin = (v) => { v = v / 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); };
+    return .2126 * lin(+m[1]) + .7152 * lin(+m[2]) + .0722 * lin(+m[3]);
+  };
+  const ratio = (fg, bg) => { const a = lum(fg), b = lum(bg); return (Math.max(a, b) + .05) / (Math.min(a, b) + .05); };
+  const savedDflt = JSON.stringify(DEFAULT_SETTINGS);
+  const savedMatchMedia = window.matchMedia;
+  const root = document.documentElement;
+  const btn = document.getElementById('bar-theme');
+  const realq = savedMatchMedia.call(window, '(prefers-color-scheme: dark)');
+  const realResolve = () => realq.matches ? 'dark' : 'light';
+  const labelOf = (state) => uiT('ui.theme.label', uiT('ui.theme.state.' + state));
+  const DARK = { 'var(--bg)': 'rgb(15, 22, 34)', 'var(--card)': 'rgb(26, 37, 50)',
+    'var(--ink)': 'rgb(232, 238, 246)', 'var(--muted)': 'rgb(164, 179, 198)',
+    'var(--line)': 'rgb(54, 69, 90)', 'var(--ok)': 'rgb(134, 217, 166)',
+    'var(--okbg)': 'rgb(18, 41, 28)', 'var(--bad)': 'rgb(240, 168, 160)',
+    'var(--badbg)': 'rgb(58, 26, 23)', 'var(--warn)': 'rgb(230, 196, 106)',
+    'var(--warnbg)': 'rgb(58, 44, 16)',
+    /* v4g amendment (pre-authorised, disclose-first, never weakened): the
+     *  dark editor trio joins the enumeration \u2014 the v4g pair re-pointed
+     *  at the standing aliases, read through the same computed-style
+     *  road. */
+    'var(--editink)': 'rgb(232, 238, 246)', 'var(--editbg)': 'rgb(15, 22, 34)',
+    'var(--edline)': 'rgb(54, 69, 90)',
+    /* v4h amendment (pre-authorised, extend-never-weaken): the guardbox
+     *  pair joins the same road \u2014 the v4h hoists alias the standing
+     *  warn family under dark, so both compute to the aliases' values. */
+    'var(--guardbg)': 'rgb(58, 44, 16)', 'var(--guardline)': 'rgb(230, 196, 106)' };
+  const LIGHT = { 'var(--bg)': 'rgb(244, 247, 250)', 'var(--card)': 'rgb(255, 255, 255)',
+    'var(--ink)': 'rgb(21, 32, 43)', 'var(--muted)': 'rgb(91, 107, 124)',
+    'var(--line)': 'rgb(215, 222, 230)', 'var(--ok)': 'rgb(10, 125, 51)',
+    'var(--okbg)': 'rgb(230, 246, 236)', 'var(--bad)': 'rgb(179, 38, 30)',
+    'var(--badbg)': 'rgb(252, 236, 235)', 'var(--warn)': 'rgb(138, 90, 0)',
+    'var(--warnbg)': 'rgb(253, 243, 223)',
+    'var(--editink)': 'rgb(36, 67, 92)', 'var(--editbg)': 'rgb(251, 253, 255)',
+    'var(--edline)': 'rgba(0, 0, 0, 0.3)',
+    /* v4h: the guardbox pair's own hoisted light literals \u2014 the byte-
+     *  held #fdf3df / #e8d9a0 that light always computed. */
+    'var(--guardbg)': 'rgb(253, 243, 223)', 'var(--guardline)': 'rgb(232, 217, 160)' };
+  const TRIO = ['i18n/completeness', 'u7/about-fa', 'u8/addcolour'];
+  try {
+    /* ---- (a) the mount + the real-click cycle: the slot, the
+     *  icon-only belt, the singleton toast following every step. */
+    const pic = btn ? btn.querySelector('span.pic') : null;
+    const mountOk = !!btn && btn.tagName === 'BUTTON' && btn.classList.contains('bar-item') &&
+      btn.previousElementSibling && btn.previousElementSibling.id === 'bar-broom' &&
+      btn.nextElementSibling && btn.nextElementSibling.id === 'bar-donate' &&
+      !!pic && pic.textContent === '\uD83C\uDF13' && !btn.querySelector('.lbl') &&
+      uiThemeState === 'light' && root.getAttribute('data-theme') === 'light' &&
+      btn.getAttribute('aria-label') === labelOf('light');
+    btn.click();
+    const darkOk = uiThemeState === 'dark' && root.getAttribute('data-theme') === 'dark' &&
+      btn.getAttribute('aria-label') === labelOf('dark');
+    const to1 = document.getElementById('app-toast');
+    const hostSingleton = !!to1 && to1.getAttribute('role') === 'status' &&
+      !to1.hidden && to1.textContent === labelOf('dark') && appToastHost() === to1;
+    btn.click();
+    const bootAuto = realResolve();
+    const autoOk = uiThemeState === 'auto' &&
+      root.getAttribute('data-theme') === bootAuto &&
+      btn.getAttribute('aria-label') === labelOf('auto');
+    const autoToastOk = appToastHost() === to1 && !to1.hidden &&
+      to1.textContent === labelOf('auto');
+    btn.click();
+    const broom = document.getElementById('bar-broom');
+    const lightOk = uiThemeState === 'light' && root.getAttribute('data-theme') === 'light' &&
+      btn.getAttribute('aria-label') === labelOf('light') &&
+      (!broom || broom.getAttribute('aria-pressed') === 'false');
+    assert('v6-theme-auto: (a) the mount + the trio cycle drive the real path \u2014 ONE icon-only bar-item in the standing slot (broom \u2192 theme \u2192 Donate, the LAST anchor untouched; no .lbl span; the standing emoji pict), the aria-label belt restating the CURRENT state at boot light, and three real clicks walking dark \u2192 auto \u2192 light with html data-theme, the belt and the standing #app-toast singleton (role=status, never a dialog, ONE host for the whole app) following every step, auto resolving through the LIVE media (the host\u2019s real scheme, robust both ways), and the broom\u2019s own chrome untouched',
+      mountOk && darkOk && hostSingleton && autoOk && autoToastOk && lightOk,
+      JSON.stringify({ mountOk: mountOk, darkOk: darkOk, hostSingleton: hostSingleton,
+        autoOk: autoOk, autoToastOk: autoToastOk, lightOk: lightOk,
+        bootResolved: bootAuto }));
+    /* ---- (b) the dark road through the computed style: every token
+     *  the scoped block re-values resolves to its dark literal, every
+     *  re-valued TEXT pair clears 4.5:1, the primary pair is
+     *  byte-held, and the round trip home computes today's exact
+     *  light values \u2014 the token pass, never a restyle. */
+    btn.click();   /* light \u2192 dark */
+    const tDark = {};
+    let darkByteOk = root.getAttribute('data-theme') === 'dark';
+    for (const k of Object.keys(DARK)) {
+      tDark[k] = resolveColor(k);
+      if (tDark[k] !== DARK[k]) darkByteOk = false;
+    }
+    const primDark = resolveColor('var(--primary)');
+    const primHeldDark = primDark === 'rgb(44, 111, 177)';
+    const rr = {
+      inkBg: ratio(tDark['var(--ink)'], tDark['var(--bg)']),
+      inkCard: ratio(tDark['var(--ink)'], tDark['var(--card)']),
+      mutedBg: ratio(tDark['var(--muted)'], tDark['var(--bg)']),
+      mutedCard: ratio(tDark['var(--muted)'], tDark['var(--card)']),
+      ok: ratio(tDark['var(--ok)'], tDark['var(--okbg)']),
+      bad: ratio(tDark['var(--bad)'], tDark['var(--badbg)']),
+      warn: ratio(tDark['var(--warn)'], tDark['var(--warnbg)']),
+      editInkBg: ratio(tDark['var(--editink)'], tDark['var(--editbg)']),
+      editInkCard: ratio(tDark['var(--editink)'], tDark['var(--card)']),
+      guardText: ratio(tDark['var(--ink)'], tDark['var(--guardbg)']),
+    };
+    const contrastOk = Object.keys(rr).every((k) => rr[k] >= 4.5);
+    const editSeven = rr.editInkBg >= 7 && rr.editInkCard >= 7;
+    const guardSeven = rr.guardText >= 7;   /* v4h: the guardbox text pair */
+    btn.click();   /* dark \u2192 auto */
+    btn.click();   /* auto \u2192 light */
+    let lightBackOk = uiThemeState === 'light' && root.getAttribute('data-theme') === 'light';
+    for (const k of Object.keys(LIGHT)) {
+      if (resolveColor(k) !== LIGHT[k]) lightBackOk = false;
+    }
+    assert('v6-theme-auto: (b) the dark valuation computes \u2014 under ONE real click to dark every token the scoped block re-values resolves to its dark literal (bg/card/ink/muted/line + the ok/bad/warn chip pairs), every re-valued TEXT pair clears 4.5:1 (ink/bg, ink/card, muted on bg + card, the three chip pairs), the --primary pair stays byte-held in both modes, and the round trip home (auto \u2192 light) computes back to TODAY\u2019S exact resolved light values \u2014 the attribute alone moved, the tokens did the painting \u2014 and (the v4g amendment\u2019s own extension, never weakened) the dark editor trio rides the same road: editink resolves to the dark ink alias with BOTH text pairs clear of 7:1 (on editbg and on the editbar\u2019s own card field), edline resolves to the dark line alias, and the light round trip computes back to the trio\u2019s own hoisted light literals (the byte-held #24435c / #fbfdff / rgba(0,0,0,.3)) \u2014 the editor pair differs only under dark \u2014 and (the v4h amendment\u2019s own third extension, extend-never-weaken) the guardbox pair rides the same road: guardbg resolves under dark to the standing warnbg alias value, the guardbox\u2019s own text pair (the inherited dark ink on guardbg) clears 7:1, guardline resolves to the warn alias, and the light round trip computes back to the pair\u2019s own hoisted light literals (the byte-held #fdf3df / #e8d9a0) \u2014 the guard look differs only under dark',
+      darkByteOk && contrastOk && primHeldDark && lightBackOk && editSeven && guardSeven,
+      JSON.stringify({ darkByteOk: darkByteOk, contrastOk: contrastOk,
+        primHeldDark: primHeldDark, lightBackOk: lightBackOk, editSeven: editSeven,
+        guardSeven: guardSeven, ratios: rr,
+        lineDark: tDark['var(--line)'], primDark: primDark }));
+    /* ---- (c) the auto road: the live resolver + the ONE listener,
+     *  driven through the house\u2019s own re-bind door on an in-row
+     *  matchMedia stand-in (read: the patched factory; write:
+     *  dispatched change events through the re-bound listener),
+     *  never a reload. */
+    btn.click();   /* light \u2192 dark */
+    btn.click();   /* dark \u2192 auto */
+    const autoBoot = uiThemeState === 'auto' &&
+      root.getAttribute('data-theme') === realResolve();
+    const standIn = Object.assign(new EventTarget(),
+      { media: '(prefers-color-scheme: dark)', matches: false });
+    window.matchMedia = function (q) { return standIn; };
+    initUiTheme();   /* the page\u2019s own re-bind door: the real listener leaves, the stand-in binds */
+    const seamBound = uiThemeMediaQ === standIn;
+    standIn.matches = true;
+    standIn.dispatchEvent(new MediaQueryListEvent('change', { media: '(prefers-color-scheme: dark)', matches: true }));
+    const evDark = root.getAttribute('data-theme') === 'dark';
+    standIn.matches = false;
+    standIn.dispatchEvent(new MediaQueryListEvent('change', { media: '(prefers-color-scheme: dark)', matches: false }));
+    const evLight = root.getAttribute('data-theme') === 'light';
+    window.matchMedia = savedMatchMedia;
+    initUiTheme();   /* bind home: a fresh REAL MediaQueryList */
+    const homeBound = !!uiThemeMediaQ && uiThemeMediaQ !== standIn;
+    const resolvedHome = root.getAttribute('data-theme') === realResolve();
+    const beforeLate = root.getAttribute('data-theme');
+    standIn.matches = true;
+    standIn.dispatchEvent(new MediaQueryListEvent('change', { media: '(prefers-color-scheme: dark)', matches: true }));
+    const lateNoOp = root.getAttribute('data-theme') === beforeLate;
+    assert('v6-theme-auto: (c) auto resolves LIVE and a media flip re-resolves without any reload \u2014 under auto the attribute equals the real media\u2019s reading (the host\u2019s own scheme, robust both ways), then the disclosed in-row matchMedia stand-in re-binds through the page\u2019s OWN initUiTheme door (ONE live listener at every instant; the spiked Chromium fact: window.matchMedia mints a fresh MediaQueryList per call, so the stand-in must re-bind the seam rather than dispatch at a boot-captured object), the dispatched change events flip the resolved theme dark \u2192 light through the LIVE resolver reading the patched factory, the restored factory re-binds the REAL media and re-resolves it, and a late stand-in dispatch moves NOTHING \u2014 the listener stack never grows',
+      autoBoot && seamBound && evDark && evLight && homeBound && resolvedHome && lateNoOp,
+      JSON.stringify({ autoBoot: autoBoot, seamBound: seamBound, evDark: evDark,
+        evLight: evLight, homeBound: homeBound, resolvedHome: resolvedHome,
+        lateNoOp: lateNoOp, realResolved: realResolve() }));
+    /* ---- (d) the byte-holds: the theme round moves no neighbour.
+     *  AMENDED AT FIRST-RED (6 Dec): v5/broom-clean's own standing
+     *  green (c) sweep (its clause's law: the cards host back to
+     *  empty space) wipes the record host mid-battery BEFORE this
+     *  tail-registered row runs, so no full earlier-record census
+     *  can exist here; (d) reads the SURVIVORS - every record card
+     *  rendered after the broom's sweep (v5's own, then v4f's: the
+     *  bar seam neighbour and the amendment predecessor, the two
+     *  surfaces this round touches most), each green in the REAL
+     *  DOM. The earlier-record census - everything outside the
+     *  DISCLOSED stale-pin trio green, v2/settings-gear 15/15
+     *  included - is witnessed at DRAW LEVEL: the settled aggregate
+     *  and the gate's rowdiff, never re-asserted here. */
+    const dfltHold = JSON.stringify(DEFAULT_SETTINGS) === savedDflt;
+    const HEAD = 'Self-test \u00B7 ';
+    const survivors = Array.from(document.querySelectorAll('#cards > section.card'))
+      .filter((c) => { const h = c.querySelector('h3');
+        return !!h && h.textContent.indexOf(HEAD) === 0; })
+      .map((c) => { const v = c.querySelector('.stresult');
+        return { name: c.querySelector('h3').textContent.slice(HEAD.length),
+          text: v ? v.textContent : '',
+          green: !!v && v.textContent.indexOf('PASS \u2014 ') >= 0 &&
+            v.textContent.indexOf('FAIL') < 0 }; });
+    const v4fGreen = survivors.some((s) => s.name === 'v4f/marks-display' &&
+      s.green && s.text.indexOf('PASS \u2014 4/4 assertions') >= 0);
+    const v5Green = survivors.some((s) => s.name === 'v5/broom-clean' &&
+      s.green && s.text.indexOf('PASS \u2014 4/4 assertions') >= 0);
+    const survivorsGreen = survivors.length >= 2 &&
+      survivors.every((s) => s.green || TRIO.indexOf(s.name) >= 0);
+    assert('v6-theme-auto: (d) the byte-holds read the SURVIVORS \u2014 v5/broom-clean\u2019s own standing sweep clears the record host mid-battery (its (c) clause\u2019s law, never this round\u2019s doing), so this tail row reads what still stands in the REAL DOM: v4f/marks-display\u2019s record at 4/4 and v5/broom-clean\u2019s own record at 4/4 (the amendment predecessor and the bar seam neighbour), every SURVIVING record card outside the DISCLOSED freeze trio green, and DEFAULT_SETTINGS byte-identical through the whole row; the full earlier-record census (the trio aside, v2/settings-gear 15/15 included) is witnessed at DRAW LEVEL \u2014 the settled aggregate plus the gate\u2019s rowdiff against the v4f captures \u2014 the theme moves no settings, no exports, no neighbouring surface',
+      dfltHold && v4fGreen && v5Green && survivorsGreen,
+      JSON.stringify({ dfltHold: dfltHold, v4fGreen: v4fGreen, v5Green: v5Green,
+        survivorsGreen: survivorsGreen, survivors: survivors }));
+  } finally {
+    probe.remove();
+    /* the seam first: the real media always back, then the page's
+     * own door re-binds it (idempotent re-bind, never a stack). */
+    if (window.matchMedia !== savedMatchMedia) window.matchMedia = savedMatchMedia;
+    initUiTheme();
+    /* the exit law: the page always leaves LIGHT, the belt in step. */
+    let guard = 0;
+    while (uiThemeState !== 'light' && guard < 4) {
+      const b = document.getElementById('bar-theme');
+      if (!b) break;
+      b.click();
+      guard++;
+    }
+    if (uiThemeState !== 'light') { uiThemeState = 'light'; applyUiTheme(); }
+    const b = document.getElementById('bar-theme');
+    if (b) b.setAttribute('aria-label', uiT('ui.theme.label',
+      uiT('ui.theme.state.' + uiThemeState)));
+    if (typeof dismissAppToast === 'function') dismissAppToast();
+  }
+}
+
+/** v4g (Round V part 9, 6 Dec \u2014 the marks-provenance voices): the
+ *  summary's marks voice paints the rung that PRODUCED the displayed
+ *  value; ONE canonical order on both types (qname -> [grip in edit
+ *  mode] -> snippet -> THE MARKS VOICE -> the standing chips), ONE
+ *  shared rung decision (resolvedMarksSource, 12-ui's display-side
+ *  mirror of 09's byte-frozen ladder) wiring BOTH voices through the
+ *  standing families: text -> ok, default -> warn + the ONE dashed
+ *  cue + the title/aria restatement (ui.folds.marks-assumed, the
+ *  round's ONE new fn per culture), manual -> manual. The texts stay
+ *  byte-identical; essays never gain a second marks voice; the
+ *  parser's own standing flag chips sit untouched beside the new
+ *  paint. checkV4gMarksProvenance keeps the v4d..v6 staging laws (a
+ *  real autoadmit card, editing on through the store, honest
+ *  quartet flips through the real panel, a finally that restores
+ *  every store row it touched, the staged V4G-GAP flag code popped
+ *  in-row with a finally belt). Registers on the AUTOADMIT fixture,
+ *  LAST in the battery; world B runs it too. */
+async function checkV4gMarksProvenance(paper, assert) {
+  const cards = $('#cards');
+  const saved = Array.from(cards.children);
+  const name = paper.fileName;
+  const file = new File([SELFTEST_BYTES['autoadmit']],
+    FIXTURE_PINS['autoadmit'].path.split('/').pop());
+  const fire = (n, t) => n.dispatchEvent(new Event(t, { bubbles: t === 'input' }));
+  const settle = () => new Promise((r) => setTimeout(r, 40));
+  const stamp = (p) => { for (const q of p.questions)
+    (q.options || []).forEach((o, i) => { if (o.origIdx == null && o.addIdx == null) o.origIdx = i; }); };
+  const panelOf = () => $('#settings');
+  const foldsOf = () => { const s = panelOf();
+    return s ? Array.from(s.querySelectorAll('.panel-body > details.part-fold')) : []; };
+  const rowOf = (key) => { const s = panelOf(); if (!s) return null;
+    return Array.from(s.querySelectorAll('label.ctl'))
+      .find((l) => l.textContent.indexOf(SETTING_LABELS[key]) >= 0) || null; };
+  const flipCheck = async (key, wantOn) => {
+    const row = rowOf(key); const cb = row ? row.querySelector('input[type=checkbox]') : null;
+    if (cb && cb.checked !== wantOn) { cb.click(); await settle(); }
+    return !!(row && cb && cb.checked === wantOn);
+  };
+  const setNum = async (key, want) => {
+    const row = rowOf(key); const inp = row ? row.querySelector('input[type=number]') : null;
+    if (inp) { inp.value = String(want); fire(inp, 'change'); await settle(); }
+    return SETTINGS[key] === want;
+  };
+  const paper0 = paper;   /* the runner's parse, live until the first flip re-parse */
+  const entry = () => PAPERS.find((e) => e.file === file);
+  const live = () => { const e = entry(); return e && e.paper ? e.paper : paper0; };
+  const cardEl = () => { const e = entry(); return e && e.cardEl ? e.cardEl : null; };
+  const byid = (id, type) => live().questions.find((q) => q.id === id && (!type || q.type === type));
+  const inputOf = (qid) => { const c = cardEl(); return c
+    ? c.querySelector('details.q[data-qid="' + qid + '"] .editbar input.marks-input') : null; };
+  const summaryOf = (qid) => { const c = cardEl(); const f = c
+    ? c.querySelector('details.q[data-qid="' + qid + '"]') : null;
+    return f ? f.querySelector('summary') : null; };
+  const voiceOf = (qid) => { const s = summaryOf(qid); return s ? s.querySelector('.mkv') : null; };
+  const familyOf = (rung) => rung === 'text' ? 'ok' : rung === 'default' ? 'warn' : 'manual';
+  const totalNumber = () => { const c = cardEl(); const t = c ? c.querySelector('.marks-total') : null;
+    return t ? Number(String(t.textContent).trim().split(/\s+/).pop()) : NaN; };
+  const QIDS = ['A1', 'A2', 'A3', 'A7', 'B1', 'B2', 'B3'];
+  try {
+    stamp(paper);
+    FILES.push(file);
+    PAPERS.push({ file, paper, freshParse: true });
+    renderAllCards();
+    EDITING_ON.add(name);
+    renderAllCards();
+    await settle(); await settle();
+    const startXmlSha = sha256Text(buildMoodleXml(live()));
+    const startDflt = JSON.stringify(DEFAULT_SETTINGS);
+    /* ---- (a) the quartet: the helper names the resolver's producing
+     *  rung across every real flip, each being mirrored per-house. */
+    const cellRun = async (saqOn, mcqOn) => {
+      const saqOk = await flipCheck('marksFromTextSaq', saqOn);
+      const mcqOk = await flipCheck('marksFromTextMcq', mcqOn);
+      await settle(); await settle();
+      let ok = saqOk && mcqOk; let kedge = 0; let seen = 0;
+      for (const id of QIDS) {
+        const q = byid(id);
+        if (!q) { ok = false; continue; }
+        const gate = q.type === 'multichoice' ? mcqOn : saqOn;
+        const hasRun = hasMarksRun(q.text);
+        let mirror = 'default';
+        let product = q.type === 'multichoice' ? SETTINGS.marksMcqDefault : SETTINGS.marksSaqDefault;
+        if (typeof q.sessionMarks === 'number' && Number.isFinite(q.sessionMarks)) {
+          mirror = 'manual'; product = q.sessionMarks;
+        } else if (gate && hasRun) {
+          mirror = 'text';
+          product = q.type === 'multichoice' ? sumMarks([q.text]) : (Number(q.grade) || 0);
+        }
+        if (!gate && hasRun) { kedge++; if (mirror === 'default') seen++; }
+        if (resolvedMarksSource(q) !== mirror) ok = false;
+        if (Math.round(resolvedQuestionMarks(q) * 1e7) / 1e7 !== Math.round(product * 1e7) / 1e7) ok = false;
+      }
+      return { ok: ok, kedge: kedge, seen: seen };
+    };
+    const cellHome = await cellRun(true, false);   /* the DEFAULT grid itself */
+    const cellBoth = await cellRun(true, true);
+    const cellSaqOff = await cellRun(false, true);
+    const cellAllOff = await cellRun(false, false);
+    const cellsOk = cellHome.ok && cellBoth.ok && cellSaqOff.ok && cellAllOff.ok &&
+      cellHome.kedge === cellHome.seen && cellBoth.kedge === cellBoth.seen &&
+      cellSaqOff.kedge === cellSaqOff.seen && cellAllOff.kedge === cellAllOff.seen;
+    const essayWitness = cellSaqOff.seen >= 3 && cellAllOff.seen >= 3;   /* the essays carry runs */
+    await flipCheck('marksFromTextSaq', true); await flipCheck('marksFromTextMcq', false);
+    await settle(); await settle();
+    const gridHomeA = SETTINGS.marksFromTextSaq === true && SETTINGS.marksSaqDefault === 0 &&
+      SETTINGS.marksFromTextMcq === false && SETTINGS.marksMcqDefault === 1;
+    assert('v4g-marks-provenance: (a) the rung is HONEST under every quartet flip \u2014 resolvedMarksSource names the rung that PRODUCED the displayed value (09\u2019s own ladder mirrored per being: the manual rung first, then the per-type text gate, else the per-type default) and resolvedQuestionMarks equals that rung\u2019s product in all four real cells (saqT x mcqT through the real panel, each flip re-parsing), the K-edge belt holds (a run a toggle gates out reads DEFAULT, never text \u2014 the essays guarantee the witnesses at the saq-off cells), and the grid restores home through the same real panel',
+      cellsOk && essayWitness && gridHomeA,
+      JSON.stringify({ cells: [cellHome, cellBoth, cellSaqOff, cellAllOff],
+        essayWitness: essayWitness, gridHomeA: gridHomeA }));
+    /* ---- (b) the MCQ voice: default paint + cue + restatement, the
+     *  gap law, the flip agreement, the typed-manual repaint + total. */
+    const sA1 = summaryOf('A1'), qA1 = byid('A1', 'multichoice');
+    const vA1 = voiceOf('A1');
+    const nmA1 = sA1 ? sA1.querySelector('.qname') : null;
+    const snA1 = sA1 ? sA1.querySelector('.note') : null;
+    const resA1 = resolvedDisplayMarks(qA1);
+    const assumeA1 = uiT('ui.folds.marks-assumed', resA1);
+    const chipHome = !!vA1 && vA1.className === 'chip warn mkv' &&
+      vA1.textContent === uiT('ui.folds.marks-chip', resA1) &&
+      vA1.previousElementSibling === snA1 &&
+      getComputedStyle(vA1).borderStyle === 'dashed';
+    const cueRestated = !!vA1 && vA1.title === assumeA1 &&
+      vA1.getAttribute('aria-label') === assumeA1;
+    const gapName = (!!nmA1 && !!snA1) ?
+      snA1.getBoundingClientRect().left - nmA1.getBoundingClientRect().right : -1;
+    const gapSnip = (!!snA1 && !!vA1) ?
+      vA1.getBoundingClientRect().left - snA1.getBoundingClientRect().right : -1;
+    if (panelOf() && panelOf().hidden) { document.getElementById('bar-settings').click(); await settle(); }
+    if (foldsOf().length && !foldsOf()[0].open)
+      { foldsOf()[0].querySelector(':scope > summary').click(); await settle(); }
+    const mcqOnOk = await flipCheck('marksFromTextMcq', true);
+    await settle(); await settle();
+    const qA1f = byid('A1', 'multichoice'), vA1f = voiceOf('A1');
+    const agreeF = !!vA1f && vA1f.className ===
+      'chip ' + familyOf(resolvedMarksSource(qA1f)) + ' mkv' &&
+      vA1f.textContent === uiT('ui.folds.marks-chip', resolvedDisplayMarks(qA1f));
+    await flipCheck('marksFromTextMcq', false);
+    await settle(); await settle();
+    const totalHome = totalNumber();
+    const inpA1 = inputOf('A1');
+    if (inpA1) { inpA1.value = '7'; fire(inpA1, 'change'); }
+    await settle(); await settle();
+    const qA1m = byid('A1', 'multichoice'), vA1m = voiceOf('A1');
+    const manualOk = !!qA1m && qA1m.sessionMarks === 7 && !!vA1m &&
+      vA1m.className === 'chip manual mkv' && !vA1m.title &&
+      vA1m.getAttribute('aria-label') === null &&
+      vA1m.textContent === uiT('ui.folds.marks-chip', 7) &&
+      getComputedStyle(vA1m).borderStyle === 'none' &&
+      totalNumber() === totalHome + 6;
+    const killA1 = inputOf('A1');
+    if (killA1) { killA1.value = ''; fire(killA1, 'change'); }
+    await settle(); await settle();
+    const qA1k = byid('A1', 'multichoice'), vA1k = voiceOf('A1');
+    const homeBack = !!qA1k && !('sessionMarks' in qA1k) && !!vA1k &&
+      vA1k.className === 'chip warn mkv' && totalNumber() === totalHome &&
+      vA1k.title === uiT('ui.folds.marks-assumed', resolvedDisplayMarks(qA1k));
+    assert('v4g-marks-provenance: (b) the MCQ voice PAINTS its rung and the gaps are LAW \u2014 at the DEFAULT grid the marks chip reads the standing warn family with the ONE dashed cue + the title/aria restatement (ui.folds.marks-assumed), the (N marks) text byte-identical, the canonical position right after the snippet, and the two flow-native gaps (qname\u2192snippet, snippet\u2192voice) at or over 4px computed; flipping marksFromTextMcq ON through the real panel keeps the chip in AGREEMENT with the helper whatever the stem carries; a typed 7 commits through the byte-frozen change lane to the manual family (cue and restatement gone, text the resolved 7, the card total +6) and the blank kill restores the home warn voice and the total',
+      chipHome && cueRestated && gapName >= 4 && gapSnip >= 4 && mcqOnOk && agreeF && manualOk && homeBack,
+      JSON.stringify({ chipHome: chipHome, cueRestated: cueRestated, gapName: gapName,
+        gapSnip: gapSnip, mcqOnOk: mcqOnOk, agreeF: agreeF, manualOk: manualOk,
+        homeBack: homeBack, totalHome: totalHome }));
+    /* ---- (c) the essay voice: position + paint + the flip's cue pair
+     *  + the staged-flag gap witness (disclosed, popped in-row). */
+    const sB1 = summaryOf('B1'), qB1 = byid('B1', 'essay');
+    const vB1 = voiceOf('B1');
+    const snB1 = sB1 ? sB1.querySelector('.note') : null;
+    const voiceHome = !!vB1 && vB1.className === 'qtype ok mkv' &&
+      vB1.previousElementSibling === snB1 &&
+      vB1.textContent === uiT('ui.folds.essay-qtype', resolvedDisplayMarks(qB1)) &&
+      getComputedStyle(vB1).borderStyle === 'none' && !vB1.title;
+    const noMarksChipB1 = sB1 ? Array.from(sB1.querySelectorAll('.chip')).every((n) =>
+      n.textContent !== uiT('ui.folds.marks-chip', resolvedDisplayMarks(qB1))) : false;
+    const oneVoiceB1 = sB1 ? sB1.querySelectorAll('.mkv').length === 1 : false;
+    const saqOffOk = await flipCheck('marksFromTextSaq', false);
+    const defTenOk = await setNum('marksSaqDefault', 10);
+    await settle(); await settle();
+    const qB1f = byid('B1', 'essay'), vB1f = voiceOf('B1');
+    const warnCue = !!vB1f && vB1f.className === 'qtype warn mkv' &&
+      vB1f.textContent === uiT('ui.folds.essay-qtype', 10) &&
+      getComputedStyle(vB1f).borderStyle === 'dashed' &&
+      vB1f.title === uiT('ui.folds.marks-assumed', 10) &&
+      vB1f.getAttribute('aria-label') === uiT('ui.folds.marks-assumed', 10);
+    const saqBackOk = await flipCheck('marksFromTextSaq', true);
+    const defZeroOk = await setNum('marksSaqDefault', 0);
+    await settle(); await settle();
+    const qB1r = byid('B1', 'essay'), vB1r = voiceOf('B1');
+    const homeBackB1 = !!vB1r && vB1r.className === 'qtype ok mkv' &&
+      vB1r.textContent === uiT('ui.folds.essay-qtype', resolvedDisplayMarks(qB1r));
+    const staged = byid('B1', 'essay');
+    staged.flags.push({ code: 'V4G-GAP' });
+    scheduleRerender(live());
+    await settle(); await settle();
+    const sB1g = summaryOf('B1'), vB1g = voiceOf('B1');
+    const flagRow = sB1g ? Array.from(sB1g.querySelectorAll('.chip'))
+      .find((c) => c.textContent.indexOf('V4G-GAP') >= 0) : null;
+    const flagAfter = !!sB1g && !!vB1g && !!flagRow &&
+      vB1g.previousElementSibling === sB1g.querySelector('.note') &&
+      (flagRow.getBoundingClientRect().left - vB1g.getBoundingClientRect().right >= 4);
+    const voiceHeld = !!vB1g && vB1g.className === 'qtype ok mkv' &&
+      sB1g.querySelectorAll('.mkv').length === 1;
+    assert('v4g-marks-provenance: (c) the essay voice sits AFTER the snippet and paints the same rung map \u2014 the qtype text byte-identical, the ok family at home (ONE voice, no cue, never a second marks chip), the real-DOM quartet flip (marksFromTextSaq OFF, marksSaqDefault 10) turning it to the warn family with the dashed cue + the title/aria restatement of the RESOLVER\u2019S 10 (colour never alone), the round-trip home restoring the ok voice; the voice\u2192first-chip gap rides a DISCLOSED staged flag chip (the parser\u2019s own standing flag row carrying the V4G-GAP code, appended beside the voice through scheduleRerender) at or over 4px computed \u2014 the staged code dies in-row before the byte-hold reads, with a finally belt',
+      voiceHome && noMarksChipB1 && oneVoiceB1 && saqOffOk && defTenOk && warnCue &&
+        saqBackOk && defZeroOk && homeBackB1 && flagAfter && voiceHeld,
+      JSON.stringify({ voiceHome: voiceHome, noMarksChipB1: noMarksChipB1,
+        oneVoiceB1: oneVoiceB1, saqOffOk: saqOffOk, defTenOk: defTenOk, warnCue: warnCue,
+        saqBackOk: saqBackOk, defZeroOk: defZeroOk, homeBackB1: homeBackB1,
+        flagAfter: flagAfter, voiceHeld: voiceHeld }));
+    const qB1p = byid('B1', 'essay');
+    qB1p.flags = qB1p.flags.filter((f) => f.code !== 'V4G-GAP');
+    scheduleRerender(live());
+    await settle(); await settle();
+    const sB1z = summaryOf('B1');
+    const stagedGone = !!sB1z && !Array.from(sB1z.querySelectorAll('.chip'))
+      .some((c) => c.textContent.indexOf('V4G-GAP') >= 0);
+    /* ---- (d) the byte-holds: blank revert, grid home, staged code
+     *  gone, the export snapshot equal, DEFAULT_SETTINGS untouched. */
+    const qA1z = byid('A1', 'multichoice');
+    const blankHeld = !!qA1z && !('sessionMarks' in qA1z);
+    const gridHomeD = SETTINGS.marksFromTextSaq === true && SETTINGS.marksSaqDefault === 0 &&
+      SETTINGS.marksFromTextMcq === false && SETTINGS.marksMcqDefault === 1;
+    const endXmlSha = sha256Text(buildMoodleXml(live()));
+    assert('v4g-marks-provenance: (d) the byte-holds \u2014 the typed mark of (b) is blank-reverted (no sessionMarks left), the settings grid is home (all four values through the real panel), the staged flag code of (c) is popped in-row before the read, and the export at DEFAULT is byte-equal through the whole row (sha256Text of the buildMoodleXml snapshot at start vs end) with DEFAULT_SETTINGS byte-identical; the neighbours\u2019 census (the v4f/v6 amendment wedges aside, v2/settings-gear included, the freeze trio at its two-state law) is witnessed at DRAW LEVEL \u2014 the settled aggregate plus the gate\u2019s rowdiff',
+      blankHeld && gridHomeD && stagedGone && endXmlSha === startXmlSha &&
+        JSON.stringify(DEFAULT_SETTINGS) === startDflt,
+      JSON.stringify({ blankHeld: blankHeld, gridHomeD: gridHomeD, stagedGone: stagedGone,
+        xmlHeld: endXmlSha === startXmlSha,
+        dfltHold: JSON.stringify(DEFAULT_SETTINGS) === startDflt }));
+  } finally {
+    const folds = foldsOf();
+    for (const f of folds) if (f.open) f.open = false;
+    const pnl = panelOf(), tg = document.getElementById('bar-settings');
+    if (pnl && tg && pnl.hidden === false) tg.click();
+    for (const k of Array.from(ADDED_QUESTIONS.keys()))
+      if (k.indexOf(name + '#') === 0) ADDED_QUESTIONS.delete(k);
+    for (const k of Array.from(SESSION_EDITS.keys()))
+      if (k.indexOf(name + '#') === 0) SESSION_EDITS.delete(k);
+    for (const k of Array.from(MANUAL_OVERRIDES.keys()))
+      if (k.indexOf(name + '#') === 0) MANUAL_OVERRIDES.delete(k);
+    EDITING_ON.delete(name);
+    const lp = live();
+    if (lp && lp.questions) for (const q of lp.questions) {
+      if (q.flags && q.flags.some((f) => f.code === 'V4G-GAP'))
+        q.flags = q.flags.filter((f) => f.code !== 'V4G-GAP');
+      if ('sessionMarks' in q) delete q.sessionMarks;
+    }
+    for (const d of Array.from(document.querySelectorAll('dialog.recovery'))) d.remove();
+    const fi = FILES.indexOf(file);
+    if (fi >= 0) FILES.splice(fi, 1);
+    for (let i = PAPERS.length - 1; i >= 0; i--)
+      if (PAPERS[i] && PAPERS[i].file === file) PAPERS.splice(i, 1);
+    for (const node of Array.from(cards.children)) node.remove();
+    for (const node of saved) cards.append(node);
+  }
+}
+
+/** v4h (Round V10, 6 Dec - the word-crop round): ONE checked setting,
+ *  applyWordCrops (DEFAULT OFF), moves nothing until it is ON. 05
+ *  records the a:srcRect facts (amendment (iv), 6 Dec: a:srcRect is
+ *  the SIBLING of a:blip inside pic:blipFill, never a descendant of
+ *  the blip; raw l/t/r/b in 100000ths, UNQUALIFIED attrs; an empty
+ *  <a:srcRect/> carries null, so every uncropped picture byte-holds).
+ *  The re-parse warms a per-paper crop cache
+ *  (12-ui warmPictureCrops - the same election as the blob map,
+ *  toggle-INDEPENDENT, so flipping the toggle re-renders with NO
+ *  re-read), and ONE shared consult (02 pictureCropFor, the round's
+ *  one runtime seam) gates BOTH consumers: the card preview image and
+ *  the writer's <file> embed - NEVER the ZIP manifest or the student
+ *  view (disclosed boundaries). The cropped copy re-encodes as PNG
+ *  (the one lossless form a cut bitmap can travel in; a JPEG source
+ *  grows, disclosed) and the picture NAME never moves, so every
+ *  @@PLUGINFILE@@ reference holds byte-identical. checkV4hWordCrop,
+ *  5 asserts (amendment (iv), 6 Dec: +1, the parse-axis probe),
+ *  registers on the AUTOADMIT fixture, LAST in this battery
+ *  (W1-only draws leave it dormant) - so the row stages its own
+ *  row-built deterministic bitmap, flips the REAL panel row,
+ *  re-stages post-flip (the v4g precedent), drives the amendment's
+ *  real-parse probe (a:srcRect recorded from its SIBLING home in
+ *  pic:blipFill, never from inside the blip), and dies in-row. */
+async function checkV4hWordCrop(paper, assert) {
+  const cards = $('#cards');
+  const saved = Array.from(cards.children);
+  const name = paper.fileName;
+  const file = new File([SELFTEST_BYTES['autoadmit']],
+    FIXTURE_PINS['autoadmit'].path.split('/').pop());
+  const settle = () => new Promise((r) => setTimeout(r, 40));
+  const panelOf = () => $('#settings');
+  const foldsOf = () => { const s = panelOf();
+    return s ? Array.from(s.querySelectorAll('.panel-body > details.part-fold')) : []; };
+  const rowOf = (key) => { const s = panelOf(); if (!s) return null;
+    return Array.from(s.querySelectorAll('label.ctl'))
+      .find((l) => l.textContent.indexOf(SETTING_LABELS[key]) >= 0) || null; };
+  const flipCheck = async (key, wantOn) => {
+    const row = rowOf(key); const cb = row ? row.querySelector('input[type=checkbox]') : null;
+    if (cb && cb.checked !== wantOn) { cb.click(); await settle(); }
+    return !!(row && cb && cb.checked === wantOn);
+  };
+  const openPanel = () => { const s = panelOf(); const tg = document.getElementById('bar-settings');
+    if (s && s.hidden === true && tg) tg.click(); return !!s && s.hidden === false; };
+  const paper0 = paper;   /* the runner's parse, live until the first flip re-parse */
+  const entry = () => PAPERS.find((e) => e.file === file);
+  const live = () => { const e = entry(); return e && e.paper ? e.paper : paper0; };
+  const byid = (id, type) => live().questions.find((q) => q.id === id && (!type || q.type === type));
+  /* the row-built deterministic source bitmap (130x80) and the facts
+   *  that crop it exactly like Word would: the same fraction math the
+   *  02 helper runs - round(W*frac/100000) per side. */
+  const srcBmp = document.createElement('canvas');
+  srcBmp.width = 130; srcBmp.height = 80;
+  const sc = srcBmp.getContext('2d');
+  sc.fillStyle = '#d8e8f4'; sc.fillRect(0, 0, 130, 80);
+  sc.fillStyle = '#6d94c4'; sc.fillRect(0, 0, 65, 40);
+  sc.fillStyle = '#33507a'; sc.fillRect(65, 40, 65, 40);
+  sc.fillStyle = '#f2f7fc'; sc.fillRect(50, 26, 30, 28);
+  const SRC_URL = srcBmp.toDataURL('image/png');
+  const SRC_B64 = SRC_URL.slice(SRC_URL.indexOf(',') + 1);
+  const FACTS = { l: 20000, t: 25000, r: 30000, b: 12500 };
+  const CROP_W = (130 - Math.round(130 * FACTS.r / 100000)) - Math.round(130 * FACTS.l / 100000);
+  const CROP_H = (80 - Math.round(80 * FACTS.b / 100000)) - Math.round(80 * FACTS.t / 100000);
+  const cropEntry = () => ({ relId: 'rIdV4HA', name: 'v4h-crop.png', ext: 'png',
+    mime: 'image/png', supported: true, base64: SRC_B64, width: 130, height: 80,
+    srcRect: Object.assign({}, FACTS), alt: 'v4h crop' });
+  const plainEntry = () => ({ relId: 'rIdV4HB', name: 'v4h-plain.png', ext: 'png',
+    mime: 'image/png', supported: true, base64: SRC_B64, width: 130, height: 80,
+    srcRect: null, alt: 'v4h plain' });
+  const REF = '<img src="@@PLUGINFILE@@/v4h-crop.png" alt="v4h crop">';
+  const REFP = '<img src="@@PLUGINFILE@@/v4h-plain.png" alt="v4h plain">';
+  /* belt: every staged mutation is logged and reverted in the finally,
+   *  so a red anywhere still leaves the model it found. */
+  const mutLog = [];
+  const stage = () => {
+    const a1 = byid('A1', 'multichoice'); const b1 = byid('B1', 'essay');
+    if (!a1 || !b1) return false;
+    if (!mutLog.some((m) => m.q === a1)) mutLog.push({ q: a1, html: a1.html, len: (a1.files || []).length });
+    else mutLog.some((m) => { if (m.q === a1) { m.html = a1.html; m.len = (a1.files || []).length; return true; } return false; });
+    if (!mutLog.some((m) => m.q === b1)) mutLog.push({ q: b1, html: b1.html, len: (b1.files || []).length });
+    else mutLog.some((m) => { if (m.q === b1) { m.html = b1.html; m.len = (b1.files || []).length; return true; } return false; });
+    (a1.files = a1.files || []).push(cropEntry(), plainEntry());
+    (b1.files = b1.files || []).push(cropEntry());
+    a1.html = (a1.html || '') + REF + REFP;
+    b1.html = (b1.html || '') + REF;
+    return true;
+  };
+  const reweave = async () => {
+    rebuildPaperBlobs(name, live());
+    await warmPictureCrops(name, live(), REPARSE_EPOCH);
+    renderAllCards();
+    await settle();
+  };
+  const cardEl = () => { const e = entry(); return e && e.cardEl ? e.cardEl : null; };
+  const imgsOf = (qid) => { const c = cardEl(); const f = c
+    ? c.querySelector('details.q[data-qid="' + qid + '"]') : null;
+    return f ? Array.from(f.querySelectorAll('.preview-rich img')) : []; };
+  let CROP_B64 = null;   /* the K-edge truth: the warmed record's own base64 */
+  try {
+    FILES.push(file);
+    PAPERS.push({ file, paper, freshParse: true });
+    renderAllCards();
+    await settle(); await settle();
+    const startXmlSha = sha256Text(buildMoodleXml(live()));
+    const startDflt = JSON.stringify(DEFAULT_SETTINGS);
+    openPanel();
+    /* ---- (a) DEFAULT inertness: the facts are on the model and the
+     *  warm cache even COMPUTED the crop (toggle-independent by
+     *  design), but the consult stays shut, so the export bytes and
+     *  the preview markup are byte-identical with the facts on the
+     *  staged set vs surgically OFF it. */
+    const staged0 = stage();
+    await reweave();
+    const atDefault = SETTINGS.applyWordCrops === false;
+    const rec0 = PICTURE_CROPS.get(name + '#v4h-crop.png');
+    const prec0 = PICTURE_CROPS.get(name + '#v4h-plain.png');
+    const wmOk = !!rec0 && rec0.why === 'cropped' && !!rec0.crop &&
+      rec0.crop.mime === 'image/png' &&
+      rec0.crop.width === CROP_W && rec0.crop.height === CROP_H &&
+      rec0.crop.base64 !== SRC_B64 &&
+      JSON.stringify(rec0.srcRect) === JSON.stringify(FACTS);
+    const pwOk = !!prec0 && prec0.why === 'no-facts' && prec0.crop === null && prec0.srcRect === null;
+    const shaFacts = sha256Text(buildMoodleXml(live()));
+    const a1f = byid('A1').files.find((f) => f.name === 'v4h-crop.png');
+    const b1f = byid('B1').files.find((f) => f.name === 'v4h-crop.png');
+    const sF1 = a1f.srcRect, sF2 = b1f.srcRect;
+    a1f.srcRect = null; b1f.srcRect = null;
+    const shaNoFacts = sha256Text(buildMoodleXml(live()));
+    a1f.srcRect = sF1; b1f.srcRect = sF2;
+    const blobMap0 = PAPER_BLOBS.get(name) || new Map();
+    const a1html0 = byid('A1').html;
+    const pvIdent = previewMarkup(a1html0, blobMap0) === previewMarkup(a1html0, blobMap0, name);
+    assert('v4h/word-crop: (a) DEFAULT inertness holds through the whole staged set \u2014 the toggle is OFF, so the export bytes are byte-identical whether the srcRect facts sit on the staged entries or are surgically removed (the sha256 snapshot of buildMoodleXml with facts vs without), the preview markup is byte-identical as the standing 2-arg call vs the fileName 3-arg call (the consult shuts at DEFAULT), and the warm cache is STILL computed toggle-independently: the cropped record names itself cropped with the EXACT fraction math (65x50 at l/t/r/b 20000/25000/30000/12500, PNG re-encode, bytes differing from the source bitmap), while the facts-free entry records no-facts with a null crop AND a null srcRect (the empty <a:srcRect/> shape)',
+      staged0 && atDefault && wmOk && pwOk && pvIdent && shaFacts === shaNoFacts,
+      JSON.stringify({ staged0: staged0, atDefault: atDefault, wmOk: wmOk, pwOk: pwOk,
+        pvIdent: pvIdent, bytesHeld: shaFacts === shaNoFacts,
+        rec: rec0 ? { why: rec0.why, w: rec0.crop && rec0.crop.width, h: rec0.crop && rec0.crop.height,
+          facts: rec0.srcRect } : null,
+        prec: prec0 ? { why: prec0.why, crop: !!prec0.crop, srcRect: prec0.srcRect } : null,
+        cropW: CROP_W, cropH: CROP_H }));
+    /* ---- (b) the REAL panel flip ON: the row's own label.ctl, a real
+     *  change, the commit re-parse, the staging RE-APPLIED to the
+     *  fresh parse (the v4g precedent) - the preview then serves the
+     *  crop through the shared consult, dims exactly the fraction
+     *  math, and the facts-free picture never moves. */
+    const prePaper = live();
+    const flipOn = await flipCheck('applyWordCrops', true);
+    await settle(); await settle();
+    const reparsed = live() !== prePaper && SETTINGS.applyWordCrops === true;
+    const staged1 = stage();
+    await reweave();
+    const rec1 = PICTURE_CROPS.get(name + '#v4h-crop.png');
+    CROP_B64 = rec1 && rec1.crop ? rec1.crop.base64 : null;
+    const a1Imgs = imgsOf('A1'); const b1Imgs = imgsOf('B1');
+    const a1crop = a1Imgs.find((im) => im.getAttribute('alt') === 'v4h crop') || null;
+    const b1crop = b1Imgs.find((im) => im.getAttribute('alt') === 'v4h crop') || null;
+    const plainImg = a1Imgs.find((im) => im.getAttribute('alt') === 'v4h plain') || null;
+    let dims = 'no-img';
+    if (a1crop) {
+      try { await a1crop.decode(); dims = [a1crop.naturalWidth, a1crop.naturalHeight]; }
+      catch (e) { dims = 'decode-fail'; }
+    }
+    const servedKo = !!a1crop && !!CROP_B64 &&
+      a1crop.src === 'data:image/png;base64,' + CROP_B64;
+    const plainKo = !!plainImg && plainImg.src.indexOf('blob:') === 0;
+    assert('v4h/word-crop: (b) the ON render flips through the REAL panel row \u2014 the row\u2019s own label.ctl found by its minted SETTING_LABELS text, a real click, the commit re-parse (a FRESH paper object) \u2014 and the staging re-applied onto the fresh parse and rewarmed, the card preview then serves the CROP: the img src is the warmed record\u2019s own data-URI (the K-edge identity, byte-equal in the second question\u2019s preview too), the decoded natural dims are exactly the fraction math (65x50, round(W*frac/100000) per side), while the facts-free picture keeps its blob: URL (no crop ever served without facts), the whole road consult-only (no re-parse for the render)',
+      flipOn && reparsed && staged1 && !!CROP_B64 && servedKo && plainKo &&
+        Array.isArray(dims) && dims[0] === CROP_W && dims[1] === CROP_H &&
+        !!b1crop && b1crop.src === a1crop.src,
+      JSON.stringify({ flipOn: flipOn, reparsed: reparsed, staged1: staged1,
+        cropRec: !!CROP_B64, servedKo: servedKo, plainKo: plainKo, dims: dims,
+        b1SameSrc: !!b1crop && !!a1crop && b1crop.src === a1crop.src }));
+    /* ---- (c) the writer embed: exactly the cropped entry swaps, the
+     *  name never moves, the bytes-free picture rides its own bytes. */
+    const xml = buildMoodleXml(live());
+    const declRe = /<file name="([^"]+)" path="\/" encoding="base64">([^<]*)<\/file>/g;
+    const cropDecls = []; const plainDecls = []; let mm;
+    while ((mm = declRe.exec(xml))) {
+      if (mm[1] === 'v4h-crop.png') cropDecls.push(mm[2]);
+      else if (mm[1] === 'v4h-plain.png') plainDecls.push(mm[2]);
+    }
+    const refC = (xml.match(/@@PLUGINFILE@@\/v4h-crop\.png/g) || []).length;
+    const refP = (xml.match(/@@PLUGINFILE@@\/v4h-plain\.png/g) || []).length;
+    const cropSwapKo = cropDecls.length === 2 && refC === 2 &&
+      cropDecls.every((b) => b === CROP_B64) && !!CROP_B64 && CROP_B64 !== SRC_B64 &&
+      xml.indexOf('name="v4h-crop.png"') >= 0;
+    const plainHeldKo = plainDecls.length === 1 && refP === 1 && plainDecls[0] === SRC_B64;
+    const homeBack = await flipCheck('applyWordCrops', false);
+    await settle(); await settle();
+    assert('v4h/word-crop: (c) the writer embed rides the SAME consult \u2014 the exported <file> decls for the cropped name (ONE per referencing question, two questions, the D-20 one-entry-per-name law) carry the cropped re-encode BYTE-EQUAL to the preview\u2019s served record (the K-edge: the same warmed base64, never the 130x80 source bytes), the picture NAME stays exact in every decl and every @@PLUGINFILE@@ reference (never a byte moves in the refs), and the facts-free entry byte-holds its own staged bytes in its own decl; the settings round-trips home through the same real panel row',
+      cropSwapKo && plainHeldKo && homeBack,
+      JSON.stringify({ cropDecls: cropDecls.length, refC: refC,
+        cropPayloadsHeld: cropDecls.every((b) => b === CROP_B64),
+        sourceNever: !!CROP_B64 && cropDecls.every((b) => b !== SRC_B64),
+        plainDecls: plainDecls.length, refP: refP,
+        plainByteHeld: plainDecls.length > 0 && plainDecls[0] === SRC_B64,
+        homeBack: homeBack }));
+    /* ---- (d) the byte-holds: DEFAULT_SETTINGS verbatim, the drawer
+     *  enumeration, the staging dead after the home re-parse, the
+     *  export back at its standing bytes. */
+    const dfltOk = JSON.stringify(DEFAULT_SETTINGS) === startDflt;
+    const offOk = SETTINGS.applyWordCrops === false;
+    openPanel();
+    const wRow = rowOf('applyWordCrops');
+    const wCb = wRow ? wRow.querySelector('input[type=checkbox]') : null;
+    const wHint = wRow ? wRow.querySelector('span.hint') : null;
+    const fLh = foldsOf();
+    const wFold = fLh.find((f) => wRow && f.contains(wRow)) || null;
+    let wAt = -1; let gAt = -1; let advAfter = -1;
+    if (wFold && wRow) {
+      const ctlsW = Array.from(wFold.querySelectorAll('label.ctl'));
+      wAt = ctlsW.indexOf(wRow);
+      const gRow = ctlsW.find((l) => SETTING_LABELS.exportGuard &&
+        l.textContent.indexOf(SETTING_LABELS.exportGuard) >= 0) || null;
+      gAt = gRow ? ctlsW.indexOf(gRow) : -1;
+      /* born-red fix (same sibling layer as the v2 wedge, disclosed): the
+       *  adv fold shares the row's own container inside the part-fold. */
+      const kidsW = wRow.parentNode ? Array.from(wRow.parentNode.children) : [];
+      const advW = kidsW.find((k) => k.classList && k.classList.contains('adv')) || null;
+      advAfter = advW ? kidsW.indexOf(advW) - kidsW.indexOf(wRow) : -1;   /* > 0: row sits before the adv fold */
+    }
+    const enumOk = !!wRow && !!wCb && wCb.checked === false && !!(wHint &&
+      wHint.textContent === uiT('ui.settings.applyWordCrops-hint')) &&
+      fLh.length === 3 && fLh.indexOf(wFold) === 1 && wAt === gAt + 1 && advAfter > 0;
+    const cacheDead = !Array.from(PICTURE_CROPS.keys())
+      .some((k) => k.indexOf(name + '#v4h-') === 0);
+    const imgsDead = !Array.from(document.querySelectorAll('#cards img'))
+      .some((im) => im.getAttribute('alt') === 'v4h crop' || im.getAttribute('alt') === 'v4h plain');
+    const xmlEnd = buildMoodleXml(live());
+    const xmlDead = xmlEnd.indexOf('v4h-crop.png') < 0 && xmlEnd.indexOf('v4h-plain.png') < 0;
+    const endHeld = sha256Text(xmlEnd) === startXmlSha;
+    assert('v4h/word-crop: (d) the byte-holds and the home rest \u2014 DEFAULT_SETTINGS JSON byte-identical (the round added exactly ONE key, OFF), the drawer enumerates the toggle (its label.ctl in the SECOND part-fold directly after the export guard, before the advanced fold, UNCHECKED, its one-line minted hint beside it), the staging DIES with the home flip\u2019s re-parse (no v4h- cache keys, no v4h- image in any card, no v4h- decl or ref in the export), and the export returns BYTE-EQUAL to its standing start (the sha256 snapshot before any staging); the neighbours\u2019 census is witnessed at DRAW LEVEL',
+      dfltOk && offOk && enumOk && cacheDead && imgsDead && xmlDead && endHeld,
+      JSON.stringify({ dfltOk: dfltOk, offOk: offOk, enumOk: enumOk,
+        wRow: !!wRow, wFold: fLh.indexOf(wFold), wAt: wAt, gAt: gAt, advAfter: advAfter,
+        checked: !!(wCb && wCb.checked),
+        hint: !!(wHint && wHint.textContent === uiT('ui.settings.applyWordCrops-hint')),
+        cacheDead: cacheDead, imgsDead: imgsDead, xmlDead: xmlDead, endHeld: endHeld }));
+    /* ---- (e) the PARSE axis (verifier amendment (iv), 6 Dec): the only
+     *  route by which REAL files ever get facts is 05's recording, so
+     *  the row drives it here: a row-built, DOMParser-parsed,
+     *  namespace-declared paragraph with the REAL DrawingML shapes
+     *  (a:srcRect is the SIBLING of a:blip inside pic:blipFill, NEVER
+     *  staged inside the blip - the staged shape IS the test), a stub
+     *  package (imageData -> the staged entry) and a ROW-LOCAL ctx;
+     *  no fixture bytes move, no SELFTEST_BYTES entry appears, and the
+     *  staged entries never touch the live paper model. The assert is
+     *  the axis's watchdog: it reddens iff the recording line dies. */
+    const eNs = ' xmlns:w="' + NS.w + '" xmlns:wp="' + NS.wp + '" xmlns:a="' + NS.a +
+      '" xmlns:r="' + NS.r + '" xmlns:pic="' + NS.pic + '"';
+    const eDoc = (bid, blipFill) => '<w:r><w:drawing><wp:inline>' +
+      '<wp:extent cx="5584047" cy="3321790"/><wp:docPr id="' + bid + '" name="ePic' + bid + '"/>' +
+      '<a:graphic><a:graphicData uri="' + NS.pic + '"><pic:pic><pic:nvPicPr>' +
+      '<pic:cNvPr id="' + bid + '" name="ePic' + bid + '"/><pic:cNvPicPr/></pic:nvPicPr>' +
+      blipFill + '<pic:spPr/></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>';
+    const eXml = '<w:p' + eNs + '>' +
+      eDoc(1, '<pic:blipFill rotWithShape="1"><a:blip r:embed="rIdEX1"/>' +
+        '<a:srcRect l="20000" t="25000" r="30000" b="12500" /><a:stretch /></pic:blipFill>') +
+      eDoc(2, '<pic:blipFill rotWithShape="1"><a:blip r:embed="rIdEX2"><a:extLst>' +
+        '<a:ext xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" ' +
+        'uri="{28A0092B-C50C-407E-A947-70E740481C1C}"><a14:useLocalDpi val="0"/></a:ext>' +
+        '</a:extLst></a:blip><a:srcRect /><a:stretch><a:fillRect /></a:stretch></pic:blipFill>') +
+      eDoc(3, '<pic:blipFill rotWithShape="1"><a:blip r:embed="rIdEX3"/><a:stretch /></pic:blipFill>') +
+      '</w:p>';
+    const eEnt = {
+      rIdEX1: { relId: 'rIdEX1', name: 'v4h-e1.png', ext: 'png', mime: 'image/png',
+        supported: true, base64: SRC_B64, width: 130, height: 80 },
+      rIdEX2: { relId: 'rIdEX2', name: 'v4h-e2.png', ext: 'png', mime: 'image/png',
+        supported: true, base64: SRC_B64, width: 130, height: 80 },
+      rIdEX3: { relId: 'rIdEX3', name: 'v4h-e3.png', ext: 'png', mime: 'image/png',
+        supported: true, base64: SRC_B64, width: 130, height: 80 } };
+    const ePkg = { imageData: async (relId) =>
+      (Object.prototype.hasOwnProperty.call(eEnt, relId) ? eEnt[relId] : null) };
+    const eCtx = { flags: [], images: [], mathCount: 0 };
+    const eDom = new DOMParser().parseFromString(eXml, 'text/xml');
+    const eParsed = !!eDom.documentElement && eDom.documentElement.namespaceURI === NS.w &&
+      eDom.documentElement.localName === 'p' &&
+      eDom.getElementsByTagNameNS('*', 'parsererror').length === 0;
+    await paragraphToLines(eDom.documentElement, eCtx, ePkg);
+    const eRec = (nm) => {
+      const r = eCtx.images.find((i) => i.name === nm) || null;
+      if (!r) return 'no-record';
+      return r.srcRect === undefined ? 'field-missing' : r.srcRect;
+    };
+    const e1 = eRec('v4h-e1.png'), e2 = eRec('v4h-e2.png'), e3 = eRec('v4h-e3.png');
+    const factsOk = JSON.stringify(e1) === JSON.stringify(FACTS);
+    const emptyOk = e2 === null;
+    const absentOk = e3 === null;
+    assert('v4h/word-crop: (e) the PARSE axis records the SIBLING, never the descendant (verifier amendment (iv), 6 Dec) \u2014 the row-built, DOMParser-parsed, namespace-declared paragraph carrying the REAL DrawingML shapes drives REAL paragraphToLines through a stub package (imageData into the staged entry) into a ROW-LOCAL ctx, and the recording reads a:srcRect from its real home, the SIBLING of a:blip inside pic:blipFill (the staged shape IS the test \u2014 srcRect is never staged inside the blip): the fact-bearing sibling records the planted facts JSON-equal (l/t/r/b 20000/25000/30000/12500, the same facts (a)-(c) stage at the model layer), the EMPTY self-closing <a:srcRect /> sibling after the extLst-carrying blip (the exact uncropped real shape) records null, and the no-srcRect blipFill records null; no fixture bytes move, no SELFTEST_BYTES entry appears, the staged entries never touch the live paper model, and the watchdog reddens iff the recording line dies',
+      eParsed && eCtx.images.length === 3 && eCtx.flags.length === 0 &&
+        factsOk && emptyOk && absentOk,
+      JSON.stringify({ parsedOk: eParsed, recorded: eCtx.images.length,
+        flags: eCtx.flags.length, facts: e1, emptySibling: e2, absent: e3,
+        factsOk: factsOk, emptyOk: emptyOk, absentOk: absentOk }));
+  } finally {
+    /* the v4g finally belt + the round's own: revert every staged
+     *  mutation, purge this paper's v4h- cache keys, rest the drawer,
+     *  splice the row's file, restore the cards. */
+    for (const m of mutLog) {
+      try {
+        if (typeof m.html === 'string') m.q.html = m.html;
+        if (m.q.files && m.q.files.length > m.len) m.q.files.length = m.len;
+      } catch (e) { /* a belt never throws */ }
+    }
+    for (const k of Array.from(PICTURE_CROPS.keys()))
+      if (k.indexOf(name + '#v4h-') === 0) PICTURE_CROPS.delete(k);
+    const folds = foldsOf();
+    for (const f of folds) if (f.open) f.open = false;
+    const pnl = panelOf(), tg = document.getElementById('bar-settings');
+    if (pnl && tg && pnl.hidden === false) tg.click();
+    const fi = FILES.indexOf(file);
+    if (fi >= 0) FILES.splice(fi, 1);
+    for (let i = PAPERS.length - 1; i >= 0; i--)
+      if (PAPERS[i] && PAPERS[i].file === file) PAPERS.splice(i, 1);
+    for (const node of Array.from(cards.children)) node.remove();
+    for (const node of saved) cards.append(node);
+  }
+}
 
 /** Runs the self-test suites over the fixtures currently held. opts: { host?, bytes? }
  *  — bytes is the accumulated drop store (pin key → Uint8Array), Gate-3

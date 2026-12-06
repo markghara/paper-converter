@@ -460,7 +460,30 @@ async function paragraphToLines(p, ctx, pkg) {
     if (!info) return;
     const docPr = firstEl(drawing, NS.wp, 'docPr');
     const alt = docPr ? (attr(docPr, NS.wp, 'descr', '') || attr(docPr, NS.wp, 'name', '')) : '';
-    ctx.images.push(Object.assign({}, info, { alt }));
+    /* v4h (Round V10 -- word-crop; axis fix 6 Dec, verifier amendment
+     *  (iv)): a:srcRect is the SIBLING of a:blip inside pic:blipFill --
+     *  the DrawingML content model never puts srcRect UNDER the blip,
+     *  and Word's uncropped picture writes the EMPTY self-closing
+     *  <a:srcRect /> sibling -- so the search scope is the blipFill
+     *  (blip.parentNode); a descendant search INSIDE the blip read
+     *  nothing on any real file (the first cut was silently dead on
+     *  real files - disclosed, never retried as evidence). l/t/r/b are
+     *  UNQUALIFIED attributes (no namespace -- plain getAttribute,
+     *  never getAttributeNS), raw integers in 100000ths of the source
+     *  bitmap; a missing or EMPTY <a:srcRect /> carries no facts
+     *  (null). The facts ride the recorded entry that already flows to
+     *  the model; nothing consumes them until the applyWordCrops
+     *  consult (02), so DEFAULT bytes never move. */
+    const srRect = blip ? firstEl(blip.parentNode, NS.a, 'srcRect') : null;
+    const srFacts = {};
+    if (srRect) {
+      for (const side of ['l', 't', 'r', 'b']) {
+        const v = parseInt(srRect.getAttribute(side), 10);
+        if (Number.isFinite(v) && v >= 0) srFacts[side] = v;
+      }
+    }
+    const srcRect = srRect && Object.keys(srFacts).length ? srFacts : null;
+    ctx.images.push(Object.assign({}, info, { alt, srcRect }));
     cur.html += '<img src="' + escapeHtml('@@PLUGINFILE@@/' + info.name) +
                 '" alt="' + escapeHtml(alt) + '">';
     cur.plain += '[image:' + info.name + ']';

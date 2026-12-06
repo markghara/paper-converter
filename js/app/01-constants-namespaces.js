@@ -110,8 +110,45 @@ const DEFAULT_SETTINGS = {
   categoryBase: '',         // '' = category derived from the cover page (module + period)
   outputMode: 'per-file',   // 'per-file' | 'combined'
   exportGuard: true,        // block download while marking flags are unresolved
+  /* V/Round V part 5 (v4e, 5 Dec) — the marks ladder quartet. Every exported
+     <defaultgrade> resolves through ONE ladder (09's resolvedQuestionMarks,
+     the writer's own lines): manual marks (the per-question edit-bar input,
+     replayed through SESSION_EDITS as the single `marks` field on the exact
+     stem/grader-capture entry shape) > text-derived marks (RE_MARKS — the
+     ONLY text law — summing the question's own text when the per-type toggle
+     is on) > the per-type default here. Defaults reproduce TODAY's exports
+     byte-for-byte: MCQ text off + MCQ default 1 gives the retired writer
+     hardcode its own '1.0000000'; SAQ text on + SAQ default 0 keeps the v4d
+     essay derivation exactly where it stands. Parse behaviour outside the
+     ladder is byte-frozen — these four keys move export bytes only. */
+  marksFromTextMcq: false,   // MCQs by stem-only text when enabled (off by default)
+  marksMcqDefault:  1,       // the MCQ rung when no text marks apply
+  marksFromTextSaq: true,    // essays by stem text — the standing v4d derivation
+  marksSaqDefault:  0,       // the essay rung when no text marks apply
+  /* v4h (Round V10, 6 Dec -- Word picture crops, the round's ONE checked
+     setting): OFF by default -- every exported picture stays exactly
+     today's bytes (the srcRect facts 05 records on the file entries ride
+     the model; nothing consumes them until this is ON). When ON, a
+     picture Word cropped on the page is cropped the same way in the
+     card preview AND its <file> embed exports the cropped re-encode
+     (PNG -- the one lossless form a cut bitmap can keep; a JPEG source
+     grows, disclosed) through the ONE shared consult in 02; the
+     picture NAME never moves (PLUGINFILE references byte-held), and
+     the ZIP manifest route + the student view keep today's bytes
+     (disclosed boundaries). Entries without facts -- the empty
+     <a:srcRect/> and every uncropped picture -- are byte-identical in
+     every state. */
+  applyWordCrops: false,
 };
 const SETTINGS = Object.assign({}, DEFAULT_SETTINGS);
+
+/** v4h (Round V10 -- word-crop): the warm per-paper crop cache. Keyed
+ *  fileName + '#' + part name, value { why, srcRect, crop:
+ *  { base64, mime, width, height } | null } -- written by the
+ *  reparseAll warm fill (12-ui, toggle-INDEPENDENT so any repaint that
+ *  consults serves the crop without re-deriving anything), read only by
+ *  02's pictureCropFor -- the ONE toggle consult of the round. */
+const PICTURE_CROPS = new Map();
 
 /** Word highlight colours — the closed enumeration of w:highlight (ECMA-376). */
 const ALL_HIGHLIGHT_COLOURS = new Set(['yellow', 'brightGreen', 'green', 'cyan', 'magenta', 'blue',

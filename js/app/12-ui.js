@@ -392,9 +392,8 @@ function buildAddedQuestion(rec) {
       flags: [{ code: 'no-correct-answer', message: ADDED_MCQ_NO_ANSWER_MESSAGE }] });
   } else {
     q = Object.assign(blank, { type: 'essay', section: rec.gap || 'B', grade: 0, graderInfo: '',
-      flags: [ { code: 'missing-model-answer', message: uiT('flagmsg.missing-model-answer') },
-        { code: 'missing-marks',
-          message: uiT('flagmsg.missing-marks') } ] });
+      flags: [ { code: 'missing-model-answer', message: uiT('flagmsg.missing-model-answer') } ] });
+    deriveEssayMarks(q);   // v4d: a born essay derives marks from its own text - a blank keeps the parser's byte-identical flag pair (missing-marks rides second, the parse's own order)
   }
   recomputeNeedsReview(q);
   return q;
@@ -526,6 +525,27 @@ function buildGapsBanner(paper) {
   banner.append(actions);
   return banner;
 }
+/** V/Round V part 5 (v4e, 5 Dec): the EFFECTIVE-ZERO alert of the marks
+ *  ladder — the card computes the paper's total once through the SAME kept
+ *  walk and the SAME per-question resolver the export walks, and when a
+ *  paper WITH kept questions resolves to zero marks every one of them
+ *  reaches Moodle at defaultgrade 0: loud, but never blocking. The standing
+ *  gaps-banner family (buildGapsBanner's own pattern verbatim — R1: the
+ *  icon decorates aria-hidden, the strong text carries the message) and
+ *  the same role=alert announce; no dialog anywhere in this round. A paper
+ *  with NO kept question never mounts it (C1's blocked messaging owns
+ *  that card — an empty export is not a zero-marks export). */
+function buildMarksZeroBanner() {
+  const banner = el('div', 'gaps-banner zero-banner');
+  banner.setAttribute('role', 'alert');
+  const ic = el('span', 'gaps-icon');
+  ic.setAttribute('aria-hidden', 'true');
+  ic.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 3 L1 21 L23 21 Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><line x1="12" y1="10" x2="12" y2="15" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="18.3" r="1.5" fill="currentColor"/></svg>';
+  const txt = el('div', 'gaps-text');
+  txt.append(el('strong', '', uiT('ui.card.marks-zero')));
+  banner.append(ic, txt);
+  return banner;
+}
 /** U2 (Round U): the paste-content applier — ONE site, two surfaces. The
  *  J4 gap recovery and U2's paste-to-add dialog both write the classified
  *  paste through the standing editors' own transport (re-parse survival by
@@ -561,7 +581,10 @@ function storeParsedQuestion(file, rec, c, chosenType) {
  *  and correct answers (idempotent). */
 function mountParsedQuestion(rec, e) {
   const q = buildAddedQuestion(rec);
-  if (typeof e.stem === 'string') { q.html = e.stem; q.text = plainFromModelHtml(q.html); }
+  if (typeof e.stem === 'string') {
+    q.html = e.stem; q.text = plainFromModelHtml(q.html);
+    deriveEssayMarks(q);   // v4d: the stored form re-validates at mount - a marks-bearing paste is born derived, never grade 0 + flag
+  }
   if (typeof e.grader === 'string' && q.type !== 'multichoice') {
     q.graderInfo = e.grader;
     resolveModelAnswer(q);
@@ -868,14 +891,46 @@ function rebuildPaperBlobs(fileName, paper) {
   return map;
 }
 
+/** v4h (Round V10 -- word-crop): the warm crop-cache fill. Mirrors the blob
+ *  election above (first supported + base64 per name, same question walk,
+ *  same order) so cache and preview can never disagree about which bitmap a
+ *  name means. Fires on EVERY re-parse, toggle-INDEPENDENT -- flipping
+ *  applyWordCrops re-renders from the warm cache with no re-parse (the 02
+ *  consult is the only gate). Facts-free and failing entries get their
+ *  why-record too (the map is the round's telemetry surface; the consult
+ *  serves nothing without a crop). The epoch check after the decode
+ *  awaits keeps a superseded run from writing stale records. */
+async function warmPictureCrops(fileName, paper, epoch) {
+  const elected = new Map();
+  for (const q of paper.questions) {
+    for (const f of (q.files || [])) {
+      if (f.supported && f.base64 && !elected.has(f.name)) elected.set(f.name, f);
+    }
+  }
+  const names = Array.from(elected.keys());
+  const recs = await Promise.all(names.map((nm) => pictureCropFromFacts(elected.get(nm))));
+  if (epoch !== REPARSE_EPOCH) return;   // superseded -- never write
+  for (const k of Array.from(PICTURE_CROPS.keys()))
+    if (k.indexOf(fileName + '#') === 0) PICTURE_CROPS.delete(k);
+  names.forEach((nm, i) => PICTURE_CROPS.set(fileName + '#' + nm, recs[i]));
+}
+
 /** D-14 parser-html → preview markup: PLUGINFILE refs become blob: URLs;
  *  unsupported formats become the plain-English placeholder. D-17: the
  *  “Choose a replacement picture” control lives in the UI; D-18: the slot
  *  carries data-pict so the card can mount the prominent CTA right where
  *  the missing image is. Image/alt were escapeHtml-ed when built. */
-function previewMarkup(html, blobMap) {
+function previewMarkup(html, blobMap, fileName) {
+  /* v4h (Round V10): fileName (third arg) = the paper's file name; when the
+   *  shared consult (02 pictureCropFor) has a warmed crop for this name,
+   *  the cropped PNG data-URI takes the img slot instead of the blob URL
+   *  (dims prove via decode, not attrs). Omitted (every standing 2-arg
+   *  caller) = identity, byte-for-byte today's markup. */
   return String(html || '')
     .replace(/<img src="@@PLUGINFILE@@\/([^"]*)" alt="([^"]*)">/g, (whole, name, alt) => {
+      const crop = fileName ? pictureCropFor(fileName, name) : null;
+      if (crop) return '<img src="data:' + crop.mime + ';base64,' + crop.base64 +
+        '" alt="' + alt + '" style="max-width:100%">';
       if (blobMap.has(name)) return '<img src="' + blobMap.get(name) + '" alt="' + alt +
         '" style="max-width:100%">';
       return '<span class="emf-note" data-pict="' + escapeHtml(name) + '">' +
@@ -1006,7 +1061,7 @@ function sessionEditEntry(key) {
 
 function entryHasEdits(e) {
   return !!((typeof e.stem === 'string') || (typeof e.grader === 'string') ||
-    (e.optTexts && Object.keys(e.optTexts).length) || (e.deleted && e.deleted.size) ||
+    (typeof e.marks === 'number') || (e.optTexts && Object.keys(e.optTexts).length) || (e.deleted && e.deleted.size) ||
     (Array.isArray(e.added) && e.added.length));
 }
 
@@ -1034,6 +1089,18 @@ function serialiseEditable(root, blobMap, flat) {
   }
   const rev = new Map();
   if (blobMap) for (const [nm, url] of blobMap.entries()) rev.set(url, nm);
+  /* v4h (Round V10): with applyWordCrops ON, a preview img's src is the
+   *  warmed cropped PNG data-URI, not the blob URL -- map those too (the
+   *  region's edfile tag, set by bindEditable, scopes the lookup) so an
+   *  edit save restores the ORIGINAL @@PLUGINFILE@@ reference and the
+   *  model never carries a single crop byte. */
+  const edFile = (root.dataset && root.dataset.edfile) || '';
+  if (edFile) {
+    for (const [k, rec] of PICTURE_CROPS.entries()) {
+      if (k.indexOf(edFile + '#') !== 0 || !rec || !rec.crop) continue;
+      rev.set('data:' + rec.crop.mime + ';base64,' + rec.crop.base64, k.slice(edFile.length + 1));
+    }
+  }
   for (const img of Array.from(clone.querySelectorAll('img'))) {
     const nm = rev.get(img.getAttribute('src') || '');
     if (nm) img.replaceWith(ph('<img src="@@PLUGINFILE@@/' + escapeHtml(nm) +
@@ -1196,6 +1263,7 @@ function bindEditable(region, paper, q, where, blobMap, modelHtml) {
     const e = sessionEditEntry(key);
     if (where === 'stem') {
       e.stem = cap.html; q.html = cap.html; q.text = plainFromModelHtml(cap.html);
+      deriveEssayMarks(q);   // v4d: an edited essay stem re-derives grade + missing-marks from the text it now carries (MCQ stems no-op through the guard)
     } else if (where === 'grader') {
       const fromEmpty = modelAnswerMissing(q);   // K/Round K: BEFORE the write — was this answer missing?
       e.grader = cap.html; q.graderInfo = cap.html;
@@ -1288,6 +1356,32 @@ function onDeleteOption(paper, q, where) {
   scheduleRerender(paper);
 }
 
+/* v4f (Round V, the marks-display amendment): the one display-side marks
+ *  reading every surface re-takes - the ladder's resolved mark (09's own
+ *  resolver, manual rung first) quantised exactly like the card-total line
+ *  (12 decimals of headroom, no float dust in the strings). Display only:
+ *  no write path ever goes through this helper. */
+function resolvedDisplayMarks(q) {
+  return Math.round(resolvedQuestionMarks(q) * 1e7) / 1e7;
+}
+
+/* v4g (Round V, the marks-provenance voices): the one display-side
+ *  reading of WHERE the displayed mark came from - 09's byte-frozen
+ *  ladder mirrored exactly (manual over text over per-type default,
+ *  the same null-guard precedence, the same per-type toggle and
+ *  marks-run gate); the summary voices paint the rung THIS helper
+ *  names, so a default-rung mark (not from the paper) reads
+ *  differently at a glance than a from-the-paper mark. Display
+ *  only: it writes nothing; the ladder stays byte-frozen in 09. */
+function resolvedMarksSource(q) {
+  if (!q) return 'default';
+  if (typeof q.sessionMarks === 'number' && Number.isFinite(q.sessionMarks)) return 'manual';
+  const isMcq = q.type === 'multichoice';
+  if ((isMcq ? SETTINGS.marksFromTextMcq : SETTINGS.marksFromTextSaq) && hasMarksRun(q.text))
+    return 'text';
+  return 'default';
+}
+
 /** D-28: per-question toolbar — offline execCommand bold/italic, J/F3
  *  underline (the U button + the Ctrl+U chord bound in bindEditable;
  *  appearance only — never marking), the E2 palette (red/blue/green/
@@ -1375,6 +1469,68 @@ function questionEditBar(paper, q) {
         reparseAll();
       });
   }
+  /* V/Round V part 5 (v4e, 5 Dec): the per-question MANUAL MARKS rung —
+   * the top rung of the marks ladder as ONE small number input in this
+   * bar (edit-mode only by construction: the bar renders only while
+   * EDITING_ON holds the paper). It writes through the SAME `file#qid`
+   * SESSION_EDITS entry the stem/grader captures use, as the single
+   * `marks` field (a Number), plus q.sessionMarks, then hands the
+   * re-render to the standing scheduleRerender — so the card's own total
+   * and every export re-read the ladder at once. 'change' commits (the
+   * panel rows' own law, never per-keystroke); a blank or unparsable
+   * value deletes BOTH the field and the live override, so the
+   * blank-capture cleanup law (entryHasEdits) keeps entries honest.
+   * mousedown is deliberately NOT prevented here: unlike the bar's
+   * execCommand buttons this is a real focusable input — the caret must
+   * land in it. The K-edge holds: typing a mark NEVER touches flags,
+   * answers, text or the parsed grade — only the resolved mark moves. */
+  bar.append(el('span', 'sep'));
+  const mkLbl = el('label', 'mk');
+  mkLbl.append(document.createTextNode(uiT('ui.toolbar.marks-label')));
+  const mkIn = el('input', 'marks-input');
+  mkIn.type = 'number';
+  mkIn.step = 'any';
+  /* v4f (D1, the reported defect): the box PREFILLS the ladder's own
+   *  resolved mark - the exact reading the card total and the export take -
+   *  quantised the marks-total way, so it never sits as a stale blank.
+   *  Display only: the byte-frozen 'change' handler below stays the one
+   *  write path, and a blank commit re-fills the resolved rung on the
+   *  rerender. */
+  mkIn.value = String(resolvedDisplayMarks(q));
+  /* v4f (D2-adjacent): the empty-box truth painted once at init - an
+   *  'input' listener never fires at construction. Zero is a VALUE: only
+   *  the empty string warns. */
+  const mkEmpty = mkIn.value === '';
+  mkIn.classList.toggle('mk-empty', mkEmpty);
+  mkIn.setAttribute('aria-invalid', mkEmpty ? 'true' : 'false');
+  mkIn.title = uiT('ui.toolbar.marks-title');
+  mkIn.addEventListener('change', () => {
+    const key = paper.fileName + '#' + q.id;
+    const raw = mkIn.value === '' ? NaN : Number(mkIn.value);
+    if (Number.isFinite(raw)) {
+      const e = sessionEditEntry(key);
+      e.marks = raw;
+      q.sessionMarks = raw;
+      console.log('MARKS_SET', JSON.stringify({ file: paper.fileName, question: q.id, marks: raw }));
+    } else {
+      const e = SESSION_EDITS.get(key);
+      if (e) { delete e.marks; if (!entryHasEdits(e)) SESSION_EDITS.delete(key); }
+      delete q.sessionMarks;
+      console.log('MARKS_SET', JSON.stringify({ file: paper.fileName, question: q.id, marks: null }));
+    }
+    scheduleRerender(paper);
+  });
+  /* v4f (D2-adjacent): the live half of the empty-box truth - ONE 'input'
+   *  listener toggles the standing warn look plus the aria-invalid belt as
+   *  the value changes. Cosmetic only: it never touches the edit store and
+   *  never blocks anything; 'change' stays the one commit path above. */
+  mkIn.addEventListener('input', () => {
+    const emptyNow = mkIn.value === '';
+    mkIn.classList.toggle('mk-empty', emptyNow);
+    mkIn.setAttribute('aria-invalid', emptyNow ? 'true' : 'false');
+  });
+  mkLbl.append(mkIn);
+  bar.append(mkLbl);
   return bar;
 }
 
@@ -1417,6 +1573,13 @@ function editsAuditList(paper) {
         parts.push(uiT('ui.audit.option-deleted', Array.from(e.deleted).sort((a, b) => a - b).map((i) => i + 1).join(' + ')));
       if (Array.isArray(e.added) && e.added.length)
         parts.push(uiT('ui.audit.options-added', e.added.length));
+      /* V/Round V part 5 (v4e): the manual marks rung joins the audit —
+       *  never silent all the way to the download (K's own law for the
+       *  override ticks): the part names the resolved mark the ladder's
+       *  top rung contributes, distinct from the override tick part
+       *  above ("manual marks: option N"). */
+      if (typeof e.marks === 'number')
+        parts.push(uiT('ui.audit.marks', e.marks));
     }
     /* K/Round K (never silent, D-17): manual marks join the audit — the
      * D-11 fold chip and note already said what happened at the fold; now
@@ -1703,6 +1866,23 @@ function buildSettingsPanel() {
       hint: 'ui.settings.detectUnderline-hint' },
     { type: 'check', key: 'detectAnswerKey', label: 'ui.settings.detectAnswerKey-label',
       hint: 'ui.settings.detectAnswerKey-hint' },
+    /* V/Round V part 5 (v4e, 5 Dec) — the marks-ladder quartet: the two
+     * per-type text-marks toggles (MCQ off / SAQ on by default — SAQ on IS
+     * the standing v4d derivation) and the two per-type defaults. Inside the
+     * marking fold, AFTER detectAnswerKey and BEFORE the advanced fold, in
+     * the ladder's own order (toggles, then defaults); every standing
+     * first-`label.ctl input[type=checkbox]` read above keeps its exact
+     * target. Rows like their neighbours: label.ctl + hint; the defaults
+     * take any finite number (never the 2..8 clamp of the adv number row —
+     * marks live at 0, halves included). */
+    { type: 'check', key: 'marksFromTextMcq', label: 'ui.settings.marksFromTextMcq-label',
+      hint: 'ui.settings.marksFromTextMcq-hint' },
+    { type: 'check', key: 'marksFromTextSaq', label: 'ui.settings.marksFromTextSaq-label',
+      hint: 'ui.settings.marksFromTextSaq-hint' },
+    { type: 'number', key: 'marksMcqDefault', label: 'ui.settings.marksMcqDefault-label',
+      hint: 'ui.settings.marksMcqDefault-hint' },
+    { type: 'number', key: 'marksSaqDefault', label: 'ui.settings.marksSaqDefault-label',
+      hint: 'ui.settings.marksSaqDefault-hint' },
     { advMarking: [
       { type: 'list', key: 'wordingMarkers', label: 'ui.settings.advMarking-wordingMarkers-label',
         hint: 'ui.settings.advMarking-wordingMarkers-hint' },
@@ -1757,6 +1937,11 @@ function buildSettingsPanel() {
       ['combined', 'ui.settings.outputMode-combined'] ] },
     { type: 'check', key: 'exportGuard', label: 'ui.settings.exportGuard-label',
       hint: 'ui.settings.exportGuard-hint' },
+    /* v4h (Round V10): the round's ONE new checked setting, placed in the
+     *  conversion family beside exportGuard -- applyWordCrops, OFF by
+     *  default (DEFAULT_SETTINGS gains exactly this one key). */
+    { type: 'check', key: 'applyWordCrops', label: 'ui.settings.applyWordCrops-label',
+      hint: 'ui.settings.applyWordCrops-hint' },
     { advConversion: [
       { type: 'check', key: 'embedImages', label: 'ui.settings.embedImages-label',
         hint: 'ui.settings.embedImages-hint' },
@@ -1976,6 +2161,29 @@ function buildSettingsPanel() {
       parent.append(line);
     } else if (row.type === 'list') {
       addListInput(parent, row);
+    } else if (row.type === 'number') {
+      /* V/Round V part 5 (v4e): the main loop's first NUMBER rows (the
+       * adv folds owned the idiom until now — same shape, minus their
+       * 2..8 clamp: the ladder's defaults take any finite number or the
+       * DEFAULT back, never a silent edit; refreshers keep the input
+       * honest across the culture-swap rebuilds; SETTING_LABELS wires it
+       * into the customised chip + the active-settings echo). */
+      const nl = el('label', 'ctl');
+      nl.append(document.createTextNode(row.label ? uiT(row.label) + ' ' : ''));
+      const input = el('input'); input.type = 'number'; input.step = 'any';
+      input.style.cssText = 'width:4.5em;padding:4px 8px;border:1px solid var(--line);border-radius:6px;font-size:.85rem';
+      SETTING_LABELS[row.key] = uiT(row.label);
+      refreshers.push(() => { input.value = String(SETTINGS[row.key]); });
+      input.value = String(SETTINGS[row.key]);
+      if (row.hint) nl.append(el('span', 'hint', uiT(row.hint)));
+      nl.append(input);
+      input.addEventListener('change', () => {
+        const n = input.value === '' ? NaN : Number(input.value);
+        SETTINGS[row.key] = Number.isFinite(n) ? n : DEFAULT_SETTINGS[row.key];
+        input.value = String(SETTINGS[row.key]);
+        commit();
+      });
+      parent.append(nl);
     }
     if (row.advMarking || row.advConversion) {
       const adv = el('details', 'adv');
@@ -2225,6 +2433,185 @@ function openBarOverlay(id, buildFn, opener) {
   dlg.showModal();
 }
 
+/* \u2550\u2550 V/Round V part 6 (v5, 5 Dec): the workspace broom \u2014 clear
+ *  every held paper in two clicks, never an accident \u2550\u2550
+ *  ONE bar-family item (the v5 slot the bar\u2019s own v4 manifest order
+ *  left open between Help and Donate, Donate still LAST) carries the
+ *  broom pictograph, named at every tier by its aria-label belt (the
+ *  Donate-anchor precedent: icon-only, no .lbl span, so no tier needs a
+ *  new hiding line and the row keeps its one-line law). The disarm
+ *  protocol: click-1 ARMS \u2014 the armed look plus ONE non-blocking
+ *  status toast (role=status, fixed, pointer-events none, never a
+ *  dialog) states the rule \u2014 click-2 within 4 seconds CLEARS; a click
+ *  after the window has lapsed is a FRESH click-1 (expiry re-arms,
+ *  never clears). The clear sweeps every file-keyed session store row
+ *  by the onResetPaper family list (the six file#qid maps, then the
+ *  file-keyed QUESTION_ORDER / PAPER_GROUPING / GROUPING_USER_OFF /
+ *  ALLOW_ANYWAY / EDITING_ON rows and the PAPER_BLOBS rows \u2014 their
+ *  object URLs released exactly the rebuild idiom\u2019s own revoke, applied
+ *  to the rows that leave), empties FILES/PAPERS and re-renders, so the
+ *  page returns to its papers surface (#cards empty, the standing
+ *  dropzone untouched, the grouping host on its own empty hint). An
+ *  empty workspace never arms (no paper, no toast \u2014 never a false
+ *  alarm). Session-only like every sweep here: the .docx files on disk
+ *  are never touched. */
+const BROOM_DISARM_MS = 4000;
+let broomArmedAt = 0;
+let appToastEl = null;
+/** v5: the ONE toast host \u2014 a body-level singleton, never inside the
+ *  swapped bar or #cards, so no rebuild ever stacks or adopts it. */
+function appToastHost() {
+  if (!appToastEl) {
+    appToastEl = el('div', 'app-toast');
+    appToastEl.id = 'app-toast';
+    appToastEl.setAttribute('role', 'status');
+    appToastEl.hidden = true;
+    document.body.append(appToastEl);
+  }
+  return appToastEl;
+}
+function showAppToast() {
+  const t = appToastHost();
+  t.textContent = uiT('ui.broom.toast');
+  t.hidden = false;
+}
+function dismissAppToast() {
+  if (appToastEl) appToastEl.hidden = true;
+}
+/** v5: the armed look + the belt, re-applied at every bar rebuild (the
+ *  toast line re-reads uiT, so a locale switch mid-arm restates the
+ *  rule in the new language). */
+function syncBroomChrome() {
+  const armed = !!(broomArmedAt && (Date.now() - broomArmedAt <= BROOM_DISARM_MS));
+  const b = document.getElementById('bar-broom');
+  if (b) {
+    b.classList.toggle('armed', armed);
+    b.setAttribute('aria-pressed', armed ? 'true' : 'false');
+  }
+  if (armed && appToastEl && !appToastEl.hidden)
+    appToastEl.textContent = uiT('ui.broom.toast');
+}
+/** v5: THE SWEEP \u2014 every held paper goes, its every store row with it. */
+function clearAllPapers() {
+  const names = PAPERS.map((e) => e.file.name);
+  for (const store of [SESSION_EDITS, MANUAL_OVERRIDES, REMOVED_QUESTIONS,
+    ADDED_QUESTIONS, EDITOR_MEDIA, PICTURE_REPLACEMENTS])
+    for (const k of Array.from(store.keys()))
+      if (names.some((n) => k.indexOf(n + '#') === 0)) store.delete(k);
+  for (const urlMap of PAPER_BLOBS.values())     /* the leaving rows\u2019 URLs */
+    for (const url of urlMap.values()) URL.revokeObjectURL(url);
+  for (const n of names) {
+    QUESTION_ORDER.delete(n);
+    PAPER_GROUPING.delete(n);
+    GROUPING_USER_OFF.delete(n);
+    ALLOW_ANYWAY.delete(n);
+    EDITING_ON.delete(n);
+  }
+  ALLOW_ANYWAY.delete('__combined__');          /* the combined card goes too */
+  PAPER_BLOBS.clear();
+  FILES.length = 0;
+  PAPERS.length = 0;
+  QUESTION_DRAGGING = null;
+  console.log('WORKSPACE_CLEARED', JSON.stringify({ files: names.length }));
+  renderAllCards();
+}
+/** v5: the disarm protocol \u2014 the click decision is timestamp law (the
+ *  cosmetic timer only restates chrome; a missed tick can never make a
+ *  stale click clear). An empty workspace never arms. */
+function onBroomClick() {
+  if (!PAPERS.length) return;                   /* nothing to sweep \u2014 never a false alarm */
+  const now = Date.now();
+  if (broomArmedAt && now - broomArmedAt <= BROOM_DISARM_MS) {
+    broomArmedAt = 0;
+    dismissAppToast();
+    clearAllPapers();
+  } else {
+    broomArmedAt = now;
+    showAppToast();
+    const stamp = broomArmedAt;
+    setTimeout(() => {                          /* the window lapses: chrome follows */
+      if (broomArmedAt === stamp) {
+        broomArmedAt = 0;
+        dismissAppToast();
+      }
+      syncBroomChrome();
+    }, BROOM_DISARM_MS);
+  }
+  syncBroomChrome();
+}
+/** v6 (Round VI, 5 Dec): the theme trio \u2014 light (the DEFAULT) / dark / auto.
+ *  ONE session-scoped state cycles on ONE icon-only bar item (the
+ *  broom/Donate precedent: bar-family button, aria-label belt as the
+ *  accessible name, standing emoji pict, never an svg \u2014 the 2==2
+ *  createElementNS law). The resolved theme writes ONE attribute \u2014 html
+ *  data-theme \u2014 and nothing else: no re-render, no class sweep, no
+ *  inline style; app.css's scoped token block does all the painting, so
+ *  every export surface is untouched by construction. 'auto' resolves
+ *  LIVE through the page's own matchMedia('(prefers-color-scheme:
+ *  dark)'), and the ONE media listener re-resolves a system flip
+ *  without a reload. No persistence seam exists in this house: the
+ *  state lives in the page session alone and every load boots light
+ *  (disclosed in the round report). The restatement rides the standing
+ *  #app-toast singleton (role=status, never a dialog), self-hiding in
+ *  ~2.2s under a text-capture guard so a later writer (the broom's own
+ *  toast) is never hidden by a stale timer. */
+const UI_THEME_NEXT = { light: 'dark', dark: 'auto', auto: 'light' };
+let uiThemeState = 'light';
+/** v6: the live resolver \u2014 the media query is read fresh on every
+ *  resolve (never captured), so the self-test's stand-in seam drives
+ *  the auto rung without a reload. */
+function resolveUiTheme() {
+  if (uiThemeState !== 'auto') return uiThemeState;
+  const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  return (mq && mq.matches) ? 'dark' : 'light';
+}
+/** v6: the ONE write \u2014 the attribute alone, always applied at boot. */
+function applyUiTheme() {
+  document.documentElement.setAttribute('data-theme', resolveUiTheme());
+}
+/** v6: the accessible name restates the CURRENT state; recomposed at
+ *  every bar rebuild, so a locale switch re-voices the belt. */
+function themeAriaLabel() {
+  return uiT('ui.theme.label', uiT('ui.theme.state.' + uiThemeState));
+}
+let uiThemeToastTimer = 0;
+/** v6: the non-blocking restatement \u2014 the same singleton host, its
+ *  own ~2.2s self-hide; the timer only hides what it showed (the
+ *  text capture), so the broom's toast is never eaten. */
+function showThemeToast() {
+  const t = appToastHost();
+  const msg = themeAriaLabel();
+  t.textContent = msg;
+  t.hidden = false;
+  clearTimeout(uiThemeToastTimer);
+  uiThemeToastTimer = setTimeout(() => { if (t.textContent === msg) t.hidden = true; }, 2200);
+}
+/** v6: the cycle \u2014 one click advances the trio, the attribute
+ *  follows, the belt restates and ONE toast speaks the new state. */
+function onThemeClick(btn) {
+  uiThemeState = UI_THEME_NEXT[uiThemeState] || 'light';
+  applyUiTheme();
+  if (btn) btn.setAttribute('aria-label', themeAriaLabel());
+  showThemeToast();
+}
+/** v6: the boot + the re-bind door \u2014 idempotent: apply once, then
+ *  keep ONE live 'change' listener (the old binding leaves before the
+ *  new one lands; a same-object re-init is a no-op). The door exists
+ *  because window.matchMedia mints a fresh object per call in
+ *  Chromium (spiked live), so the self-test's stand-in drive re-binds
+ *  here rather than dispatching at a boot-captured object \u2014 still
+ *  one listener, still the real media at every production instant. */
+let uiThemeMediaQ = null;
+function initUiTheme() {
+  applyUiTheme();
+  const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  if (mq === uiThemeMediaQ) return;
+  if (uiThemeMediaQ && typeof uiThemeMediaQ.removeEventListener === 'function')
+    uiThemeMediaQ.removeEventListener('change', applyUiTheme);
+  uiThemeMediaQ = mq;
+  if (mq && typeof mq.addEventListener === 'function')
+    mq.addEventListener('change', applyUiTheme);
+}
 /** V4: the sticky header \u2014 main's first child, built at boot (before its
  *  dropdown content) and on every setUiLang. Swap, never stack: the ONE
  *  #settings panel (with its live hidden state), the ONE #lang-picker and
@@ -2297,6 +2684,29 @@ function buildAppBar() {
   helpBtn.append(el('span', 'lbl', uiT('ui.help.label')));
   helpBtn.addEventListener('click', () => { openBarOverlay('help', buildHelpDialog, helpBtn); });
   row.append(helpBtn);
+  /* v5: the workspace broom \u2014 the v4 manifest\u2019s own open slot (between
+   *  Help and Donate; Donate LAST keeps its law). Icon-only like the
+   *  Donate anchor, named everywhere by the aria-label belt. */
+  const broomBtn = el('button', 'bar-item');
+  broomBtn.id = 'bar-broom';
+  broomBtn.type = 'button';
+  broomBtn.setAttribute('aria-label', uiT('ui.broom.label'));
+  broomBtn.setAttribute('aria-pressed', 'false');
+  broomBtn.append(el('span', 'pic', '\uD83E\uDDF9'));
+  broomBtn.addEventListener('click', () => { onBroomClick(); });
+  row.append(broomBtn);
+  syncBroomChrome();
+  /* v6: the theme trio \u2014 the bar's next open slot (right after the
+   *  broom; Donate stays LAST). Icon-only like its neighbours: the aria
+   *  belt restates the CURRENT state, recomposed at every rebuild (a
+   *  locale switch re-voices it \u2014 the rerenderer re-runs buildAppBar). */
+  const themeBtn = el('button', 'bar-item');
+  themeBtn.id = 'bar-theme';
+  themeBtn.type = 'button';
+  themeBtn.setAttribute('aria-label', themeAriaLabel());
+  themeBtn.append(el('span', 'pic', '\uD83C\uDF13'));
+  themeBtn.addEventListener('click', () => { onThemeClick(themeBtn); });
+  row.append(themeBtn);
   const donate = el('a', 'bar-item');   /* the ONE anchor: joins the house ring's a[href] family */
   donate.id = 'bar-donate';
   donate.href = 'https://ko-fi.com/markghara';
@@ -2679,6 +3089,11 @@ async function reparseAll() {
       (q.options || []).forEach((o, i) => { if (o.origIdx == null && o.addIdx == null) o.origIdx = i; });
     applyManualOverrides(MANUAL_OVERRIDES, file.name, paper);
     rebuildPaperBlobs(file.name, paper);
+    /* v4h: warm the crop cache BEFORE any card can render from it (same
+     *  epoch law -- a superseded run writes nothing). Toggle-independent
+     *  by design: the re-parse cost is one concurrent decode batch over
+     *  fact-bearing names; the OFF state never consults. */
+    await warmPictureCrops(file.name, paper, epoch);
     applyGroupingDefaults(file.name);   // I/J2: the per-file rest-state seed (the E3 block below) — fires only for a paper truly at its rest state
     /* D-18: freshParse = this file's card has never rendered (a drop/reload),
      * vs a settings-driven re-parse of an already-rendered card — the
@@ -2967,8 +3382,8 @@ function renderPaperCard(host, paper, error, prefs) {
     for (const f of (paper.flags || []))
       card.append(chip(f.code + ': ' + f.message, 'bad'));
     if (paper.droppedLines.length || paper.parseWarnings.length) {
-      /* U/Rider U6: the fold carries .reviewfold and its ⚠-prefixed rows
-       *  .note-warn — the css voice hooks (the colour lives in the sheet). */
+      /* U/Rider U6: the fold carries .reviewfold and its warn-prefixed rows
+       *  .note-warn - the css voice hooks (the colour lives in the sheet). */
       const det = el('details', 'q reviewfold');
       const summary = el('summary');
       summary.append(el('span', 'qname', uiT('ui.folds.review-list')));
@@ -2979,6 +3394,7 @@ function renderPaperCard(host, paper, error, prefs) {
       for (const t of paper.droppedLines) rbody.append(el('div', 'note', t));
       for (const t of paper.parseWarnings) rbody.append(el('div', 'note note-warn', uiT('ui.picknote.prefix') + t));
       det.append(rbody);
+      det.open = true;   /* V4B: born open - the review list never hides behind a collapsed header at birth. */
       card.append(det);
     }
     if (prefs && prefs.replaceCard) prefs.replaceCard.replaceWith(card);
@@ -3091,7 +3507,31 @@ function renderPaperCard(host, paper, error, prefs) {
      *  ui.editnote); the mount point, the D5 gate and the note\u2019s own
      *  information are untouched. */
     const enote = el('details', 'editnote');
-    enote.append(el('summary', '', uiT('ui.editnote.summary')));
+    /* V/Round V part 2 (v4c, 4 Dec): the caption swaps its pencil run for a
+     *  house-drawn BLUE INFORMATION BADGE - one inline svg PREPENDS as the
+     *  summary's first child (outline circle with its i-stem, one
+     *  evenodd-knockout path, legible at 1em): aria-hidden AND focusable
+     *  both, fill=currentColor so the css alone resolves the var(--primary)
+     *  blue - never a colour literal in the markup, never a
+     *  dir-conditional line. The caption texts live in 00-i18n (R1's three
+     *  value lines, the runs alone removed); the note's own information is
+     *  untouched. */
+    const esum = el('summary', '', uiT('ui.editnote.summary'));
+    const netsvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    const netpath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    netsvg.setAttribute('class', 'ibadge');
+    netsvg.setAttribute('viewBox', '0 0 16 16');
+    netsvg.setAttribute('aria-hidden', 'true');
+    netsvg.setAttribute('focusable', 'false');
+    netsvg.setAttribute('fill', 'currentColor');
+    netpath.setAttribute('fill-rule', 'evenodd');
+    netpath.setAttribute('d', 'M8 .5a7.5 7.5 0 110 15a7.5 7.5 0 110-15z'
+      + 'M8 1.7a6.3 6.3 0 110 12.6a6.3 6.3 0 110-12.6z'
+      + 'M8 3.55a1.15 1.15 0 110 2.3a1.15 1.15 0 110-2.3z'
+      + 'M6.85 7.4h2.3v4.2a1.15 1.15 0 01-2.3 0z');
+    netsvg.append(netpath);
+    esum.prepend(netsvg);
+    enote.append(esum);
     enote.append(el('div', '', uiT('ui.editnote')));
     card.append(enote);
   }
@@ -3110,10 +3550,30 @@ function renderPaperCard(host, paper, error, prefs) {
   const status = el('div', 'status');
   status.textContent = uiT('ui.card.status', parsedQuestions.length, mcq, essay,
     paper.meta.moduleCode || '?', paper.meta.periodDate);
-  card.append(status);
 
   const chips = el('div', 'chips');
   const kept = effectiveQuestions(paper);   // C/Round C1 + E/Round E2: every export-describing surface below reads the ONE effective order (custom order + grouping overlays; empty stores = the C1 kept filter, byte-stable with every standing pin; the status line above stays the parse's own census)
+  /* V/Round V part 5 (v4e, 5 Dec): the card's own TOTAL MARKS line + the
+   * effective-zero alert — ONE sum per render through the export's own
+   * pair: the SAME kept walk the writer takes (effectiveQuestions) and
+   * the SAME per-question resolver its <defaultgrade> lines walk
+   * (resolvedQuestionMarks, 09), so the card can never disagree with the
+   * download. Author card only (the student early-return above never
+   * reaches here); a paper with NO kept question mounts neither — C1's
+   * blocked messaging already owns that card, and an empty export is not
+   * a zero-marks export. The zero case is loud but never blocking: a
+   * role=alert in the standing gaps-banner family (buildMarksZeroBanner),
+   * never a dialog. The reading-side rounds the writer's own 7-decimal
+   * scale (float dust off, trailing zeros trimmed). */
+  const marksTotal = kept.reduce((s, qt) => s + resolvedQuestionMarks(qt), 0);
+  const marksLine = el('div', 'marks-total');
+  marksLine.textContent = uiT('ui.card.marks-total') + ' ' +
+    String(Math.round(marksTotal * 1e7) / 1e7);
+  card.append(status);
+  if (kept.length) {
+    card.append(marksLine);
+    if (marksTotal === 0) card.append(buildMarksZeroBanner());
+  }
   const grouped = PAPER_GROUPING.get(paper.fileName);   // E/Round E3 (declared with E2): absent = grouping OFF
   const removedQs = QUESTION_ORDER.has(paper.fileName)
     ? allQuestionsInOrder(paper).filter((q) => isQuestionRemoved(paper, q))   // E2: the tombstone rows keep each removed question's OWN slot — restoring returns it there, never to the end
@@ -3231,10 +3691,37 @@ function renderPaperCard(host, paper, error, prefs) {
      * stay in paper A#/B# terms (hard boundary; unit-asserted). */
     const nameSpan = el('span', 'qname', previewLabel(q));
     summary.append(nameSpan);
-    if (q.type !== 'multichoice')
-      summary.append(el('span', 'qtype', uiT('ui.folds.essay-qtype', q.grade)));
     const snip = el('span', 'note', (q.text || '').replace(/\s+/g, ' ').slice(0, 110));
     summary.append(snip);
+    /* v4f (D2): ONE marks chip after the snippet, before the style chip -
+     *  the same resolved reading + quantisation as the prefill box; essays
+     *  keep their own qtype voice and never gain a second chip (the
+     *  round's ruling, byte-held).
+     *  v4g (Round V, the marks-provenance voices): the canonical order is
+     *  ONE on both types - qname -> [grip in edit mode] -> snippet -> THE
+     *  MARKS VOICE -> the standing chips - so the essay qtype voice moves
+     *  after the snippet, and BOTH voices paint the rung that PRODUCED the
+     *  displayed value (resolvedMarksSource - 09's own ladder mirrored
+     *  display-side, ONE decision wiring both): a text-derived mark reads
+     *  the standing ok family, a default-rung mark (NOT from the paper)
+     *  reads the standing warn family plus the dashed cue and the
+     *  title/aria restatement (ui.folds.marks-assumed, the ONE new key -
+     *  colour never alone), a typed manual mark reads the standing manual
+     *  family. The texts stay byte-identical (the MCQ keeps its
+     *  '(N marks)' chip text and the essay its qtype text), and the paint
+     *  names its producer HONESTLY: a marks-run a toggle gates out never
+     *  paints 'text'. */
+    const rung = resolvedMarksSource(q);
+    const rungCls = rung === 'text' ? 'ok' : rung === 'default' ? 'warn' : 'manual';
+    const voice = q.type === 'multichoice'
+      ? chip(uiT('ui.folds.marks-chip', resolvedDisplayMarks(q)), rungCls + ' mkv')
+      : el('span', 'qtype ' + rungCls + ' mkv', uiT('ui.folds.essay-qtype', resolvedDisplayMarks(q)));
+    if (rung === 'default') {
+      const assumed = uiT('ui.folds.marks-assumed', resolvedDisplayMarks(q));
+      voice.title = assumed;
+      voice.setAttribute('aria-label', assumed);
+    }
+    summary.append(voice);
     /* D-10/D-11: per-question marking-style chip (inline styles at a glance) */
     if (q.type === 'multichoice') {
       const style = q.markingStyle;
@@ -3275,7 +3762,10 @@ function renderPaperCard(host, paper, error, prefs) {
     body.append(el('div', 'note', uiT('ui.folds.preview-note')));
     if (editOn) body.append(questionEditBar(paper, q));
     const rich = el('div', 'preview-rich');
-    rich.innerHTML = previewMarkup(q.html, blobMap);
+    /* v4h: the fileName third arg lets the crop consult (02) swap a warmed
+     *  cropped PNG in when applyWordCrops is ON; every standing 2-arg
+     *  caller (11 rows, placeholder paths) stays identity. */
+    rich.innerHTML = previewMarkup(q.html, blobMap, paper.fileName);
     if (editOn) bindEditable(rich, paper, q, 'stem', blobMap, q.html);
     body.append(rich);
     if (q.type === 'multichoice') {
@@ -3304,10 +3794,10 @@ function renderPaperCard(host, paper, error, prefs) {
           let editable;
           if (richOpt) {
             editable = el('div', 'preview-rich orichEdit');
-            editable.innerHTML = previewMarkup(opt.html, blobMap);
+            editable.innerHTML = previewMarkup(opt.html, blobMap, paper.fileName);
           } else {
             editable = el('span', 'ohtml');
-            editable.innerHTML = previewMarkup(opt.html, blobMap);
+            editable.innerHTML = previewMarkup(opt.html, blobMap, paper.fileName);
             /* G2: the empty-option ghost — css/app.css shows attr(data-ph)
              * on :empty, so the hint follows the locale (self-test: en). */
             editable.dataset.ph = uiT('ui.folds.opt-ghost');
@@ -3339,7 +3829,7 @@ function renderPaperCard(host, paper, error, prefs) {
           if (richOpt) {
             const om = el('div', 'preview-rich');
             om.style.margin = '2px 0 4px 26px';
-            om.innerHTML = previewMarkup(opt.html, blobMap);
+            om.innerHTML = previewMarkup(opt.html, blobMap, paper.fileName);
             rowWrap.append(om);
           }
         }
@@ -3368,7 +3858,7 @@ function renderPaperCard(host, paper, error, prefs) {
       if (q.graderInfo || (editOn && modelAnswerMissing(q))) {
         body.append(el('div', 'note', uiT('ui.folds.indicative-note')));
         const gi = el('div', 'preview-rich' + (q.graderInfo ? '' : ' grader-missing'));
-        if (q.graderInfo) gi.innerHTML = previewMarkup(q.graderInfo, blobMap);
+        if (q.graderInfo) gi.innerHTML = previewMarkup(q.graderInfo, blobMap, paper.fileName);
         else gi.dataset.ph = uiT('ui.folds.grader-ghost');   /* G2: empty-answer ghost via attr(data-ph) — follows the locale */
         if (editOn) {
           /* H/Round H rider R1 (29 Nov): the answer contenteditable declares
@@ -3534,7 +4024,7 @@ function renderPaperCard(host, paper, error, prefs) {
   /* Gate-3 review list (D-13 wording): dropped boilerplate, [after stop
    *  phrase] lines and parse notes stay reviewable — never silently deleted. */
   if (paper.droppedLines.length || paper.parseWarnings.length) {
-    /* U/Rider U6: .reviewfold on the fold, .note-warn on the ⚠ rows. */
+    /* U/Rider U6: .reviewfold on the fold, .note-warn on the warn rows. */
     const det = el('details', 'q reviewfold');
     const summary = el('summary');
     summary.append(el('span', 'qname', uiT('ui.folds.review-list')));
@@ -3545,6 +4035,7 @@ function renderPaperCard(host, paper, error, prefs) {
     for (const t of paper.droppedLines) body.append(el('div', 'note', t));
     for (const t of paper.parseWarnings) body.append(el('div', 'note note-warn', uiT('ui.picknote.prefix') + t));
     det.append(body);
+    det.open = true;   /* V4B: born open - the review list never hides behind a collapsed header at birth. */
     card.append(det);
   }
 
@@ -3784,6 +4275,7 @@ function wireUi() {
   }
   buildAppBar();   /* V4 (Round V part 2): the bar mounts BEFORE its content \u2014 the ONE picker is adopted here, the ONE #settings panel parents itself into the bar at its own tail below, and the trigger is born truthful by that same tail */
   buildSettingsPanel();   /* V2: BOTH modes \u2014 the panel mounts everywhere; V4 homes it inside the bar (the retired drawer's gear tab and tile are past) */
+  initUiTheme();   /* v6: attribute first (light under the default), then the ONE live media listener for the auto rung \u2014 both modes; the self-test's own row drives this same door */
   /* G/Round G2 (D-36): the language selector is live in BOTH modes (the
    * suites drive setUiLang too); a switch persists 'ui.lang' (normal mode
    * only — 00-i18n's rule) and runs the registered rerenderers. Registered

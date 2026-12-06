@@ -2,6 +2,93 @@
 /* ══════════════════════════════════════════════════════════════════════════
    SECTION 9 — STRUCTURAL PARSER (the state machine; spec docs/agent.md §5)
    ══════════════════════════════════════════════════════════════════════════ */
+/* ---------- V/Round V part 4 (v4d, 5 Dec): the essay marks derivation is
+ * ONE shared parse law now, not finaliseQuestion-private. Every live write
+ * site that lands an essay stem text (the stem blur capture, the born and
+ * pasted additions, the edit-store replay) re-derives grade + missing-marks
+ * through the same helper, so the model never carries a grade its text no
+ * longer supports. RE_MARKS (01-constants) stays the only text law; this
+ * file keeps the only summation loop. Essays only: an MCQ stem may carry
+ * "(1 mark)" but the MCQ grade stays the writer's own 1.0000000 (the
+ * helper guards through the modelAnswerMissing cut). Typing an ANSWER
+ * never fabricates marks: this rides the TEXT lane only, and the grader
+ * lane keeps K1's resolveModelAnswer. */
+
+/** v4d: sum every parenthesised "N marks" run - per-part exec with the
+ *  lastIndex reset, the parse's own bytes. Takes PLAIN STRINGS: the
+ *  parse passes bodyParts' per-part plains, live sites pass [q.text].
+ *  Hoisted from finaliseQuestion in v4d; behaviour unchanged. */
+function sumMarks(plains) {
+  let total = 0;
+  for (const plain of plains) {
+    let m; RE_MARKS.lastIndex = 0;
+    while ((m = RE_MARKS.exec(plain))) total += parseFloat(m[1]);
+  }
+  return Math.round(total * 100) / 100;
+}
+
+/** v4d (K1's resolveModelAnswer shape): derive the essay's grade from its
+ *  text, toggle missing-marks with the parser's own message, recompute
+ *  needsReview. plains = the parse's per-part plains (the byte-frozen
+ *  per-part road); every live site OMITS it - RE_MARKS is anchor-free,
+ *  so the [q.text] road byte-agrees with the per-part sum (v4d's row
+ *  pins the parity per staged essay, marked and unmarked alike). Flag
+ *  law is the parse's own: no marks run means the flag stands, a marks
+ *  run lifts it. finaliseQuestion calls this exactly where its own push
+ *  stood - after missing-model-answer, before empty-question - so the
+ *  model's push order repeats byte-equal. */
+function deriveEssayMarks(q, plains) {
+  if (!q || q.type === 'multichoice') return;
+  q.grade = sumMarks(Array.isArray(plains) ? plains : [q.text == null ? '' : String(q.text)]);
+  const had = q.flags.some((f) => f.code === 'missing-marks');
+  if (q.grade > 0) {
+    if (had) q.flags = q.flags.filter((f) => f.code !== 'missing-marks');
+  } else if (!had) {
+    q.flags.push({ code: 'missing-marks', message: uiT('flagmsg.missing-marks') });
+  }
+  recomputeNeedsReview(q);
+}
+
+/** v4e: does this text carry at least one parenthesised "N marks" run? The
+ *  ladder's PRESENCE test — the same RE_MARKS law, never a second grammar.
+ *  A run holding "(0 marks)" counts as present (the run exists; the sum it
+ *  contributes is the value's own business). */
+function hasMarksRun(text) {
+  const s = text == null ? '' : String(text);
+  RE_MARKS.lastIndex = 0;
+  return RE_MARKS.test(s);
+}
+
+/** V/Round V part 5 (v4e, 5 Dec) — THE MARKS LADDER, the one resolver every
+ *  exported <defaultgrade> walks (10-writer's two lines, the card total and
+ *  the edit-bar display all read the same function, so no surface can ever
+ *  disagree with the export):
+ *    1. MANUAL — q.sessionMarks (a finite Number), written by the per-question
+ *       edit-bar input and replayed through SESSION_EDITS' single `marks`
+ *       field (applySessionEdits, 10-writer). Never touches flags, answers
+ *       or text (the K-edge: a typed mark changes ONLY the resolved grade).
+ *    2. TEXT-DERIVED — only while the per-type toggle is on AND the text
+ *       carries at least one RE_MARKS run (presence, not the sum): essays
+ *       resolve through the v4d derivation's own product q.grade (kept in
+ *       lockstep with the text at every live site), MCQs — whose model grade
+ *       is parse-private and never exported — through sumMarks over their
+ *       stem-only plain.
+ *    3. PER-TYPE DEFAULT — SETTINGS.marksMcqDefault / marksSaqDefault.
+ *  Defaults reproduce today's bytes exactly: MCQ 1 (the retired writer
+ *  hardcode's own '1.0000000'), essays 0 or their parsed grade. Parse
+ *  behaviour outside the ladder is byte-frozen (09:841 keeps MCQ grade: 1
+ *  as a model-only field; deriveEssayMarks stays essays-only). */
+function resolvedQuestionMarks(q) {
+  if (!q) return 0;
+  const manual = q.sessionMarks;
+  if (typeof manual === 'number' && Number.isFinite(manual)) return manual;
+  const isMcq = q.type === 'multichoice';
+  const fromText = isMcq ? SETTINGS.marksFromTextMcq : SETTINGS.marksFromTextSaq;
+  if (fromText && hasMarksRun(q.text))
+    return isMcq ? sumMarks([q.text]) : (Number(q.grade) || 0);
+  return isMcq ? SETTINGS.marksMcqDefault : SETTINGS.marksSaqDefault;
+}
+
 async function parseDocx(file) {
   const pkg = await loadDocxPackage(file);
   const numbering = makeNumberingResolver(pkg.numberingXml);
@@ -775,15 +862,9 @@ async function parseDocx(file) {
   }
 
   /* ---------- finalise each question into the model ---------- */
-  function sumMarks(parts) {
-    let total = 0;
-    for (const part of parts) {
-      let m; RE_MARKS.lastIndex = 0;
-      while ((m = RE_MARKS.exec(part.plain))) total += parseFloat(m[1]);
-    }
-    return Math.round(total * 100) / 100;
-  }
-
+  /* v4d: sumMarks now lives at file top level, taking plain strings -
+   *  the essay branch passes the per-part plains below; every other
+   *  caller passes [q.text]. Behaviour byte-frozen. */
   function finaliseQuestion(cur) {
     const name = SETTINGS.leadingZeros
       ? cur.letter + pad2(cur.number) : cur.letter + String(cur.number);
@@ -877,7 +958,8 @@ async function parseDocx(file) {
       return q;
     }
     // essay
-    const grade = sumMarks(cur.bodyParts);
+    const marksPlains = cur.bodyParts.map((p) => p.plain || '');   // v4d: the per-part road
+    const grade = sumMarks(marksPlains);
     const q = {
       id: cur.letter + String(cur.number), name, type: 'essay',
       section: 'B', number: cur.number,
@@ -890,8 +972,7 @@ async function parseDocx(file) {
     };
     if (!q.graderInfo) q.flags.push({ code:'missing-model-answer',
       message: uiT('flagmsg.missing-model-answer') });   // K/Round K: one copy with resolveModelAnswer; G: it lives in 00-i18n
-    if (grade <= 0) q.flags.push({ code:'missing-marks',
-      message: uiT('flagmsg.missing-marks') });
+    deriveEssayMarks(q, marksPlains);   // v4d: the derivation's one home - grade + missing-marks from the very plains the literal's grade summed (byte-equal; the live sites call this same helper)
     if (!q.text.trim()) q.flags.push({ code:'empty-question', message: uiT('flagmsg.empty-question') });
     collectNumericTrackFlags(q);
     return q;

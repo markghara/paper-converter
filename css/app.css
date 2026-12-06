@@ -6,7 +6,30 @@
              added question, the Reset control, option ✕); everything else stays
              neutral chrome. Values unchanged from their hardcoded ancestors: this is
              a token pass, not a restyle. */
-          --primary:#2c6fb1; --primary-hover:#245a96; }
+          --primary:#2c6fb1; --primary-hover:#245a96;
+          /* v4g (Round V, the marks-provenance voices - D4, the dark editor
+             pair): the edit surface's OWN ink/bg/line trio. The values are
+             VALUE-CONSERVED hoists of today's light literals - every D4 fix
+             below re-points at them, so the light bytes read identical by
+             construction; the dark tail block re-points all three at the
+             standing ink/bg/line aliases (zero new dark hex), so editing
+             text is the colour opposite of its background in BOTH themes
+             (the dark text pairs clear 7:1). */
+          --editink:#24435c; --editbg:#fbfdff; --edline:rgba(0,0,0,.3);
+          /* v4h (Round V10, the dark-walk pass - the crop round's ONE css
+             change): VALUE-CONSERVED hoists of the literal paints the walk
+             re-adjudicated in computed dark terms - every value moves
+             byte-identical from its rule below (light computed bytes
+             identical by construction), and the dark tail block aliases
+             all five at STANDING tokens (zero new dark hex, disclosed).
+             --guardbg/--guardline: the guardbox pair (the dark text pair
+             was ~1.05:1); --prevbg: the preview-text tile; --flashbg: the
+             optrow/sv-opt hover flash (v4g's kept island, re-adjudicated
+             FAIL this round); --rehint: the recovery hint ink (on
+             var(--card)). Decorative islands (the emf-note/math-fallback
+             warn rims) stay - disclosed in v4h-darkwalk.json. */
+          --guardbg:#fdf3df; --guardline:#e8d9a0; --prevbg:#f8fafc;
+          --flashbg:#eef5fc; --rehint:#5b6f80; }
   * { box-sizing: border-box; }
   body { margin:0; font:15px/1.6 "Segoe UI", system-ui, sans-serif; color:var(--ink); background:var(--bg); }
   main { max-width: 1000px; margin: 0 auto; padding: 24px 20px 60px; position:relative; }
@@ -26,19 +49,47 @@
           padding:16px 18px; margin:18px 0; }
   .card h3 { margin:0 0 2px; font-size:1.02rem; word-break:break-all; }
   .card .status { font-size:.85rem; color:var(--muted); margin-bottom:8px; }
+  /* ── V/Round V part 5 (v4e, 5 Dec): the marks-ladder surfaces ──
+     the card's own total line (ONE sum through the export's own resolver,
+     shown after the parse status; the zero case adds the gaps-banner-
+     family role=alert, which brings its own look + rtl line — nothing
+     new here for it) and the per-question manual-marks input in the edit
+     bar (the button family's own tokens: existing hex only, em-friendly
+     sizing, zero [dir] lines — the flex flow mirrors itself). */
+  .card .marks-total { font-size:.85rem; color:var(--muted); margin:-2px 0 10px; }
   .chips { margin:6px 0; }
   .chip { display:inline-block; font-size:.78rem; padding:2px 9px; border-radius:10px;
           background:#e9eff5; color:#24435c; margin:0 6px 6px 0; }
-  .chip.ok { background:var(--okbg); color:var(--ok); }
+  .chip.ok, details.q > summary .qtype.ok { background:var(--okbg); color:var(--ok); }
   .chip.bad { background:var(--badbg); color:var(--bad); }
-  .chip.warn { background:var(--warnbg); color:var(--warn); }
-  details.q { border:1px solid var(--line); border-radius:8px; margin:8px 0; background:#fff; }
+  .chip.warn, details.q > summary .qtype.warn { background:var(--warnbg); color:var(--warn); }
+  details.q { border:1px solid var(--line); border-radius:8px; margin:8px 0; background:var(--card); }
   details.q summary { cursor:pointer; padding:7px 12px; font-size:.92rem; }   /* V4: display retires back to the UA's own marker box -- the native triangle returns house-wide */
   .qtype { margin-inline-start:8px; }   /* V4: the retired flex gap's separation, on the ONE flow-native property -- no [dir=rtl] mirror */
   details.q .body { padding:6px 16px 14px; border-top:1px solid var(--line); font-size:.9rem; }
   .qname { font-weight:700; min-width:44px; }
   .qtype { color:var(--muted); font-size:.8rem; }
-  .preview-text { white-space:pre-wrap; font:.85rem/1.4 Consolas, monospace; background:#f8fafc;
+  /* v4g (Round V, the marks-provenance voices): the gap law + the
+     default-rung cue. ONE canonical summary order on both types
+     (qname -> [grip in edit mode] -> snippet -> THE MARKS VOICE ->
+     the standing chips; the essay's qtype voice moves after the
+     snippet in 12-ui), so the computed gaps ride ONE flow-native
+     logical property each - MCQ and SAQ identical, theme-agnostic
+     (tokens only), zero [dir] mirror lines: qname->snippet 8px (the
+     standing reviewfold .note rule below keeps the same computed
+     8px, its equal-value twin), snippet->voice 8px, the essay's
+     voice->first-chip 8px (the MCQ chip keeps its own standing 6px
+     right margin as its inter-chip gap). The default rung alone adds
+     ONE structural cue on the voice: the dashed warn edge - colour
+     never alone; the cue is scoped to .mkv.warn (the two summary
+     voices alone), never .chip.warn in general, so the parser's own
+     flag chips and every other warn chip stay untouched beside the
+     new paint. */
+  details.q > summary .note { margin-inline-start:8px; }
+  details.q > summary .mkv { margin-inline-start:8px; }
+  details.q > summary .qtype.mkv { margin-inline-end:8px; }
+  details.q > summary .mkv.warn { border:1px dashed var(--warn); }
+  .preview-text { white-space:pre-wrap; font:.85rem/1.4 Consolas, monospace; background:var(--prevbg);
                   border:1px solid var(--line); border-radius:6px; padding:8px 10px; margin:6px 0; }
   .opt { margin:2px 0; }
   .opt .mark { font-weight:700; }
@@ -67,7 +118,7 @@
               background:var(--card);
               box-shadow:0 8px 22px rgba(21,32,43,.16); }
   #settings .panel-body { padding:10px 16px 12px; }
-  .panel-part { margin:12px 0 2px; font-weight:700; font-size:.88rem; color:#24435c; }
+  .panel-part { margin:12px 0 2px; font-weight:700; font-size:.88rem; color:var(--editink); }
   .ctl { display:block; margin:7px 0; font-size:.9rem; cursor:pointer; }
   .ctl input[type=checkbox], .ctl input[type=radio] { margin-right:6px; vertical-align:-2px; }
   .ctl .hint { display:block; font-size:.78rem; color:var(--muted); margin-left:20px; }
@@ -113,17 +164,17 @@
   button.settings-btn { background:#eef2f7; color:#24435c; border:1px solid var(--line);
               border-radius:8px; padding:6px 14px; font-size:.85rem; cursor:pointer; }
   /* Gate-3 chips: manual marking + equations */
-  .chip.manual { background:#f1eafc; color:#6b2fd6; }
+  .chip.manual, details.q > summary .qtype.manual { background:#f1eafc; color:#6b2fd6; }
   .chip.eq { font-family:Consolas, monospace; font-size:.72rem; }
   /* tick-to-override options (manual marking, D-11) */
   .optwrap { margin:2px 0; }
   .optrow { display:flex; gap:8px; align-items:baseline; cursor:pointer; padding:3px 6px;
             margin:1px 0; border-radius:6px; font-size:.9rem; }
-  .optrow:hover { background:#eef5fc; }
+  .optrow:hover { background:var(--flashbg); }
   .optrow .otext { flex:1; }
   .optwrap.correct .otext { color:var(--ok); }
   /* D-14 rich preview (parser html, images via blob:) */
-  .preview-rich { background:#fff; border:1px solid var(--line); border-radius:6px; padding:8px 12px;
+  .preview-rich { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:8px 12px;
                   margin:6px 0; font-size:.92rem; line-height:1.55; overflow-wrap:anywhere; }
   .preview-rich img { max-width:100%; height:auto; }
   .preview-rich table { border-collapse:collapse; margin:4px 0; }
@@ -201,10 +252,10 @@
   .studentview .sv-banner { background:#eef5fc; border:1px solid var(--line); color:#24435c;
            border-radius:8px; padding:8px 12px; font-size:.9rem; margin:0 0 10px; }
   .sv-note { font-size:.82rem; color:var(--muted); margin:4px 0; }
-  .sv-q { border:1px solid var(--line); border-radius:8px; background:#fff; padding:10px 12px; margin:8px 0; }
+  .sv-q { border:1px solid var(--line); border-radius:8px; background:var(--card); padding:10px 12px; margin:8px 0; }
   .sv-opt { display:flex; gap:8px; align-items:baseline; cursor:pointer; padding:3px 6px;
             margin:1px 0; border-radius:6px; font-size:.9rem; }
-  .sv-opt:hover { background:#eef5fc; }
+  .sv-opt:hover { background:var(--flashbg); }
   .sv-opt .otext { flex:1; }
   .sv-opt .w2m-math { font-family:Consolas, monospace; background:#f1eafc; color:#3d2178;
                       border-radius:4px; padding:1px 5px; font-size:.85em; }
@@ -218,7 +269,7 @@
   .picrow { margin:2px 0 0 0; }
   .picrow .note { margin-right:10px; }
   button.picbtn { font:inherit; font-size:.8rem; padding:3px 10px; cursor:pointer;
-                  border:1px solid var(--line); border-radius:6px; background:#fff; }
+                  border:1px solid var(--line); border-radius:6px; background:var(--card); }
   button.picbtn:hover { border-color:#2c6fb1; }
   /* D-18: prominent in-slot replacement CTA (the unsupported picture's button
    * lives where the missing image is) + clickable card-top flag chip */
@@ -262,7 +313,7 @@
                              padding:8px; border:1px solid var(--line); border-radius:8px;
                              min-height:120px; resize:vertical; }
   .recovery-stage label { display:block; font-weight:600; font-size:.88rem; margin-bottom:4px; }
-  .recovery-hint { font-size:.8rem; color:#5b6f80; margin:4px 0 10px; }
+  .recovery-hint { font-size:.8rem; color:var(--rehint); margin:4px 0 10px; }
   .recovery-typerow { display:flex; gap:8px; align-items:center; margin-bottom:10px; }
   .recovery-typerow label { font-weight:600; font-size:.88rem; }
   .recovery-preview { border:1px solid var(--line); background:#f6f8fb; border-radius:8px;
@@ -274,14 +325,38 @@
   .recovery-actions { display:flex; gap:8px; justify-content:flex-end; }
   [dir="rtl"] .gaps-banner { border-left:1px solid var(--line); border-right:4px solid var(--warn); }
   [dir="rtl"] .gaps-banner .gap-actions { margin-left:0; margin-right:auto; }
-  .guardbox { background:#fdf3df; border:1px solid #e8d9a0; border-radius:8px; padding:10px 12px;
+  .guardbox { background:var(--guardbg); border:1px solid var(--guardline); border-radius:8px; padding:10px 12px;
               margin:8px 0; font-size:.86rem; }
   .guardbox label { display:block; margin-top:6px; cursor:pointer; }
   /* ── Round B: in-preview editing (D-28) ── */
+  /* v4g (Round V's D4 walk - the theme-blind edit surface): every
+     editing-surface literal that FAILED the dark walk re-points at
+     the edit trio in :root / the standing card token - the
+     value-conserved hoists, one literal position each, light bytes
+     identical by construction; the dark aliases do the dark work.
+     Kept as-is on the walk, disclosed in the round report: the hover
+     border #2c6fb1 (the standing --primary, perceptible on both
+     themes), the danger border #e2b6b2, the caret outline #9bb4d0,
+     and the sealed-island literals (the optrow hover flash among
+     them - a v6-caveat-family island). */
   .editbar { display:flex; gap:5px; align-items:center; margin:8px 0 2px; flex-wrap:wrap; }
   .editbar button { font:inherit; font-size:.82rem; min-width:28px; padding:4px 9px; cursor:pointer;
-                    border:1px solid var(--line); border-radius:6px; background:#fff; color:#24435c; }
-  .editbar button.swb { min-width:22px; height:18px; padding:0; border:1px solid rgba(0,0,0,.3); }
+                    border:1px solid var(--line); border-radius:6px; background:var(--card); color:var(--editink); }
+  .editbar button.swb { min-width:22px; height:18px; padding:0; border:1px solid var(--edline); }
+  /* v4e: the manual-marks rung of the ladder rides the bar as a real
+     focusable input (mousedown is never prevented on it) — the same
+     chrome as the bar's own buttons, size for a small number. */
+  .editbar label.mk { font-size:.82rem; color:var(--editink); display:inline-flex;
+                      align-items:center; gap:5px; }
+  .editbar input[type="number"] { font:inherit; font-size:.82rem; width:4.5em;
+      padding:4px 8px; border:1px solid var(--line); border-radius:6px;
+      background:var(--card); color:var(--editink); }
+  /* v4f (Round V, the marks display): an EMPTY manual-marks box reads as a
+     warn, never as a silent blank - the standing warn pair, zero new hex.
+     Cosmetic only: a typed number or a fresh render re-derives the truth
+     (zero is a value, never warned). */
+  .editbar input[type="number"].mk-empty { background:var(--warnbg);
+      color:var(--warn); border-color:var(--warn); }
   /* D/Round D2: the destructive accents of the colour hierarchy — the ✕
      Remove-question, the ↺ Discard-added and (card-level) the ↺ Reset-this-
      paper buttons read as red (border tint + text), WCAG-checked: #b3261e on
@@ -289,7 +364,7 @@
   button.danger { color:var(--bad); border-color:#e2b6b2; }
   .editbar .sep { width:1px; height:20px; background:var(--line); margin:0 2px; }
   [contenteditable="true"] { outline:1px dashed #9bb4d0; outline-offset:2px; border-radius:2px; }
-  [contenteditable="true"]:focus { outline:2px solid var(--primary); background:#fbfdff; }
+  [contenteditable="true"]:focus { outline:2px solid var(--primary); background:var(--editbg); }
   .optrow .ornum { min-width:20px; }
   .ohtml { display:block; overflow-wrap:anywhere; }
   /* G2: the ghost texts moved to the 00-i18n dictionary — the sheet reads
@@ -306,7 +381,7 @@
   .chip.edited { background:var(--okbg); color:var(--ok); }
   .editrow { margin:4px 0 6px; }
   button.editadd { font:inherit; font-size:.82rem; padding:4px 12px; border:1px dashed var(--line);
-                   background:#fff; border-radius:6px; cursor:pointer; color:#24435c;
+                   background:var(--card); border-radius:6px; cursor:pointer; color:var(--editink);
                    margin-right:10px; }   /* D/Round D2: the inline add/restore rows get the same real gap */
   button.optdel { border:0; background:none; color:var(--bad); cursor:pointer; font-size:1rem;
                   padding:0 4px; }
@@ -361,36 +436,41 @@
   .optwrap:has(> button.optdel) > .ohtml,
   .optwrap:has(> button.optdel) > .orichEdit { order:3; flex:1 1 auto; min-width:0; }
   .optwrap:has(> button.optdel) > .chip { order:4; }
-  /* U/Rider U6 (3 Dec), re-pinned by Round V v3 (3 Dec) - the review
-     list finds its own voice: the fold header paints a DISTINCT TEAL
-     tile so users notice it, a colour NO question highlight wears
-     (the author's ask: "clearly different from the question
-     highlights"), and ESCALATES INSIDE the same family when any
-     warning-marked parse warning rides inside (the hooks: .reviewfold
-     on the fold, .note-warn on its warning rows - a four-line
-     structural stamp in 12-ui.js, disclosed, because the warning
-     marker is ui.picknote.prefix TEXT, which no CSS selector can see;
-     ALL the colour lives here). Plain: the #E2F3F0 field with the 4px
-     #0F766E edge; the note span keeps the standing muted voice.
-     Escalated via :has(.note-warn): the field DEEPENS to #C9E6E1,
-     the edge DOUBLES to 8px in #0B5D57, and the title + note line
-     re-ink in the same deepened teal: width, field and ink are
+  /* V4B (4 Dec), re-voicing U/Rider U6 + Round V v3 (the author's ask:
+     the review fold finds a stronger voice AND never hides at birth) -
+     the teal quartet the tile once painted is RETIRED for good: the
+     #E2F3F0 plain field, the #C9E6E1 deep field, the #0F766E plain edge
+     and the #0B5D57 deep edge+ink are the NEVER-PAINT set now (the
+     u6-reviewvoice + v3-reviewamber suites pin them live). The fold
+     header instead paints the STRONG AMBER review tile, a colour no
+     question highlight wears. Plain: the #F9EECC field with the 4px
+     var(--warn) edge - the DISCLOSED house reuse, an edge never a
+     field; the note span keeps the standing muted voice. Escalated
+     via :has(.note-warn): the field DEEPENS to #F3DCA8, the edge
+     DOUBLES to 8px in the deep amber #6B4500, and the title + note
+     line re-ink in the same #6B4500: width, field and ink stay the
      three structural cues beside the hue, so the escalation never
-     rides colour alone, and every cue holds under forced colours: a
-     real border and real text carry it (no image, no shadow; nothing
-     opts out). The edge rides border-inline-start, the flow-native
-     edge: dir=rtl moves it right with the flow itself, exactly as
-     the U5 pair flips - zero physical mirror lines (the u6 + v3
-     suites' rtl legs measure the resolved physicals to prove the
-     mirror). The 7px tile radius hugs the fold frame's own curve.
-     Everything else stays neutral: question folds, tombstones, the
-     student surface. */
-  details.q.reviewfold > summary { background:#E2F3F0;
-    border-inline-start:4px solid #0F766E; border-radius:7px; }
-  details.q.reviewfold:has(.note-warn) > summary { background:#C9E6E1;
-    border-inline-start:8px solid #0B5D57; }
-  details.q.reviewfold:has(.note-warn) > summary .qname { color:#0B5D57; }
-  details.q.reviewfold:has(.note-warn) > summary .note { color:#0B5D57; }
+     rides colour alone, and every cue still holds under forced
+     colours: a real border and real text carry it (no image, no
+     shadow; nothing opts out). The question side keeps its own amber
+     tokens - the review fields are NOT var(--warnbg), the escalated
+     ink is NOT var(--warn) - so the tile reads clearly different
+     from the question highlights beside it. The counts keep their
+     distance at mount: the ONE flow-native rule below gives the
+     summary's .note an 8px margin-inline-start off the .qname title
+     (dir=rtl flips the pair with the flow itself, zero mirror lines;
+     the v4b legs measure the resolved physicals). The edge keeps
+     riding border-inline-start, and the 7px tile radius keeps the
+     fold frame's own curve; question folds, tombstones, the student
+     surface stay neutral - and the review fold is BORN OPEN over in
+     12-ui.js now, so the review rows read without a click. */
+  details.q.reviewfold > summary { background:#F9EECC;
+    border-inline-start:4px solid var(--warn); border-radius:7px; }
+  details.q.reviewfold > summary .note { margin-inline-start:8px; }
+  details.q.reviewfold:has(.note-warn) > summary { background:#F3DCA8;
+    border-inline-start:8px solid #6B4500; }
+  details.q.reviewfold:has(.note-warn) > summary .qname { color:#6B4500; }
+  details.q.reviewfold:has(.note-warn) > summary .note { color:#6B4500; }
   /* ── G/Round G2 (D-36): trilingual chrome — the picker, the Persian
      webfont, and the ONE scoped RTL mirror block. ── */
   /* The language picker (word-to-moodle.html): plain label + fixed-option
@@ -464,6 +544,17 @@
       notification keep their exact voices. */
   details.editnote > summary { cursor:pointer; user-select:none; }
   .editrow.addq > .note { margin-inline-end:10px; }
+  /* -- v4c (4 Dec) -- the editnote caption's blue info badge -------------
+      ONE new scoped family beside the v1 rules strip's own summary rule:
+      the badge ALONE resolves blue - the svg's fill="currentColor" rides
+      this rule's var(--primary), while the summary's TEXT ink never
+      changes (it keeps the muted flow it inherits today). Em-based sizing
+      keeps every culture's rhythm and ONE logical gap rides both flows:
+      zero [dir] mirror lines, zero new hex, and the child selector admits
+      this summary's one badge only - no other summary in the app may
+      gain it. */
+  details.editnote > summary > svg.ibadge { width:1em; height:1em;
+    color:var(--primary); margin-inline-end:.35em; vertical-align:-.125em; }
 
   /* -- V/Round V part 2 (v4, 3 Dec) -- the app bar -----------------------------
       The page-level chrome: a sticky header as main's first child (zero
@@ -530,3 +621,65 @@
      12-ui (aria-label, the existing shell.lang.label). */
   @media (max-width:900px) { .bar-item .lbl, #lang-picker label { display:none; } }
   @media (max-width:640px) { #bar-brand { display:none; } }
+   /* V/Round V part 6 (v5, 5 Dec): the workspace broom\u2019s own chrome \u2014 the
+      armed moment and the non-blocking status toast. Scoped families
+      alone (the v4c badge discipline): the armed look paints the standing
+      warn pair (zero new hex, zero [dir] lines), and the toast is fixed
+      chrome above the bar \u2014 pointer-events none, role=status in 12-ui,
+      never a dialog; its shadow reuses the bar\u2019s own rgba literal. */
+   .bar-item.armed { border-color:var(--warn); background:var(--warnbg); }
+   #app-toast { position:fixed; left:50%; transform:translateX(-50%);
+              bottom:1.3em; z-index:60; max-width:34em; margin:0;
+              padding:.55em .95em; border:1px solid var(--line);
+              border-inline-start:4px solid var(--warn);
+              background:var(--card); color:var(--ink); border-radius:8px;
+              box-shadow:0 2px 10px rgba(21,32,43,.08);
+              font-size:.9rem; pointer-events:none; }
+   #app-toast[hidden] { display:none; }
+
+   /* v6 (Round VI, 5 Dec): the dark valuation \u2014 ONE scoped block at the
+      tail. [data-theme="dark"] re-values the STANDING tokens only (the 11
+      new hex values live HERE alone; --primary/--primary-hover stay
+      byte-held in both modes; zero new component rules, zero [dir]
+      lines) and color-scheme:dark hands form controls + scrollbars to
+      the browser's own dark rendering. The calm navy/charcoal family;
+      every re-valued TEXT pair clears 4.5:1 (ink/bg 15.5, ink/card
+      13.3, muted 8.5/7.3, the ok/bad/warn chip pairs 9.2/8.1/8.05 \u2014
+      the v6 row recomputes them live through the computed-style road);
+      --line and the primary pair are non-text chrome (the border holds
+      near the house light line ratio, the primary pair is the
+      byte-held 5.2 button contract). The four fold interiors
+      (details.q, .preview-rich, .sv-q, button.picbtn) re-point
+      background:#fff to var(--card) ABOVE: light bytes IDENTICAL by
+      construction (--card is #ffffff), dark finally reads the token
+      \u2014 the D2 token-pass precedent, deletions only. LEGIBILITY
+      CAVEAT, amended by the v4h walk (Round V10): every rule that
+      hardcodes its own light paint was re-adjudicated in computed
+      dark terms \u2014 the guardbox pair, the preview-text tile, the
+      recovery hint, both hover flashes (.optrow/.sv-opt) and the
+      .panel-part heading now read the v4h hoists above (dark aliases
+      below); the remaining literal islands stay as-is by the standing
+      token-only law \u2014 the svbtn/sv-banner/swatch family, .chip's
+      base, the Donate tint, the transient #dropzone.drag flash, the
+      recovery-preview pair, the settings-btn/gapbtn/subset static
+      pairs, the emf-note/math-fallback warn rims, and the v3
+      reviewfold amber family \u2014 static literal pairs or
+      decorative rims, kept + disclosed in v4h-darkwalk.json. */
+   [data-theme="dark"] { color-scheme: dark;
+           --bg:#0f1622; --card:#1a2532; --ink:#e8eef6; --muted:#a4b3c6;
+           --ok:#86d9a6; --okbg:#12291c; --bad:#f0a8a0; --badbg:#3a1a17;
+           --warn:#e6c46a; --warnbg:#3a2c10; --line:#36455a;
+           /* v4g: the edit trio re-points at the standing aliases - the
+              pair differs only under dark; ZERO new dark hex here (the
+              round's sanctioned exemption count stays 0, disclosed) and
+              the two text pairs clear 7:1 (the v6 row's computed-style
+              road extends to them source-side). */
+            --editink:var(--ink); --editbg:var(--bg); --edline:var(--line);
+            /* v4h: the crop round's five hoists alias at STANDING tokens
+               (zero new dark hex, same exemption count): the guardbox
+               pair rides the warn family (its dark text pair clears
+               7:1 - the v6 row's computed-style road extends to it);
+               the preview tile + the hover flashes ride the background;
+               the recovery hint rides the muted ink. */
+            --guardbg:var(--warnbg); --guardline:var(--warn);
+            --prevbg:var(--bg); --flashbg:var(--bg); --rehint:var(--muted); }

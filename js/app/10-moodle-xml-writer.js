@@ -51,7 +51,14 @@ function embeddedFileDecls(q, fieldHtml, state) {
     if (seen.has(f.name) || h.indexOf('@@PLUGINFILE@@/' + f.name) < 0) continue;
     seen.add(f.name);
     if (f.base64 === null || f.base64 === undefined) continue;
-    L.push('<file name="' + xmlEsc(pre + f.name) + '" path="/" encoding="base64">' + f.base64 + '</file>');
+    /* v4h (Round V10 -- word-crop): the ONE shared consult (02) -- only the
+     * BYTES swap, never the name: the prefix + the part name stay
+     * byte-identical, so PLUGINFILE references and every standing pin hold;
+     * at DEFAULT / absent facts / degenerate or decode failure this is
+     * exactly today's line. */
+    const crop = (state && state.fileName) ? pictureCropFor(state.fileName, f.name) : null;
+    L.push('<file name="' + xmlEsc(pre + f.name) + '" path="/" encoding="base64">' +
+      (crop ? crop.base64 : f.base64) + '</file>');
   }
   return L.join('');
 }
@@ -168,6 +175,10 @@ function splitAnswerFractions(n) {
  *  the zip entry name — same string both sides, so combined ZIPs cannot mix
  *  up same-named images ("image1.png") from different papers. Pure — no I/O. */
 function appendPaperXml(L, paper, state) {
+  /* v4h (Round V10 -- word-crop): which paper's crop cache to consult --
+   *  set HERE (single + combined both pass through), read only by the
+   *  <file> embed; at DEFAULT the consult never fires, bytes byte-hold. */
+  state.fileName = paper.fileName;
   const start = L.length;
   const meta = paper.meta || {};
   // Gate-3 category override (D-11): a non-empty category path replaces the
@@ -286,7 +297,7 @@ function appendPaperXml(L, paper, state) {
       L.push('    <questiontext format="html"><text>' + cdata(q.html || '') + '</text>' +
         embeddedFileDecls(q, q.html, state) + '</questiontext>');
       L.push('    <generalfeedback format="html"><text></text></generalfeedback>');
-      L.push('    <defaultgrade>1.0000000</defaultgrade>');
+      L.push('    <defaultgrade>' + resolvedQuestionMarks(q).toFixed(7) + '</defaultgrade>');   /* v4e: the marksladder replaces the retired hardcode — at default settings this reproduces '1.0000000' byte-for-byte (the standing MCQ readback pins in v4d and the K DEFAULT pin walk this exact line) */
       L.push('    <penalty>0.3333333</penalty>');
       L.push('    <hidden>0</hidden>');
       L.push('    <idnumber></idnumber>');
@@ -316,7 +327,7 @@ function appendPaperXml(L, paper, state) {
       L.push('    <questiontext format="html"><text>' + cdata(q.html || '') + '</text>' +
         embeddedFileDecls(q, q.html, state) + '</questiontext>');
       L.push('    <generalfeedback format="html"><text></text></generalfeedback>');
-      L.push('    <defaultgrade>' + (Number(q.grade) || 0).toFixed(7) + '</defaultgrade>');
+      L.push('    <defaultgrade>' + resolvedQuestionMarks(q).toFixed(7) + '</defaultgrade>');   /* v4e: the essay rides the same ladder — manual > text-derived (the v4d q.grade) > the per-type default; at default settings byte-identical to the former (Number(q.grade)||0) expression */
       L.push('    <penalty>0.0000000</penalty>');
       L.push('    <hidden>0</hidden>');
       L.push('    <idnumber></idnumber>');
@@ -594,11 +605,23 @@ function applySessionEdits(store, fileName, paper) {
     if (hash < 0 || key.slice(0, hash) !== fileName || !e) continue;
     const q = paper.questions.find((x) => x.id === key.slice(hash + 1));
     if (!q) { store.delete(key); continue; }
-    if (typeof e.stem === 'string') { q.html = e.stem; q.text = plainFromModelHtml(q.html); }
+    if (typeof e.stem === 'string') {
+      q.html = e.stem; q.text = plainFromModelHtml(q.html);
+      deriveEssayMarks(q);   // v4d: a replayed essay stem re-derives its marks (MCQ no-ops) - a re-parse can never resurrect a stale grade
+    }
     if (typeof e.grader === 'string' && q.type !== 'multichoice') {
       q.graderInfo = e.grader;
       resolveModelAnswer(q);   // K/Round K: the typed answer re-resolves after every re-parse
     }
+    /* V/Round V part 5 (v4e, 5 Dec): the manual marks rung replays with the
+     *  rest of the entry — the LADDER's top rung survives every re-parse
+     *  exactly like a stem or grader capture. It writes ONLY the session
+     *  override: never deriveEssayMarks, never resolveModelAnswer — the
+     *  K-edge (a typed mark changes only the resolved grade, never flags,
+     *  answers or text), and a marks-less entry leaves the question's
+     *  live override unset exactly as it was. */
+    if (typeof e.marks === 'number' && Number.isFinite(e.marks)) q.sessionMarks = e.marks;
+    else delete q.sessionMarks;
     if (q.type === 'multichoice' && (e.optTexts || e.deleted || e.added)) {
       const texts = e.optTexts || {};
       const next = [];
