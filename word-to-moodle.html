@@ -13,7 +13,20 @@
   CSP: 'self' (script-src/style-src) for the local css/js; still zero network requests (rules.md §4).
 -->
 <meta http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data: blob:; font-src data: 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'; object-src 'none'">
+      content="
+        default-src 'none';
+        script-src 'self';
+        style-src 'self' 'unsafe-inline';
+        img-src 'self' data: blob:;
+        font-src 'self' data:;
+        connect-src 'self';
+        manifest-src 'self';
+        worker-src 'self';
+        form-action 'none';
+        base-uri 'self';
+        frame-src 'none';
+        object-src 'none';
+      ">
 <!-- font-src 'self' added at G/Round G2 (30 Nov): the live self-test fa cycle
      caught the block verbatim — console: "Loading the font
      '…/fonts/vendor/vazirmatn-33.003-Regular.woff2'
@@ -30,8 +43,8 @@
      every mode now — fixtures are read from dropped files, never fetched — so
      the page makes zero network connections in normal AND self-test mode,
      over file:// or http. Strictest posture rules.md §4 requires. -->
-<link rel="stylesheet" href="css/app.css">
-<link rel="stylesheet" href="css/about.css">
+<link rel="stylesheet" href="css/app.css?v=202612070888">
+<link rel="stylesheet" href="css/about.css?v=202612070888">
 <!-- W/Round W (7 Dec 2026): the ONE head wire of the PWA round. The local
      web-app manifest (manifest.json: the two minted icons, theme #2c6fb1 +
      background #f4f7fa straight from the standing css :root tokens, standalone
@@ -82,32 +95,32 @@
      Sourced from the official npm registry dist package (jszip@3.10.2 dist/jszip.min.js).
      Round F (29 Nov 2026): moved byte-identical to js/vendor/jszip-3.10.2.min.js.
      ══════════════════════════════════════════════════════════════════════════ -->
-<script src="js/vendor/jszip-3.10.2.min.js"></script>
+<script src="js/vendor/jszip-3.10.2.min.js?v=202612070888"></script>
 <!-- D-19 (25 Nov): KaTeX v0.16.22 (MIT) vendored — JS dist unmodified, CSS dist with
      every font as a data: URI; PREVIEW-ONLY renderer, the export never touches KaTeX
      (golden pin guarded). Round F (29 Nov 2026): moved byte-identical to
      css/vendor/katex.min.css + js/vendor/katex-0.16.22.min.js. -->
 <link rel="stylesheet" href="css/vendor/katex.min.css">
-<script src="js/vendor/katex-0.16.22.min.js"></script>
+<script src="js/vendor/katex-0.16.22.min.js?v=202612070888"></script>
 <!-- app — SECTION 0 (i18n dictionary, Round G) + SECTIONS 1-12, extracted-only (Round F):
      plain scripts, same shared global scope, original execution order;
      each file repeats the one 'use strict'. -->
-<script src="js/app/00-i18n.js"></script>
-<script src="js/app/01-constants-namespaces.js"></script>
-<script src="js/app/02-utilities.js"></script>
-<script src="js/app/03-docx-package-reader.js"></script>
-<script src="js/app/04-numbering-resolver.js"></script>
-<script src="js/app/05-inline-content-lines.js"></script>
-<script src="js/app/06-omml-to-latex.js"></script>
-<script src="js/app/07-tables.js"></script>
-<script src="js/app/08-cover-metadata.js"></script>
-<script src="js/app/09-structural-parser.js"></script>
-<script src="js/app/10-moodle-xml-writer.js"></script>
-<script src="js/app/11-selftest-suites.js"></script>
-<script src="js/app/12-ui.js"></script>
+<script src="js/app/00-i18n.js?v=202612070888"></script>
+<script src="js/app/01-constants-namespaces.js?v=202612070888"></script>
+<script src="js/app/02-utilities.js?v=202612070888"></script>
+<script src="js/app/03-docx-package-reader.js?v=202612070888"></script>
+<script src="js/app/04-numbering-resolver.js?v=202612070888"></script>
+<script src="js/app/05-inline-content-lines.js?v=202612070888"></script>
+<script src="js/app/06-omml-to-latex.js?v=202612070888"></script>
+<script src="js/app/07-tables.js?v=202612070888"></script>
+<script src="js/app/08-cover-metadata.js?v=202612070888"></script>
+<script src="js/app/09-structural-parser.js?v=202612070888"></script>
+<script src="js/app/10-moodle-xml-writer.js?v=202612070888"></script>
+<script src="js/app/11-selftest-suites.js?v=202612070888"></script>
+<script src="js/app/12-ui.js?v=202612070888"></script>
 <!-- SECTION 13 (F2b, 29 Nov) — the one NEW script: the About & license page chrome.
      It runs after the boot (load order puts it after 12-ui's wireUi call) and
      self-mounts, normal mode only; renderAllCards hooks its D5 student-view sync. -->
-<script src="js/app/13-about-panel.js"></script>
+<script src="js/app/13-about-panel.js?v=202612070888"></script>
 </body>
 </html>
