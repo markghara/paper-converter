@@ -13,20 +13,7 @@
   CSP: 'self' (script-src/style-src) for the local css/js; still zero network requests (rules.md §4).
 -->
 <meta http-equiv="Content-Security-Policy"
-      content="
-        default-src 'none';
-        script-src 'self';
-        style-src 'self' 'unsafe-inline';
-        img-src 'self' data: blob:;
-        font-src 'self' data:;
-        connect-src 'self';
-        manifest-src 'self';
-        worker-src 'self';
-        form-action 'none';
-        base-uri 'self';
-        frame-src 'none';
-        object-src 'none';
-      ">
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'; object-src 'none'">
 <!-- font-src 'self' added at G/Round G2 (30 Nov): the live self-test fa cycle
      caught the block verbatim — console: "Loading the font
      '…/fonts/vendor/vazirmatn-33.003-Regular.woff2'
@@ -43,8 +30,34 @@
      every mode now — fixtures are read from dropped files, never fetched — so
      the page makes zero network connections in normal AND self-test mode,
      over file:// or http. Strictest posture rules.md §4 requires. -->
-<link rel="stylesheet" href="css/app.css?v=202612070888">
-<link rel="stylesheet" href="css/about.css?v=202612070888">
+<!-- pub-p1 (Round V14, 7 Dec 2026): THE SEAL RE-MINT + the asset stamp.
+     This is the round's own deliberate, recorded rider on the CSP meta
+     above - the record the W comment below prescribes for ANY strictly
+     required movement of that seal. (A) manifest-src 'self': the one
+     strictly-required movement - the REAL manifest link on an http(s)
+     origin falls back to default-src and 'none' blocks the UA manifest
+     fetch; the author measured this live on the public mirror (the
+     ad-hoc CSP hand-patch there is superseded by this tree on
+     re-upload). Forward erratum, additive, never weakening any
+     standing line: the W-round adjudication that the seal never
+     blocked the manifest fetch held only on the local driver-side
+     probe, outside the document CSP. (B) img-src gains 'self' (the
+     same-origin icon/picture family; data:/blob: retained for the
+     docx media); font-src is restated 'self' data: (source re-order
+     only, zero semantic change). connect-src stays 'none' in every
+     mode (rules.md s4 stands), and no worker-src is needed: the
+     script-src 'self' fallback already governs sw.js.
+     PART B, THE SHELL-ASSET STAMP: the ASSET_STAMP line right below
+     is the single source of the tail appended to this shell's 19
+     script/stylesheet refs, mirrored one-for-one into the sw.js
+     ASSETS (never two URL shapes for one file on one origin) - so a
+     newly published generation never mixes a fresh shell with stale
+     js/css from any HTTP cache. The manifest link and the 6 sw plain
+     entries stay un-stamped by the author's recorded decisions; a
+     future round that ships manifest bytes re-opens that pin first. -->
+<!-- ASSET_STAMP v=2026-12-07.1 -->
+<link rel="stylesheet" href="css/app.css?v=2026-12-07.1">
+<link rel="stylesheet" href="css/about.css?v=2026-12-07.1">
 <!-- W/Round W (7 Dec 2026): the ONE head wire of the PWA round. The local
      web-app manifest (manifest.json: the two minted icons, theme #2c6fb1 +
      background #f4f7fa straight from the standing css :root tokens, standalone
@@ -95,32 +108,32 @@
      Sourced from the official npm registry dist package (jszip@3.10.2 dist/jszip.min.js).
      Round F (29 Nov 2026): moved byte-identical to js/vendor/jszip-3.10.2.min.js.
      ══════════════════════════════════════════════════════════════════════════ -->
-<script src="js/vendor/jszip-3.10.2.min.js?v=202612070888"></script>
+<script src="js/vendor/jszip-3.10.2.min.js?v=2026-12-07.1"></script>
 <!-- D-19 (25 Nov): KaTeX v0.16.22 (MIT) vendored — JS dist unmodified, CSS dist with
      every font as a data: URI; PREVIEW-ONLY renderer, the export never touches KaTeX
      (golden pin guarded). Round F (29 Nov 2026): moved byte-identical to
      css/vendor/katex.min.css + js/vendor/katex-0.16.22.min.js. -->
-<link rel="stylesheet" href="css/vendor/katex.min.css">
-<script src="js/vendor/katex-0.16.22.min.js?v=202612070888"></script>
+<link rel="stylesheet" href="css/vendor/katex.min.css?v=2026-12-07.1">
+<script src="js/vendor/katex-0.16.22.min.js?v=2026-12-07.1"></script>
 <!-- app — SECTION 0 (i18n dictionary, Round G) + SECTIONS 1-12, extracted-only (Round F):
      plain scripts, same shared global scope, original execution order;
      each file repeats the one 'use strict'. -->
-<script src="js/app/00-i18n.js?v=202612070888"></script>
-<script src="js/app/01-constants-namespaces.js?v=202612070888"></script>
-<script src="js/app/02-utilities.js?v=202612070888"></script>
-<script src="js/app/03-docx-package-reader.js?v=202612070888"></script>
-<script src="js/app/04-numbering-resolver.js?v=202612070888"></script>
-<script src="js/app/05-inline-content-lines.js?v=202612070888"></script>
-<script src="js/app/06-omml-to-latex.js?v=202612070888"></script>
-<script src="js/app/07-tables.js?v=202612070888"></script>
-<script src="js/app/08-cover-metadata.js?v=202612070888"></script>
-<script src="js/app/09-structural-parser.js?v=202612070888"></script>
-<script src="js/app/10-moodle-xml-writer.js?v=202612070888"></script>
-<script src="js/app/11-selftest-suites.js?v=202612070888"></script>
-<script src="js/app/12-ui.js?v=202612070888"></script>
+<script src="js/app/00-i18n.js?v=2026-12-07.1"></script>
+<script src="js/app/01-constants-namespaces.js?v=2026-12-07.1"></script>
+<script src="js/app/02-utilities.js?v=2026-12-07.1"></script>
+<script src="js/app/03-docx-package-reader.js?v=2026-12-07.1"></script>
+<script src="js/app/04-numbering-resolver.js?v=2026-12-07.1"></script>
+<script src="js/app/05-inline-content-lines.js?v=2026-12-07.1"></script>
+<script src="js/app/06-omml-to-latex.js?v=2026-12-07.1"></script>
+<script src="js/app/07-tables.js?v=2026-12-07.1"></script>
+<script src="js/app/08-cover-metadata.js?v=2026-12-07.1"></script>
+<script src="js/app/09-structural-parser.js?v=2026-12-07.1"></script>
+<script src="js/app/10-moodle-xml-writer.js?v=2026-12-07.1"></script>
+<script src="js/app/11-selftest-suites.js?v=2026-12-07.1"></script>
+<script src="js/app/12-ui.js?v=2026-12-07.1"></script>
 <!-- SECTION 13 (F2b, 29 Nov) — the one NEW script: the About & license page chrome.
      It runs after the boot (load order puts it after 12-ui's wireUi call) and
      self-mounts, normal mode only; renderAllCards hooks its D5 student-view sync. -->
-<script src="js/app/13-about-panel.js?v=202612070888"></script>
+<script src="js/app/13-about-panel.js?v=2026-12-07.1"></script>
 </body>
 </html>

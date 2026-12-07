@@ -12,6 +12,16 @@
  * post, ZERO analytics: this worker only ever serves the app's own files. */
 
 const CACHE = 'pconvert-w';
+/* pub-p1 (Round V14, 7 Dec 2026): the stamp mirror. ASSET_STAMP carries
+ * the SAME literal as the shell's ASSET_STAMP comment line (single-sourced
+ * there); the 19 stamped ASSETS below take it as their tail, so a new
+ * generation installs under fresh keys while the activate sweep
+ * deletes every key that is not one of THIS generation's resolved
+ * ASSETS urls - the census stays exactly ASSETS.length, zero orphans.
+ * The 6 plain entries stay plain by recorded decision (the root, the
+ * shell page, the css-owned font, the manifest, both icons): an
+ * sw-only stamp would orphan their requests offline. */
+const ASSET_STAMP = '2026-12-07.1';
 
 /* The measured wire (the W-P0 recon): the served root, the shell, the three
  * stylesheets, the two vendored libraries, the fourteen app scripts, the one
@@ -19,25 +29,25 @@ const CACHE = 'pconvert-w';
 const ASSETS = [
   './',
   './word-to-moodle.html',
-  './css/app.css',
-  './css/about.css',
-  './css/vendor/katex.min.css',
-  './js/vendor/jszip-3.10.2.min.js',
-  './js/vendor/katex-0.16.22.min.js',
-  './js/app/00-i18n.js',
-  './js/app/01-constants-namespaces.js',
-  './js/app/02-utilities.js',
-  './js/app/03-docx-package-reader.js',
-  './js/app/04-numbering-resolver.js',
-  './js/app/05-inline-content-lines.js',
-  './js/app/06-omml-to-latex.js',
-  './js/app/07-tables.js',
-  './js/app/08-cover-metadata.js',
-  './js/app/09-structural-parser.js',
-  './js/app/10-moodle-xml-writer.js',
-  './js/app/11-selftest-suites.js',
-  './js/app/12-ui.js',
-  './js/app/13-about-panel.js',
+  './css/app.css?v=2026-12-07.1',
+  './css/about.css?v=2026-12-07.1',
+  './css/vendor/katex.min.css?v=2026-12-07.1',
+  './js/vendor/jszip-3.10.2.min.js?v=2026-12-07.1',
+  './js/vendor/katex-0.16.22.min.js?v=2026-12-07.1',
+  './js/app/00-i18n.js?v=2026-12-07.1',
+  './js/app/01-constants-namespaces.js?v=2026-12-07.1',
+  './js/app/02-utilities.js?v=2026-12-07.1',
+  './js/app/03-docx-package-reader.js?v=2026-12-07.1',
+  './js/app/04-numbering-resolver.js?v=2026-12-07.1',
+  './js/app/05-inline-content-lines.js?v=2026-12-07.1',
+  './js/app/06-omml-to-latex.js?v=2026-12-07.1',
+  './js/app/07-tables.js?v=2026-12-07.1',
+  './js/app/08-cover-metadata.js?v=2026-12-07.1',
+  './js/app/09-structural-parser.js?v=2026-12-07.1',
+  './js/app/10-moodle-xml-writer.js?v=2026-12-07.1',
+  './js/app/11-selftest-suites.js?v=2026-12-07.1',
+  './js/app/12-ui.js?v=2026-12-07.1',
+  './js/app/13-about-panel.js?v=2026-12-07.1',
   './fonts/vendor/vazirmatn-33.003-Regular.woff2',
   './manifest.json',
   './icons/icon-192.png',
@@ -45,15 +55,35 @@ const ASSETS = [
 ];
 
 self.addEventListener('install', (event) => {
+  /* pub-p1: skipWaiting so the generation handover settles INSIDE this
+   * installing load - a profile armed with an older generation would
+   * otherwise hold both generations mid-handover and read a transient
+   * census, never the settled 25. */
+  self.skipWaiting();
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ASSETS)));
 });
 
 self.addEventListener('activate', (event) => {
-  /* every cache but this round's own goes; then claim, so the install
-   * census is observable in the very page that registered. */
+  /* pub-p1: every cache but this round's own still goes, then the
+   * SAME-NAME purge: any key inside CACHE whose resolved url is not
+   * one of THIS generation ASSETS urls dies too, so a stamp bump
+   * leaves zero orphans and the census settles at exactly
+   * ASSETS.length; then claim, so the install census is observable
+   * in the very page that registered. */
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then(() =>
+        caches.open(CACHE).then((cache) =>
+          cache.keys().then((stored) =>
+            Promise.all(stored.map((req) => {
+              const url = new URL(req.url);
+              const current = ASSETS.some((a) => new URL(a, self.registration.scope).href === url.href);
+              return current ? Promise.resolve(false) : cache.delete(req);
+            }))
+          )
+        )
+      )
       .then(() => self.clients.claim())
   );
 });
