@@ -499,7 +499,52 @@ const G2_PINS = {
   *  sibling-layer wedge fix; the round's mid-flight verifier amendment
   *  (iv) re-aimed 05's srcRect read at its SIBLING home and grew the
   *  row to 5 asserts - disclosed in the stop report). */
-  localeKeySetsSha256: 'DB98C548984415D6E133505D7286451E254EF1B04CE535C73827271230D0E6EF',
+   /* Round V part 11 (V11, 6 Dec - the picture-revert keep-note): the
+  *  per-question revert's LAST missed layer (the D-17 picture-swap map)
+  *  mints ONE string key to every culture - 'ui.picknote.shared-picture',
+  *  the loud keep-note when a swapped picture is shared and its row
+  *  must stay (the fa value PROVISIONAL) - so the en census moves
+  *  410/298/112 to 411/299/112 and the pl+fa key-set freeze re-mints
+  *  down the same cut, the same tandem discipline as V4/V5/V7/V9/V10.
+  *  The faComposeSample freeze STAYS: the sample composes no new key.
+  *  Measured node-side first (a vm ground truth of the same canonical
+  *  join), byte-verified live at first-red on both worlds (:9100/:9101,
+  *  vw 1000, two-wave drops over the nine synthetics, poll-freeze at
+  *  1.6 s, console error-level 0) - the got recorded verbatim before
+  *  filling:
+  *  V11 got=BDC6D9B5FA0ECAA760AC3FEABFF11DE74CF561B3EDD6E567F386A6D84728A008
+  *  (that run's only reds: this freeze and the two rows that read the
+  *  freeze - u7/about-fa and u8/addcolour; the census count assert
+  *  already green at its filled literal 411/299/112, confirmed node-side
+  *  before any draw; v4i/picture-revert itself 5/5 on both worlds at
+  *  first-red, green from birth on the fixed tree - the author's
+  *  picture-swap report is the defect this row closes). */
+   /* Round V part 12 (V12, 6-7 Dec - the first-load chips): the standing
+  *  card header gains the always-on kept-census chip (an arity-2 fn:
+  *  uiT(key, mcqs, saqs) composes the kept: N questions line with
+  *  N = m + s) and two count>0-only action chips - unsupported
+  *  pictures, missing model answer - REAL buttons running their
+  *  scoped K routes; three new fn keys x three cultures spliced
+  *  after each culture's ui.picknote.shared-picture: the en census
+  *  moves 411/299/112 to 414/299/115 and the pl+fa key-set freeze
+  *  re-mints down the same cut, the V4/V5/V7/V9/V10/V11 tandem
+  *  discipline. The faComposeSample freeze STAYS: the chips
+  *  compose no new key. Measured node-side first (the v4e vm
+  *  ground truth over the landed 00-i18n, re-derived again by the
+  *  spawn at fill time), byte-verified live at first-red on both
+  *  worlds (:9100/:9101, vw 1000, two-wave drops over the nine
+  *  synthetics, poll-freeze at 1.6 s, console error-level 0) -
+  *  the got recorded verbatim before filling:
+  *  V12 got=0E2F077F68EED875C4D5E58B377BAA333A051601AA5C34712D440CC06FE7EDEE
+  *  (that run's only reds: this freeze and the two rows that read
+  *  the freeze - u7/about-fa, u8/addcolour - plus the v7 row's own (e)
+  *  rider, a mint-side mis-freeze re-scoped the same night at
+  *  11:13219-13247 (the drive-3 typed-answer re-bless is the
+  *  standing pipeline's own export write, never a chip click); the census
+  *  count assert already green at its filled literal 414/299/115,
+  *  confirmed node-side before any draw; regreen owes this row
+  *  5/5). */
+  localeKeySetsSha256: '0E2F077F68EED875C4D5E58B377BAA333A051601AA5C34712D440CC06FE7EDEE',
   faComposeSampleSha256: '1F94266E863F221C158AAF3FBFF1FE49573C69959CBE733DBFA7880C8D20B55C',
 };
 
@@ -6212,8 +6257,19 @@ function checkI18nCompleteness(assert) {
      *  296 unchanged; fns 111\u2192112). Same tandem discipline: the G2
      *  freeze above re-mints with it (its comment records the
      *  measured got). */
-  assert('i18n/completeness: the en universe holds the census (410 keys: 298 strings + 112 parameterised functions; J1/J3/J4 + the R1 rider the prior cuts, U1 the auto-admit audit fn, U2 the paste-to-add set, V1 the folded-rules caption, V2 the QOG-home empty line, V4 the app bar\\u2019s nine, V5 the marks ladder\\u2019s thirteen, V6 the workspace broom\\u2019s two, V7 the marks display\\u2019s one, V8 the theme trio\\u2019s four, V9 the marks-provenance restatement\\u2019s one, V10 the word-crop pair)',
-    enKeys.length === 410 && fnCount === 112, 'got=' + enKeys.length + ' keys / ' + fnCount + ' fns');
+    /* Round part 11 (V11, 6 Dec \u2014 the picture-revert keep-note): the
+     *  per-question revert's LAST missed layer (the D-17 map, the round's
+     *  functional rider) mints ONE string key to every culture \u2014
+     *  'ui.picknote.shared-picture', the loud keep-note when a swapped
+     *  picture is shared with other questions and its row must stay (the
+     *  writer's one-picture-per-name law forbids deleting a shared row,
+     *  so the keep is disclosed, never silent) \u2014 moving the census
+     *  410\u2192411 (strings 298\u2192299; fns 112 unchanged). Same
+     *  tandem discipline: the G2 freeze above re-mints with it (the
+     *  fill is idempotence-guarded, carried in the dated ledger line;
+     *  the first-red draw ran the stale pin \u2014 the authorised trio). */
+  assert('i18n/completeness: the en universe holds the census (414 keys: 299 strings + 115 parameterised functions; J1/J3/J4 + the R1 rider the prior cuts, U1 the auto-admit audit fn, U2 the paste-to-add set, V1 the folded-rules caption, V2 the QOG-home empty line, V4 the app bar\\u2019s nine, V5 the marks ladder\\u2019s thirteen, V6 the workspace broom\\u2019s two, V7 the marks display\\u2019s one, V8 the theme trio\\u2019s four, V9 the marks-provenance restatement\\u2019s one, V10 the word-crop pair, V11 the revert keep-note, V12 the first-load chips)',
+    enKeys.length === 414 && fnCount === 115, 'got=' + enKeys.length + ' keys / ' + fnCount + ' fns');
   for (const lang of ['pl', 'fa']) {
     const table = I18N[lang];
     const keys = Object.keys(table);
@@ -11373,6 +11429,192 @@ const SELFTEST_SUITES = [
    *  dormant); world B runs this row too. */
   { name: 'v4h/word-crop', fixture: 'autoadmit', settings: {},
     run: async (paper, assert, ctx) => checkV4hWordCrop(paper, assert) },
+  /* v4i (Round V11, picture-revert - the round's ONE row, registered
+   *  LAST; three riders beside it are i18n/css families verified by
+   *  their own banks: the marks-ladders' label parentheticals cut in
+   *  all three cultures, the v3 reviewfold amber family hoisted to
+   *  value-conserved tokens with dark aliases, and the QOG
+   *  per-paper tile re-emit background #fff -> var(--card) /
+   *  heading #24435c -> var(--editink), the .panel-part precedent):
+   *  THE functional rider is the per-question revert's missed D-17
+   *  sweep - the handler cleared the text edits, the answer-key
+   *  overrides and the editor pictures and never touched
+   *  PICTURE_REPLACEMENTS, so a question whose picture had been
+   *  swapped stayed wearing its replacement after its OWN revert
+   *  (the re-parse below re-applies the swap map, 12-ui's
+   *  reparseAll), while the paper-level reset and the F4 editor
+   *  path always worked; the revert-title already promised
+   *  "pictures added or replaced" in every culture, so the code,
+   *  not the copy, was the debtor. Fix law: index q.replacements
+   *  (written ONLY by applyPictureReplacements - the swap's source
+   *  of truth), and per root count this paper's MODEL questions
+   *  whose files carry the replacement - ONE host -> the map row
+   *  dies by its EXACT fileName#mediaName key (never a prefix
+   *  sweep), MORE -> the row stays (deleting would change other
+   *  questions' rendered picture and break the writer's
+   *  one-picture-per-name law) and ONE visible pick-note names
+   *  the kept root(s); the note lands in the FRESH DOM after the
+   *  awaited re-parse (keepOpen replays the open fold so the
+   *  keeper's disclosure stays visible). The round mints ONE
+   *  string key per culture (ui.picknote.shared-picture, fa
+   *  PROVISIONAL) so the en census moves 410/298/112 to
+   *  411/299/112 and the pl+fa key-set freeze re-mints (the G2
+   *  ledger's dated line will carry the measured got; first-red
+   *  runs the stale pin, the pre-authorised trio).
+   *  checkV4iPictureRevert below, 5 asserts - (a) the sole-host
+   *  revert (a REAL CTA pick, then the real revert click -> the
+   *  fresh question back at its original name, bytes, placeholder
+   *  and stem ref, the chip and marker gone), (b) the store
+   *  hygiene + the note silence (the map row gone by its exact
+   *  key, zero rows for the paper, no pick-note anywhere on the
+   *  card), (c) the same-paper isolation (the sibling question's
+   *  own replacement survives the revert untouched), (d) the
+   *  shared geometry (a picture embedded by TWO questions keeps
+   *  its swap on BOTH after reverting one, the map row alive, and
+   *  ONE visible note names the kept root - pre-fix the swap
+   *  staying was already true, so the born-red rides the missing
+   *  disclosure) - born-red 4 of 5, and (e) rides today's green
+   *  editor leg unchanged: the F4 regression wing (a real focus +
+   *  the real edit-bar picture button + the real change ->
+   *  EDITOR_MEDIA row set with bytes and preview swapped, the name
+   *  and reference never moving; the same revert then deletes the
+   *  row, the fresh question back at its staged bytes). The drives
+   *  go through the REAL pick seams: the in-slot CTA click arms
+   *  the shared hidden input (input.click() is the headless
+   *  no-op, disclosed), then a constructed File rides a
+   *  DataTransfer into the input's files and the real 'change'
+   *  runs onReplacementPicked / onInsertPicked - NO store row is
+   *  ever seeded (the D1 store-seed precedent is superseded). The
+   *  staged paper is a ROW-BUILT package: the vendored JSZip over
+   *  SELFTEST_BYTES['autoadmit'], a DOMParser-staged document.xml
+   *  cloned from the synthetic's own shapes (five MCQ stems, each
+   *  carrying a real DrawingML drawing - one part embedded by TWO
+   *  questions, one supported png - under the auto-admitted
+   *  module table + period + Part heading), the emf+png content
+   *  type defaults, four deterministic media parts; parsed by the
+   *  app's own parseDocx and staged under a never-fixture file
+   *  name, so no pinned file's store rows are ever touched and no
+   *  fixture file is written; the j5StagingKit cleanup laws hold
+   *  in the finally. Registers on the AUTOADMIT fixture, LAST in
+   *  this battery (W1-only draws leave it dormant); world B runs
+   *  this row too. */
+  { name: 'v4i/picture-revert', fixture: 'autoadmit', settings: {},
+    run: async (paper, assert, ctx) => checkV4iPictureRevert(paper, assert) },
+  /* ====== V-7 (v7, 6 Dec): the FIRST-LOAD CHIPS - the card header reads its
+   *  own export state the moment a paper parses, and keeps reading live. The
+   *  four author-ratified laws: (1) placement - the standing .chips row, its
+   *  TAIL (every standing chip keeps its order; the suite reads chips by
+   *  membership, grepped: zero exact-list pins); (2) live lifecycle from
+   *  parse onward, count>0-only renders, NO settings toggle anywhere - the
+   *  chips derive on every render from the paper model (re-parse, C1
+   *  removal's rerenderPaper, the K typed answer's re-render); (3) content -
+   *  the always-on kept census chip reading effectiveQuestions (the
+   *  multichoice vs non-multichoice split of the KEPT set - the parse's own
+   *  status line stays the parse's), the unsupported-pictures action chip
+   *  counting !f.supported over kept (LIVE through the D-17 fix: the pick
+   *  flips files[idx].supported true and re-renders), and the
+   *  missing-model-answer action chip counting its parser flag; (4)
+   *  anti-scope - no flags chip (the D-18 flagChip stays the one flags
+   *  surface), no replacement-pictures chip, no export surface moves. The
+   *  two action chips are REAL buttons (button.chip.warn.link, the standing
+   *  .chip.link clickable idiom; native button semantics, the accessible
+   *  name is the chip's own CTA text) and each click runs the D-18 K route
+   *  cloned and scoped: every affected fold opens, the first scrolls
+   *  center. Riders: zero export bytes (the row pins the sha across every
+   *  click), the i18n trio minted x3 cultures (G2 pin ritual: pre-fill
+   *  drives ride the stale pin), fa PROVISIONAL riding \uXXXX escapes.
+   *  checkV7FirstLoadChips below, FIVE asserts - the run order is
+   *  (a)(c)(d)(e)(b): the removal drive is deliberately LAST (it mutates
+   *  the kept set, so the riders leg's byte-identity evidence must be
+   *  captured before it); the lettering is the per-leg map of
+   *  v7-design.json. (a) the census chip: the staged paper (A1+A2 MCQ,
+   *  B1+B2 essay) parses, renders, and the card carries the exact text
+   *  "kept: 4 questions \u00b7 2 MCQ \u00b7 2 SAQ" reading the EFFECTIVE
+   *  set with zero settings. (c) the unsupported chip click: A1's fold
+   *  (AUTO-OPENED at the fresh render - A1 rides the parser's own
+   *  unsupported-image flag, the D-18 spec-1 fresh-render default - so the
+   *  leg re-closes it deliberately first, and the click's route is
+   *  measured, never the default) OPENS through the real button.
+   *  (d) the missing-model chip's full lifecycle: B2's fold (auto-opened at
+   *  the fresh render by its flag, deliberately closed first so the route
+   *  is measured) OPENS on the chip's click while B1 stays folded; the
+   *  standing flagChip's own K route still works beside the new chips (the
+   *  click re-opens the re-closed B2); and the K typed answer into B2's
+   *  live grader region then lifts the flag and the chip LEAVES the card
+   *  (count>0's own exit, through the real capture pipeline). (e) the
+   *  riders leg, green from birth: exactly TWO button.chip on the card
+   *  (nothing else in the chips row is a button), no chip text carries the
+   *  replacement vocabulary, and buildMoodleXml's sha is byte-identical
+   *  across every chip click. (b) the live lifecycle, LAST drive: the real
+   *  edit-mode remove of A1 (the C1 click + rerenderPaper) re-derives the
+   *  census to "kept: 3 questions \u00b7 1 MCQ \u00b7 2 SAQ" and the
+   *  unsupported chip is GONE (its only picture left with A1) - both
+   *  count>0 laws and both re-derivations in one leg. Born-red 4 of 5 on
+   *  the pre-fix tree: (a) (b) (c) (d) all sever through the REAL card
+   *  render path (the chips do not exist; uiT's missing-key law renders
+   *  the key names, loud, never a throw), (e) rides true from birth. The
+   *  staged package is the v4i recipe: the vendored JSZip over the pinned
+   *  autoadmit bytes, a DOMParser-staged document.xml with the
+   *  auto-admitted module table + period + Part 1/Part 2 headings (the F
+   *  part policies: "Part 1 : MCQs" selects MCQ, "Part 2 : Essay
+   *  Questions" selects essay, numbers restarting), 2 MCQs (A1 with ONE
+   *  deterministic EMF part = the parser's own supported:false, A2 plain,
+   *  both with the yellow-marked correct option; A1's one flag is the
+   *  parser's own unsupported-image - the EMF's inherent flag, this
+   *  round's own territory) + 2
+   *  essays (B1 with an "Answer:" heading + indicative text = a native
+   *  non-empty graderInfo, B2 with marks but no answer = the parser's OWN
+   *  missing-model-answer flag; both bodies carry "(4 marks)" so no
+   *  missing-marks noise), ONE image rel + the content-type default, parsed
+   *  by the app's own parseDocx and staged under the never-fixture name
+   *  v7-chips.docx; the j5StagingKit cleanup laws hold in the finally.
+   *  Registers on the AUTOADMIT fixture, LAST in this battery (W1-only
+   *  draws leave it dormant); world B runs this row too. */
+  { name: 'v7/first-load-chips', fixture: 'autoadmit', settings: {},
+    run: async (paper, assert, ctx) => checkV7FirstLoadChips(paper, assert) },
+
+  /* W/Round W ("the web app manifest (PWA) round", 7 Dec 2026): the PART 3
+   *  row. The PWA surface asserted at the page shell: the ONE manifest link,
+   *  the GUARDED service-worker offer (http(s) only - the file:// USER mode
+   *  is a SILENT NO-OP and that silence is pinned, not presumed), the
+   *  directory-scoped live registration, the zero-DOM invisible surface, and
+   *  the FULL offline census (the cache pconvert-w holding EXACTLY the 25
+   *  designed asset urls - the offline proof by construction inside the
+   *  standing suite, no fetch ever: CSP connect-src 'none' holds; the
+   *  manifest/icon CONTENT gates live node-side in the Round-W banks). A
+   *  PURE-READ row: no store, no card, no export byte, no fixture staging.
+   *  Twin-true by protocol branch: the http(s) arms carry the born-red (all
+   *  five legs designed red on the pre-build tree); the file arms pin the
+   *  no-op POST-build. Registered LAST (after v7/first-load-chips, the
+   *  battery order = the registration order); world B runs this row too. */
+  { name: 'w/pwa-install', fixture: 'autoadmit', settings: {},
+    run: async (paper, assert, ctx) => checkWPwaInstall(paper, assert) },
+
+  /* v4j (Round V13, the student-view crop - the round's ONE row,
+   *  registered LAST): the author's morning verdict (7 Dec 2026)
+   *  OVERRULES the v4h disclosed boundary the v4h block above records
+   *  ("The ZIP manifest and the student view keep today's bytes") -
+   *  that block + 01:137 + the v4h commit message stay as the
+   *  immutable historical record, never edited in place; the student
+   *  view now serves the Word crop exactly like the author preview.
+   *  The 12-ui fix is the consult mirror (studentPreviewMarkup gains
+   *  the fileName consult FIRST in its replace - the exact 931-933
+   *  mirror; both call sites pass paper.fileName). This row carries
+   *  the round's born-red: three red legs on the pre-fix tree (the
+   *  sv stem K-edge src identity, the sv stem parity, the sv
+   *  rich-option parity) beside two standing green holds (the author
+   *  reference - the stem + rich-option + plain sites through the
+   *  landed v4h consult, the option site measured here for the
+   *  first time - and the identity set: the plain blob parity,
+   *  exactly one quiet sv-pictnote for the staged gone name, the
+   *  OFF-mode + omitted-fileName byte-identities). Runs ON by its own
+   *  Gate-3 registration overlay (settings { applyWordCrops: true }).
+   *  checkV4jSvCrop below; world B runs this row too (B resynced
+   *  BEFORE the born-red drive - the disclosed deviation the relay
+   *  demanded). */
+  { name: 'v4j/sv-crop', fixture: 'autoadmit',
+    settings: { applyWordCrops: true },
+    run: async (paper, assert, ctx) => checkV4jSvCrop(paper, assert) },
 ];
 
 async function checkV5BroomClean(paper, assert) {
@@ -12530,7 +12772,903 @@ async function checkV4hWordCrop(paper, assert) {
   }
 }
 
+/** v4i (Round V11, the picture-revert watchdog): the per-question revert
+ *  must take a replaced D-17 picture back to its original media — by its
+ *  EXACT map key when this question is the picture's only host, and by a
+ *  loud keep-note when the picture is shared (the writer's
+ *  one-picture-per-name law forbids deleting a shared row, so the keep is
+ *  the only honest action and must never be silent). Every drive here is
+ *  the REAL user road: real CTA clicks, real constructed-File picks through
+ *  the shared hidden inputs' own 'change' handlers, real revert clicks, and
+ *  the app's own reparseAll after each. NO store row is ever seeded. The
+ *  staged paper is a row-built package (the vendored JSZip over the pinned
+ *  autoadmit bytes, a DOMParser-staged document.xml, five DrawingML-carrying
+ *  stems - imageA.emf/imageB.emf sole-hosted, imageS.emf embedded by two
+ *  questions, imageP.png supported - and four deterministic media parts),
+ *  under a never-fixture file name, so the pinned stores are never touched
+ *  and no fixture file is written. (e) is the F4 regression wing: the
+ *  editor-picture leg was always green and stays byte-held. */
+async function checkV4iPictureRevert(paper, assert) {
+  const cards = $('#cards');
+  const saved = Array.from(cards.children);   /* the results view, restored in the finally */
+  const name = 'v4i-pictures.docx';   /* never a fixture name: every store key below keys off it. */
+  const PFX = uiT('ui.picknote.prefix');
+  const settle = () => new Promise((r) => setTimeout(r, 40));
+  const b64Bytes = (b64) => { const bin = atob(b64); const u = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; };
+  const textBytes = (s) => { const u = new Uint8Array(s.length);
+    for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i) & 0xff; return u; };
+  /* deterministic EMF part bytes - plain ASCII, never real metafiles: the
+   * parser keeps them base64-verbatim, so each question's ORIGINAL bytes are
+   * asserted byte-equal after its revert. */
+  const EMFA = textBytes('V4I deterministic placeholder bytes, part A - never a real metafile');
+  const EMB = textBytes('V4I deterministic placeholder bytes, part B - never a real metafile');
+  const EMS = textBytes('V4I deterministic placeholder bytes, part S - shared by two, never a real metafile');
+  const EMFA_B64 = bytesToBase64(EMFA), EMB_B64 = bytesToBase64(EMB), EMS_B64 = bytesToBase64(EMS);
+  const SYNTH_BYTES = b64Bytes(SYNTH_PNG_B64);
+  /* the F4 pick: a row-canvas PNG (the v4h srcBmp recipe, its own drawing) so
+   *  the swapped bytes differ from the staged part bytes the revert restores. */
+  const f4c = document.createElement('canvas'); f4c.width = 130; f4c.height = 80;
+  const fx = f4c.getContext('2d');
+  fx.fillStyle = '#d8e8f4'; fx.fillRect(0, 0, 130, 80);
+  fx.fillStyle = '#6d94c4'; fx.fillRect(0, 0, 65, 40);
+  fx.fillStyle = '#33507a'; fx.fillRect(65, 40, 65, 40);
+  fx.fillStyle = '#f2f7fc'; fx.fillRect(50, 26, 30, 28);
+  const F4_URL = f4c.toDataURL('image/png');
+  const F4_B64 = F4_URL.slice(F4_URL.indexOf(',') + 1);
+  const F4_BYTES = b64Bytes(F4_B64);
+  const pickNotes = (host) => host ? Array.from(host.querySelectorAll('.note'))
+    .filter((n) => n.textContent.indexOf(PFX) === 0) : [];
+  let file = null;
+  try {
+    /* ---- the row-built package: the pinned autoadmit bytes give the base
+     *  zip (its 3 parts, cloned shapes), the staged document replaces
+     *  word/document.xml, and the four media parts + their rels + the two
+     *  content-type defaults ride along. Nothing is fetched (CSP
+     *  connect-src 'none') and nothing is written. */
+    const picRun = (rid, tag) => '<w:r><w:drawing><wp:inline>' +
+      '<wp:extent cx="5584047" cy="3321790"/><wp:docPr id="' + tag + '" name="v4i pic ' + tag + '"/>' +
+      '<a:graphic><a:graphicData uri="' + NS.pic + '"><pic:pic><pic:nvPicPr>' +
+      '<pic:cNvPr id="' + tag + '" name="v4i pic ' + tag + '"/><pic:cNvPicPr/></pic:nvPicPr>' +
+      '<pic:blipFill rotWithShape="1"><a:blip r:embed="' + rid + '"/><a:stretch /></pic:blipFill>' +
+      '<pic:spPr/></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>';
+    const optP = (txt, mark) => '<w:p>' + (mark
+      ? '<w:r><w:rPr><w:highlight w:val="yellow"/></w:rPr><w:t xml:space="preserve">' + txt + '</w:t></w:r>'
+      : '<w:r><w:t xml:space="preserve">' + txt + '</w:t></w:r>') + '</w:p>';
+    const optsP = () => optP('A. Opt alpha', false) + optP('B. Opt beta', true) +
+      optP('C. Opt gamma', false) + optP('D. Opt delta', false);
+    const qP = (n, stem, rid, tag) =>
+      '<w:p><w:r><w:t xml:space="preserve">' + n + '. ' + stem + '</w:t></w:r>' +
+      picRun(rid, tag) + '</w:p>' + optsP();
+    const docXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<w:document xmlns:w="' + NS.w + '" xmlns:wp="' + NS.wp + '" xmlns:a="' + NS.a +
+      '" xmlns:r="' + NS.r + '" xmlns:pic="' + NS.pic + '"><w:body>' +
+      '<w:tbl><w:tblPr/><w:tblGrid><w:gridCol/><w:gridCol/></w:tblGrid>' +
+      '<w:tr><w:tc><w:tcPr/><w:p><w:r><w:t xml:space="preserve">Module code</w:t></w:r></w:p></w:tc>' +
+      '<w:tc><w:tcPr/><w:p><w:r><w:t xml:space="preserve">SYNTHV4I</w:t></w:r></w:p></w:tc></w:tr>' +
+      '<w:tr><w:tc><w:tcPr/><w:p><w:r><w:t xml:space="preserve">Module name</w:t></w:r></w:p></w:tc>' +
+      '<w:tc><w:tcPr/><w:p><w:r><w:t xml:space="preserve">V4I Picture Revert Synthetics One</w:t></w:r></w:p></w:tc></w:tr></w:tbl>' +
+      '<w:p><w:r><w:t xml:space="preserve">Examination period 1 : January 2027</w:t></w:r></w:p>' +
+      '<w:p><w:r><w:t xml:space="preserve">Part 1 : MCQs</w:t></w:r></w:p>' +
+      qP(1, 'Which layer hosts the sole picture?', 'rIdImgA', 101) +
+      qP(2, 'Which anchor hosts the sibling picture?', 'rIdImgB', 102) +
+      qP(3, 'Which seal shares its picture with another?', 'rIdImgS', 103) +
+      qP(4, 'Which gate shares that same picture?', 'rIdImgS', 104) +
+      qP(5, 'Which relay rides the supported png?', 'rIdImgP', 105) +
+      '<w:sectPr/></w:body></w:document>';
+    const stagedDom = new DOMParser().parseFromString(docXml, 'text/xml');
+    const stagedOk = !!stagedDom.documentElement &&
+      stagedDom.documentElement.namespaceURI === NS.w &&
+      stagedDom.getElementsByTagNameNS('*', 'parsererror').length === 0;
+    const docPart = stagedOk ? new XMLSerializer().serializeToString(stagedDom) : docXml;
+    const relPart = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rIdImgA" Type="' + NS.r + '/image" Target="media/imageA.emf"/>' +
+      '<Relationship Id="rIdImgB" Type="' + NS.r + '/image" Target="media/imageB.emf"/>' +
+      '<Relationship Id="rIdImgS" Type="' + NS.r + '/image" Target="media/imageS.emf"/>' +
+      '<Relationship Id="rIdImgP" Type="' + NS.r + '/image" Target="media/imageP.png"/>' +
+      '</Relationships>';
+    const zip = await JSZip.loadAsync(SELFTEST_BYTES['autoadmit']);
+    const ctPart = (await zip.file('[Content_Types].xml').async('string')).replace('</Types>',
+      '<Default Extension="emf" ContentType="image/x-emf"/>' +
+      '<Default Extension="png" ContentType="image/png"/></Types>');
+    zip.file('[Content_Types].xml', ctPart);
+    zip.file('word/document.xml', docPart);
+    zip.file('word/_rels/document.xml.rels', relPart);
+    zip.file('word/media/imageA.emf', EMFA);
+    zip.file('word/media/imageB.emf', EMB);
+    zip.file('word/media/imageS.emf', EMS);
+    zip.file('word/media/imageP.png', SYNTH_BYTES);
+    const pkg = await zip.generateAsync({ type: 'uint8array' });
+    file = new File([pkg], name);
+    /* the app's own admit route - the same parseDocx the drop handler runs. */
+    const stagedPaper = await parseDocx(file);
+    FILES.push(file);
+    PAPERS.push({ file, paper: stagedPaper, freshParse: true });
+    EDITING_ON.add(name);
+    rebuildPaperBlobs(name, stagedPaper);
+    renderAllCards();
+    await settle(); await settle();
+    const entry = () => PAPERS.find((e) => e.file === file);
+    const live = () => { const e = entry(); return (e && e.paper) ? e.paper : stagedPaper; };
+    const fold = (qid) => { const e = entry(); return (e && e.cardEl)
+      ? e.cardEl.querySelector('details.q[data-qid="' + qid + '"]') : null; };
+    const fileOf = (q, nm) => (q && (q.files || []).find((f) => f.name === nm)) || null;
+    const mapHas = (media) => PICTURE_REPLACEMENTS.has(name + '#' + media);
+    const mapRowsFor = () => Array.from(PICTURE_REPLACEMENTS.keys())
+      .filter((k) => k.indexOf(name + '#') === 0);
+    const ctaOf = (qid, pict) => { const f = fold(qid);
+      return f ? f.querySelector('.emf-note[data-pict="' + pict + '"] button.piccta') : null; };
+    const revertBtn = (qid) => { const f = fold(qid);
+      return f ? Array.from(f.querySelectorAll('button'))
+        .find((b) => b.title === uiT('ui.toolbar.revert-title')) : null; };
+    const reborn = async (prev) => {
+      for (let i = 0; i < 400; i++) {
+        await new Promise((r) => setTimeout(r, 10));
+        const e = entry();
+        if (e && e.paper && e.paper !== prev && e.cardEl) return e;
+      }
+      return null;
+    };
+    /* the REAL pick: the in-slot CTA click arms the shared hidden input
+     *  (input.click() is the headless no-op), then the constructed File
+     *  rides a DataTransfer into the input's files and the real 'change'
+     *  runs onReplacementPicked - the sniff, the map row, the awaited
+     *  re-parse. No store row is ever seeded. */
+    const pick = async (qid, pict, pickedName, bytes) => {
+      const cta = ctaOf(qid, pict);
+      if (!cta) return false;
+      cta.click();
+      const input = onChoosePicture.input;
+      if (!input || !onChoosePicture.target || onChoosePicture.target.mediaName !== pict) return false;
+      const prev = live();
+      const dt = new DataTransfer();
+      dt.items.add(new File([bytes], pickedName));
+      input.files = dt.files;
+      input.dispatchEvent(new Event('change'));
+      return !!(await reborn(prev));
+    };
+    const revert = async (qid) => {
+      const f = fold(qid);
+      if (!f) return false;
+      f.open = true;      /* the author's own drive: the bar lives inside the open fold */
+      const b = revertBtn(qid);
+      if (!b) return false;
+      const prev = live();
+      b.click();
+      return !!(await reborn(prev));
+    };
+    /* ---- the staged blueprint (rides (a)'s condition: a staging failure
+     *  reddens (a) LOUD with its evidence rather than throwing). */
+    const blue = stagedOk && stagedPaper.questions.length === 5 &&
+      stagedPaper.questions.map((q) => q.id).join() === 'A1,A2,A3,A4,A5' &&
+      !!fileOf(stagedPaper.questions[0], 'imageA.emf') && !fileOf(stagedPaper.questions[0], 'imageA.emf').supported &&
+      !!fileOf(stagedPaper.questions[1], 'imageB.emf') && !fileOf(stagedPaper.questions[1], 'imageB.emf').supported &&
+      !!fileOf(stagedPaper.questions[2], 'imageS.emf') && !fileOf(stagedPaper.questions[2], 'imageS.emf').supported &&
+      !!fileOf(stagedPaper.questions[3], 'imageS.emf') && !fileOf(stagedPaper.questions[3], 'imageS.emf').supported &&
+      !!fileOf(stagedPaper.questions[4], 'imageP.png') && fileOf(stagedPaper.questions[4], 'imageP.png').supported;
+    /* ---- drive 1 + (a): the sole-host revert, end to end. */
+    const picked1 = blue ? await pick('A1', 'imageA.emf', 'v4i-qa.png', SYNTH_BYTES) : false;
+    const f1 = picked1 ? fileOf(live().questions[0], 'v4i-qa.png') : null;
+    const rep1 = picked1 ? ((live().questions[0].replacements || [])
+      .find((x) => x.from === 'imageA.emf') || null) : null;
+    const note1 = picked1 && fold('A1') ? fold('A1').querySelector('.picrow .note') : null;
+    const pickedOk = blue && !!picked1 && !!f1 && f1.supported && f1.base64 === SYNTH_PNG_B64 &&
+      mapHas('imageA.emf') && !!rep1 && rep1.to === 'v4i-qa.png' && !!note1 &&
+      note1.textContent.indexOf('v4i-qa.png') >= 0 &&
+      !!fold('A1') && !fold('A1').querySelector('.emf-note[data-pict="imageA.emf"]');
+    const rev1 = pickedOk ? await revert('A1') : false;
+    const g1 = rev1 ? fileOf(live().questions[0], 'imageA.emf') : null;
+    const revertedOk = !!rev1 && !!g1 && !g1.supported && g1.base64 === EMFA_B64 &&
+      !((live().questions[0].replacements || []).some((x) => x.from === 'imageA.emf')) &&
+      !!fold('A1') && !!fold('A1').querySelector('.emf-note[data-pict="imageA.emf"] button.piccta') &&
+      !fold('A1').querySelector('.picrow .note') &&
+      String((live().questions[0] || {}).html || '').indexOf('@@PLUGINFILE@@/imageA.emf') >= 0;
+    assert('v4i/picture-revert: (a) the sole-host revert \u2014 the row-built package (the vendored JSZip over the pinned autoadmit bytes, a DOMParser-staged document.xml cloned from the synthetic\u2019s own shapes) admits five MCQs A1\u2013A5 whose stems carry real DrawingML drawings (imageA.emf/imageB.emf sole-hosted, imageS.emf embedded by BOTH A3 and A4, imageP.png supported), and through the REAL pick seam \u2014 the in-slot CTA click arming the shared hidden input, a constructed File riding a DataTransfer into the real change through onReplacementPicked, no store row ever seeded \u2014 A1 then wears v4i-qa.png (model name, sniffed-supported SYNTH bytes, the exact map row fileName#imageA.emf, the q.replacements marker, the replacing chip, the placeholder gone), and the REAL revert click on A1 returns the FRESH question from the re-parse to its original state: files back at imageA.emf with the staged EMF bytes, unsupported again, the marker and chip gone, the emf-note CTA back, the stem reference back at its original name \u2014 born-red on the pre-fix tree because the handler\u2019s sweep never touched the D-17 map, so the re-parse re-applied the replacement',
+      blue && pickedOk && revertedOk,
+      JSON.stringify({ blue: blue, stagedOk: stagedOk, picked1: picked1, pickedOk: pickedOk,
+        rev1: rev1, revertedOk: revertedOk,
+        freshQ1: (live().questions[0] || {}).files, rowAlive: mapHas('imageA.emf'),
+        rep1: rep1, notesOnCard: pickNotes(entry() && entry().cardEl).length }));
+    /* ---- (b): the store hygiene + the note silence, on the same drive. */
+    const rowsAfter1 = mapRowsFor();
+    const silence1 = pickNotes(entry() && entry().cardEl).length === 0;
+    assert('v4i/picture-revert: (b) the store hygiene + the silence \u2014 after (a)\u2019s revert the map row fileName#imageA.emf is GONE by its EXACT key (never a prefix sweep), the paper holds ZERO replacement rows of any media name, and no pick-note (the standing \u26a0-prefixed family) stands anywhere on the fresh card: a sole-host revert is silent because nothing was kept \u2014 born-red on the pre-fix tree with the row still alive in the map',
+      rev1 && !mapHas('imageA.emf') && rowsAfter1.length === 0 && silence1,
+      JSON.stringify({ rowAlive: mapHas('imageA.emf'), rowsForPaper: rowsAfter1,
+        pickNotesOnCard: pickNotes(entry() && entry().cardEl).length }));
+    /* ---- drive 2 + (c): the same-paper isolation. */
+    const picked2a = await pick('A1', 'imageA.emf', 'v4i-qa.png', SYNTH_BYTES);
+    const picked2b = picked2a ? await pick('A2', 'imageB.emf', 'v4i-qb.png', SYNTH_BYTES) : false;
+    const rev2 = picked2b ? await revert('A1') : false;
+    const back1 = rev2 ? fileOf(live().questions[0], 'imageA.emf') : null;
+    const kept2 = rev2 ? fileOf(live().questions[1], 'v4i-qb.png') : null;
+    assert('v4i/picture-revert: (c) the same-paper isolation \u2014 A1 and A2 each carry their own replacement (two REAL CTA picks on this same drive), and the revert of A1 alone returns A1 to imageA.emf with its staged EMF bytes while A2 KEEPS its own v4i-qb.png (name, SYNTH bytes, its map row alive, its replacing chip on the live fold): one question\u2019s revert can never discard a sibling\u2019s swap \u2014 born-red on the pre-fix tree because A1\u2019s row was never deleted, so the re-parse re-applied it and the A2 pick could only start from the worn A1 state',
+      !!rev2 && !!back1 && !back1.supported && back1.base64 === EMFA_B64 &&
+        !!kept2 && kept2.supported && kept2.base64 === SYNTH_PNG_B64 &&
+        mapHas('imageB.emf') && !mapHas('imageA.emf') &&
+        !!fold('A2') && !!(fold('A2').querySelector('.picrow .note') &&
+          fold('A2').querySelector('.picrow .note').textContent.indexOf('v4i-qb.png') >= 0),
+      JSON.stringify({ picked2a: picked2a, picked2b: picked2b, rev2: rev2,
+        back1: back1, kept2: kept2, rowA: mapHas('imageA.emf'), rowB: mapHas('imageB.emf') }));
+    /* ---- drive 3 + (d): the shared geometry. */
+    const picked3 = await pick('A3', 'imageS.emf', 'v4i-qs.png', SYNTH_BYTES);
+    const s3 = picked3 ? fileOf(live().questions[2], 'v4i-qs.png') : null;
+    const s4 = picked3 ? fileOf(live().questions[3], 'v4i-qs.png') : null;
+    const shareOk = !!picked3 && !!s3 && !!s4 && s3.supported && s4.supported &&
+      s3.base64 === SYNTH_PNG_B64 && s4.base64 === SYNTH_PNG_B64 &&
+      !!((live().questions[3].replacements || []).find((x) => x.from === 'imageS.emf'));
+    const rev3 = shareOk ? await revert('A3') : false;
+    let note3 = null;   /* the keeper\u2019s disclosure lands AFTER the awaited re-parse, in the fresh DOM */
+    if (rev3) for (let i = 0; i < 200 && !note3; i++) {
+      await new Promise((r) => setTimeout(r, 10));
+      const f3 = fold('A3');
+      note3 = f3 ? (pickNotes(f3).find((n) => n.textContent.indexOf('imageS.emf') >= 0) || null) : null;
+    }
+    const k3 = rev3 ? fileOf(live().questions[2], 'v4i-qs.png') : null;
+    const k4 = rev3 ? fileOf(live().questions[3], 'v4i-qs.png') : null;
+    assert('v4i/picture-revert: (d) the shared geometry \u2014 imageS.emf is embedded by TWO questions, so the REAL CTA pick swaps BOTH (ONE map row rooted at the original name, ONE derived name v4i-qs.png, the writer\u2019s one-picture-per-name law), and reverting A3 alone then KEEPS the swap on both questions (the row alive by host count, both still replacement-named with SYNTH bytes) AND names the kept root: ONE visible pick-note stands in A3\u2019s FRESH fold carrying the standing \u26a0 prefix and the root name imageS.emf, while A4\u2019s fold stays note-free \u2014 a shared picture is never silently reverted anywhere \u2014 born-red on the pre-fix tree on the note clause alone: the swap staying was already true, the missing disclosure was the defect\u2019s silent half',
+      shareOk && !!rev3 && mapHas('imageS.emf') && !!k3 && !!k4 &&
+        k3.supported && k4.supported && k3.base64 === SYNTH_PNG_B64 && k4.base64 === SYNTH_PNG_B64 &&
+        !!((live().questions[3].replacements || []).find((x) => x.from === 'imageS.emf')) &&
+        !!fold('A4') && pickNotes(fold('A4')).length === 0 && !!note3,
+      JSON.stringify({ shareOk: shareOk, rev3: rev3, rowS: mapHas('imageS.emf'),
+        k3: !!k3, k4: !!k4, note3: note3 ? note3.textContent : 'none',
+        noteOnA4: fold('A4') ? pickNotes(fold('A4')).length : -1 }));
+    /* ---- drive 4 + (e): the F4 regression wing (today's green leg). */
+    const f5 = fold('A5');
+    if (f5) f5.open = true;      /* the edit bar and the stem region render inside the open fold */
+    const region = f5 ? f5.querySelector('[data-edrole="stem"]') : null;
+    let f4Picked = false, edRow = false, f4Img = 'none', f4Model = false;
+    if (region && document.activeElement !== region) region.focus();
+    if (region && document.activeElement === region) {
+      const bar = fold('A5') ? fold('A5').querySelector('.editbar') : null;
+      const picBtn = bar ? Array.from(bar.querySelectorAll('button'))
+        .find((b) => b.title === uiT('ui.toolbar.picture')) : null;
+      if (picBtn) {
+        picBtn.click();          /* onInsertPicture reads the live focused region, arms its own input */
+        const input = onInsertPicture.input;
+        if (input && onInsertPicture.target) {
+          const dt2 = new DataTransfer();
+          dt2.items.add(new File([F4_BYTES], 'v4i-f4.png'));
+          input.files = dt2.files;
+          input.dispatchEvent(new Event('change'));   /* onInsertPicked's replace lane: bytes + preview swap; the NAME and reference never move */
+          for (let i = 0; i < 200 && !f4Picked; i++) {
+            await new Promise((r) => setTimeout(r, 10));
+            edRow = EDITOR_MEDIA.has(name + '#A5#imageP.png');
+            const f5n = fold('A5');
+            const im = f5n ? f5n.querySelector('[data-edrole="stem"] img') : null;
+            f4Img = im ? im.src : 'none';
+            const q5m = live().questions[4];
+            const g5 = q5m ? fileOf(q5m, 'imageP.png') : null;
+            f4Model = !!g5 && g5.supported && g5.base64 === F4_B64;
+            f4Picked = edRow && f4Model && f4Img === ('data:image/png;base64,' + F4_B64);
+          }
+        }
+      }
+    }
+    const rev4 = f4Picked ? await revert('A5') : false;
+    const back5 = rev4 ? fileOf(live().questions[4], 'imageP.png') : null;
+    const edRowsAfter = Array.from(EDITOR_MEDIA.keys()).filter((k) => k.indexOf(name + '#') === 0);
+    assert('v4i/picture-revert: (e) the F4 regression wing (today\u2019s green leg, byte-held) \u2014 a real focus into A5\u2019s stem region plus the edit bar\u2019s REAL picture button arm the editor\u2019s own hidden input, and the constructed File rides the DataTransfer into the real change through onInsertPicked, whose replace lane swaps ONLY bytes and preview (the F4 law: the picture\u2019s name, position and reference never move; the picked bytes differ from the staged part, drawn row-canvas): the EDITOR_MEDIA row fileName#A5#imageP.png stands, the live model entry wears the picked bytes, the region\u2019s img serves the same data: URL \u2014 and the SAME revert click then deletes the row by its standing prefix sweep, the fresh re-parse returns A5\u2019s picture to its staged SYNTH bytes under its original name, and no pick-note stands: the D-17 fix touches none of this',
+      f4Picked && !!rev4 && !!back5 && back5.supported && back5.base64 === SYNTH_PNG_B64 &&
+        edRowsAfter.length === 0 && !!fold('A5') && pickNotes(fold('A5')).length === 0,
+      JSON.stringify({ f4Picked: f4Picked, edRow: edRow, f4Model: f4Model, f4Img: f4Img,
+        rev4: rev4, back5: back5, edRowsAfter: edRowsAfter,
+        notesOnA5: fold('A5') ? pickNotes(fold('A5')).length : -1 }));
+  } finally {
+    /* the j5StagingKit cleanup contract, widened to every store this row can
+     *  touch (deleting, never seeding); a belt never throws. */
+    try {
+      for (const k of Array.from(PICTURE_REPLACEMENTS.keys()))
+        if (k.indexOf(name + '#') === 0) PICTURE_REPLACEMENTS.delete(k);
+      for (const k of Array.from(EDITOR_MEDIA.keys()))
+        if (k.indexOf(name + '#') === 0) EDITOR_MEDIA.delete(k);
+      for (const k of Array.from(PICTURE_CROPS.keys()))
+        if (k.indexOf(name + '#') === 0) PICTURE_CROPS.delete(k);
+      for (const k of Array.from(SESSION_EDITS.keys()))
+        if (k.indexOf(name + '#') === 0) SESSION_EDITS.delete(k);
+      for (const k of Array.from(MANUAL_OVERRIDES.keys()))
+        if (k.indexOf(name + '#') === 0) MANUAL_OVERRIDES.delete(k);
+      for (const k of Array.from(ADDED_QUESTIONS.keys()))
+        if (k.indexOf(name + '#') === 0) ADDED_QUESTIONS.delete(k);
+      for (const k of Array.from(REMOVED_QUESTIONS.keys()))
+        if (k.indexOf(name + '#') === 0) REMOVED_QUESTIONS.delete(k);
+      for (const k of Array.from(QUESTION_ORDER.keys()))
+        if (k === name) QUESTION_ORDER.delete(k);
+      PAPER_GROUPING.delete(name);
+      GROUPING_USER_OFF.delete(name);
+      ALLOW_ANYWAY.delete(name);
+      PAPER_BLOBS.delete(name);
+      EDITING_ON.delete(name);
+      if (file) {
+        const fi = FILES.indexOf(file);
+        if (fi >= 0) FILES.splice(fi, 1);
+        for (let i = PAPERS.length - 1; i >= 0; i--)
+          if (PAPERS[i] && PAPERS[i].file === file) PAPERS.splice(i, 1);
+      }
+      for (const node of Array.from(cards.children)) node.remove();
+      for (const node of saved) cards.append(node);
+    } catch (beltErr) {
+      try { console.error('V4I_ROW_CLEANUP_FAILED', beltErr && beltErr.message); } catch (e2) { /* never */ }
+    }
+  }
+}
+
+async function checkV7FirstLoadChips(paper, assert) {
+  const cards = $('#cards');
+  const saved = Array.from(cards.children);   /* the results view, restored in the finally */
+  const name = 'v7-chips.docx';   /* never a fixture name: every store key below keys off it. */
+  const settle = () => new Promise((r) => setTimeout(r, 40));
+  const textBytes = (s) => { const u = new Uint8Array(s.length);
+    for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i) & 0xff; return u; };
+  /* deterministic EMF part bytes - plain ASCII, never a real metafile (the
+   * v4i recipe): the parser keeps them base64-verbatim with supported:false. */
+  const EMFB = textBytes('V7 deterministic placeholder bytes, part E - never a real metafile');
+  const fire = (r, t) => r.dispatchEvent(new Event(t, { bubbles: t === 'input' }));
+  let file = null;
+  try {
+    /* ---- the row-built package: the pinned autoadmit bytes give the base
+     * zip, the staged document replaces word/document.xml, and ONE media
+     * part + its rel + the content-type default ride along. Nothing is
+     * fetched (CSP connect-src 'none') and nothing is written. The F part
+     * policies select the families: "Part 1 : MCQs" -> MCQ, "Part 2 :
+     * Essay Questions" -> essay, numbers restarting per policy; the two
+     * MCQs both carry the yellow-marked correct option (no marking flags;
+     * A1's ONE flag is the parser's own unsupported-image - the EMF's
+     * inherent flag, this round's own territory),
+     * A1 holds the ONE unsupported EMF, B1 stages a native "Answer:"
+     * heading + indicative text (non-empty graderInfo), B2 carries "(4
+     * marks)" but no answer - the parser's own missing-model-answer flag. */
+    const picRun = (rid, tag) => '<w:r><w:drawing><wp:inline>' +
+      '<wp:extent cx="5584047" cy="3321790"/><wp:docPr id="' + tag + '" name="v7 pic ' + tag + '"/>' +
+      '<a:graphic><a:graphicData uri="' + NS.pic + '"><pic:pic><pic:nvPicPr>' +
+      '<pic:cNvPr id="' + tag + '" name="v7 pic ' + tag + '"/><pic:cNvPicPr/></pic:nvPicPr>' +
+      '<pic:blipFill rotWithShape="1"><a:blip r:embed="' + rid + '"/><a:stretch /></pic:blipFill>' +
+      '<pic:spPr/></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>';
+    const optP = (txt, mark) => '<w:p>' + (mark
+      ? '<w:r><w:rPr><w:highlight w:val="yellow"/></w:rPr><w:t xml:space="preserve">' + txt + '</w:t></w:r>'
+      : '<w:r><w:t xml:space="preserve">' + txt + '</w:t></w:r>') + '</w:p>';
+    const optsP = () => optP('A. Opt alpha', false) + optP('B. Opt beta', true) +
+      optP('C. Opt gamma', false) + optP('D. Opt delta', false);
+    const bodyP = (t) => '<w:p><w:r><w:t xml:space="preserve">' + t + '</w:t></w:r></w:p>';
+    const docXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<w:document xmlns:w="' + NS.w + '" xmlns:wp="' + NS.wp + '" xmlns:a="' + NS.a +
+      '" xmlns:r="' + NS.r + '" xmlns:pic="' + NS.pic + '"><w:body>' +
+      '<w:tbl><w:tblPr/><w:tblGrid><w:gridCol/><w:gridCol/></w:tblGrid>' +
+      '<w:tr><w:tc><w:tcPr/><w:p><w:r><w:t xml:space="preserve">Module code</w:t></w:r></w:p></w:tc>' +
+      '<w:tc><w:tcPr/><w:p><w:r><w:t xml:space="preserve">SYNTHV7</w:t></w:r></w:p></w:tc></w:tr>' +
+      '<w:tr><w:tc><w:tcPr/><w:p><w:r><w:t xml:space="preserve">Module name</w:t></w:r></w:p></w:tc>' +
+      '<w:tc><w:tcPr/><w:p><w:r><w:t xml:space="preserve">V7 First Load Chips Synthetics One</w:t></w:r></w:p></w:tc></w:tr></w:tbl>' +
+      '<w:p><w:r><w:t xml:space="preserve">Examination period 1 : January 2027</w:t></w:r></w:p>' +
+      '<w:p><w:r><w:t xml:space="preserve">Part 1 : MCQs</w:t></w:r></w:p>' +
+      '<w:p><w:r><w:t xml:space="preserve">1. Which tile hosts the unsupported picture?</w:t></w:r>' +
+      picRun('rIdImgE', 201) + '</w:p>' + optsP() +
+      '<w:p><w:r><w:t xml:space="preserve">2. Which tile carries no picture at all?</w:t></w:r></w:p>' + optsP() +
+      '<w:p><w:r><w:t xml:space="preserve">Part 2 : Essay Questions</w:t></w:r></w:p>' +
+      bodyP('1. Explain what the kept census reads for this staged paper. (4 marks)') +
+      bodyP('Answer:') +
+      bodyP('Indicative: the export follows the kept set and its one effective order.') +
+      bodyP('2. State which answer is absent from this staged paper. (4 marks)') +
+      '<w:sectPr/></w:body></w:document>';
+    const stagedDom = new DOMParser().parseFromString(docXml, 'text/xml');
+    const stagedOk = !!stagedDom.documentElement &&
+      stagedDom.documentElement.namespaceURI === NS.w &&
+      stagedDom.getElementsByTagNameNS('*', 'parsererror').length === 0;
+    const docPart = stagedOk ? new XMLSerializer().serializeToString(stagedDom) : docXml;
+    const relPart = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rIdImgE" Type="' + NS.r + '/image" Target="media/imageE.emf"/>' +
+      '</Relationships>';
+    const zip = await JSZip.loadAsync(SELFTEST_BYTES['autoadmit']);
+    const ctPart = (await zip.file('[Content_Types].xml').async('string')).replace('</Types>',
+      '<Default Extension="emf" ContentType="image/x-emf"/></Types>');
+    zip.file('[Content_Types].xml', ctPart);
+    zip.file('word/document.xml', docPart);
+    zip.file('word/_rels/document.xml.rels', relPart);
+    zip.file('word/media/imageE.emf', EMFB);
+    const pkg = await zip.generateAsync({ type: 'uint8array' });
+    file = new File([pkg], name);
+    /* the app's own admit route - the same parseDocx the drop handler runs. */
+    const stagedPaper = await parseDocx(file);
+    FILES.push(file);
+    PAPERS.push({ file, paper: stagedPaper, freshParse: true });
+    EDITING_ON.add(name);
+    rebuildPaperBlobs(name, stagedPaper);
+    renderAllCards();
+    await settle(); await settle();
+    const entry7 = () => PAPERS.find((e) => e.file === file);
+    const chipTexts = () => { const e = entry7(); return (e && e.cardEl)
+      ? Array.from(e.cardEl.querySelectorAll('.chip')).map((c) => c.textContent) : []; };
+    const buttonChips = () => { const e = entry7(); return (e && e.cardEl)
+      ? Array.from(e.cardEl.querySelectorAll('button.chip')) : []; };
+    const myChipBtn = (txt) => buttonChips().find((b) => b.textContent === txt) || null;
+    const fold = (qid) => { const e = entry7(); return (e && e.cardEl)
+      ? e.cardEl.querySelector('details.q[data-qid="' + qid + '"]') : null; };
+    const keptTxt = uiT('ui.card.kept-chip', 2, 2);
+    const unsupTxt = uiT('ui.card.unsupported-pictures-chip', 1);
+    const modelTxt = uiT('ui.card.missing-model-chip', 1);
+    const keptTxt3 = uiT('ui.card.kept-chip', 1, 2);
+    /* the staged blueprint (a staging failure reddens (a) LOUD with its
+     * evidence rather than throwing). */
+    const blue = stagedOk && stagedPaper.questions.length === 4 &&
+      stagedPaper.questions.map((q) => q.id).join() === 'A1,A2,B1,B2' &&
+      stagedPaper.questions[0].type === 'multichoice' &&
+      stagedPaper.questions[1].type === 'multichoice' &&
+      stagedPaper.questions[2].type === 'essay' &&
+      stagedPaper.questions[3].type === 'essay' &&
+      !!stagedPaper.questions[0].files &&
+      stagedPaper.questions[0].files.length === 1 &&
+      stagedPaper.questions[0].files[0].name === 'imageE.emf' &&
+      !stagedPaper.questions[0].files[0].supported &&
+      stagedPaper.questions[0].flags.length === 1 &&
+      stagedPaper.questions[0].flags[0].code === 'unsupported-image' &&
+      !stagedPaper.questions[1].flags.length &&
+      !!stagedPaper.questions[2].graderInfo &&
+      !stagedPaper.questions[2].flags.length &&
+      stagedPaper.questions[3].flags.some((f) => f.code === 'missing-model-answer') &&
+      !stagedPaper.questions[3].flags.some((f) => f.code === 'missing-marks');
+    const shaPre = blue ? sha256Text(buildMoodleXml(stagedPaper)) : '';
+    /* ---- drive 1 + (a): the census chip on the fresh render. */
+    const txtsA = blue ? chipTexts() : [];
+    assert('v7/first-load-chips: (a) the kept census chip \u2014 the row-built package (the vendored JSZip over the pinned autoadmit bytes) parses through the app\u2019s own parseDocx into A1+A2 MCQ + B1+B2 essay, and the fresh card \u2014 at DEFAULT settings, no toggle anywhere \u2014 carries the always-on chip reading the EFFECTIVE set: exactly "kept: 4 questions \u00b7 2 MCQ \u00b7 2 SAQ" (the parse\u2019s own status line stays the parse\u2019s; THIS chip is the kept/export truth) \u2014 born-red on the pre-fix tree: the chip does not exist, and uiT\u2019s missing-key law renders the key name loud, never a throw',
+      blue && txtsA.some((t) => t === keptTxt),
+      JSON.stringify({ blue: blue, keptTxt: keptTxt, txtsA: txtsA }));
+    /* ---- drive 2 + (c): the unsupported chip's click route. */
+    const foldA1 = blue ? fold('A1') : null;
+    if (foldA1 && foldA1.open) foldA1.open = false;   /* the fresh render
+     * auto-opens A1 (D-18 spec 1: the parser's own unsupported-image flag
+     * rides it) - the leg re-closes it DELIBERATELY so the route is
+     * measured, never the default */
+    const a1ClosedBefore = !!(blue && foldA1 && !foldA1.open);
+    const unsupBtn = blue ? myChipBtn(unsupTxt) : null;
+    let clickedC = false;
+    if (blue && unsupBtn && a1ClosedBefore) { unsupBtn.click(); clickedC = true; }
+    await settle();
+    const a1OpenAfter = clickedC ? !!(fold('A1') && fold('A1').open) : false;
+    /* v7 (e) boundary (post-(c)-click): the bytes across the chip click. */
+    const shaPostC = clickedC ? sha256Text(buildMoodleXml(stagedPaper)) : undefined;
+    assert('v7/first-load-chips: (c) the unsupported-pictures action chip \u2014 a REAL button (type=button, the standing .chip.warn.link clickable idiom, the accessible name is its own CTA text) whose text reads the staged count "1 unsupported picture \u2014 click to fix", and its click runs the D-18 K route cloned and scoped: every affected fold (here A1 alone - AUTO-OPENED at the fresh render by its own unsupported-image flag, the D-18 spec-1 default, so the leg closed it deliberately FIRST) OPENS \u2014 born-red on the pre-fix tree: no chip, no button, no route',
+      clickedC && a1OpenAfter && !!unsupBtn && unsupBtn.type === 'button',
+      JSON.stringify({ unsupTxt: unsupTxt, a1ClosedBefore: a1ClosedBefore,
+        a1OpenAfter: a1OpenAfter, btnType: unsupBtn ? unsupBtn.type : 'none' }));
+    /* ---- drive 3 + (d): the missing-model chip's own route, the standing
+     * flagChip's route beside it, and the count>0 exit through the real
+     * typing pipeline. B2's fold was auto-opened by its flag at the fresh
+     * render; the leg CLOSES it first so the route is measured, not the
+     * default. */
+    const foldB2 = blue ? fold('B2') : null;
+    if (foldB2) foldB2.open = false;
+    const b1WasClosed = !!(blue && fold('B1') && !fold('B1').open);
+    const modelBtn = blue ? myChipBtn(modelTxt) : null;
+    let clickedD = false;
+    if (blue && modelBtn && foldB2 && b1WasClosed) { modelBtn.click(); clickedD = true; }
+    const dOpen = clickedD ? !!(fold('B2') && fold('B2').open) : false;
+    const b1StillClosed = clickedD ? !!(fold('B1') && !fold('B1').open) : false;
+    /* v7 (e) boundary (post-(d)-click, BEFORE the typed answer). */
+    const shaPostDClick = clickedD ? sha256Text(buildMoodleXml(stagedPaper)) : undefined;
+    const keptNow = blue ? effectiveQuestions(stagedPaper) : [];
+    const flagTotalNow = blue ? keptNow.reduce((s, q) => s + q.flags.length, 0) +
+      (stagedPaper.flags ? stagedPaper.flags.length : 0) : -1;
+    const flagPrefix = uiT('ui.card.flags-to-review', flagTotalNow);
+    const flagChipEl = blue ? Array.from(entry7() && entry7().cardEl
+      ? entry7().cardEl.querySelectorAll('.chip') : [])
+      .find((c) => c.textContent.indexOf(flagPrefix) === 0) || null : null;
+    const chipsBeforeFlag = blue ? chipTexts().length : -1;
+    let flagRouteOk = false;
+    if (blue && flagChipEl && chipTexts().some((t) => t === modelTxt)) {
+      const fb2 = fold('B2');
+      if (fb2) fb2.open = false;
+      flagChipEl.click();
+      flagRouteOk = !!(fold('B2') && fold('B2').open &&
+        chipTexts().length === chipsBeforeFlag);
+    }
+    /* v7 (e) boundary (post-flag-route-click; still pre-typed-answer). */
+    const shaPostFlag = flagRouteOk ? sha256Text(buildMoodleXml(stagedPaper)) : undefined;
+    const regionD = clickedD ? fold('B2').querySelector('[data-edrole="grader"]') : null;
+    let typedD = false, modelGone = false;
+    if (regionD) {
+      regionD.textContent = 'The staged answer lands; the chip leaves by its own count law.';
+      fire(regionD, 'input'); fire(regionD, 'blur');
+      const edRowD = SESSION_EDITS.get(name + '#B2');
+      typedD = !!edRowD && (edRowD.grader || '').length > 0 && edRowD.graderFromEmpty === true;
+      renderAllCards();   /* the re-render every settings change rides - the chips re-derive from the live model */
+      await settle(); await settle();
+      const txtsD = chipTexts();
+      modelGone = typedD && !txtsD.some((t) => t === modelTxt) &&
+        txtsD.some((t) => t === keptTxt) && txtsD.some((t) => t === unsupTxt);
+    }
+    assert('v7/first-load-chips: (d) the missing-model-answer action chip\u2019s full lifecycle \u2014 the REAL button\u2019s click OPENS the deliberately re-closed flagged fold B2 (B1 stays folded; only B2\u2019s fold is targeted: the route is scoped, never the whole flagged family), the STANDING flag chip\u2019s own D-18 route still opens it beside the new chips (its chip count never moves), and the K typed answer into B2\u2019s live grader region (the standing capture pipeline: SESSION_EDITS with the from-empty sticky) then LIFTS the flag and the chip LEAVES the card at count 0 \u2014 the census and unsupported chips untouched beside it \u2014 born-red on the pre-fix tree: no chip, no button, no route',
+      clickedD && dOpen && b1StillClosed && flagRouteOk && typedD && modelGone,
+      JSON.stringify({ modelTxt: modelTxt, clickedD: clickedD, dOpen: dOpen,
+        b1StillClosed: b1StillClosed, flagRouteOk: flagRouteOk,
+        typedD: typedD, modelGone: modelGone }));
+    const typedByD = typedD ? sha256Text(buildMoodleXml(stagedPaper)) : '';
+    /* ---- (e): the riders, green from birth (zero buttons is "no more
+     * than the two designed"; on a chip-less tree no click fires, so the
+     * boundary set is empty and the leg holds vacuously). The byte law
+     * is pinned AT THE CHIP-CLICK BOUNDARIES: shaPre - captured with
+     * the staged blueprint BEFORE any click - must equal the sha
+     * sampled after EVERY chip click the drives made (post-(c),
+     * post-(d)-click, post-flag-route, all taken before the drive-3
+     * typed answer). That typed answer is the standing SESSION_EDITS
+     * pipeline re-bless of the export - its hand-edited chip shows
+     * in the evidence: a legitimate export write, never a chip
+     * click - disclosed post-write as typedByD, UNPINNED. RE-SCOPED
+     * 2026-12-07 after the v7-P5 first-red catch (v7-firstred.json
+     * deviation 1): the mint compared the pre-click sha against the
+     * post-typed-write sha - one extra red, deterministic on both
+     * worlds. */
+    assert('v7/first-load-chips: (e) the riders leg \u2014 anti-scope + bytes, green from birth: no more than the TWO designed button chips ever ride the row (a flags-duplicate or replacement-pictures chip would breach it), NO chip text carries the replacement vocabulary, and buildMoodleXml\u2019s sha is byte-identical across every chip click the drives made \u2014 the chips are preview-only text; zero export bytes anywhere in the round - RE-SCOPED 2026-12-07 (the first-red catch): the byte law is pinned at the CHIP-CLICK BOUNDARIES - shaPre (captured pre-click), the post-(c)-click sha, the post-(d)-click sha taken BEFORE the typed answer, and the post-flag-route sha, all byte-equal the staged sha - while the drive-3 typed answer (the standing SESSION_EDITS re-bless of the export, its hand-edited chip visible in the evidence) is disclosed post-write as typedByD, never a chip click',
+      blue && buttonChips().length <= 2 &&
+        !chipTexts().some((t) => t.toLowerCase().indexOf('replac') >= 0) &&
+        shaPre !== '' &&
+        (shaPostC === undefined || shaPostC === shaPre) &&
+        (shaPostDClick === undefined || shaPostDClick === shaPre) &&
+        (shaPostFlag === undefined || shaPostFlag === shaPre),
+      JSON.stringify({ buttonChips: buttonChips().length,
+        chips: chipTexts(),
+        shaPre: shaPre,
+        shaPostC: shaPostC === undefined ? 'n/a' : shaPostC,
+        shaPostDClick: shaPostDClick === undefined ? 'n/a' : shaPostDClick,
+        shaPostFlag: shaPostFlag === undefined ? 'n/a' : shaPostFlag,
+        typedByD: typedByD === '' ? 'n/a' : typedByD }));
+    /* ---- drive 4 + (b): the live lifecycle, LAST (it mutates the kept
+     * set; every rider evidence above predates it). The real C1 remove click
+     * on A1 + the app's own rerenderPaper: the kept census re-derives to
+     * 3 questions / 1 MCQ / 2 SAQ (the PARSE census would still say 4 - the
+     * chip reads effectiveQuestions), and the unsupported chip is GONE: its
+     * only picture left the paper with A1 (count>0's own exit law). */
+    const foldA1b = blue ? fold('A1') : null;
+    if (foldA1b) foldA1b.open = true;   /* the edit bar lives inside the open fold - the standing idiom */
+    const removeBtn = foldA1b ? Array.from(foldA1b.querySelectorAll('button'))
+      .find((b) => b.textContent === '\u2715 Remove question') : null;
+    let removedB = false;
+    if (removeBtn) {
+      removeBtn.click();
+      await settle(); await settle();
+      removedB = REMOVED_QUESTIONS.has(name + '#A1');
+    }
+    const txtsB = chipTexts();
+    assert('v7/first-load-chips: (b) the live lifecycle \u2014 the REAL edit-mode remove click on A1 (the C1 store write + the app\u2019s own light re-render) re-derives the whole chip family from the LIVE model: the census now reads "kept: 3 questions \u00b7 1 MCQ \u00b7 2 SAQ" (the effective set after the removal, not the parse\u2014the parse census still counts four) and the unsupported-pictures chip has LEFT the row (its count reached zero; count>0 renders BOTH ways) \u2014 born-red on the pre-fix tree: without the chips there is no re-derivation to observe',
+      removedB && txtsB.some((t) => t === keptTxt3) &&
+        !txtsB.some((t) => t === keptTxt) && !txtsB.some((t) => t === unsupTxt),
+      JSON.stringify({ removedB: removedB, keptTxt3: keptTxt3, txtsB: txtsB }));
+  } finally {
+    /* the j5StagingKit cleanup contract verbatim (the v4i widening): every
+     * store this row can touch, deleting by this row's own key prefix; a
+     * belt never throws. */
+    try {
+      for (const k of Array.from(PICTURE_REPLACEMENTS.keys()))
+        if (k.indexOf(name + '#') === 0) PICTURE_REPLACEMENTS.delete(k);
+      for (const k of Array.from(EDITOR_MEDIA.keys()))
+        if (k.indexOf(name + '#') === 0) EDITOR_MEDIA.delete(k);
+      for (const k of Array.from(PICTURE_CROPS.keys()))
+        if (k.indexOf(name + '#') === 0) PICTURE_CROPS.delete(k);
+      for (const k of Array.from(SESSION_EDITS.keys()))
+        if (k.indexOf(name + '#') === 0) SESSION_EDITS.delete(k);
+      for (const k of Array.from(MANUAL_OVERRIDES.keys()))
+        if (k.indexOf(name + '#') === 0) MANUAL_OVERRIDES.delete(k);
+      for (const k of Array.from(ADDED_QUESTIONS.keys()))
+        if (k.indexOf(name + '#') === 0) ADDED_QUESTIONS.delete(k);
+      for (const k of Array.from(REMOVED_QUESTIONS.keys()))
+        if (k.indexOf(name + '#') === 0) REMOVED_QUESTIONS.delete(k);
+      for (const k of Array.from(QUESTION_ORDER.keys()))
+        if (k === name) QUESTION_ORDER.delete(k);
+      PAPER_GROUPING.delete(name);
+      GROUPING_USER_OFF.delete(name);
+      ALLOW_ANYWAY.delete(name);
+      PAPER_BLOBS.delete(name);
+      EDITING_ON.delete(name);
+      if (file) {
+        const fi = FILES.indexOf(file);
+        if (fi >= 0) FILES.splice(fi, 1);
+        for (let i = PAPERS.length - 1; i >= 0; i--)
+          if (PAPERS[i] && PAPERS[i].file === file) PAPERS.splice(i, 1);
+      }
+      for (const node of Array.from(cards.children)) node.remove();
+      for (const node of saved) cards.append(node);
+    } catch (beltErr) {
+      try { console.error('V7_ROW_CLEANUP_FAILED', beltErr && beltErr.message); } catch (e2) { /* never */ }
+    }
+  }
+}
+
+/** W/Round W \u2014 the row's own body: five asserts, protocol-branched so the
+ *  file:// USER mode (the silent no-op) and the http(s) worlds (the live PWA
+ *  surface) both hold green at their own truth. NO fetch exists here (CSP
+ *  connect-src 'none' \u2014 the manifest/icon content gates live node-side in
+ *  the Round-W banks); the row never touches a store, a card, or an export
+ *  byte; the ONLY await that can wait is the 8s-capped readiness race, so
+ *  the pre-build tree pays one designed burn and RED, never a hang. */
+async function checkWPwaInstall(paper, assert) {
+  const head = document.head;
+  const links = Array.from(head.querySelectorAll('link[rel="manifest"]'));
+  const isHttp = location.protocol === 'http:' || location.protocol === 'https:';
+  const boot = window.__SW_BOOT__ || null;
+  /* (a) the manifest link: exactly one, href manifest.json, same-origin */
+  let same = false;
+  try {
+    const u = new URL(links[0] ? links[0].href : 'x-invalid:', location.href);
+    same = u.origin === location.origin;
+  } catch (e) { same = false; }
+  assert('w/pwa-install: (a) the manifest link \u2014 the head carries EXACTLY ONE <link rel="manifest"> with href "manifest.json", and its resolved URL is same-origin (the offline shell owns its own file, never a cross-origin dependency) \u2014 born-red on the pre-build tree: the link does not exist',
+    links.length === 1 && links[0].getAttribute('href') === 'manifest.json' && same,
+    JSON.stringify({ count: links.length, href: links[0] ? links[0].getAttribute('href') : null, protocol: location.protocol }));
+  /* (b) the protocol-branched offer: over http(s) the boot recorder carries
+   *  the guarded shape; over every other scheme (the file:// USER mode
+   *  first) the recorder is ABSENT - the registration never ran at all */
+  const bHttp = isHttp && !!boot && boot.offered === true && boot.href === 'sw.js' &&
+    boot.scope === './' && (boot.state === 'pending' || boot.state === 'ready' || boot.state === 'blocked');
+  const bOther = !isHttp && !boot;
+  assert('w/pwa-install: (b) the guarded offer \u2014 twin-true by protocol: over http(s) the boot recorded the registration offer ONCE (offered=true, href "sw.js", scope "./", a live state from the designed triad), over every other scheme the recorder is ABSENT (the registration never ran: a silent no-op, the app byte-identical in the USER file mode) \u2014 born-red on the pre-build tree: no recorder exists',
+    bHttp || bOther,
+    JSON.stringify({ protocol: location.protocol, boot: boot }));
+  /* (c) the live registration: over http(s) a registration exists with the
+   *  page directory scope, never wider; over other schemes the API was
+   *  never touched (the guard never calls it) */
+  let regOk = !isHttp, regDetail = { protocol: location.protocol, skipped: !isHttp };
+  if (isHttp) {
+    try {
+      const reg = await navigator.serviceWorker.getRegistration();
+      const expected = new URL('./', location.href).href;
+      regOk = !!reg && reg.scope === expected;
+      regDetail = { protocol: location.protocol, scope: reg ? reg.scope : null, expected: expected };
+    } catch (err) {
+      regOk = false;
+      regDetail = { protocol: location.protocol, err: String(err) };
+    }
+  }
+  assert('w/pwa-install: (c) the live registration \u2014 over http(s) the page carries a service-worker registration whose scope is EXACTLY the served directory ("./", never a byte wider: it can never intercept a sibling app), and the container API was never touched over any other scheme \u2014 born-red on the pre-build tree: nothing registers',
+    regOk,
+    JSON.stringify(regDetail));
+  /* (d) the unblocked, invisible surface: the offer never recorded 'blocked'
+   *  over http(s) (the sealed CSP admits the self sw.js: script-src 'self'),
+   *  and the only PWA-visible DOM surface is the one head link */
+  const dState = !isHttp || (!!boot && boot.state !== 'blocked');
+  const pwaNodes = Array.from(document.body.querySelectorAll('[data-sw], [id^="sw-"], [class*="pwa"]')).length;
+  assert('w/pwa-install: (d) the unblocked, invisible surface \u2014 over http(s) the recorded state is NEVER "blocked", and the BODY carries zero PWA-marked nodes (a boot-time behaviour with NO visible chrome of its own: no banner, no widget, no dialog, no store, no export byte) \u2014 born-red on the pre-build tree: no state exists to read',
+    dState && pwaNodes === 0,
+    JSON.stringify({ state: boot ? boot.state : null, pwaNodes: pwaNodes }));
+  /* (e) the offline census: over http(s) the install stored the FULL shell
+   *  (the cache pconvert-w holding EXACTLY the 25 designed asset urls), so
+   *  the app opens with the server gone; over other schemes the caches API
+   *  was never touched. The readiness await is race-capped at 8s: the
+   *  pre-build tree pays the burn and reads the (empty) truth, it can
+   *  never hang the battery. */
+  let censusOk = !isHttp, censusDetail = { protocol: location.protocol, skipped: !isHttp };
+  if (isHttp) {
+    try {
+      await Promise.race([navigator.serviceWorker.ready, new Promise((r) => setTimeout(r, 8000))]);
+      const keys = await caches.keys();
+      const has = keys.indexOf('pconvert-w') >= 0;
+      const cache = has ? await caches.open('pconvert-w') : null;
+      const stored = cache ? (await cache.keys()).length : -1;
+      censusOk = has && stored === 25;
+      censusDetail = { protocol: location.protocol, caches: keys, stored: stored };
+    } catch (err) {
+      censusOk = false;
+      censusDetail = { protocol: location.protocol, err: String(err) };
+    }
+  }
+  assert('w/pwa-install: (e) the offline census \u2014 over http(s) the service worker reached readiness and the cache "pconvert-w" stores EXACTLY the 25 designed asset urls (the full offline shell: the served root + the shell page + the three stylesheets + the two vendored libraries + the fourteen app scripts + the one vendored font + the manifest + both icons), so the app opens with the server gone; over every other scheme the caches API was never touched \u2014 born-red on the pre-build tree: no worker ever installed, the cache never existed',
+    censusOk,
+    JSON.stringify(censusDetail));
+}
+
+/** v4j (Round V13, 7 Dec - the student-view crop round; the author's
+ *  morning-verdict OVERRULE of the v4h disclosed boundary): the sv
+ *  parity row, born-red on the pre-fix tree. The staging clones the
+ *  v4h law row-local: one row-built 130x80 canvas bitmap, the same
+ *  FACTS and the same fraction math, three staged entries + one
+ *  gone-name ref with NO entry (the quiet-note branch) on A1's stem,
+ *  plus the rich-option crop ref on options[0].html; the reweave
+ *  reuses the real rebuildPaperBlobs + warmPictureCrops +
+ *  renderAllCards road. Every staged mutation rides the mutLog belt
+ *  (extended to the option html) and dies in the finally; the ON
+ *  premise is the row's own Gate-3 registration overlay (no panel
+ *  flip, no re-parse this row, so one staging suffices - the OFF
+ *  flip inside leg (e) is a direct assignment that never re-parses
+ *  and restores in place). The five legs: (a) the author reference
+ *  (green by construction: the landed v4h consult serves the author
+ *  card; the rich-option site is measured here for the first time),
+ *  (b) the sv stem K-edge (RED pre-fix: the sv served the raw blob
+ *  URL while the author served the crop), (c) the sv stem parity
+ *  (RED), (d) the sv rich-option parity (RED), (e) the identity set
+ *  (green both sides of the fix: the plain site's blob, exactly one
+ *  quiet sv-pictnote for the gone name, the OFF-mode + 2-arg
+ *  byte-identities - the fix never moves a byte the consult has no
+ *  crop for). */
+async function checkV4jSvCrop(paper, assert) {
+  const cards = $('#cards');
+  const saved = Array.from(cards.children);
+  const name = paper.fileName;
+  const file = new File([SELFTEST_BYTES['autoadmit']],
+    FIXTURE_PINS['autoadmit'].path.split('/').pop());
+  const settle = () => new Promise((r) => setTimeout(r, 40));
+  const paper0 = paper;   /* the runner's parse; no flip, no re-parse this row */
+  const entry = () => PAPERS.find((e) => e.file === file);
+  const live = () => { const e = entry(); return e && e.paper ? e.paper : paper0; };
+  const byid = (id, type) => live().questions.find((q) => q.id === id && (!type || q.type === type));
+  const DATA_PNG = 'data:image/png;base64,';
+  /* the v4h-cloned deterministic source bitmap (130x80) + the facts
+   *  that crop it exactly like Word would: the same fraction math the
+   *  02 helper runs - round(W*frac/100000) per side. */
+  const srcBmp = document.createElement('canvas');
+  srcBmp.width = 130; srcBmp.height = 80;
+  const sc = srcBmp.getContext('2d');
+  sc.fillStyle = '#d8e8f4'; sc.fillRect(0, 0, 130, 80);
+  sc.fillStyle = '#6d94c4'; sc.fillRect(0, 0, 65, 40);
+  sc.fillStyle = '#33507a'; sc.fillRect(65, 40, 65, 40);
+  sc.fillStyle = '#f2f7fc'; sc.fillRect(50, 26, 30, 28);
+  const SRC_URL = srcBmp.toDataURL('image/png');
+  const SRC_B64 = SRC_URL.slice(SRC_URL.indexOf(',') + 1);
+  const FACTS = { l: 20000, t: 25000, r: 30000, b: 12500 };
+  const CROP_W = (130 - Math.round(130 * FACTS.r / 100000)) - Math.round(130 * FACTS.l / 100000);
+  const CROP_H = (80 - Math.round(80 * FACTS.b / 100000)) - Math.round(80 * FACTS.t / 100000);
+  const mkEntry = (relId, nm, alt, facts) => ({ relId: relId, name: nm, ext: 'png',
+    mime: 'image/png', supported: true, base64: SRC_B64, width: 130, height: 80,
+    srcRect: facts ? Object.assign({}, FACTS) : null, alt: alt });
+  const REFC = '<img src="@@PLUGINFILE@@/v4j-crop.png" alt="v4j crop">';
+  const REFO = '<img src="@@PLUGINFILE@@/v4j-opt.png" alt="v4j opt">';
+  const REFP = '<img src="@@PLUGINFILE@@/v4j-plain.png" alt="v4j plain">';
+  const REFG = '<img src="@@PLUGINFILE@@/v4j-gone.png" alt="v4j gone">';   /* NO entry: the quiet-note branch */
+  /* belt: the staged mutations, logged once, reverted in the finally */
+  let mutLog = null;
+  const stage = () => {
+    const a1 = byid('A1', 'multichoice');
+    if (!a1 || !(a1.options || []).length) return false;
+    mutLog = { q: a1, html: a1.html || '', len: (a1.files || []).length,
+      optIdx: 0, optHtml: a1.options[0].html || '' };
+    (a1.files = a1.files || []).push(
+      mkEntry('rIdV4JA', 'v4j-crop.png', 'v4j crop', true),
+      mkEntry('rIdV4JB', 'v4j-opt.png', 'v4j opt', true),
+      mkEntry('rIdV4JC', 'v4j-plain.png', 'v4j plain', false));
+    a1.html = (a1.html || '') + REFC + REFG + REFP;
+    a1.options[0].html = (a1.options[0].html || '') + REFO;
+    return true;
+  };
+  const reweave = async () => {
+    rebuildPaperBlobs(name, live());
+    await warmPictureCrops(name, live(), REPARSE_EPOCH);
+    renderAllCards();
+    await settle(); await settle();
+  };
+  const cardEl = () => { const e = entry(); return e && e.cardEl ? e.cardEl : null; };
+  const imgsOf = (qid) => { const c = cardEl(); const f = c
+    ? c.querySelector('details.q[data-qid="' + qid + '"]') : null;
+    return f ? Array.from(f.querySelectorAll('.preview-rich img')) : []; };
+  const imgByAlt = (root, alt) => root
+    ? (Array.from(root.querySelectorAll('img')).find((im) => im.getAttribute('alt') === alt) || null)
+    : null;
+  try {
+    FILES.push(file);
+    PAPERS.push({ file, paper, freshParse: true });
+    renderAllCards();
+    await settle(); await settle();
+    const on0 = SETTINGS.applyWordCrops === true;   /* the row's own overlay premise */
+    const staged0 = stage();
+    await reweave();
+    const blobMap = PAPER_BLOBS.get(name) || new Map();
+    /* ---- (a) the author reference: the warm records + the author card
+     *  at the stem, the rich-option and the plain sites. */
+    const rec = PICTURE_CROPS.get(name + '#v4j-crop.png');
+    const recO = PICTURE_CROPS.get(name + '#v4j-opt.png');
+    const recP = PICTURE_CROPS.get(name + '#v4j-plain.png');
+    const CROP_B64 = rec && rec.crop ? rec.crop.base64 : null;
+    const warmOk = !!rec && rec.why === 'cropped' && !!rec.crop &&
+      rec.crop.mime === 'image/png' &&
+      rec.crop.width === CROP_W && rec.crop.height === CROP_H &&
+      rec.crop.base64 !== SRC_B64 &&
+      JSON.stringify(rec.srcRect) === JSON.stringify(FACTS) &&
+      !!recO && !!recO.crop && recO.crop.width === CROP_W && recO.crop.height === CROP_H &&
+      recO.crop.base64 !== SRC_B64 &&
+      !!recP && recP.why === 'no-facts' && recP.crop === null && recP.srcRect === null;
+    const a1imgs = imgsOf('A1');
+    const imgOf = (alt) => a1imgs.find((im) => im.getAttribute('alt') === alt) || null;
+    const auCrop = imgOf('v4j crop');
+    const auOpt = imgOf('v4j opt');
+    const auPlain = imgOf('v4j plain');
+    const authorOk = staged0 && !!CROP_B64 &&
+      !!auCrop && auCrop.getAttribute('src') === DATA_PNG + CROP_B64 &&
+      !!auOpt && auOpt.getAttribute('src') === DATA_PNG + CROP_B64 &&
+      !!auPlain && (auPlain.getAttribute('src') || '').indexOf('blob:') === 0;
+    assert('v4j/sv-crop: (a) the author reference, green by construction \u2014 the round\'s premise holds (applyWordCrops ON by the row\'s own Gate-3 registration overlay), the staging landed on A1 (three file entries + the stem refs + options[0].html) and one reweave ran through the real rebuildPaperBlobs + warmPictureCrops + renderAllCards road, the WARM records name themselves cropped with the EXACT fraction math (65x50 at l/t/r/b 20000/25000/30000/12500, PNG re-encode, bytes differing from the source bitmap, both crop-bearing names; the plain entry no-facts with a null crop AND a null srcRect), and the AUTHOR card serves through the landed v4h consult: both crop imgs\' srcs are the warmed record\'s own data-URI, at the STEM site AND at the rich-OPTION site (12-ui:3834 + :3898 both pass paper.fileName \u2014 the option site measured for the first time), while the plain site keeps its blob: URL',
+      on0 && warmOk && authorOk,
+      JSON.stringify({ on0: on0, staged0: staged0, warmOk: warmOk,
+        cropW: CROP_W, cropH: CROP_H,
+        rec: rec ? { why: rec.why, w: rec.crop && rec.crop.width, h: rec.crop && rec.crop.height } : null,
+        recO: recO ? { w: recO.crop && recO.crop.width, h: recO.crop && recO.crop.height } : null,
+        recP: recP ? { why: recP.why, crop: !!recP.crop, srcRect: recP.srcRect } : null,
+        auCrop: !!auCrop, auOpt: !!auOpt, auPlain: !!auPlain,
+        auCropSrc: auCrop ? String(auCrop.getAttribute('src')).slice(0, 30) : null,
+        auOptSrc: auOpt ? String(auOpt.getAttribute('src')).slice(0, 30) : null,
+        auPlainKind: auPlain ? String(auPlain.getAttribute('src')).slice(0, 5) : null }));
+    /* ---- the student surface through the REAL builder (model-level,
+     *  the standing route; the banner + the SV are the fixture's own). */
+    const sv = renderStudentPaper(live(), blobMap);
+    const svCrop = imgByAlt(sv, 'v4j crop');
+    const svOpt = imgByAlt(sv, 'v4j opt');
+    const svPlain = imgByAlt(sv, 'v4j plain');
+    assert('v4j/sv-crop: (b) the sv stem K-edge \u2014 the student-view stem img serves the WARMED record\'s own cropped data-URI bytes (data:image/png;base64,<the record\'s base64>), never the raw blob URL: the crop a student sees is the exact crop the author\'s card + export carry, byte-equal (born-red on the pre-fix tree: the sv served the raw blob URL while the author card served the crop \u2014 the disclosed boundary this round overrules)',
+      !!CROP_B64 && !!svCrop && svCrop.getAttribute('src') === DATA_PNG + CROP_B64,
+      JSON.stringify({ svCrop: !!svCrop,
+        svCropSrc: svCrop ? String(svCrop.getAttribute('src')).slice(0, 30) : null,
+        kEdge: !!CROP_B64 }));
+    assert('v4j/sv-crop: (c) the sv stem PARITY \u2014 the student view and the author preview agree on the SAME fact-bearing picture at the stem site: the sv img\'s src attribute byte-equals the author card\'s img src, with the same alt and the same max-width:100% style on both sides, so the two surfaces of ONE paper can never disagree about one picture again (born-red pre-fix)',
+      !!CROP_B64 && !!svCrop && !!auCrop &&
+        svCrop.getAttribute('src') === auCrop.getAttribute('src') &&
+        svCrop.getAttribute('alt') === auCrop.getAttribute('alt') &&
+        svCrop.getAttribute('style') === auCrop.getAttribute('style'),
+      JSON.stringify({ svEqAu: !!svCrop && !!auCrop &&
+          svCrop.getAttribute('src') === auCrop.getAttribute('src'),
+        alt: svCrop ? svCrop.getAttribute('alt') : null,
+        style: svCrop ? svCrop.getAttribute('style') : null,
+        auStyle: auCrop ? auCrop.getAttribute('style') : null }));
+    assert('v4j/sv-crop: (d) the sv rich-option PARITY \u2014 the option site rides the same consult: the sv\'s own .sv-orich block (renderStudentPaper\'s rich-option route for any <img-carrying option) serves the same cropped data-URI the author card serves in its own option rich block, byte-equal src + alt + style (born-red pre-fix: an option picture was never a second-class picture on the author surface \u2014 only on the student\'s)',
+      !!CROP_B64 && !!svOpt && !!auOpt &&
+        !!svOpt.closest('.sv-orich') &&
+        svOpt.getAttribute('src') === DATA_PNG + CROP_B64 &&
+        svOpt.getAttribute('src') === auOpt.getAttribute('src') &&
+        svOpt.getAttribute('alt') === auOpt.getAttribute('alt') &&
+        svOpt.getAttribute('style') === auOpt.getAttribute('style'),
+      JSON.stringify({ svOpt: !!svOpt, inOrich: svOpt ? !!svOpt.closest('.sv-orich') : false,
+        svOptSrc: svOpt ? String(svOpt.getAttribute('src')).slice(0, 30) : null,
+        svEqAu: !!svOpt && !!auOpt &&
+          svOpt.getAttribute('src') === auOpt.getAttribute('src') }));
+    assert('v4j/sv-crop: (e) the identity set, green on both sides of the fix \u2014 the student view keeps TODAY\'S bytes everywhere the consult has no crop: the facts-free plain picture serves the SAME blob: URL the author card serves (byte-equal srcs, blob-kind both), the gone name (no entry, no blob) stays exactly ONE quiet sv-pictnote ON THIS PAPER\'S OWN STAGED SITE (naming v4j-gone.png, never a data-pict hook, never an emf-note on this surface), and the OFF-mode + 2-arg byte-identities hold: with the toggle flipped OFF in-row, the 3-arg markup call byte-equals the standing 2-arg call, off3 carrying no data: URI \u2014 so the OFF state and the omitted-fileName state stay identity through the whole surface',
+      !!svPlain && !!auPlain &&
+        svPlain.getAttribute('src') === auPlain.getAttribute('src') &&
+        String(svPlain.getAttribute('src')).indexOf('blob:') === 0 &&
+        Array.from(sv.querySelectorAll('.sv-pictnote'))
+          .filter((n) => n.textContent.indexOf('v4j-gone.png') >= 0).length === 1 &&
+        sv.innerHTML.indexOf('data-pict') < 0 &&
+        sv.querySelectorAll('.emf-note').length === 0 &&
+        (() => {
+          const a1 = byid('A1', 'multichoice');
+          if (!a1 || !mutLog) return false;
+          const keep = SETTINGS.applyWordCrops;
+          SETTINGS.applyWordCrops = false;
+          const off3 = studentPreviewMarkup(a1.html, blobMap, name);
+          const off2 = studentPreviewMarkup(a1.html, blobMap);
+          SETTINGS.applyWordCrops = keep;
+          return off3 === off2 && off3.indexOf(DATA_PNG) < 0 &&
+            off3.indexOf('sv-pictnote') >= 0;
+        })(),
+      JSON.stringify({ svPlainEqAu: !!svPlain && !!auPlain &&
+          svPlain.getAttribute('src') === auPlain.getAttribute('src'),
+        plainKind: svPlain ? String(svPlain.getAttribute('src')).slice(0, 5) : null,
+        goneNotes: Array.from(sv.querySelectorAll('.sv-pictnote'))
+          .filter((n) => n.textContent.indexOf('v4j-gone.png') >= 0).length,
+        totalNotes: sv.querySelectorAll('.sv-pictnote').length,
+        emfNotes: sv.querySelectorAll('.emf-note').length }));
+  } finally {
+    /* the v4h finally belt, extended to the option html: revert every
+     *  staged mutation, purge this paper's v4j- cache keys, splice the
+     *  row's file + papers entry, restore the cards. No panel opened,
+     *  no fold opened, no settings flip left standing (the harness
+     *  restores SETTINGS; the OFF probe restored itself). */
+    if (mutLog) {
+      try {
+        mutLog.q.html = mutLog.html;
+        if (mutLog.q.files && mutLog.q.files.length > mutLog.len) mutLog.q.files.length = mutLog.len;
+        if (mutLog.q.options && mutLog.q.options[mutLog.optIdx])
+          mutLog.q.options[mutLog.optIdx].html = mutLog.optHtml;
+      } catch (e) { /* a belt never throws */ }
+    }
+    for (const k of Array.from(PICTURE_CROPS.keys()))
+      if (k.indexOf(name + '#v4j-') === 0) PICTURE_CROPS.delete(k);
+    const fi = FILES.indexOf(file);
+    if (fi >= 0) FILES.splice(fi, 1);
+    for (let i = PAPERS.length - 1; i >= 0; i--)
+      if (PAPERS[i] && PAPERS[i].file === file) PAPERS.splice(i, 1);
+    for (const node of Array.from(cards.children)) node.remove();
+    for (const node of saved) cards.append(node);
+  }
+}
+
 /** Runs the self-test suites over the fixtures currently held. opts: { host?, bytes? }
+
  *  — bytes is the accumulated drop store (pin key → Uint8Array), Gate-3
  *  drop-based mode: no fetches exist any more (CSP connect-src 'none').
  *  Every run emits a SELFTEST_RESULT console record; the aggregate lands in

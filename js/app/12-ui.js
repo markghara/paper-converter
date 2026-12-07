@@ -1461,12 +1461,46 @@ function questionEditBar(paper, q) {
      *  moves, removed/added questions (their own undos), grouping, J4
      *  recoveries and settings all keep their separate stores. */
     btn(uiT('ui.toolbar.revert'), uiT('ui.toolbar.revert-title'),
-      () => {
+      /* V11 (v4i, 6 Dec): the reset’s LAST missed layer, author-reported —
+       *  the D-17 picture-swap map. The handler already swept the text
+       *  edits, the answer-key overrides and the editor pictures, but never
+       *  touched PICTURE_REPLACEMENTS, so a question whose picture had been
+       *  swapped stayed wearing its replacement after its OWN reset (the
+       *  re-parse below re-applies the map, 10’s applyPictureReplacements)
+       *  while the paper-level reset (D1) and the F4 editor path always
+       *  worked; the revert-title has promised “pictures added or
+       *  replaced” in every culture since Round J. The q.replacements
+       *  markers (written ONLY by applyPictureReplacements) are the index:
+       *  per root, count this paper’s MODEL questions whose files carry the
+       *  replacement — ONE host means this question was the sole wearer, so
+       *  the map row dies by its EXACT fileName#mediaName key (never a
+       *  prefix sweep: the whole key IS the writer’s one-picture-per-name
+       *  unit); MORE means the picture is shared and the row must STAY
+       *  (deleting it would change other questions’ rendered picture), so
+       *  the keep is disclosed loudly — ONE self-removing pick-note on the
+       *  fresh fold, naming the kept root(s) and the paper-level way out. */
+      async () => {
         SESSION_EDITS.delete(paper.fileName + '#' + q.id);
         MANUAL_OVERRIDES.delete(paper.fileName + '#' + q.id);
         for (const k of Array.from(EDITOR_MEDIA.keys()))   // J/F4: the question's editor pictures revert with it — docx bytes return
           if (k.indexOf(paper.fileName + '#' + q.id + '#') === 0) EDITOR_MEDIA.delete(k);
-        reparseAll();
+        const keptRoots = [];
+        for (const rep of (q.replacements || [])) {
+          const hosts = paper.questions
+            .filter((mq) => (mq.files || []).some((f) => f.name === rep.to));
+          if (hosts.length === 1) PICTURE_REPLACEMENTS.delete(paper.fileName + '#' + rep.from);
+          else keptRoots.push(rep.from);   // shared (>1) stays loud; 0 is not reachable while markers mirror the parse
+        }
+        await reparseAll();   // the ONE re-parse, awaited: the note must land on the FRESH fold, not the one this button dies in
+        if (keptRoots.length) {
+          const fresh = PAPERS.find((e) => e.file && e.file.name === paper.fileName);
+          if (fresh && fresh.paper && fresh.paper !== paper && fresh.cardEl) {
+            const fold = fresh.cardEl.querySelector('details.q[data-qid="' + q.id + '"]');
+            const btnEl = fold ? Array.from(fold.querySelectorAll('button'))
+              .find((b) => b.title === uiT('ui.toolbar.revert-title')) : null;
+            if (btnEl) flashPickNote(btnEl, keptRoots.join(', ') + ' \u2014 ' + uiT('ui.picknote.shared-picture'));
+          }
+        }
       });
   }
   /* V/Round V part 5 (v4e, 5 Dec): the per-question MANUAL MARKS rung —
@@ -1638,9 +1672,21 @@ const STUDENT_VIEW = new Set();   // '<file name>' → student surface shown (se
  *  supported images, but a missing/unsupported picture becomes a quiet neutral
  *  note — never the “Choose a replacement picture” CTA and never [data-pict]
  *  (the author picker's hook), so no author control can ever mount here. */
-function studentPreviewMarkup(html, blobMap) {
+function studentPreviewMarkup(html, blobMap, fileName) {
+  /* v4j (Round V13): the v4h consult mirrored onto the student surface.
+   *  fileName (third arg) = the paper's file name; when the shared
+   *  consult (02 pictureCropFor) has a warmed crop for this name, the
+   *  student sees the SAME cropped PNG data-URI the author card serves
+   *  -- one paper, one picture, one crop, both surfaces (the author's
+   *  morning verdict overruling the v4h disclosed boundary: the student
+   *  view is a VIEW of the same paper the author exports, never a
+   *  second source of truth). Omitted (every standing 2-arg caller) =
+   *  identity, byte-for-byte today's markup. */
   return String(html || '')
     .replace(/<img src="@@PLUGINFILE@@\/([^"]*)" alt="([^"]*)">/g, (whole, name, alt) => {
+      const crop = fileName ? pictureCropFor(fileName, name) : null;
+      if (crop) return '<img src="data:' + crop.mime + ';base64,' + crop.base64 +
+        '" alt="' + alt + '" style="max-width:100%">';
       if (blobMap && blobMap.has(name))
         return '<img src="' + blobMap.get(name) + '" alt="' + alt + '" style="max-width:100%">';
       return '<span class="sv-pictnote">' +
@@ -1660,7 +1706,7 @@ function renderStudentPaper(paper, blobMap) {
   for (const q of effectiveQuestions(paper)) {   // E/Round E: the student sees exactly what exports, in this paper's effective order (C/Round C1: removed questions exclude at the source); options stay in the question's own order — Moodle's own presentation rule
     const qd = el('div', 'sv-q');
     const stem = el('div', 'sv-stem preview-rich');
-    stem.innerHTML = studentPreviewMarkup(q.html, blobMap);
+    stem.innerHTML = studentPreviewMarkup(q.html, blobMap, paper.fileName);
     qd.append(stem);
     if (q.type === 'multichoice') {
       qd.classList.add('sv-mcq');
@@ -1682,7 +1728,7 @@ function renderStudentPaper(paper, blobMap) {
         if (richOpt) {
           const om = el('div', 'sv-orich preview-rich');
           om.style.margin = '2px 0 4px 26px';
-          om.innerHTML = studentPreviewMarkup(opt.html, blobMap);
+          om.innerHTML = studentPreviewMarkup(opt.html, blobMap, paper.fileName);
           qd.append(om);
         }
       });
@@ -3629,12 +3675,44 @@ function renderPaperCard(host, paper, error, prefs) {
     const after = paper.droppedLines.filter((t) => t.indexOf('[after stop phrase]') === 0).length;
     chips.append(chip(uiT('ui.card.stopped-chip', paper.stoppedAt, after), 'warn'));
   }
+  /* v7 (Round 7, 6 Dec): the first-load chips - the kept/export truth rides
+   * the card header, live from parse onward (every render re-derives from
+   * the model: fresh parses, the C1 removal rerender, the D-17 fix pick's
+   * scheduleRerender, settings re-renders). PREVIEW-ONLY: zero export
+   * bytes. The census span always renders with a kept set (kept>0); each
+   * action chip renders iff its count tops zero, is a REAL button
+   * (type=button, native semantics, the accessible name is its own CTA
+   * text) on the standing .chip clickable idiom, and its click is the
+   * D-18 K route scoped to its own family (every affected fold opens, the
+   * first scrolls center). NO flags chip (the standing flagChip stays the
+   * one flags surface), no replacement-pictures chip, no settings toggle
+   * anywhere. */
+  const keptMcqs = kept.reduce((s, q) => s + (q.type === 'multichoice' ? 1 : 0), 0);
+  if (kept.length) chips.append(chip(uiT('ui.card.kept-chip', keptMcqs, kept.length - keptMcqs), 'ok'));
+  const unsupTotal = kept.reduce((s, q) => s +
+    (q.files ? q.files.filter((f) => !f.supported).length : 0), 0);
+  const noModelQs = kept.filter((q) => q.flags.some((f) => f.code === 'missing-model-answer'));
+  let unsupChip = null, modelChip = null;
+  if (unsupTotal) {
+    unsupChip = el('button', 'chip warn link',
+      uiT('ui.card.unsupported-pictures-chip', unsupTotal));
+    unsupChip.type = 'button';   /* a REAL button: never a submit */
+    chips.append(unsupChip);
+  }
+  if (noModelQs.length) {
+    modelChip = el('button', 'chip warn link',
+      uiT('ui.card.missing-model-chip', noModelQs.length));
+    modelChip.type = 'button';
+    chips.append(modelChip);
+  }
   card.append(chips);
   card.append(el('div', 'note', settingsEcho()));
 
   const freshRender = !!(prefs && prefs.fresh);
   const editOn = EDITING_ON.has(paper.fileName);   // D-28: the card's editing toggle (session-only)
   const flaggedDets = [];
+  const unsupDets = [], noModelDets = [];   /* v7: the two action chips' scoped K routes collect their own folds */
+
   let seenSectionType = null;   // E/Round E3: the header sits before each type's FIRST kept fold
   for (const q of kept) {
     /* E/Round E3: while grouping is on, a plain-English section header
@@ -3970,6 +4048,9 @@ function renderPaperCard(host, paper, error, prefs) {
       if (freshRender && !reopenHas) det.open = true;
     }
     card.append(det);
+    if (q.files && q.files.some((f) => !f.supported)) unsupDets.push(det);   /* v7 */
+    if (q.flags.some((f) => f.code === 'missing-model-answer')) noModelDets.push(det);   /* v7 */
+
   }
   /* D/Round D4: every question fold now exists — the control's label
    *  settles from the live fold states (fresh renders auto-open the
@@ -3987,6 +4068,24 @@ function renderPaperCard(host, paper, error, prefs) {
       flaggedDets[0].scrollIntoView({ block: 'center' });
     });
   }
+  /* v7: the two action chips' scoped K routes - the D-18 flag-chip route
+   * cloned per family. PREVIEW-ONLY text: no store writes, no model
+   * changes, zero export bytes; count>0 re-derives on every render, so
+   * a fixed picture or a typed answer drops its chip by its own count
+   * law on the next re-render. */
+  if (unsupChip && unsupDets.length) {
+    unsupChip.addEventListener('click', () => {
+      for (const d of unsupDets) d.open = true;
+      unsupDets[0].scrollIntoView({ block: 'center' });
+    });
+  }
+  if (modelChip && noModelDets.length) {
+    modelChip.addEventListener('click', () => {
+      for (const d of noModelDets) d.open = true;
+      noModelDets[0].scrollIntoView({ block: 'center' });
+    });
+  }
+
   /* C/Round C1: the visible, restorable tombstone — one row per removed
    *  question, its label + first words, one click back. Rendered in read
    *  mode too (never silent); the remove button itself is edit-mode-only. */
@@ -4345,3 +4444,25 @@ function wireUi() {
 }
 
 wireUi();
+
+/* W/Round W (7 Dec 2026): the guarded service-worker registration - the PWA
+ * layer can never break the boot. The guard chain, in order: scheme (http: or
+ * https: ONLY - the file:// USER mode and every other protocol is a SILENT
+ * NO-OP: the recorder is never created and the app behaves byte-identically
+ * there, pinned by the w/pwa-install suite's protocol-branched legs), API
+ * ('serviceWorker' in navigator + isSecureContext), and the whole block
+ * inside try/catch. The one boot-time observable is the recorder
+ * window.__SW_BOOT__ = { offered, href, scope, state, err } - the suite's
+ * in-page channel; the registration promise is never awaited by the boot.
+ * sw.js itself is the app's own local file (script-src 'self' admits it);
+ * its cache holds exactly the 25 local assets it declares at install. */
+(function () {
+  try {
+    if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+    if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
+    window.__SW_BOOT__ = { offered: true, href: 'sw.js', scope: './', state: 'pending', err: null };
+    navigator.serviceWorker.register('sw.js', { scope: './' })
+      .then(function () { window.__SW_BOOT__.state = 'ready'; })
+      .catch(function (err) { window.__SW_BOOT__.state = 'blocked'; window.__SW_BOOT__.err = String(err); });
+  } catch (err) { /* the PWA layer can never break the boot */ }
+})();

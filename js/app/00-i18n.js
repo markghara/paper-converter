@@ -538,10 +538,10 @@ const I18N = {
        the standing v4d derivation) + two per-type defaults (MCQ 1, SAQ 0).
        At these defaults every export byte equals today's; the labels read
        in the panel's label+hint idiom, keyed like their neighbours. */
-    'ui.settings.marksFromTextMcq-label': 'Take MCQ marks from the question text (\u201c(2 marks)\u201d)',
+    'ui.settings.marksFromTextMcq-label': 'Take MCQ marks from the question text',
     'ui.settings.marksFromTextMcq-hint':
       'Off by default \u2014 every MCQ exports at the per-type default below, exactly as before. On: an MCQ whose stem carries at least one \u201c(N marks)\u201d run takes the sum those runs spell; an MCQ with no such run keeps the default below. A mark typed on the question itself (edit bar) always wins.',
-    'ui.settings.marksFromTextSaq-label': 'Take essay / SAQ marks from the question text (\u201c(5 marks)\u201d)',
+    'ui.settings.marksFromTextSaq-label': 'Take essay / SAQ marks from the question text',
     'ui.settings.marksFromTextSaq-hint':
       'On by default \u2014 the \u201c(N marks)\u201d runs in the question body decide the essay\u2019s mark (the standing behaviour: text first, the default only when no run exists). Off: essays take the per-type default below unless a mark is typed on the question itself (edit bar).',
     'ui.settings.marksMcqDefault-label': 'Default MCQ marks per question:',
@@ -663,6 +663,30 @@ const I18N = {
     'ui.picknote.no-region':
       'Click into the question text or the answer first \u2014 the picture lands at ' +
       'the caret. (When exactly one picture is already there, the pick replaces it instead.)',
+
+    /* V11 (v4i, 6 Dec): the shared-picture keep-note \u2014 the per-question
+       revert's ONE loud disclosure when the picture row is shared and must
+       stay (the writer's one-picture-per-name law forbids deleting it, so
+       the keep is the only honest action and must never be silent).
+       flashPickNote prepends the standing \u26a0 prefix and the kept root
+       name lands before the em-dash, so this sentence never repeats it.
+       The remedy names the D1 paper reset tile in the standing
+       'Session-only: \u21ba Reset this paper ...' family idiom, plus the
+       reload alternative. A string key (the census fns stay 112): moves
+       the en universe 410 \u2192 411 (strings 298 \u2192 299). */
+    'ui.picknote.shared-picture': 'this picture is also used by other questions here, so it keeps its replacement \u2014 \u21ba Reset this paper (or reloading the page) returns it everywhere.',
+    /* V12 (v7, 6 Dec): the first-load chips \u2014 the card-header census + the
+       two count>0 action chips (the 12-ui chips-row tail). kept-chip takes
+       (m, s): the multichoice vs non-multichoice split of the KEPT set, the
+       total derived m+s (the parse's own status line stays the parse's
+       census; THIS chip is the kept/export truth, always-on with a kept
+       set). The two action keys take (n) with the house plural dance and
+       name their own click action (the chips are REAL buttons; the
+       accessible name is this text). All three are fn keys: the en
+       universe 411 \u2192 414 (fns 112 \u2192 115). */
+    'ui.card.kept-chip': (m, s) => 'kept: ' + (m + s) + ' questions \u00b7 ' + m + ' MCQ \u00b7 ' + s + ' SAQ',
+    'ui.card.unsupported-pictures-chip': (n) => n + ' unsupported picture' + (n === 1 ? '' : 's') + ' \u2014 click to fix',
+    'ui.card.missing-model-chip': (n) => n + ' question' + (n === 1 ? '' : 's') + ' without a model answer \u2014 click to view',
 
     /* ui.flags.* — plain-English flag-code labels (plainFlag; the export
        guard's blocker lists use these). The codes stay data (flag DATA
@@ -1175,10 +1199,10 @@ const I18N = {
     /* V/Round V part 5 (v4e): the marks-ladder quartet, pl culture - in
        the ladder's own order: the two text-run toggles, then the two
        per-type defaults. */
-    'ui.settings.marksFromTextMcq-label': 'Bierz punkty MCQ z tre\u015Bci pytania (\u201E(2 punkty)\u201D)',
+    'ui.settings.marksFromTextMcq-label': 'Bierz punkty MCQ z tre\u015Bci pytania',
     'ui.settings.marksFromTextMcq-hint':
       'Domy\u015Blnie wy\u0142\u0105czone \u2014 ka\u017Cde MCQ eksportuje z domy\u015Bln\u0105 punktacj\u0105 danego typu poni\u017Cej, dok\u0142adnie jak dot\u0105d. W\u0142\u0105czone: MCQ, kt\u00F3rego tre\u015B\u0107 zawiera co najmniej jeden zapis \u201E(N marks)\u201D, bierze sum\u0119, kt\u00F3r\u0105 te zapisy zapisuj\u0105; MCQ bez takiego zapisu zachowuje warto\u015B\u0107 domy\u015Bln\u0105. Punkty wpisane przy samym pytaniu (pasek edycji) zawsze wygrywaj\u0105.',
-    'ui.settings.marksFromTextSaq-label': 'Bierz punkty pyta\u0144 otwartych z tre\u015Bci (\u201E(5 punkt\u00F3w)\u201D)',
+    'ui.settings.marksFromTextSaq-label': 'Bierz punkty pyta\u0144 otwartych z tre\u015Bci',
     'ui.settings.marksFromTextSaq-hint':
       'Domy\u015Blnie w\u0142\u0105czone \u2014 zapisy \u201E(N marks)\u201D w tre\u015Bci zadania decyduj\u0105 o jego punktacji (dotychczasowe zachowanie: najpierw tekst, domy\u015Blna tylko przy braku zapisu). Wy\u0142\u0101czone: pytania otwarte bior\u0105 domy\u015Bln\u0105 punktacj\u0119 danego typu poni\u017Cej, chyba \u017Ce punkty wpisano przy samym pytaniu (pasek edycji).',
     'ui.settings.marksMcqDefault-label': 'Domy\u015Blne punkty na pytanie MCQ:',
@@ -1259,6 +1283,21 @@ const I18N = {
     'ui.picknote.emf-redirect': (nm) => 'Ten obraz (' + nm + ') jest w formacie, kt\u00F3rego przegl\u0105darki nie wy\u015Bwietl\u0105 \u2014 u\u017Cyj przycisku \u201EWybierz obraz zast\u0119pczy\u201D tam, gdzie jest obraz: podmienia on i bajty, i nazw\u0119 pliku na format, kt\u00F3ry Moodle potrafi pokaza\u0107.',
     'ui.picknote.unreadable': 'Nie uda\u0142o si\u0119 odczyta\u0107 tego obrazu \u2014 nic nie zmieniono.',
     'ui.picknote.no-region': 'Najpierw kliknij w tre\u015B\u0107 pytania albo w odpowied\u017A \u2014 obraz wstawi si\u0119 w miejscu kursora. (Gdy jest tam ju\u017C dok\u0142adnie jeden obraz, wyb\u00F3r podmienia go zamiast dodawa\u0107 nowy.)',
+
+    /* V11 (v4i, 6 Dec): pl culture \u2014 the shared-picture keep-note (the
+       standing \u26a0-prefixed pick-note family). The remedy names the D1
+       paper reset tile in pl's own voice, the 'Tylko w tej sesji:
+       \u21BA Przywr\u00F3\u0107 t\u0119 prac\u0119 ...' idiom. A string key: the pl
+       universe moves with en, 410 \u2192 411. */
+    'ui.picknote.shared-picture': 'ten obraz jest u\u017Cywany tak\u017Ce w innych pytaniach tej pracy, wi\u0119c zachowuje tu sw\u00F3j zamiennik \u2014 \u21BA Przywr\u00F3\u0107 t\u0119 prac\u0119 (albo ponowne wczytanie strony) przywraca go wsz\u0119dzie.',
+    /* V12 (v7, 6 Dec): pl culture \u2014 the first-load chips (PROVISIONAL,
+       label-form count wording; the full plural dance is a native-speaker
+       refinement for a later round \u2014 the V11 precedent). Three fn keys:
+       the pl universe 411 \u2192 414. The kept census keeps the MCQ/SAQ
+       acronyms (the export families' own names); Western digits. */
+    'ui.card.kept-chip': (m, s) => 'zachowane: ' + (m + s) + ' pytania \u00b7 ' + m + ' MCQ \u00b7 ' + s + ' SAQ',
+    'ui.card.unsupported-pictures-chip': (n) => n + ' nieobs\u0142ugiwany obraz' + (n === 1 ? '' : 'y') + ' \u2014 kliknij, aby naprawi\u0107',
+    'ui.card.missing-model-chip': (n) => n + ' pytanie bez odpowiedzi wzorcowej \u2014 kliknij, aby otworzy\u0107',
     'ui.flags.no-marked-answer': 'brak oznaczonej odpowiedzi',
     'ui.flags.styles-disagree': 'style oznaczania w sprzeczno\u015Bci',
     'ui.flags.no-model-answer': 'brak odpowiedzi wzorcowej',
@@ -1637,9 +1676,9 @@ const I18N = {
     /* V/Round V part 5 (v4e, 5 Dec): the marks-ladder quartet, fa culture
        (PROVISIONAL wording, pure-ASCII escapes like the whole block) - the
        two text-run toggles, then the two per-type defaults, ladder order. */
-    'ui.settings.marksFromTextMcq-label': '\u0646\u0645\u0631\u0647\u200C\u0647\u0627\u06CC MCQ \u0631\u0627 \u0627\u0632 \u0645\u062A\u0646 \u0633\u0648\u0627\u0644 \u0628\u06AF\u06CC\u0631\u06CC\u062F (\u00AB(2 marks)\u00BB)',
+    'ui.settings.marksFromTextMcq-label': '\u0646\u0645\u0631\u0647\u200C\u0647\u0627\u06CC MCQ \u0631\u0627 \u0627\u0632 \u0645\u062A\u0646 \u0633\u0648\u0627\u0644 \u0628\u06AF\u06CC\u0631\u06CC\u062F',
     'ui.settings.marksFromTextMcq-hint': '\u062E\u0627\u0645\u0648\u0634 \u067E\u06CC\u0634\u200C\u0641\u0631\u0636 \u2014 \u0647\u0631 MCQ\u060C \u0645\u062B\u0644 \u0642\u0628\u0644\u060C \u0628\u0627 \u0645\u0642\u062F\u0627\u0631 \u067E\u06CC\u0634\u200C\u0641\u0631\u0636 \u0646\u0648\u0639 \u062F\u0631 \u067E\u0627\u06CC\u06CC\u0646. \u0631\u0648\u0634\u0646: \u062F\u0633\u062A\u200C\u06A9\u0645 \u06CC\u06A9 \u0639\u0628\u0627\u0631\u062A \u00AB(N marks)\u00BB \u062F\u0631 \u0645\u062A\u0646 \u06CC\u0639\u0646\u06CC \u0645\u062C\u0645\u0648\u0639\u0650 \u0647\u0645\u0627\u0646 \u0639\u0628\u0627\u0631\u062A\u200C\u0647\u0627\u061B \u0628\u062F\u0648\u0646 \u0622\u0646\u060C \u0645\u0642\u062F\u0627\u0631 \u067E\u06CC\u0634\u200C\u0641\u0631\u0636 \u067E\u0627\u06CC\u06CC\u0646. \u0646\u0645\u0631\u0647\u200C\u0627\u06CC \u06A9\u0647 \u0631\u0648\u06CC \u062E\u0648\u062F\u0650 \u0633\u0648\u0627\u0644 \u062A\u0627\u06CC\u067E \u0634\u0648\u062F (\u0646\u0648\u0627\u0631 \u0648\u06CC\u0631\u0627\u06CC\u0634) \u0647\u0645\u06CC\u0634\u0647 \u0645\u06CC\u200C\u0628\u0631\u062F.',
-    'ui.settings.marksFromTextSaq-label': '\u0646\u0645\u0631\u0647\u200C\u0647\u0627\u06CC \u0633\u0648\u0627\u0644\u0627\u062A \u062A\u0634\u0631\u06CC\u062D\u06CC \u0631\u0627 \u0627\u0632 \u0645\u062A\u0646 \u0628\u06AF\u06CC\u0631\u06CC\u062F (\u00AB(5 marks)\u00BB)',
+    'ui.settings.marksFromTextSaq-label': '\u0646\u0645\u0631\u0647\u200C\u0647\u0627\u06CC \u0633\u0648\u0627\u0644\u0627\u062A \u062A\u0634\u0631\u06CC\u062D\u06CC \u0631\u0627 \u0627\u0632 \u0645\u062A\u0646 \u0628\u06AF\u06CC\u0631\u06CC\u062F',
     'ui.settings.marksFromTextSaq-hint': '\u0631\u0648\u0634\u0646 \u067E\u06CC\u0634\u200C\u0641\u0631\u0636 \u2014 \u0639\u0628\u0627\u0631\u062A\u200C\u0647\u0627\u06CC \u00AB(N marks)\u00BB \u062F\u0631 \u0645\u062A\u0646 \u0633\u0648\u0627\u0644 \u0646\u0645\u0631\u0647 \u0631\u0627 \u062A\u0639\u06CC\u06CC\u0646 \u0645\u06CC\u200C\u06A9\u0646\u0646\u062F (\u0631\u0641\u062A\u0627\u0631 \u0647\u0645\u06CC\u0634\u06AF\u06CC: \u0627\u0648\u0644 \u0645\u062A\u0646). \u062E\u0627\u0645\u0648\u0634: \u0645\u0642\u062F\u0627\u0631 \u067E\u06CC\u0634\u200C\u0641\u0631\u0636 \u0646\u0648\u0639 \u062F\u0631 \u067E\u0627\u06CC\u06CC\u0646\u060C \u0645\u06AF\u0631 \u0646\u0645\u0631\u0647\u200C\u0627\u06CC \u0631\u0648\u06CC \u062E\u0648\u062F\u0650 \u0633\u0648\u0627\u0644 \u062A\u0627\u06CC\u067E \u0634\u062F\u0647 \u0628\u0627\u0634\u062F (\u0646\u0648\u0627\u0631 \u0648\u06CC\u0631\u0627\u06CC\u0634).',
     'ui.settings.marksMcqDefault-label': '\u0646\u0645\u0631\u0647\u0654 \u067E\u06CC\u0634\u200C\u0641\u0631\u0636 \u0647\u0631 \u0633\u0648\u0627\u0644 MCQ:',
     'ui.settings.marksMcqDefault-hint': '\u0648\u0642\u062A\u06CC \u0642\u0627\u0646\u0648\u0646 \u0645\u062A\u0646\u06CC \u0628\u0627\u0644\u0627 \u062E\u0627\u0645\u0648\u0634 \u0627\u0633\u062A\u060C \u06CC\u0627 \u0645\u062A\u0646 MCQ \u0639\u0628\u0627\u0631\u062A \u00AB(N marks)\u00BB \u0646\u062F\u0627\u0631\u062F \u0648 \u0646\u0645\u0631\u0647\u200C\u0627\u06CC \u0631\u0648\u06CC \u062E\u0648\u062F\u0650 \u0633\u0648\u0627\u0644 \u062A\u0627\u06CC\u067E \u0646\u0634\u062F\u0647. \u067E\u06CC\u0634\u200C\u0641\u0631\u0636: 1 (\u0646\u0645\u0631\u0647\u0654 \u0627\u0645\u0631\u0648\u0632 Moodle).',
@@ -1717,6 +1756,20 @@ const I18N = {
     'ui.picknote.emf-redirect': (nm) => '\u0627\u06CC\u0646 \u062A\u0635\u0648\u06CC\u0631 (' + nm + ') \u062F\u0631 \u0642\u0627\u0644\u0628\u06CC \u0627\u0633\u062A \u06A9\u0647 \u0645\u0631\u0648\u0631\u06AF\u0631\u0647\u0627 \u0646\u0645\u06CC\u200C\u062A\u0648\u0627\u0646\u0646\u062F \u0646\u0645\u0627\u06CC\u0634 \u062F\u0647\u0646\u062F \u2014 \u0627\u0632 \u062F\u06A9\u0645\u0647\u0654 \u00AB\u0627\u0646\u062A\u062E\u0627\u0628 \u062A\u0635\u0648\u06CC\u0631 \u062C\u0627\u06CC\u06AF\u0632\u06CC\u0646\u00BB \u0647\u0645\u0627\u0646\u200C\u062C\u0627 \u06A9\u0647 \u062A\u0635\u0648\u06CC\u0631 \u0647\u0633\u062A \u0627\u0633\u062A\u0641\u0627\u062F\u0647 \u06A9\u0646\u06CC\u062F: \u0647\u0645 \u0628\u0627\u06CC\u062A\u200C\u0647\u0627 \u0648 \u0647\u0645 \u0646\u0627\u0645 \u0641\u0627\u06CC\u0644 \u0631\u0627 \u0628\u0647 \u0642\u0627\u0644\u0628\u06CC \u06A9\u0647 Moodle \u0645\u06CC\u200C\u062A\u0648\u0627\u0646\u062F \u0646\u0634\u0627\u0646 \u062F\u0647\u062F \u0639\u0648\u0636 \u0645\u06CC\u200C\u06A9\u0646\u062F.',
     'ui.picknote.unreadable': '\u0622\u0646 \u062A\u0635\u0648\u06CC\u0631 \u0642\u0627\u0628\u0644 \u062E\u0648\u0627\u0646\u062F\u0646 \u0646\u0628\u0648\u062F \u2014 \u0647\u06CC\u0686 \u0686\u06CC\u0632 \u062A\u063A\u06CC\u06CC\u0631 \u0646\u06A9\u0631\u062F.',
     'ui.picknote.no-region': '\u0646\u062E\u0633\u062A \u062F\u0631 \u0645\u062A\u0646 \u0633\u0624\u0627\u0644 \u06CC\u0627 \u062F\u0631 \u067E\u0627\u0633\u062E \u06A9\u0644\u06CC\u06A9 \u06A9\u0646\u06CC\u062F \u2014 \u062A\u0635\u0648\u06CC\u0631 \u062F\u0631 \u0645\u062D\u0644 \u0645\u06A9\u0627\u0646\u200C\u0646\u0645\u0627 \u0645\u06CC\u200C\u0646\u0634\u06CC\u0646\u062F. (\u0648\u0642\u062A\u06CC \u0627\u0632 \u0642\u0628\u0644 \u062F\u0642\u06CC\u0642\u0627\u064B \u06CC\u06A9 \u062A\u0635\u0648\u06CC\u0631 \u0622\u0646\u200C\u062C\u0627 \u0628\u0627\u0634\u062F\u060C \u0627\u0646\u062A\u062E\u0627\u0628 \u0628\u0647\u200C\u062C\u0627\u06CC \u0627\u0641\u0632\u0648\u062F\u0646\u060C \u0647\u0645\u0627\u0646 \u0631\u0627 \u062C\u0627\u06CC\u06AF\u0632\u06CC\u0646 \u0645\u06CC\u200C\u06A9\u0646\u062F.)',
+
+    /* V11 (v4i, 6 Dec): fa culture \u2014 the shared-picture keep-note
+       (PROVISIONAL wording, pure-ASCII escapes like the whole block, the
+       v4h encoder discipline). The remedy names the D1 paper reset tile in
+       fa's own voice (\u21BA \u0628\u0627\u0632\u0646\u0634\u0627\u0646\u06CC \u0627\u06CC\u0646 \u0622\u0632\u0645\u0648\u0646). A string key: the fa
+       universe moves with en, 410 \u2192 411. */
+    'ui.picknote.shared-picture': '\u0627\u06CC\u0646 \u062A\u0635\u0648\u06CC\u0631 \u062F\u0631 \u067E\u0631\u0633\u0634\u200C\u0647\u0627\u06CC \u062F\u06CC\u06AF\u0631 \u0627\u06CC\u0646 \u0622\u0632\u0645\u0648\u0646 \u0647\u0645 \u0628\u0647\u200C\u06A9\u0627\u0631 \u0631\u0641\u062A\u0647 \u0627\u0633\u062A\u060C \u067E\u0633 \u062C\u0627\u06CC\u06AF\u0632\u06CC\u0646\u0634 \u0631\u0627 \u0647\u0645\u06CC\u0646\u200C\u062C\u0627 \u0646\u06AF\u0647 \u0645\u06CC\u200C\u062F\u0627\u0631\u062F \u2014 \u21BA \u0628\u0627\u0632\u0646\u0634\u0627\u0646\u06CC \u0627\u06CC\u0646 \u0622\u0632\u0645\u0648\u0646 (\u06CC\u0627 \u0628\u0627\u0631\u06AF\u0630\u0627\u0631\u06CC \u062F\u0648\u0628\u0627\u0631\u0647\u0654 \u0635\u0641\u062D\u0647) \u0622\u0646 \u0631\u0627 \u0647\u0645\u0647\u200C\u062C\u0627 \u0628\u0627\u0632\u0645\u06CC\u200C\u06AF\u0631\u062F\u0627\u0646\u062F.',
+    /* V12 (v7, 6 Dec): fa culture \u2014 the first-load chips (PROVISIONAL
+       wording, pure-ASCII escapes like the whole block, the v4h encoder
+       discipline). Three fn keys: the fa universe 411 \u2192 414. The census
+       keeps the MCQ/SAQ acronyms; Western digits throughout. */
+    'ui.card.kept-chip': (m, s) => '\u0628\u0627\u0642\u06cc\u200c\u0645\u0627\u0646\u062f\u0647: ' + (m + s) + ' \u0633\u0624\u0627\u0644 \u00b7 ' + m + ' MCQ \u00b7 ' + s + ' SAQ',
+    'ui.card.unsupported-pictures-chip': (n) => n + ' \u062a\u0635\u0648\u06cc\u0631 \u067e\u0634\u062a\u06cc\u0628\u0627\u0646\u06cc\u200c\u0646\u0634\u062f\u0647 \u2014 \u0628\u0631\u0627\u06cc \u062a\u0635\u062d\u06cc\u062d \u06a9\u0644\u06cc\u06a9 \u06a9\u0646\u06cc\u062f',
+    'ui.card.missing-model-chip': (n) => n + ' \u067e\u0631\u0633\u0634 \u0628\u062f\u0648\u0646 \u067e\u0627\u0633\u062e \u0646\u0645\u0648\u0646\u0647 \u2014 \u0628\u0631\u0627\u06cc \u0645\u0634\u0627\u0647\u062f\u0647 \u06a9\u0644\u06cc\u06a9 \u06a9\u0646\u06cc\u062f',
     'ui.flags.no-marked-answer': '\u0628\u062F\u0648\u0646 \u067E\u0627\u0633\u062E \u0639\u0644\u0627\u0645\u062A\u200C\u062E\u0648\u0631\u062F\u0647',
     'ui.flags.styles-disagree': '\u0646\u0627\u0633\u0627\u0632\u06AF\u0627\u0631\u06CC \u0634\u06CC\u0648\u0647\u200C\u0647\u0627\u06CC \u0639\u0644\u0627\u0645\u062A\u200C\u06AF\u0630\u0627\u0631\u06CC',
     'ui.flags.no-model-answer': '\u067E\u0627\u0633\u062E \u0646\u0645\u0648\u0646\u0647 \u0645\u0641\u0642\u0648\u062F',

@@ -29,7 +29,18 @@
              var(--card)). Decorative islands (the emf-note/math-fallback
              warn rims) stay - disclosed in v4h-darkwalk.json. */
           --guardbg:#fdf3df; --guardline:#e8d9a0; --prevbg:#f8fafc;
-          --flashbg:#eef5fc; --rehint:#5b6f80; }
+          --flashbg:#eef5fc; --rehint:#5b6f80;
+          /* v4i (Round V11, rider R3 - the reviewfold amber family, the
+             defect class the v4h island enumeration MISSED): value-
+             conserved hoists of the v3 reviewfold trio - every value
+             moves byte-identical from its rule below, light computed
+             bytes identical by construction, and the dark tail block
+             aliases all three at the STANDING warn family (zero new
+             dark hex, disclosed in v4i-darkwalk.json). --reviewbg: the
+             plain escalation field; --reviewdeep: the deep (.note-warn)
+             field; --reviewink: the escalated 8px rim + the qname/note
+             inks (dark text pairs >= 7:1 both states). */
+          --reviewbg:#F9EECC; --reviewdeep:#F3DCA8; --reviewink:#6B4500; }
   * { box-sizing: border-box; }
   body { margin:0; font:15px/1.6 "Segoe UI", system-ui, sans-serif; color:var(--ink); background:var(--bg); }
   main { max-width: 1000px; margin: 0 auto; padding: 24px 20px 60px; position:relative; }
@@ -155,10 +166,22 @@
   /* V/Round V2: the QOG home -- one block per paper in the third section
      (the details.qgroup rules stay verbatim for the fold itself, and the
      sealed rtl mirror covers the panel blocks the same way it covered the
-     cards). */
+     cards).
+     V11 (v4i, mid-round rider R4, 6 Dec): the per-paper tile re-emits at
+     STANDING tokens -- it sat in the reviewfold-amber DEFECT CLASS
+     (themed text over an un-themed literal field) and the v4h island
+     enumeration MISSED it; the round's dark walk adjudicated the rule
+     and re-swept the census. background #fff -> var(--card) (--card IS
+     #ffffff, so light computed bytes are identical by construction and
+     dark finally reads the token -- the D2 fold-interior precedent);
+     heading #24435c -> var(--editink) (--editink IS that literal in
+     light -- the .panel-part heading precedent verbatim). Zero new
+     tokens, zero new dark hex (the dark tail already re-values both);
+     button.settings-btn below stays a KEPT island (out of scope,
+     re-disclosed in v4i-darkwalk.json). */
   .qgroup-per { margin:8px 0; padding:6px 10px 8px; border:1px solid var(--line);
-              border-radius:8px; background:#fff; }
-  .qgroup-per > .qgroup-file { font-size:.85rem; font-weight:700; color:#24435c;
+              border-radius:8px; background:var(--card); }
+  .qgroup-per > .qgroup-file { font-size:.85rem; font-weight:700; color:var(--editink);
               word-break:break-all; margin:0 0 2px; }
   #settings-grouping > .hint { font-size:.82rem; color:var(--muted); margin:6px 0 2px; }
   button.settings-btn { background:#eef2f7; color:#24435c; border:1px solid var(--line);
@@ -278,6 +301,11 @@
                          cursor:pointer; }
   button.picbtn.piccta:hover { background:var(--primary-hover); }
   .chip.link { cursor:pointer; text-decoration:underline; }
+  /* v7 (Round 7, 6 Dec): the chips row's two action chips are REAL buttons -
+     the one UA reset the .chip class rules do not cover (font + border; the
+     button.picbtn font-dance idiom, no new colours, no new classnames). */
+  button.chip { border:0; font:inherit; font-size:.78rem; }
+
   /* export guard */
   button.download { background:var(--primary); color:#fff; border:0; border-radius:8px; padding:8px 16px;
                     font-size:.92rem; cursor:pointer; margin-top:8px; }
@@ -463,14 +491,20 @@
      riding border-inline-start, and the 7px tile radius keeps the
      fold frame's own curve; question folds, tombstones, the student
      surface stay neutral - and the review fold is BORN OPEN over in
-     12-ui.js now, so the review rows read without a click. */
-  details.q.reviewfold > summary { background:#F9EECC;
+     12-ui.js now, so the review rows read without a click.
+     V11 (v4i, 6 Dec): the three paints this block describes are
+     VALUE-CONSERVED hoists now (--reviewbg/--reviewdeep/--reviewink at
+     :root, this round's R3 - the v4h island-enumeration gap); light
+     computed bytes identical, the plain 4px edge keeps var(--warn),
+     dark reads the standing warn family in the tail - zero new dark
+     hex. */
+  details.q.reviewfold > summary { background:var(--reviewbg);
     border-inline-start:4px solid var(--warn); border-radius:7px; }
   details.q.reviewfold > summary .note { margin-inline-start:8px; }
-  details.q.reviewfold:has(.note-warn) > summary { background:#F3DCA8;
-    border-inline-start:8px solid #6B4500; }
-  details.q.reviewfold:has(.note-warn) > summary .qname { color:#6B4500; }
-  details.q.reviewfold:has(.note-warn) > summary .note { color:#6B4500; }
+  details.q.reviewfold:has(.note-warn) > summary { background:var(--reviewdeep);
+    border-inline-start:8px solid var(--reviewink); }
+  details.q.reviewfold:has(.note-warn) > summary .qname { color:var(--reviewink); }
+  details.q.reviewfold:has(.note-warn) > summary .note { color:var(--reviewink); }
   /* ── G/Round G2 (D-36): trilingual chrome — the picker, the Persian
      webfont, and the ONE scoped RTL mirror block. ── */
   /* The language picker (word-to-moodle.html): plain label + fixed-option
@@ -653,18 +687,22 @@
       background:#fff to var(--card) ABOVE: light bytes IDENTICAL by
       construction (--card is #ffffff), dark finally reads the token
       \u2014 the D2 token-pass precedent, deletions only. LEGIBILITY
-      CAVEAT, amended by the v4h walk (Round V10): every rule that
-      hardcodes its own light paint was re-adjudicated in computed
-      dark terms \u2014 the guardbox pair, the preview-text tile, the
-      recovery hint, both hover flashes (.optrow/.sv-opt) and the
-      .panel-part heading now read the v4h hoists above (dark aliases
-      below); the remaining literal islands stay as-is by the standing
+      CAVEAT, amended by the v4h walk (Round V10) and extended by the
+      v4i rider (Round V11): every rule that hardcodes its own light
+      paint was re-adjudicated in computed dark terms \u2014 the
+      guardbox pair, the preview-text tile, the recovery hint, both
+      hover flashes (.optrow/.sv-opt), the .panel-part heading and the
+      v3 reviewfold amber family (the v4h enumeration GAP, v4i's R3:
+      value-conserved hoists above, dark aliases below) now read their
+      hoists; the remaining literal islands stay as-is by the standing
       token-only law \u2014 the svbtn/sv-banner/swatch family, .chip's
       base, the Donate tint, the transient #dropzone.drag flash, the
       recovery-preview pair, the settings-btn/gapbtn/subset static
-      pairs, the emf-note/math-fallback warn rims, and the v3
-      reviewfold amber family \u2014 static literal pairs or
-      decorative rims, kept + disclosed in v4h-darkwalk.json. */
+      pairs, the emf-note/math-fallback warn rims \u2014 static literal
+      pairs or decorative rims, kept + disclosed in v4h-darkwalk.json
+      (the census re-swept by v4i-darkwalk.json, whose R4 adjudication
+      also caught the un-listed QOG per-paper tile - now likewise
+      hoisted). */
    [data-theme="dark"] { color-scheme: dark;
            --bg:#0f1622; --card:#1a2532; --ink:#e8eef6; --muted:#a4b3c6;
            --ok:#86d9a6; --okbg:#12291c; --bad:#f0a8a0; --badbg:#3a1a17;
@@ -682,4 +720,13 @@
                the preview tile + the hover flashes ride the background;
                the recovery hint rides the muted ink. */
             --guardbg:var(--warnbg); --guardline:var(--warn);
+            /* v4i: the reviewfold amber trio aliases at the STANDING warn
+               family (zero new dark hex, the exemption count stays 0) -
+               the plain + deep fields ride var(--warnbg) (the one standing
+               dark amber field; the state split rides the rim width and
+               the inks, which never ride colour alone), the escalated
+               rim + qname/note inks ride var(--warn) (the v6 warn pair
+               measured 8.05:1; the plain state's summary text stays
+               --ink on --warnbg, >= 7:1 both states). */
+            --reviewbg:var(--warnbg); --reviewdeep:var(--warnbg); --reviewink:var(--warn);
             --prevbg:var(--bg); --flashbg:var(--bg); --rehint:var(--muted); }
