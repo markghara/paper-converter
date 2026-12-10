@@ -47,6 +47,8 @@ const PICTURE_REPLACEMENTS = new Map();  // '<file name>#<image name>' → { cho
 const ALLOW_ANYWAY = new Set();       // file names (or '__combined__') whose export guard was waived
 const SESSION_EDITS = new Map();      // D-28: '<file name>#<question id>' → { stem?, grader?, optTexts?, deleted?:Set, added? } — session-only (see applySessionEdits)
 const EDITING_ON = new Set();         // D-28: '<file name>' → the card's editing toggle is on (session-only, same lifecycle)
+const SOURCE_OPEN = new Set();        // edtex (V16, 8 Dec 2026): '<file name>#<question id>' → the question's source panel is open (session-only, SESSION_EDITS' lifecycle). PURE CHROME: only the panel's composition reads it — the set never moves a byte.
+const SRC_WARN = new Map();           // edtex (V16): '<file name>#<question id>' → [region labels] — this question's last Apply's badly-parsed regions (session-only, warn-never-block; Cancel clears, the next Apply overwrites).
 const REMOVED_QUESTIONS = new Map();  // C/Round C1: '<file name>#<question id>' → the preview label it carried when removed — session-only (removal never touches the parse, so every surface just reads the store live)
 const ADDED_QUESTIONS = new Map();    // C/Round C2: '<file name>#<question id>' → { id, name, number, type } — the FROZEN identity of a question added in this session (session-only; content rides SESSION_EDITS / MANUAL_OVERRIDES by the same id)
 const PAPER_BLOBS = new Map();        // file name → Map(image name → blob: URL) for the D-14 preview
@@ -54,6 +56,48 @@ const QUESTION_ORDER = new Map();     // E/Round E2: '<file name>' → array of 
 const PAPER_GROUPING = new Map();     // E/Round E3: '<file name>' → 'mcq' | 'essay' — which question type runs FIRST while grouping is on; ABSENT = grouping OFF (byte-silent by construction). Session-only like QUESTION_ORDER. I/J2: every freshly-parsed paper ENTERS with the 'mcq' row (applyGroupingDefaults — the rest state is the MCQ-first grouped order).
 const GROUPING_USER_OFF = new Set(); // I/Round I J2: '<file name>' membership — the user UN-TICKED this paper's grouping, so the rest-state seed must NOT re-apply on any later re-parse; a deliberate re-tick or onResetPaper clears it (reset restores the start state, which since J2 is grouped). Session-only like PAPER_GROUPING.
 let QUESTION_DRAGGING = null;         // E/Round E2: { file, id } while a grip drag is in flight (HTML5 dragstart → drop); cleared on drop or refusal.
+/* acceptpack (Round E, 9 Dec 2026 + the same-day riders #1+#2): THE VIEW
+ * NOISE CHECKLIST - the retired B dropdown's state successor, now the
+ * REGISTRY HOME for every on-card overlay family: one key + one
+ * accessible name + one icon + ONE render-site gate per family.
+ * VIEW_NOISE_KEYS fixes the FOURTEEN-family enumeration in the
+ * checklist's own displayed order (the five taxonomy categories reusing
+ * the panel's ui.audit.cat.* labels, then the five card families in
+ * their fixed order, then the riders' four - marked-manual,
+ * marked-source, hand-edited, multi-correct; a 'multiple-correct-
+ * answers' code answers to the multi-correct key ALONE, exempt from the
+ * flags key); VIEW_NOISE is the in-view set (a
+ * key rides IN view while its chip holds checked). All-ON at birth =
+ * today's exact look; SESSION-ONLY: survives re-parses + re-renders +
+ * every bar rebuild (each rebuild re-derives the checks from the set) and
+ * is forgotten on reload - ZERO persistence, the storage surfaces never
+ * hear about it. View-only by construction: every read is a render-site
+ * gate, no model or writer byte ever moves. */
+const VIEW_NOISE_KEYS = ['parse', 'dropped', 'flags', 'grading', 'source',
+  'marks', 'shuffle', 'negmark', 'correct', 'comments',
+  'marked-manual', 'marked-source', 'hand-edited', 'multi-correct'];
+const VIEW_NOISE = new Set(VIEW_NOISE_KEYS);
+/* acceptpack rider #3 (10 Dec 2026): THE ICON-LEGEND REGISTRY - the
+ * key->glyph map lives HERE, beside the key registry, as the ONE source:
+ * the menu chip AND every page message site consume it (never a literal
+ * duplicated at a mount). Page glyphs are DECORATIVE spans (aria-hidden,
+ * WCAG 1.1.1 - the site's own text carries the accessible name), plain
+ * inline leading elements, so RTL flipping rides dir with zero
+ * positioning code. Zero i18n churn, zero model/writer/export bytes, zero
+ * app.css - the inline cssText is rider #1's own house idiom. */
+const VIEW_NOISE_GLYPHS = { parse: '\uD83D\uDCC4', dropped: '\uD83D\uDDD1', flags: '\u2691',
+  grading: '\u2696\uFE0F', source: '\uD83D\uDD0D',
+  marks: '\uD83C\uDFAF', shuffle: '\uD83D\uDD00', negmark: '\u2796',
+  correct: '\u2705', comments: '\uD83D\uDCAC',
+  'marked-manual': '\u270D\uFE0F', 'marked-source': '\uD83D\uDD8D\uFE0F',
+  'hand-edited': '\u270F\uFE0F', 'multi-correct': '\u2611\uFE0F' };
+function vmGlyphEl(key) {
+  const g = el('span', 'vnoise-glyph', VIEW_NOISE_GLYPHS[key] || '');
+  g.setAttribute('aria-hidden', 'true');
+  g.style.cssText = 'pointer-events:none;margin-inline-end:4px';
+  return g;
+}
+let FAQ_SEARCH = '';                  // B/auditfaq (9 Dec 2026): the FAQ dialog's held search state - reset on every open (the helpBtn route), re-applied verbatim to the fresh mounts at every locale re-mount
 const SETTINGS_STORAGE_KEY = 'word-to-moodle.settings.v1';
 
 /* ════ C/Round C1 ("remove a question", 29 Nov 2026) — session-only removal ════
@@ -437,6 +481,210 @@ function replayAddedQuestions(fileName, paper) {
   }
   return replayed;
 }
+/* ===== gsp (V15, 8 Dec 2026): the grading + settings pack's UI module pieces
+ *  - the two helpers the suites reach (the NEW-question seed, pure on its
+ *  entry; the warn-not-block walker) and the ONE per-answer % commit (the
+ *  marks-input law); the panel rows live in PANEL_SCHEMA below, the fold
+ *  chrome at the options zone. ===== */
+
+/** THE SEEDING (the fraction model's settings level): called at the
+ *  add-question CLICK on the fresh session entry - never from a parse - it
+ *  writes the settings-level default negative onto NEW MCQ questions only.
+ *  PURE on its entry: a 0 (or non-finite) setting adds NOTHING (the key
+ *  stays absent - no ghost entry); a non-zero finite value writes negPct
+ *  and, beside it (equs, Round A, 8 Dec 2026), the ORIGIN MARKER
+ *  negPctSeeded true - exactly those two fields, the FIRST the writer
+ *  survives on, the SECOND consumed only by the per-question badge read
+ *  (buildMoodleXml never reads the marker; entryHasEdits ignores it; the
+ *  author's own per-question write path deletes it - the explicit route);
+ *  a pre-set voice survives verbatim; idempotent on repeat. The entry is
+ *  the carrier: applySessionEdits replays negPct - never the marker - onto
+ *  the live q.sessionNegPct through every re-parse, so the seed survives
+ *  live re-parses exactly like every session voice. */
+function applyNewQuestionSeed(entry) {
+  if (!entry) return;
+  const v = SETTINGS.defaultNegativePercent;
+  if (typeof v === 'number' && Number.isFinite(v) && v !== 0) {
+    entry.negPct = v;
+    entry.negPctSeeded = true;
+  }
+}
+
+/** equs (Round A, 8 Dec 2026): the PER-QUESTION GRADING/SHUFFLE BADGES —
+ *  a PURE read returning the question fold's 0-2 badge chips as DESCRIPTORS
+ *  { text, cls, title } (the summary composes them between the
+ *  marking-style chip and the equation chip; the gsp row's own changes
+ *  already rerender this fold live). Essays carry none. Every MCQ carries
+ *  the SHUFFLE chip resolved exactly the way the writer ships it (the ONE
+ *  truth — resolvedShuffle): force-on / force-off, or follow-global
+ *  resolved against the live setting; a shuffled outcome rides the ok
+ *  family, a fixed one the warn family. The NEGATIVE chip rides the model
+ *  voice only (q.sessionNegPct, finite and non-zero); its ORIGIN comes
+ *  from the SESSION_EDITS entry — negPctSeeded true beside a matching
+ *  negPct reads the Settings-default seeded route (applyNewQuestionSeed
+ *  wrote both at the add-click); every other voice (an author-typed
+ *  percent deletes the marker on its own write path) reads the explicit
+ *  form. ZERO export-byte impact: buildMoodleXml never consumes the
+ *  marker, the replay never copies it, entryHasEdits ignores it — this
+ *  fn only READS. */
+function gradingBadges(paper, q) {
+  const out = [];
+  if (!q || q.type !== 'multichoice') return out;
+  if (typeof q.sessionNegPct === 'number' && Number.isFinite(q.sessionNegPct) && q.sessionNegPct !== 0) {
+    const key = paper && paper.fileName ? paper.fileName + '#' + q.id : String(q.id);
+    const e = SESSION_EDITS.get(key);
+    const seeded = !!(e && e.negPctSeeded === true && e.negPct === q.sessionNegPct);
+    out.push({
+      text: uiT(seeded ? 'ui.folds.neg-seeded-badge' : 'ui.folds.neg-explicit-badge', q.sessionNegPct),
+      cls: 'warn',
+      title: uiT('ui.folds.neg-badge-title'),
+    });
+  }
+  out.push({
+    text: uiT(q.sessionShuffle === 'on' ? 'ui.folds.shuffle-badge-on'
+      : q.sessionShuffle === 'off' ? 'ui.folds.shuffle-badge-off'
+      : resolvedShuffle(q) === 'true' ? 'ui.folds.shuffle-badge-follow-on'
+      : 'ui.folds.shuffle-badge-follow-off'),
+    cls: resolvedShuffle(q) === 'true' ? 'ok' : 'warn',
+    title: uiT('ui.folds.shuffle-badge-title'),
+  });
+  return out;
+}
+
+/** acceptpack (Round E, 9 Dec 2026) THE WRONG-SIDE WARN - the warn-not-block
+ *  helper adds the stale-voice reveal: a POSITIVE override on a MARKED-WRONG
+ *  answer raises ui.grading.warn-wrongpos (the wrong side can never resolve
+ *  positive - the writer's own sign guard ships every such voice negated,
+ *  so a positive here is a stale pre-round carrier: the advise says so,
+ *  warn, never block). A NEGATIVE on a wrong answer is ordinary negative
+ *  marking - never warned. The range + sum + correct-side sign warns hold;
+ *  the call never touches q.flags (flags feed the export guard; a fraction
+ *  value must never trip it) and never the writer. */
+function fractionWarnsFor(q) {
+  const opts = (q && q.options) || [];
+  const warns = [];
+  for (const o of opts) {
+    if (typeof o.sessionFrac !== 'number' || !Number.isFinite(o.sessionFrac)) continue;
+    if (Math.abs(o.sessionFrac) > 100 && warns.indexOf('ui.grading.warn-range') < 0)
+      warns.push('ui.grading.warn-range');
+    if (o.correct && o.sessionFrac < 0 && warns.indexOf('ui.grading.warn-sign') < 0)
+      warns.push('ui.grading.warn-sign');
+    if (!o.correct && o.sessionFrac > 0 && warns.indexOf('ui.grading.warn-wrongpos') < 0)
+      warns.push('ui.grading.warn-wrongpos');
+  }
+  const resolvedSum = (typeof answerFractionsFor === 'function')
+    ? answerFractionsFor(q).reduce((t, s) => t + Number(s), 0) : 0;
+  if (resolvedSum > 100 && warns.indexOf('ui.grading.warn-sum') < 0)
+    warns.push('ui.grading.warn-sum');
+  return warns;
+}
+
+/** acceptpack (Round E, 9 Dec 2026) THE WRONG-SIDE RETIREMENT + THE AUTO
+ *  RE-SPLIT. The % inputs ride beside CORRECT options only (the wrong-side
+ *  family retired loud: the advisor's census measured live 4 inputs per
+ *  single-correct question, 3 of them on wrong rows - Case A now shows the
+ *  ONE correct-side input, the wrong rows show none). Every finite edit:
+ *  the author's typed voice wins its slot (the entry's fracs carrier, o by
+ *  original index / a by added index - the same two indices the option
+ *  replay itself uses - plus the live model field), then THE AUTO RE-SPLIT
+ *  mirrors the writer's own headroom ladder live: the remaining correct
+ *  answers without an author voice take splitBudget(100 - the typed
+ *  correct sum) shares (the 7-dp last-absorbs law; 0s when the headroom is
+ *  spent), so the correct total stays EXACTLY 100 and the author never
+ *  does arithmetic. Machine-written shares ride a marker beside the values
+ *  (fracs.auto, consumed HERE alone): a share is re-splittable on every
+ *  later edit while an author's own typed voice - its marker deleted at
+ *  its own edit - holds its slot; a fully typed correct side is the
+ *  honest residue the sum warn names. A blank clears the field's own
+ *  voice + marker through the entryHasEdits cleanup, the standing law. */
+function onAnswerPctChange(paper, q, where, input) {
+  const key = paper.fileName + '#' + q.id;
+  const raw = input.value === '' ? NaN : Number(input.value);
+  /* acceptpack rider #4: a % voice lives in [0,100] - a non-blank
+   *  out-of-domain or junk commit dies at the gate: the box reverts to
+   *  the standing voice, no model byte moves, and blank keeps the
+   *  standing clear law (junk previously cleared the voice). */
+  if (input.value !== '' && !(Number.isFinite(raw) && raw >= 0 && raw <= 100)) {
+    input.value = typeof where.opt.sessionFrac === 'number' && Number.isFinite(where.opt.sessionFrac) ?
+      String(where.opt.sessionFrac) : '';
+    return;
+  }
+  const side = where.origIdx != null ? 'o' : 'a';
+  const ownIdx = where.origIdx != null ? where.origIdx : where.addIdx;
+  const autoKey = side + ':' + ownIdx;
+  if (Number.isFinite(raw)) {
+    const entry = sessionEditEntry(key);
+    if (!entry.fracs) entry.fracs = {};
+    if (!entry.fracs[side]) entry.fracs[side] = {};
+    if (entry.fracs.auto) delete entry.fracs.auto[autoKey];   /* typed now - the machine share dies with it */
+    entry.fracs[side][ownIdx] = raw;
+    where.opt.sessionFrac = raw;
+    /* the AUTO RE-SPLIT: the writer's own headroom ladder, mirrored live. */
+    const opts = q.options || [];
+    const autoOf = (o) => !!(entry.fracs.auto &&
+      entry.fracs.auto[(o.origIdx != null ? 'o:' + o.origIdx : 'a:' + o.addIdx)]);
+    const voiceOf = (o) =>
+      (typeof o.sessionFrac === 'number' && Number.isFinite(o.sessionFrac)) ? o.sessionFrac : null;
+    const typedSum = opts.reduce((s, o) => s +
+      (o.correct && voiceOf(o) !== null && !autoOf(o) ? voiceOf(o) : 0), 0);
+    const rest = opts.filter((o) => o.correct && (voiceOf(o) === null || autoOf(o)));
+    const shares = (100 - typedSum) > 0 ? splitBudget(100 - typedSum, rest.length)
+      : rest.map(() => '0');
+    rest.forEach((o, i) => {
+      const share = Number(shares[i]);
+      o.sessionFrac = share;
+      const os = o.origIdx != null ? 'o' : 'a';
+      const oi = o.origIdx != null ? o.origIdx : o.addIdx;
+      if (!entry.fracs[os]) entry.fracs[os] = {};
+      entry.fracs[os][oi] = share;
+      if (!entry.fracs.auto) entry.fracs.auto = {};
+      entry.fracs.auto[os + ':' + oi] = true;   /* a machine share: re-splittable, never a slot-winner */
+    });
+  } else {
+    const entry = SESSION_EDITS.get(key);
+    if (entry && entry.fracs) {
+      const mine = entry.fracs[side];
+      if (mine) {
+        delete mine[ownIdx];
+        if (!Object.keys(mine).length) delete entry.fracs[side];
+      }
+      if (entry.fracs.auto) {
+        delete entry.fracs.auto[autoKey];
+        if (!Object.keys(entry.fracs.auto).length) delete entry.fracs.auto;
+      }
+      /* acceptpack rider #4: a machine share is RE-SPLITTABLE, never a
+       * slot-winner, so the voice that just left invalidates the whole
+       * standing ladder - every surviving auto share dies at BOTH sides
+       * (store row + live model voice). The writer's headroom re-splits
+       * the voiceless side and the next render refills the boxes from
+       * the resolved ladder. A TYPED sibling (marker already gone)
+       * keeps its slot untouched. */
+      if (entry.fracs.auto) {
+        for (const o of (q.options || [])) {
+          const os = o.origIdx != null ? 'o' : 'a';
+          const oi = o.origIdx != null ? o.origIdx : o.addIdx;
+          if (entry.fracs.auto[os + ':' + oi]) {
+            delete entry.fracs.auto[os + ':' + oi];
+            if (entry.fracs[os]) {
+              delete entry.fracs[os][oi];
+              if (!Object.keys(entry.fracs[os]).length) delete entry.fracs[os];
+            }
+            delete o.sessionFrac;
+          }
+        }
+        if (!Object.keys(entry.fracs.auto).length) delete entry.fracs.auto;
+      }
+      if (!entry.fracs.o && !entry.fracs.a) delete entry.fracs;
+      if (!entryHasEdits(entry)) SESSION_EDITS.delete(key);
+    }
+    delete where.opt.sessionFrac;
+  }
+  console.log('ANSWER_PCT', JSON.stringify({ file: paper.fileName, question: q.id,
+    option: where.origIdx != null ? where.origIdx : 'add' + where.addIdx,
+    value: Number.isFinite(raw) ? raw : null }));
+  scheduleRerender(paper);
+}
+
 /** C2 click (add-question row): one click, blank at the end — the identity
  *  is frozen into the store, the skeleton is pushed into the live model and
  *  the card re-renders by the same light in-place route C1's remove uses.
@@ -446,6 +694,19 @@ function onAddQuestion(paper, type) {
   const rec = nextAddedIdentity(paper, type);
   ADDED_QUESTIONS.set(paper.fileName + '#' + rec.id, rec);
   paper.questions.push(buildAddedQuestion(rec));
+  /* gsp (V15, 8 Dec 2026): the settings-level default negative seeds the NEW
+   *  question AT THE CLICK - MCQ only, never a parse: the pure seed writes
+   *  the carrier entry, the live model mirrors it so the fold reads the
+   *  value before any re-parse, and applySessionEdits rewrites both sides
+   *  identically on every replay. A 0 (or non-finite) setting seeds
+   *  NOTHING - not even a ghost entry. */
+  const nq = paper.questions[paper.questions.length - 1];
+  const seedV = SETTINGS.defaultNegativePercent;
+  if (nq && nq.type === 'multichoice' &&
+      typeof seedV === 'number' && Number.isFinite(seedV) && seedV !== 0) {
+    applyNewQuestionSeed(sessionEditEntry(paper.fileName + '#' + nq.id));
+    nq.sessionNegPct = seedV;
+  }
   console.log('QUESTION_ADDED', JSON.stringify({ file: paper.fileName,
     question: rec.id, type: rec.type }));
   const entry = PAPERS.find((e) => e.paper === paper);
@@ -530,17 +791,16 @@ function buildGapsBanner(paper) {
  *  walk and the SAME per-question resolver the export walks, and when a
  *  paper WITH kept questions resolves to zero marks every one of them
  *  reaches Moodle at defaultgrade 0: loud, but never blocking. The standing
- *  gaps-banner family (buildGapsBanner's own pattern verbatim — R1: the
- *  icon decorates aria-hidden, the strong text carries the message) and
+ *  gaps-banner family (buildGapsBanner's own shape; acceptpack rider #3:
+ *  the icon is the MARKS registry glyph, still aria-hidden per R1 - the
+ *  strong text carries the message) and
  *  the same role=alert announce; no dialog anywhere in this round. A paper
  *  with NO kept question never mounts it (C1's blocked messaging owns
  *  that card — an empty export is not a zero-marks export). */
 function buildMarksZeroBanner() {
   const banner = el('div', 'gaps-banner zero-banner');
   banner.setAttribute('role', 'alert');
-  const ic = el('span', 'gaps-icon');
-  ic.setAttribute('aria-hidden', 'true');
-  ic.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 3 L1 21 L23 21 Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><line x1="12" y1="10" x2="12" y2="15" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="18.3" r="1.5" fill="currentColor"/></svg>';
+  const ic = vmGlyphEl('marks');   /* rider #3: the family's registry glyph replaces the bespoke SVG - one icon language, zero app.css */
   const txt = el('div', 'gaps-text');
   txt.append(el('strong', '', uiT('ui.card.marks-zero')));
   banner.append(ic, txt);
@@ -858,6 +1118,152 @@ function assertPreviewLabelIsolation() {
   return label === 'SAQ-01' && stub.name === 'B01' && stub.id === 'B1';
 }
 
+
+/** B/auditfaq (9 Dec 2026): the grading-note text factory - the ONE
+ *  three-branch composition behind BOTH surfaces: the MCQ fold's own
+ *  growEl rows and the audit panel's taxonomy rows read the SAME
+ *  ui.grading text for the same question (the census measures the pair),
+ *  so no surface ever hand-copies the other's chrome. Returns null
+ *  when the branch's own condition finds nothing - callers append
+ *  only what composes. */
+function gradingNoteText(q, w) {
+  if (w === 'ui.grading.warn-range') {
+    const o = (q.options || []).find((oo) =>
+      typeof oo.sessionFrac === 'number' && Math.abs(oo.sessionFrac) > 100);
+    return o ? uiT('ui.grading.warn-range', o.sessionFrac) : null;
+  }
+  if (w === 'ui.grading.warn-sign') {
+    const o = (q.options || []).find((oo) =>
+      oo.correct && typeof oo.sessionFrac === 'number' && oo.sessionFrac < 0);
+    return o ? uiT('ui.grading.warn-sign', o.sessionFrac) : null;
+  }
+  /* acceptpack (Round E, 9 Dec 2026): the wrong-side advise - the first
+   * stale POSITIVE wrong-side voice rides the note with its magnitude
+   * (composed by the same factory the MCQ fold + the audit panel render). */
+  if (w === 'ui.grading.warn-wrongpos') {
+    const o = (q.options || []).find((oo) =>
+      !oo.correct && typeof oo.sessionFrac === 'number' && oo.sessionFrac > 0);
+    return o ? uiT('ui.grading.warn-wrongpos', o.sessionFrac) : null;
+  }
+  if (w === 'ui.grading.warn-sum') {
+    const s = (typeof answerFractionsFor === 'function')
+      ? answerFractionsFor(q).reduce((t, ss) => t + Number(ss), 0) : 0;
+    return uiT('ui.grading.warn-sum', Math.round(s * 1e7) / 1e7);
+  }
+  return null;
+}
+
+/** B/auditfaq: the audit taxonomy collector - the card's every review
+ *  evidence grouped under the fixed five categories in their house
+ *  order: parse and dropped from the parse's own arrays, then the
+ *  kept questions' flags (question rows first, the paper-level row
+ *  last), the grading rows through the SAME fractionWarnsFor +
+ *  gradingNoteText pair the MCQ fold renders, and the source rows
+ *  through the SAME ui.source.warn line the src panel renders. The
+ *  kept set rides effectiveQuestions - the export's own order. VIEW
+ *  ONLY: reads the stores, writes nothing - the export bytes never
+ *  hear about this panel. acceptpack rider #2: every flags row now
+ *  carries its own flag CODE - the collector stays COMPLETE (zero view
+ *  logic here); the panel builder splits the codes between the flags
+ *  key and the multi-correct exemption. */
+function auditTaxonomyRows(paper) {
+  const kept = effectiveQuestions(paper);
+  const cats = {};
+  cats.parse = (paper.parseWarnings || []).map((t) =>
+    ({ warn: true, text: uiT('ui.picknote.prefix') + t }));
+  cats.dropped = (paper.droppedLines || []).map((t) => ({ warn: false, text: t }));
+  const flags = [];
+  for (const q of kept)
+    for (const f of (q.flags || []))
+      flags.push({ warn: false, code: f.code, text: previewLabel(q) + ' \u00b7 ' + f.code + ': ' + f.message });
+  for (const f of (paper.flags || []))
+    flags.push({ warn: false, code: f.code, text: uiT('ui.audit.paperflag') + ' \u00b7 ' + f.code + ': ' + f.message });
+  cats.flags = flags;
+  const grading = [];
+  for (const q of kept)
+    for (const w of fractionWarnsFor(q)) {
+      const txt = gradingNoteText(q, w);
+      if (txt) grading.push({ warn: false, text: previewLabel(q) + ' \u00b7 ' + txt });
+    }
+  cats.grading = grading;
+  const source = [];
+  for (const q of kept)
+    for (const lbl of (SRC_WARN.get(paper.fileName + '#' + q.id) || []))
+      source.push({ warn: false, text: previewLabel(q) + ' \u00b7 ' + uiT('ui.source.warn', lbl) });
+  cats.source = source;
+  return cats;
+}
+
+/** B/auditfaq: THE AUDIT PANEL - the card's review fold at both render
+ *  sites becomes the fixed five-category taxonomy itself. The mount
+ *  law: under the all filter the fold still mounts on the standing
+ *  review-worthy condition (dropped lines or parse warnings - zero
+ *  standing-pin drift); under a category filter it mounts whenever
+ *  THAT category holds a row. The view law: the fold stays
+ *  details.q.reviewfold BORN OPEN with the standing summary pair - the
+ *  qname title plus the standing law head exactly while parse or
+ *  dropped is in view - and the one category-count line joins it
+ *  under all only (the single-category view needs no census line:
+ *  the chip head carries the label + the count); the body holds one
+ *  .auditsec per non-empty category in the fixed order, each headed
+ *  by its own warn chip and carrying the category's rows. The U6
+ *  hooks law carries: the parse rows ride .note-warn with the
+ *  picknote prefix, the dropped rows plain notes. Returns null when
+ *  the filter leaves nothing in view. VIEW ONLY: the panel reads the
+ *  stores and writes nothing. */
+function buildAuditPanel(paper) {
+  /* acceptpack (Round E, 9 Dec 2026): the B dropdown's single-choice state
+   * retired with the select - the SAME builder now reads the VIEW NOISE
+   * checklist's in-view set. The mount law: the fold mounts whenever ANY
+   * in-view category holds a row (the B-era parse/dropped-or-nothing
+   * condition retired - a grading/flags/source-only paper now mounts,
+   * disclosed); the sections render the in-view AND non-empty categories
+   * in the fixed house order; the summary law head renders exactly while
+   * BOTH parse + dropped ride in view (their own counts carried over,
+   * empty or not); the count line composes ONLY the in-view non-empty
+   * categories. All-ON = today's exact bytes on every standing witness.
+   * acceptpack rider #2 (the registration law's panel arm): the flags
+   * section splits its rows - a 'multiple-correct-answers' row rides
+   * the multi-correct chip alone, every other code rides the flags
+   * chip (the on-card flag chip's LOUD registration mirrors here), so
+   * every count + row the fold renders rides the FILTERED set while
+   * the collector stays pure. */
+  const cats = auditTaxonomyRows(paper);
+  const order = ['parse', 'dropped', 'flags', 'grading', 'source'];
+  const inView = (k) => typeof VIEW_NOISE !== 'undefined' && VIEW_NOISE.has(k);
+  const rowInView = (k, row) => k === 'flags'
+    ? (row.code === 'multiple-correct-answers' ? inView('multi-correct') : inView('flags'))
+    : inView(k);
+  const nView = {};
+  for (const k of order) nView[k] = cats[k].filter((row) => rowInView(k, row)).length;
+  const visible = order.filter((k) => nView[k] > 0);
+  if (!visible.length) return null;
+  const det = el('details', 'q reviewfold');
+  const summary = el('summary');
+  summary.append(el('span', 'qname', uiT('ui.folds.review-list')));
+  if (inView('parse') && inView('dropped'))
+    summary.append(el('span', 'note',
+      uiT('ui.folds.review-summary', paper.droppedLines.length, paper.parseWarnings.length)));
+  summary.append(el('span', 'note', visible
+    .map((k) => uiT('ui.audit.count.' + k, nView[k]))
+    .join(' \u00b7 ')));
+  det.append(summary);
+  const rbody = el('div', 'body');
+  for (const k of visible) {
+    const sec = el('div', 'auditsec');
+    const head = chip(uiT('ui.audit.count.' + k, nView[k]), 'warn');
+    head.prepend(vmGlyphEl(k));   /* rider #3: the category's own registry glyph leads the card head (rows stay plain by scope) */
+    sec.append(head);
+    for (const row of cats[k])
+      if (rowInView(k, row))
+        sec.append(el('div', row.warn ? 'note note-warn' : 'note', row.text));
+    rbody.append(sec);
+  }
+  det.append(rbody);
+  det.open = true;   /* V4B carry: born open - the review list never hides behind a collapsed header at birth. */
+  return det;
+}
+
 /** D-18 (verifier spec item 4): the card-top flag chip cross-references the
  *  flagged questions in BOTH vocabularies — review/export language is A#/B#
  *  while the preview fold headings are D-16’s “MCQ-NN”/“SAQ-NN” — so “A27”
@@ -926,7 +1332,7 @@ function previewMarkup(html, blobMap, fileName) {
    *  the cropped PNG data-URI takes the img slot instead of the blob URL
    *  (dims prove via decode, not attrs). Omitted (every standing 2-arg
    *  caller) = identity, byte-for-byte today's markup. */
-  return String(html || '')
+  const out = String(html || '')
     .replace(/<img src="@@PLUGINFILE@@\/([^"]*)" alt="([^"]*)">/g, (whole, name, alt) => {
       const crop = fileName ? pictureCropFor(fileName, name) : null;
       if (crop) return '<img src="data:' + crop.mime + ';base64,' + crop.base64 +
@@ -936,6 +1342,65 @@ function previewMarkup(html, blobMap, fileName) {
       return '<span class="emf-note" data-pict="' + escapeHtml(name) + '">' +
         uiT('ui.pictures.emf-note', escapeHtml(name)) + '</span>';
     });
+  /* accfix (Round C, 8 Dec 2026) item 3: the model-region pair wrap at the
+   *  author read transform - a bare hand-typed $$ / \( pair in a stem or
+   *  rubric presents ONCE, rendered (the lean span the per-question pass
+   *  typesets). RAW is the honest full mirror (its delimiters ARE the
+   *  canonical raw presentation), so the wrap never runs there;
+   *  parser-wrapped regions arrive already spanned and are spared inside
+   *  the helper - every standing surface is byte-identity by construction. */
+  return SETTINGS.mathView === 'raw' ? out : wrapRichModelMath(out);
+}
+
+/* ── mathfix (Round D, 8 Dec 2026): THE MATH EDIT-HONESTY PACK ──────────────
+ * The two author symptoms reproduced live on the pristine build (the
+ * paste-over-pair discard: pasted bytes lost to a stale data-raw while
+ * the empty mint re-emitted from the cache, litter on every face and
+ * the model; the deletion-resurrection: an emptied stamped span
+ * resurrected its cache at capture — the author's deleted math came
+ * back, on the author face, both student views and the model) mint the
+ * THREE LAWS this pack now holds at every capture:
+ *   1. NO-RESURRECTION — an author deletion/emptying is final: a
+ *      capture never re-derives a stale data-raw;
+ *   2. PASTE-ADOPT — bytes the author pastes or types over/into a math
+ *      span are adopted as that span's NEW RAW TRUTH ($$…$$ the display
+ *      family, \( … \) the inline family — family BY DELIMITERS — bare
+ *      TeX residue inline-wrapped per the equs boundary), and the stale
+ *      cache is discarded;
+ *   3. EMPTY-PAIR HYGIENE — a bare-delimiter span never enters the
+ *      model: unstamped at render, dropped whole at capture — no litter
+ *      in the author view, the student views, the export or the census.
+ * The DRAIN travels by data-raw ABSENCE (it survives cloneNode, so the
+ * serialiser reads it) through the module surfaces below: the truth map
+ * (span → last-seen live bytes: baselined at bind, re-baselined after
+ * every render) and the drain set (the author has spoken over this
+ * span; its cache died). Pinned row-for-row by the mathfix/edit-honesty
+ * suite (11, registered LAST). */
+const MATH_AUTHOR_TRUTH = new WeakMap();
+const MATH_DRAINED = new WeakSet();
+
+/* mathfix (Round D): the sync the bind/input routes run — the author's
+ *  live bytes are the only truth a capture may read once they touched
+ *  the span. A span whose live text moved since the map's baseline
+ *  loses its render cache (data-raw/data-latex/data-mode + the
+ *  math-done/math-fallback classes) and is marked drained; a span the
+ *  map has not yet met is adopted (a fresh mint — nothing to kill); an
+ *  untouched span keeps byte-identical canonical captures. */
+function mathSpanTruthSync(root) {
+  if (!root || !root.querySelectorAll) return;
+  for (const span of root.querySelectorAll('.w2m-math')) {
+    const live = span.textContent;
+    const prior = MATH_AUTHOR_TRUTH.get(span);
+    if (prior === live) continue;
+    if (prior !== undefined) {
+      delete span.dataset.raw;
+      delete span.dataset.latex;
+      delete span.dataset.mode;
+      span.classList.remove('math-done', 'math-fallback');
+      MATH_DRAINED.add(span);
+    }
+    MATH_AUTHOR_TRUTH.set(span, live);
+  }
 }
 
 /** D-19 typeset-math view (PREVIEW-ONLY, verifier-spec 25 Nov): KaTeX — vendored
@@ -959,24 +1424,64 @@ function applyMathView(root, view) {
   for (const span of root.querySelectorAll('.w2m-math')) {
     if (span.classList.contains('math-done') || span.classList.contains('math-fallback')) continue;
     const raw = (span.dataset.raw || span.textContent).trim();
-    if (!/^\$\$[\s\S]*\$\$$/.test(raw)) continue;   // not an equation span — untouched
+    /* edtex (V16, 8 Dec 2026): the INLINE family \( … \) joins the standing
+     *  display family $$ … $$ on the same w2m-math path — inline BY
+     *  DEFINITION wherever it sits (the option-row d-19 law carried to
+     *  the new family): data-mode=inline, displayMode:false. Anything
+     *  else is not a math span — untouched. */
+    const inline = /^\\\([\s\S]*\\\)$/.test(raw);
+    if (!inline && !/^\$\$[\s\S]*\$\$$/.test(raw)) continue;   // not an equation span — untouched
+    /* mathfix (Round D, 8 Dec 2026): the EMPTY pair is NEVER STAMPED. The
+     *  pre-D code stamped data-raw/data-latex BEFORE its empty-pair guard
+     *  (the live repro measured data-raw="\(\)" on a fresh Sigma mint — the
+     *  cache that carried the empty pair into the model as litter), so the
+     *  quiet clause moved AHEAD of the stamps: a bare-delimiter span in
+     *  either family stays raw, unstamped and unrendered, never cried at;
+     *  the capture drops it whole (EMPTY-PAIR HYGIENE). */
+    if (!raw.slice(2, -2).trim()) continue;
     span.dataset.raw = raw;
-    span.dataset.latex = raw.slice(2, -2).trim();
+    span.dataset.latex = raw.slice(2, -2).trim();   // SAME slice indices: both delimiters are 2 bytes
+    if (inline) span.dataset.mode = 'inline';
     try {
-      /* inline family: option-row spans (data-mode=inline) render inline;
-       * stem/rubric spans keep display mode. */
+      /* inline family: option-row + author-inserted spans (data-mode=inline)
+       * render inline; stem/rubric display spans keep display mode. */
       span.innerHTML = katex.renderToString(span.dataset.latex,
         { displayMode: span.dataset.mode !== 'inline', throwOnError: true });
       span.classList.add('math-done');
+      /* mathfix (Round D): the render pass owns the truth-map baseline —
+       *  the POST-render live bytes (KaTeX markup) are what the next
+       *  input sync compares against, so an untouched rendered span
+       *  never false-drains (mid-span glyph text is STABLE between
+       *  input events; only an author edit moves it). */
+      MATH_AUTHOR_TRUTH.set(span, span.textContent);
     } catch (err) {
-      span.textContent = raw;   // the raw $$…$$ source stays
+      span.textContent = raw;   // the raw $$…$$ / \( … \) source stays
       span.classList.add('math-fallback');   // loud fail, never a blank gap
+      /* mathfix (Round D): the fallback render re-baselines the truth map
+       *  too (the raw bytes are now the live ones) — one map, one law. */
+      MATH_AUTHOR_TRUTH.set(span, span.textContent);
       const warn = document.createElement('span');
       warn.className = 'math-render-warn';
       warn.textContent = uiT('ui.toolbar.math-warn');
       span.after(warn);
     }
   }
+}
+
+/** equs (Round A, 8 Dec 2026) THE INSERT PASS - the mid-state closer. After
+ *  the toolbar's execCommand the freshly-inserted LaTeX pair stayed raw
+ *  until the next rerender (the blur capture at best - only once the author
+ *  left the region); the naive user saw raw delimiters after insert.
+ *  Called by the insert click RIGHT AFTER execCommand: it typesets the
+ *  just-wrapped pair AT ONCE on the focused editable. raw mode is a no-op
+ *  (applyMathView's own head test - the pair keeps its delimiters, which
+ *  IS the canonical raw view); a fresh EMPTY pair stays raw with no warn
+ *  (the empty-pair guard); already-done spans keep their render (the
+ *  math-done guard). Pure chrome: no model byte, no export byte. */
+function typesetFocusedEditable() {
+  const node = document.activeElement;
+  if (!node || node.nodeType !== 1 || !node.isContentEditable) return;
+  applyMathView(node, SETTINGS.mathView);
 }
 
 /** D-19 census helper (verifier methodology): every equation span's raw
@@ -1002,12 +1507,21 @@ function optionTextSpan(prefix, text, view) {
   const host = el('span', 'otext');
   text = String(text == null || text === '' ? uiT('ui.noText') : text);
   const mode = view || SETTINGS.mathView;
-  if (mode !== 'typeset' || text.indexOf('$$') < 0 || typeof katex === 'undefined') {
+  /* equs (Round A, 8 Dec 2026) EQUATION PRESENTATION INTEGRITY: the wrap
+   *  extends to BOTH math families (the adjudicated $$-only boundary - the
+   *  root cause of the inline pair sitting raw in a plain option's label
+   *  lived inside it): the combined regex wraps $$…$$ and \( … \) into the
+   *  SAME span shape, so an inserted inline pair renders like a display
+   *  one - ONE canonical presentation per mode on the option row. The raw
+   *  view keeps the honest full-mirror bytes for both families; the
+   *  model, the chips, the writer and the export bytes are untouched
+   *  (data-raw keeps the census checkable in both views). */
+  if (mode !== 'typeset' || !/\$\$[\s\S]+?\$\$|\\\([\s\S]+?\\\)/.test(text) || typeof katex === 'undefined') {
     host.textContent = prefix + text;   // raw mirror (or vendor missing)
     return host;
   }
   host.append(document.createTextNode(prefix));
-  const re = /\$\$([\s\S]+?)\$\$/g;
+  const re = /\$\$([\s\S]+?)\$\$|\\\(([\s\S]+?)\\\)/g;
   let last = 0, m;
   while ((m = re.exec(text)) !== null) {
     if (m.index > last) host.append(document.createTextNode(text.slice(last, m.index)));
@@ -1015,7 +1529,7 @@ function optionTextSpan(prefix, text, view) {
     span.className = 'w2m-math';
     span.dataset.mode = 'inline';
     span.dataset.raw = m[0];
-    span.dataset.latex = m[1].trim();
+    span.dataset.latex = (m[1] !== undefined ? m[1] : m[2]).trim();
     span.textContent = m[0];   // applyMathView typesets it on the card pass
     host.append(span);
     last = m.index + m[0].length;
@@ -1024,13 +1538,107 @@ function optionTextSpan(prefix, text, view) {
   return host;
 }
 
+/** equs (Round A, 8 Dec 2026) THE LABEL DEDUP (the naive-user law): the
+ *  RICH-option label is a text mirror only - its equation lives in the
+ *  rich block beside it, EXACTLY ONCE (the D-18 once-only intent the old
+ *  label mint leaked: opt.text keeps the raw pairs - no math strip at
+ *  09:888 - so the label showed the formula twice, once raw, beside the
+ *  block's typeset equation). This helper strips BOTH math families WHOLE
+ *  (the $$ display pair, the inline \( \) pair - the whole pair goes, the
+ *  inner text never kept) and collapses the whitespace the pair leaves
+ *  behind. Pure on strings; MODE-INDEPENDENT (raw and typeset both get the
+ *  deduped text - the canonical presentation of the equation is the
+ *  block); plain (non-rich) options never see it (optionTextSpan owns
+ *  their in-label rendering, the D-19 option-row law). The MINT keeps the
+ *  standing noText placeholder exactly when the original text was EMPTY;
+ *  an all-math text gives an EMPTY mirror label - never the placeholder. */
+function labelTextWithoutMath(text) {
+  return String(text == null ? '' : text)
+    .replace(/\$\$[\s\S]+?\$\$|\\\([\s\S]+?\\\)/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** equs (Round A, 8 Dec 2026) THE BLOCK PASS — the label dedup's block twin:
+ *  a rich-option block (img/table option) whose html carries a BARE math pair
+ *  gets the pair wrapped into the same w2m-math span shape optionTextSpan
+ *  mints for the plain rows (data-mode=inline — the option-row demotion),
+ *  so the fold/sv applyMathView pass typesets it and the naive reader sees
+ *  the equation ONCE, in the block — never raw delimiters beside the
+ *  deduped label. Parser-fed options already carry their mints, so the
+ *  helper SPARES every existing .w2m-math span (the split below — a
+ *  re-wrap would nest double spans); real fixtures are byte-identical,
+ *  and no bare pair (or vendor missing) returns the input untouched.
+ *  READ surfaces only (the sv block + the author card's read-mode block):
+ *  the edit-mode editable is the Capture Path and keeps its verbatim
+ *  markup — the model, the chips, the writer and the export bytes are
+ *  untouched (data-raw keeps the census checkable in both views). */
+function wrapRichOptionMath(html) {
+  const src = String(html || '');
+  if (!/\$\$[\s\S]+?\$\$|\\\([\s\S]+?\\\)/.test(src)) return src;
+  const re = /\$\$([\s\S]+?)\$\$|\\\(([\s\S]+?)\\\)/;
+  const parts = src.split(/(<span class="w2m-math"[\s\S]*?<\/span>)/);
+  let out = '';
+  for (let i = 0; i < parts.length; i++) {
+    if (i % 2 === 1) { out += parts[i]; continue; }   // an existing span — spared
+    out += parts[i].replace(re, (whole, disp, inl) =>
+      '<span class="w2m-math" data-mode="inline" data-raw="' + escapeHtml(whole) +
+      '" data-latex="' + escapeHtml((disp !== undefined ? disp : inl).trim()) +
+      '">' + escapeHtml(whole) + '</span>');
+  }
+  return out;
+}
+
+/* accfix (Round C, 8 Dec 2026) THE MODEL-REGION WRAPPER - the equs
+ *  option-row law's model-region twin (the author's item-3 acceptance
+ *  cell: a hand-typed math pair in a stem or rubric "is not really
+ *  working correctly"). A BARE $$ display pair wraps into the canonical
+ *  lean model span (NO data-mode - the stem/rubric display law); a bare
+ *  \( inline pair wraps into the SAME span with data-mode="inline"
+ *  (inline BY DEFINITION wherever it sits, the edtex V16 family law) -
+ *  so every READ surface presents the equation ONCE, rendered by the
+ *  standing per-question applyMathView pass, never raw delimiters beside
+ *  the text. Existing spans are SPARED (this same split-and-skip walk -
+ *  never a double wrap); an empty pair or a pair-less line is
+ *  BYTE-IDENTITY. The inner bytes ride VERBATIM: model html arrives
+ *  already escaped, so no re-escape (the lean span is exactly the shape
+ *  the edit-mode serialiser restores its data-raw spans into - the
+ *  standing capture contract). Wired ONLY inside previewMarkup +
+ *  studentPreviewMarkup behind the mathView gate: RAW keeps the honest
+ *  full mirror (its delimiters ARE the canonical raw presentation).
+ *  ZERO writer/export bytes; applyMathView re-derives data-raw and
+ *  data-latex from the span's own text at read time. */
+function wrapRichModelMath(html) {
+  const src = String(html || '');
+  if (!/\$\$[\s\S]+?\$\$|\\\([\s\S]+?\\\)/.test(src)) return src;
+  const re = /\$\$([\s\S]+?)\$\$|\\\(([\s\S]+?)\\\)/;
+  const parts = src.split(/(<span class="w2m-math"[\s\S]*?<\/span>)/);
+  let out = '';
+  for (let i = 0; i < parts.length; i++) {
+    if (i % 2 === 1) { out += parts[i]; continue; }   // an existing span - spared
+    out += parts[i].replace(re, (whole, disp) =>
+      disp !== undefined
+        ? '<span class="w2m-math">' + whole + '</span>'
+        : '<span class="w2m-math" data-mode="inline">' + whole + '</span>');
+  }
+  return out;
+}
+
 /* ════ D-28 (cont.): the capture path — serialiser, toolbar, row structure ════
  * The editable regions are the same preview-rich blocks the card already
  * renders (blob: images, KaTeX spans) — capture serialises them back into
  * the model dialect ONLY when the user actually typed (dirty flag), so a
  * zero-edit session never rewrites a byte and the standing pins stay safe
- * by construction. Math spans re-emit canonically from data-raw (the
- * parser's exact bytes, section 5); preview img blob: URLs map back to
+ * by construction. Math spans serialise by the MATH EDIT-HONESTY law
+ * (mathfix, Round D): an UNTOUCHED cache (data-raw, non-bare) re-emits
+ * canonically, byte-identical (the parser's exact bytes, section 5 —
+ * the input-time sync drains an author-touched span's stamp, so a cache
+ * the capture still reads is a cache the author never touched); a
+ * CACHE-LESS span reads the author's LIVE bytes: emptied or bare pairs
+ * drop whole (a deletion is deliberate — never drop-reported), a
+ * complete $$…$$ / \( … \) pair adopts as the span's new raw truth,
+ * bare TeX residue inline-wraps per the equs boundary, plain prose
+ * degrades to text; preview img blob: URLs map back to
  * @@PLUGINFILE@@ names in the parser's own <img src alt> shape; toolbar/
  * paste junk (b/i/font, arbitrary styles) normalises to the writer dialect
  * (strong/em + <span style="color:#RRGGBB"> — the exact shape E1 paints on
@@ -1062,7 +1670,13 @@ function sessionEditEntry(key) {
 function entryHasEdits(e) {
   return !!((typeof e.stem === 'string') || (typeof e.grader === 'string') ||
     (typeof e.marks === 'number') || (e.optTexts && Object.keys(e.optTexts).length) || (e.deleted && e.deleted.size) ||
-    (Array.isArray(e.added) && e.added.length));
+    (Array.isArray(e.added) && e.added.length) ||
+    /* gsp (V15, 8 Dec 2026): the pack's three voices are content too - a
+     *  tri-state shuffle, a per-question negPct or a per-answer % must
+     *  keep the entry alive through the blank-capture cleanup law, or
+     *  the next text commit would erase the author's grading choices. */
+    (e.shuffle === 'on' || e.shuffle === 'off') || (typeof e.negPct === 'number') ||
+    (e.fracs && (Object.keys(e.fracs.o || {}).length || Object.keys(e.fracs.a || {}).length)));
 }
 
 function scheduleRerender(paper) {
@@ -1082,10 +1696,42 @@ function serialiseEditable(root, blobMap, flat) {
   const clone = root.cloneNode(true);
   const ph = (s) => document.createTextNode('\uE000' + (canon.push(s) - 1) + '\uE001');
   for (const warn of Array.from(clone.querySelectorAll('.math-render-warn'))) warn.remove();   // preview chrome
+  /* mathfix (Round D, 8 Dec 2026): the THREE-WAY math law at the capture.
+   *  The drain rides to the clone as data-raw ABSENCE (the input-time
+   *  sync deleted the stamp on the live span BEFORE the clone was made),
+   *  so the three cases read from clone bytes alone, zero live state:
+   *  (1) a NON-BARE cache the author never touched — canonical bytes
+   *  from the cache, the standing capture contract, byte-identical;
+   *  (2) cache-less (or a cached bare pair) — the author's LIVE bytes
+   *  are the only truth (the pre-D clause resurrected a stale cache
+   *  here: deleted math came back, pasted bytes never arrived): an
+   *  emptied or bare pair drops WHOLE (NO-RESURRECTION — the deletion
+   *  empties the model too, and stays silent: it is the author's act,
+   *  not dropped content), a complete $$…$$ / \( … \) pair ADOPTS as
+   *  the new raw truth (family BY DELIMITERS — data-mode never
+   *  serialises), bare TeX residue (\ characters, braces, exponents)
+   *  inline-wraps per the equs boundary, plain prose degrades to text —
+   *  no span husk ever reaches the model (EMPTY-PAIR HYGIENE end to
+   *  end). */
+  const barePair = (t) =>
+    (/^\$\$[\s\S]*\$\$$/.test(t) || /^\\\([\s\S]*\\\)$/.test(t)) && !t.slice(2, -2).trim();
   for (const span of Array.from(clone.querySelectorAll('.w2m-math'))) {
-    const raw = ((span.dataset && span.dataset.raw) || span.textContent || '').trim();
-    const node = ph('<span class="w2m-math">' + escapeHtml(raw) + '</span>');
-    span.replaceWith(node);
+    const cached = ((span.dataset && span.dataset.raw) || '').trim();
+    if (cached && !barePair(cached)) {
+      span.replaceWith(ph('<span class="w2m-math">' + escapeHtml(cached) + '</span>'));
+      continue;
+    }
+    const live = (span.textContent || '').trim();
+    if (!live || barePair(live)) { span.remove(); continue; }
+    if (/^\$\$[\s\S]*\$\$$/.test(live) || /^\\\([\s\S]*\\\)$/.test(live)) {
+      span.replaceWith(ph('<span class="w2m-math">' + escapeHtml(live) + '</span>'));
+      continue;
+    }
+    if (/[\\{}^_]/.test(live)) {
+      span.replaceWith(ph('<span class="w2m-math">' + escapeHtml('\\(' + live + '\\)') + '</span>'));
+      continue;
+    }
+    span.replaceWith(document.createTextNode(live));
   }
   const rev = new Map();
   if (blobMap) for (const [nm, url] of blobMap.entries()) rev.set(url, nm);
@@ -1227,6 +1873,13 @@ function bindEditable(region, paper, q, where, blobMap, modelHtml) {
   region.dataset.edqid = q.id;
   region.dataset.edrole = (where === 'stem' || where === 'grader') ? where : 'option';
   region.w2mBlobMap = blobMap;
+  /* mathfix (Round D): bind-time adoption — every span in the fresh
+   *  region enters the truth map at bind (its live bytes are the truth
+   *  from the first keystroke); the render pass then re-baselines the
+   *  spans it renders. A span the map has not met is adopted WITHOUT a
+   *  drain (a fresh Sigma mint — nothing to kill); only a span whose
+   *  live bytes CHANGED since the map learned them drains. */
+  mathSpanTruthSync(region);
   stashOriginalImages(region, modelHtml);
   if (where !== 'stem' && where !== 'grader')
     region.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') ev.preventDefault(); });   // options stay single-line
@@ -1243,7 +1896,13 @@ function bindEditable(region, paper, q, where, blobMap, modelHtml) {
       region.dataset.dirty = '1';
     }
   });
-  region.addEventListener('input', () => { region.dataset.dirty = '1'; });
+  /* mathfix (Round D, 8 Dec 2026): the input-time truth sync — bytes the
+   *  author types or pastes over a math span drain its stale render
+   *  cache AT THE MOMENT they land (deletion is final; the paste becomes
+   *  the span's new raw truth; the drain rides to the capture as data-raw
+   *  absence), while a span whose live bytes did not move keeps its
+   *  byte-identical canonical capture. */
+  region.addEventListener('input', () => { region.dataset.dirty = '1'; mathSpanTruthSync(region); });
   region.addEventListener('blur', () => {
     if (!region.dataset.dirty) return;
     region.dataset.dirty = '';
@@ -1297,8 +1956,181 @@ function bindEditable(region, paper, q, where, blobMap, modelHtml) {
     console.log('EDIT_CAPTURED', JSON.stringify({ file: paper.fileName, question: q.id,
       where: (where === 'stem' || where === 'grader') ? where : 'option',
       bytes: cap.html.length, dropped: cap.dropped ? cap.dropped.length : 0 }));
+    /* cuepost (Round F, 10 Dec 2026): the card-edit commit calls the same
+     *  bridge reparseAll runs after applySessionEdits - the committed
+     *  region (and any other replay-erased region of this paper) carries
+     *  its cue bold exactly like a re-parsed one, NO untick/tick needed;
+     *  the stored bytes stay verbatim (the bridge mints the live model
+     *  only), the quiet worlds byte-held (the E-bridge identity laws). */
+    reapplyCueToEdits(SESSION_EDITS, paper.fileName, paper);
     scheduleRerender(paper);
   });
+}
+
+/* ── edtex (Round V16, 8 Dec 2026): the editor source + LaTeX pack ──
+ *  One law above all: the author's bytes ARE the model bytes. The panel
+ *  below reveals the model html behind the rendered editor (stem,
+ *  options, model answer) and saves edits through applySourceEdit — a
+ *  callable core (the U2 storePasteContent precedent) sharing the blur
+ *  capture's exact per-branch carrier law, so an applied source edit and
+ *  a toolbar edit store the SAME entry shape and replay identically. The
+ *  strip is parse-time only; source bytes never meet it in any state (the
+ *  agent.md 13(d) editor-exempt law carries VERBATIM). */
+
+function inlineMathSpanHtml(tex) {
+  /* Pure builder (row-testable): the canonical inline span. escapeHtml
+   *  lands the delimiters + TeX as text nodes in the editable DOM; the
+   *  capture's placeholder re-emit produces the SAME canonical bytes from
+   *  the raw, so the model form is byte-identical whichever route wrote
+   *  it. TeX letters, braces and backslashes are never escape targets. */
+  return '<span class="w2m-math">' + escapeHtml('\\(' + String(tex || '') + '\\)') + '</span>';
+}
+
+function applySourceEdit(paper, q, where, bytes) {
+  const isStem = where === 'stem';
+  const isGrader = where === 'grader';
+  const current = isStem ? (q.html || '')
+    : isGrader ? (q.graderInfo || '')
+    : ((where.opt && where.opt.html) || '');
+  if (bytes === current) return;   // the no-op law (the 1356 capture law): same-bytes apply mints NO entry
+  const key = paper.fileName + '#' + q.id;
+  const e = sessionEditEntry(key);
+  if (isStem) {
+    e.stem = bytes; q.html = bytes; q.text = plainFromModelHtml(bytes);
+    deriveEssayMarks(q);   // v4d: an edited essay stem re-derives grade + missing-marks (MCQ stems no-op through the guard)
+  } else if (isGrader) {
+    const fromEmpty = modelAnswerMissing(q);   // K/Round K: BEFORE the write — was this answer missing?
+    e.grader = bytes; q.graderInfo = bytes;
+    e.graderFromEmpty = !!e.graderFromEmpty || fromEmpty;   // sticky: the audit keeps saying "typed answer" once true
+    resolveModelAnswer(q);
+  } else {
+    if (where.addIdx != null) {
+      if (!Array.isArray(e.added)) e.added = [];
+      if (!e.added[where.addIdx]) e.added[where.addIdx] = { html: '' };
+      e.added[where.addIdx].html = bytes;
+    } else {
+      if (!e.optTexts) e.optTexts = {};
+      e.optTexts[where.origIdx] = bytes;
+    }
+    where.opt.html = bytes;
+    where.opt.plain = plainFromModelHtml(bytes);
+    where.opt.text = normSpace(where.opt.plain);
+  }
+  /* The same tail every blur capture runs — the media attach, the
+   *  blank-entry cleanup, one console marker, one rerender. THE BYTES
+   *  ARE STORED VERBATIM: no serialiser walk, no whitelist, no strip —
+   *  the export replay replaces the region wholesale, so the writer
+   *  writes exactly these bytes through the CDATA passthrough. */
+  attachEditorMediaLive(paper, q);
+  if (!entryHasEdits(e)) SESSION_EDITS.delete(key);
+  console.log('SOURCE_EDIT', JSON.stringify({ file: paper.fileName, question: q.id,
+    where: (isStem || isGrader) ? where : 'option', bytes: bytes.length }));
+  /* cuepost (Round F, 10 Dec 2026): the source-apply twin of the
+   *  blur-commit bridge above - the committed region re-composes its cue
+   *  bold exactly like a re-parse (the stored bytes stay verbatim, the
+   *  bridge mints the live model only; the quiet worlds byte-held). */
+  reapplyCueToEdits(SESSION_EDITS, paper.fileName, paper);
+  scheduleRerender(paper);
+}
+
+/** edtex (V16): the DOMParser well-formedness probe behind the panel's
+ *  warn-never-block Apply — XHTML-parse the region bytes; a parsererror
+ *  (or a throwing parse) means unbalanced tags or unescaped markup. The
+ *  note lands in SRC_WARN and shows in the fresh panel LOUDLY, but NEVER
+ *  blocks: the author bytes are the point. */
+function srcWellFormed(bytes) {
+  try {
+    const doc = new DOMParser().parseFromString('<div>' + bytes + '</div>', 'application/xhtml+xml');
+    return !doc.querySelector('parsererror');
+  } catch (err) {
+    return false;
+  }
+}
+
+function sourcePanel(paper, q) {
+  /* accfix (Round C, 8 Dec 2026) LIVE APPLY (the author's item-4 mandate,
+   *  verbatim: "I do not want to have apply and cancel btn for html
+   *  source, I WANT ANY CHANGES ON THE SOURCE BE VISIBLE ON THE EDITOR
+   *  as soon as the change happened"). The fold body's LAST content
+   *  section while the Source toggle opened it: raw model bytes per
+   *  editable region, one textarea each. THE ACTS ROW IS GONE (the
+   *  apply/cancel pair died with its two i18n keys): every textarea
+   *  applies BY ITSELF after a 300ms trailing debounce through the SAME
+   *  applySourceEdit per-branch carrier - the entry verbatim, the export
+   *  replay untouched, one console marker + one scheduled rerender per
+   *  apply. SRC_WARN is rewritten PER APPLY (the fresh panel's warn
+   *  lines = exactly the latest apply's notes, warn-never-block carried:
+   *  badly-formed bytes still save, loudly noted). TYPING-IS-TRUTH:
+   *  while a textarea of this panel is FOCUSED the card rebuild defers
+   *  (rerenderPaper's guard) and the first unfocused moment recomposes -
+   *  the author's in-flight typing is the truth, its value + caret +
+   *  focus held across the deferral. The revert path is the question's
+   *  own reset arrow, never a panel control. The panel itself still
+   *  moves ZERO bytes - the export reads the same model with or without
+   *  it. Its own class 'srcpanel': never 'editrow' (that class is the
+   *  add-option census family) and never 'gsprow'. */
+  const key = paper.fileName + '#' + q.id;
+  const panel = el('div', 'srcpanel');
+  panel.style.cssText = 'margin-top:8px;border:1px dashed var(--line);border-radius:8px;padding:8px 10px';
+  panel.append(el('div', 'note', uiT('ui.source.note')));
+  panel.append(el('div', 'note', uiT('ui.source.live-note')));
+  for (const label of (SRC_WARN.get(key) || []))
+    panel.append(el('div', 'note', uiT('ui.source.warn', label)));
+  const liveBytes = (w) => w === 'stem' ? (q.html || '')
+    : w === 'grader' ? (q.graderInfo || '')
+    : ((w.opt && w.opt.html) || '');
+  const mkArea = (label, where, current) => {
+    const wrap = el('div', 'ctl');
+    wrap.style.cssText = 'margin-top:6px';
+    const lbl = el('label', '', label);
+    lbl.style.cssText = 'display:block;font-size:.78rem';
+    wrap.append(lbl);
+    const ta = el('textarea');
+    ta.rows = 4;
+    ta.spellcheck = false;
+    ta.style.cssText = 'display:block;width:100%;box-sizing:border-box;margin-top:2px;padding:6px;border:1px solid var(--line);border-radius:6px;font:.78rem/1.4 ui-monospace,Consolas,monospace';
+    ta.value = current;
+    /* THE LIVE APPLY: a 300ms trailing debounce per textarea, through
+     *  the same carrier the blur capture and the toolbar ride; the
+     *  same-bytes no-op law holds BEFORE the warn rewrite (the
+     *  was-already-true world mints nothing). The timer is a plain
+     *  closure captive - the node and its timer die together with the
+     *  panel. */
+    let liveTo = null;
+    ta.addEventListener('input', () => {
+      clearTimeout(liveTo);
+      liveTo = setTimeout(() => {
+        liveTo = null;
+        const bytes = ta.value;
+        if (bytes === liveBytes(where)) return;   // the no-op law
+        SRC_WARN.set(key, srcWellFormed(bytes) ? [] : [label]);
+        applySourceEdit(paper, q, where, bytes);   // warn NEVER blocks: the save happens regardless
+      }, 300);
+    });
+    /* TYPING-IS-TRUTH: when a rebuild deferred while THIS panel was
+     *  focused, the first unfocused moment recomposes the card from
+     *  the live model bytes. Deferred one macrotask - the
+     *  scheduleRerender law: a focusout sits inside a click on another
+     *  control, and that click must complete on the still-live node. */
+    ta.addEventListener('focusout', () => {
+      setTimeout(() => {
+        const entry = PAPERS.find((en) => en.paper === paper);
+        if (entry && entry.recomposeAfterFocus) rerenderPaper(entry);
+      }, 0);
+    });
+    wrap.append(ta);
+    panel.append(wrap);
+  };
+  mkArea(uiT('ui.source.stem'), 'stem', q.html || '');
+  if (q.type === 'multichoice') {
+    q.options.forEach((opt, i) => {
+      const where = opt.origIdx != null ? { opt, origIdx: opt.origIdx } : { opt, addIdx: opt.addIdx };
+      mkArea(uiT('ui.source.option', moodleOptionNumber(i)), where, opt.html || '');
+    });
+  } else if (q.graderInfo || modelAnswerMissing(q)) {   // the 4227 edit-mode law
+    mkArea(uiT('ui.source.grader'), 'grader', q.graderInfo || '');
+  }
+  return panel;
 }
 
 function onAddOption(paper, q) {
@@ -1317,10 +2149,32 @@ function onDeleteOption(paper, q, where) {
   const e = sessionEditEntry(key);
   if (where.addIdx != null) {
     if (Array.isArray(e.added)) e.added.splice(where.addIdx, 1);
+    /* gsp (V15, 8 Dec 2026): the deleted added row's per-answer % voice
+     *  follows it, and the survivors' voices shift into the dense addIdx
+     *  space the renormaliser below rebuilds - fracs.a stays keyed to the
+     *  arrangement the author sees, like the added rows themselves. */
+    if (e.fracs && e.fracs.a) {
+      const shifted = {};
+      Object.keys(e.fracs.a).forEach((k0) => {
+        const n0 = Number(k0);
+        if (n0 === where.addIdx) return;
+        shifted[n0 > where.addIdx ? n0 - 1 : n0] = e.fracs.a[k0];
+      });
+      e.fracs.a = shifted;
+      if (!Object.keys(shifted).length) delete e.fracs.a;
+      if (e.fracs && !e.fracs.o && !e.fracs.a) delete e.fracs;
+    }
   } else {
     if (!e.deleted) e.deleted = new Set();
     e.deleted.add(where.origIdx);
     if (e.optTexts) delete e.optTexts[where.origIdx];
+    /* gsp: an original row's % voice drops with it - origIdx is a stable
+     *  identity, so the surviving voices never re-key. */
+    if (e.fracs && e.fracs.o) {
+      delete e.fracs.o[where.origIdx];
+      if (!Object.keys(e.fracs.o).length) delete e.fracs.o;
+      if (e.fracs && !e.fracs.o && !e.fracs.a) delete e.fracs;
+    }
   }
   const at = q.options.indexOf(where.opt);
   q.options.splice(at, 1);
@@ -1418,6 +2272,30 @@ function questionEditBar(paper, q) {
   bar.append(el('span', 'sep'));
   btn(uiT('ui.toolbar.clear-label'), uiT('ui.toolbar.clear'),
     () => document.execCommand('removeFormat'));
+  /* edtex (V16, 8 Dec 2026): the LATEX INLINE-PAIR insert — the same
+   *  w2m-math path the standing $$…$$ display math owns, in the inline
+   *  form \( … \). The toolbar's mousedown-prevent keeps the selection;
+   *  the click wraps the selected text between the delimiters (an empty
+   *  selection inserts the bare pair for the author to type into — the
+   *  title carries the behaviour). Offline execCommand insertHTML, the
+   *  picture button's own family. mathfix (Round D) re-pin: the bare
+   *  mint is NEVER stamped (EMPTY-PAIR HYGIENE — applyMathView's quiet
+   *  clause now sits AHEAD of its stamps) and a mint-only session
+   *  commits NOTHING (the capture drops the bare span whole — no
+   *  litter ever reaches the model, the author face, the student views,
+   *  the export or the census); what the author types into the pair
+   *  ADOPTS at the capture as its raw truth (family BY DELIMITERS —
+   *  \( … \) inline, $$…$$ display; bare TeX residue wraps inline,
+   *  plain prose degrades to text), and applyMathView typesets a
+   *  filled pair INLINE (never .katex-display). TeX bytes reach the
+   *  model unchanged. */
+  btn('\\( \\)', uiT('ui.toolbar.math-inline'), () => {
+    const sel = String(window.getSelection());
+    document.execCommand('insertHTML', false, inlineMathSpanHtml(sel));
+    typesetFocusedEditable();   // equs: the fresh pair typesets AT ONCE - no mid-state
+    console.log('LATEX_INLINE', JSON.stringify({ file: paper.fileName,
+      question: q.id, wrapped: sel.length > 0 }));
+  });
   const picBtn = btn(uiT('ui.toolbar.picture-label'), uiT('ui.toolbar.picture'),
     () => onInsertPicture(paper, q, picBtn));
   bar.append(el('span', 'sep'));
@@ -1435,6 +2313,30 @@ function questionEditBar(paper, q) {
   const lane = moveContext(paper, q);
   moveUp.disabled = lane.at <= 0;
   moveDown.disabled = lane.at < 0 || lane.at >= lane.lane.length - 1;
+  bar.append(el('span', 'sep'));
+  /* edtex (V16, 8 Dec 2026): SOURCE VIEW/EDIT toggle — opens the question's
+   *  source panel at the fold's end: the model html behind the editable
+   *  regions (stem, options, model answer) as raw textareas; Apply saves
+   *  through applySourceEdit — the same per-branch carrier law as the
+   *  toolbar's blur capture, so a source edit IS a real edit on the same
+   *  SESSION_EDITS entry (the agent.md 13(d) editor-exempt law carries:
+   *  bytes are stored verbatim, never stripped, never serialiser-walked).
+   *  Pure chrome state: SOURCE_OPEN only decides whether the panel renders.
+   *  The button toggles + rerenders; the panel's own Cancel closes it.
+   *  equs (Round A, 8 Dec 2026): the ACTIVE FACE — the button carries the
+   *  STABLE class srcbtn and, at birth, the pressed class src-open while
+   *  the key holds (an open panel is visible chrome on the control itself:
+   *  a naive author sees which fold owns it). The card rebuilds on every
+   *  rerender and the mint reads the key, so no stale state can outlive a
+   *  rebuild — both close paths delete the key + rerender, REMOVAL BY
+   *  CONSTRUCTION; the paint rule lives in css/app.css beside the editbar
+   *  family. */
+  const srcKey = paper.fileName + '#' + q.id;
+  btn(uiT('ui.toolbar.source-label'), uiT('ui.toolbar.source'), () => {
+    if (SOURCE_OPEN.has(srcKey)) SOURCE_OPEN.delete(srcKey);
+    else SOURCE_OPEN.add(srcKey);
+    scheduleRerender(paper);
+  }, SOURCE_OPEN.has(srcKey) ? 'srcbtn src-open' : 'srcbtn');
   if (q.sessionAdded) {   /* C/Round C2: an added question has the ONE undo that fits it */
     btn(uiT('ui.toolbar.discard-added'),
       uiT('ui.toolbar.discard-added-title'),
@@ -1541,6 +2443,14 @@ function questionEditBar(paper, q) {
   mkIn.addEventListener('change', () => {
     const key = paper.fileName + '#' + q.id;
     const raw = mkIn.value === '' ? NaN : Number(mkIn.value);
+    /* acceptpack rider #4: marks floor at 0, no cap - a non-blank
+     *  negative or junk commit dies at the gate: the box reverts to
+     *  the ladder's own resolved rung, blank keeps the standing clear
+     *  law (junk previously cleared the voice). */
+    if (mkIn.value !== '' && !(Number.isFinite(raw) && raw >= 0)) {
+      mkIn.value = String(resolvedDisplayMarks(q));
+      return;
+    }
     if (Number.isFinite(raw)) {
       const e = sessionEditEntry(key);
       e.marks = raw;
@@ -1682,7 +2592,7 @@ function studentPreviewMarkup(html, blobMap, fileName) {
    *  view is a VIEW of the same paper the author exports, never a
    *  second source of truth). Omitted (every standing 2-arg caller) =
    *  identity, byte-for-byte today's markup. */
-  return String(html || '')
+  const out = String(html || '')
     .replace(/<img src="@@PLUGINFILE@@\/([^"]*)" alt="([^"]*)">/g, (whole, name, alt) => {
       const crop = fileName ? pictureCropFor(fileName, name) : null;
       if (crop) return '<img src="data:' + crop.mime + ';base64,' + crop.base64 +
@@ -1692,6 +2602,11 @@ function studentPreviewMarkup(html, blobMap, fileName) {
       return '<span class="sv-pictnote">' +
         uiT('ui.student.pictnote', escapeHtml(name)) + '</span>';
     });
+  /* accfix (Round C, 8 Dec 2026) item 3: the student surface mirrors the
+   *  author read transform - a bare pair wraps to its lean span and the
+   *  standing per-question pass typesets it ONCE; RAW keeps the honest
+   *  full mirror; pair-less bytes stay byte-identity. */
+  return SETTINGS.mathView === 'raw' ? out : wrapRichModelMath(out);
 }
 
 /** Build the student surface for one paper (detached — the student-view
@@ -1701,7 +2616,14 @@ function renderStudentPaper(paper, blobMap) {
   blobMap = blobMap || new Map();
   const wrap = el('div', 'studentview');
   wrap.append(el('p', 'sv-banner', uiT('ui.student.banner')));
-  if (SETTINGS.shuffleAnswers)
+  /* gsp (V15, 8 Dec 2026): the shuffle note is RESOLVED-TRUTH driven now -
+   *  it renders when ANY exported multichoice question resolves shuffle
+   *  true (resolvedShuffle: a forced-on question under a global OFF shows
+   *  it; global ON unchanged where the follow-global questions resolve
+   *  true; every question forced OFF hides it) - the tri-state's honest
+   *  student surface, never a global-blind banner. Essays never resolve. */
+  if (effectiveQuestions(paper).some((qq) =>
+    qq.type === 'multichoice' && resolvedShuffle(qq) === 'true'))
     wrap.append(el('p', 'sv-note sv-shuffle', uiT('ui.student.shuffle')));
   for (const q of effectiveQuestions(paper)) {   // E/Round E: the student sees exactly what exports, in this paper's effective order (C/Round C1: removed questions exclude at the source); options stay in the question's own order — Moodle's own presentation rule
     const qd = el('div', 'sv-q');
@@ -1721,14 +2643,27 @@ function renderStudentPaper(paper, blobMap) {
         inp.type = nMarked > 1 ? 'checkbox' : 'radio';
         inp.name = 'sv-' + q.id;          // one input group per question — Moodle's own grouping
         lbl.append(inp);
+        /* equs (Round A, 8 Dec 2026) THE LABEL DEDUP: a rich-option label is
+         *  a TEXT mirror — labelTextWithoutMath strips both math families
+         *  whole, so the equation lives exactly once, in the rich block
+         *  below (the D-18 once-only law the old mint leaked: the label
+         *  showed the raw $$ beside the typeset block). The noText
+         *  placeholder holds exactly when opt.text was EMPTY; an all-math
+         *  text mints an EMPTY mirror label, never the placeholder. */
         lbl.append(richOpt
-          ? el('span', 'otext', moodleOptionNumber(i) + (opt.text || uiT('ui.noText')))
+          ? el('span', 'otext', moodleOptionNumber(i) +
+            (opt.text ? labelTextWithoutMath(opt.text) : uiT('ui.noText')))
           : optionTextSpan(moodleOptionNumber(i), opt.text));
         qd.append(lbl);
         if (richOpt) {
           const om = el('div', 'sv-orich preview-rich');
           om.style.margin = '2px 0 4px 26px';
-          om.innerHTML = studentPreviewMarkup(opt.html, blobMap, paper.fileName);
+          /* equs (Round A, 8 Dec 2026): the block pass wraps a BARE math pair
+           *  into the block (parser-fed options arrive already minted — the
+           *  helper spares them), so the per-question applyMathView below
+           *  typesets it exactly once. */
+          om.innerHTML = wrapRichOptionMath(
+            studentPreviewMarkup(opt.html, blobMap, paper.fileName));
           qd.append(om);
         }
       });
@@ -1781,6 +2716,14 @@ function loadPersistedSettings() {
     const stored = JSON.parse(raw);
     for (const k of Object.keys(DEFAULT_SETTINGS))
       if (k in stored) SETTINGS[k] = stored[k];
+    /* acceptpack (Round E, 9 Dec 2026) sign belt, load-time alone: a
+     *  STORED legacy positive defaultNegativePercent settles NEGATIVE -
+     *  the wrong side can never carry a positive voice, so an old build's
+     *  stored sign normalises on the ONE route that reads storage (never
+     *  a parse, never an export; DEFAULT_SETTINGS' own 0 is untouched and
+     *  a stored negative passes through verbatim). */
+    if (typeof SETTINGS.defaultNegativePercent === 'number' && SETTINGS.defaultNegativePercent > 0)
+      SETTINGS.defaultNegativePercent = -Math.abs(SETTINGS.defaultNegativePercent);
     /* H legacy mapping — see applyLegacyCapsSettings below. */
     applyLegacyCapsSettings(stored, SETTINGS);
     /* D-21 legacy repair: the pre-D-21 panel offered 'III', which is NOT a
@@ -1954,7 +2897,7 @@ function buildSettingsPanel() {
       hint: 'ui.settings.convertEquations-hint' },
     { type: 'radio', key: 'mathView', label: 'ui.settings.mathView-label', options: [
       ['typeset', 'ui.settings.mathView-typeset'],
-      ['raw', 'ui.settings.mathView-raw'] ] },
+      ['raw', 'ui.settings.mathView-raw'] ], hint: 'ui.settings.mathView-hint' },
     /* D-29 (Round J): the "Show ALL-CAPS word runs in bold" row is retired
        with the switch — nothing replaces it; the two cue rows below are
        byte-identical to before. */
@@ -1965,10 +2908,33 @@ function buildSettingsPanel() {
           hint: 'ui.settings.cueWordsBoldInAnswers-hint' } ] },
     { type: 'list', key: 'emphasisWords', label: 'ui.settings.emphasisWords-label',
       hint: 'ui.settings.emphasisWords-hint' },
+    /* accfix (Round C, 8 Dec 2026): the STRIP MASTER'S NEW SEAT - the
+     *  author's item-1 acceptance fix, PLACEMENT ONLY. The row moved from
+     *  its V15 seat (between mathView and the cue family) to sit AFTER
+     *  the whole cue family (emphasisWords directly above) and directly
+     *  BEFORE the two colour rows it greys: one explicit order a naive
+     *  author reads top to bottom - convertEquations, mathView, the cue
+     *  family, the strip master, the colour pair. NOTHING semantic moves
+     *  (the accfix/row-order (b) law): the default stays ON, the strip
+     *  keeps its parse-time seat (LAST in the finalise order, before
+     *  resolveCueMarkers), the greying census stays exactly the TWO
+     *  colour rows, and every channel byte is unchanged. The gsp greying
+     *  law carries verbatim: while ON the two colour rows below ride
+     *  their dimWhen marker and render disabled (the strip removes their
+     *  product at parse time - the painted spans - so a live row would
+     *  lie); the marking-detection rows stay live (flags compute
+     *  pre-strip); OFF = every row re-enables + the file's formatting
+     *  survives byte-faithful. The equs cue/strip decoupling carries too:
+     *  the cue family rides no dimWhen (cue bolds apply ON TOP of the
+     *  stripped model), so those rows stay live and honest while the
+     *  strip is on. The V15 "between mathView and the cue rows" clause
+     *  above is SUPERSEDED by this seat. */
+    { type: 'check', key: 'stripFormatting', label: 'ui.settings.stripFormatting-label',
+      hint: 'ui.settings.stripFormatting-hint' },
     { type: 'check', key: 'colourQuestionText', label: 'ui.settings.colourQuestionText-label',
-      hint: 'ui.settings.colourQuestionText-hint' },
+      hint: 'ui.settings.colourQuestionText-hint', dimWhen: 'stripFormatting' },
     { type: 'check', key: 'colourAnswerOptions', label: 'ui.settings.colourAnswerOptions-label',
-      hint: 'ui.settings.colourAnswerOptions-hint' },
+      hint: 'ui.settings.colourAnswerOptions-hint', dimWhen: 'stripFormatting' },
     /* I/Round I (D-38 J1): default ON — remainders skip the settings dive by
        design: every change re-parses live (commit()), one click both ways. */
     { type: 'check', key: 'stripQuestionNumbers', label: 'ui.settings.stripQuestionNumbers-label',
@@ -1996,6 +2962,13 @@ function buildSettingsPanel() {
       { type: 'check', key: 'leadingZeros', label: 'ui.settings.leadingZeros-label',
         hint: 'ui.settings.leadingZeros-hint' },
       { type: 'check', key: 'shuffleAnswers', label: 'ui.settings.shuffleAnswers-label' },
+      /* gsp (Round V15, 8 Dec 2026): the SHOWSTANDARDINSTRUCTION row - the
+       *  ratified placement: inside the conversion advanced fold directly
+       *  after the shuffle row (before capitaliseAnswers), default ON: the
+       *  writer ALWAYS emits the element on MCQs, this consult alone
+       *  decides the 1|0 digit. */
+      { type: 'check', key: 'showStandardInstruction', label: 'ui.settings.showStandardInstruction-label',
+        hint: 'ui.settings.showStandardInstruction-hint' },
       { type: 'check', key: 'capitaliseAnswers', label: 'ui.settings.capitaliseAnswers-label' },
       { type: 'check', key: 'trailingFullStop', label: 'ui.settings.trailingFullStop-label' },
       { type: 'select', key: 'answerNumbering', label: 'ui.settings.answerNumbering-label',
@@ -2007,7 +2980,13 @@ function buildSettingsPanel() {
       { type: 'text', key: 'categoryBase', label: 'ui.settings.categoryBase-label',
         hint: 'ui.settings.categoryBase-hint' },
       { type: 'number', key: 'minOptions', label: 'ui.settings.minOptions-label',
-        hint: 'ui.settings.minOptions-hint' } ] },
+        hint: 'ui.settings.minOptions-hint' },
+      /* gsp (Round V15, 8 Dec 2026): the settings-level default negative % -
+       *  the seeding source for NEW questions at the add-click, never a
+       *  parse; any finite number (the generic number law), reading 0 at
+       *  the default. THE FRACTION MODEL's third level. */
+      { type: 'number', key: 'defaultNegativePercent', label: 'ui.settings.defaultNegativePercent-label',
+        hint: 'ui.settings.defaultNegativePercent-hint' } ] },
   ];
 
   const wrap = el('div');   /* V4 (Round V part 2): the settings home becomes the dropdown's
@@ -2063,12 +3042,44 @@ function buildSettingsPanel() {
     const input = el('input');
     input.type = 'text';
     SETTING_LABELS[item.key] = uiT(item.label);
+    /* gsp (V15, 8 Dec 2026): the dimWhen rider - a list row gated by the
+     *  strip master renders disabled while the master holds ON; the
+     *  refresher re-evaluates live on every commit, like the check rows. */
+    if (item.dimWhen) {
+      const dim0 = !!SETTINGS[item.dimWhen];
+      input.disabled = dim0;
+      label.classList.toggle('dim', dim0);
+      refreshers.push(() => {
+        const dim = !!SETTINGS[item.dimWhen];
+        input.disabled = dim;
+        label.classList.toggle('dim', dim);
+      });
+    }
     refreshers.push(() => { input.value = (SETTINGS[item.key] || []).join(sep || ', '); });
     input.value = (SETTINGS[item.key] || []).join(sep || ', ');
-    input.addEventListener('change', () => {
+    /* accfix (Round C, 8 Dec 2026) item 2 - THE LIST-ROW LIVE-APPLY (the
+     *  second half of the cue-words symptom: a typed word used to sit
+     *  inert until the author blurred the field): the emphasisWords row
+     *  commits TYPED edits by itself - a 300ms trailing debounce through
+     *  the SAME splitList + commit carrier, so the live re-parse follows
+     *  the commit law exactly; the change/blur commit carries (it clears
+     *  a pending timer first - never applied twice). The other list rows
+     *  hold their blur-commit law unchanged (the verdict adjudicated the
+     *  emphasis row alone; the row hint discloses the window). */
+    let typeTimer = null;
+    const commitList = () => {
+      clearTimeout(typeTimer);
+      typeTimer = null;
       SETTINGS[item.key] = splitList(input.value, sep || ',');
       commit();
-    });
+    };
+    input.addEventListener('change', commitList);
+    if (item.key === 'emphasisWords') {
+      input.addEventListener('input', () => {
+        clearTimeout(typeTimer);
+        typeTimer = setTimeout(commitList, 300);
+      });
+    }
     parent.append(label, input);
   };
   const addTextarea = (parent, item) => {
@@ -2161,7 +3172,19 @@ function buildSettingsPanel() {
       const ctl = el('label', 'ctl');
       const cb = el('input'); cb.type = 'checkbox'; cb.checked = !!SETTINGS[row.key];
       SETTING_LABELS[row.key] = uiT(row.label);
-      refreshers.push(() => { cb.checked = !!SETTINGS[row.key]; });
+      /* gsp (V15, 8 Dec 2026): the dimWhen rider - while the named master
+       *  (the strip) holds ON this row renders disabled+dim: its product
+       *  is parse-time-removed, a live row would lie. Birth state HERE,
+       *  live re-eval in the refresher (one master click flips every rider
+       *  with no rebuild); the native [disabled] look is the dimming. */
+      const dimAtBirth = row.dimWhen ? !!SETTINGS[row.dimWhen] : false;
+      if (dimAtBirth) { cb.disabled = true; ctl.classList.add('dim'); }
+      refreshers.push(() => {
+        cb.checked = !!SETTINGS[row.key];
+        const dim = row.dimWhen ? !!SETTINGS[row.dimWhen] : false;
+        cb.disabled = dim;
+        ctl.classList.toggle('dim', dim);
+      });
       ctl.append(cb, document.createTextNode(uiT(row.label)));
       if (row.hint) ctl.append(el('span', 'hint', uiT(row.hint)));
       cb.addEventListener('change', () => { SETTINGS[row.key] = cb.checked; commit(); });
@@ -2174,7 +3197,16 @@ function buildSettingsPanel() {
             s.style.marginLeft = '18px';
             const cb2 = el('input'); cb2.type = 'checkbox'; cb2.checked = !!SETTINGS[sub.key];
             SETTING_LABELS[sub.key] = uiT(sub.label);
-            refreshers.push(() => { cb2.checked = !!SETTINGS[sub.key]; });
+            /* gsp: the sub-row's own dimWhen rider (cueWordsBoldInAnswers
+             *  greys with its parent row under the strip master). */
+            const subDim0 = sub.dimWhen ? !!SETTINGS[sub.dimWhen] : false;
+            if (subDim0) { cb2.disabled = true; s.classList.add('dim'); }
+            refreshers.push(() => {
+              cb2.checked = !!SETTINGS[sub.key];
+              const dim = sub.dimWhen ? !!SETTINGS[sub.dimWhen] : false;
+              cb2.disabled = dim;
+              s.classList.toggle('dim', dim);
+            });
             s.append(cb2, document.createTextNode(uiT(sub.label)));
             if (sub.hint) s.append(el('span', 'hint', uiT(sub.hint)));
             cb2.addEventListener('change', () => { SETTINGS[sub.key] = cb2.checked; commit(); });
@@ -2204,6 +3236,10 @@ function buildSettingsPanel() {
         rb.addEventListener('change', () => { if (rb.checked) { SETTINGS[row.key] = val; commit(); } });
         line.append(one);
       }
+      /* equs (Round A, 8 Dec 2026): the radio-row HINT — generic for every
+       *  radio row (the mathView affordance is its first user): one
+       *  span.hint after the options, the check rows' own family. */
+      if (row.hint) line.append(el('span', 'hint', uiT(row.hint)));
       parent.append(line);
     } else if (row.type === 'list') {
       addListInput(parent, row);
@@ -2258,18 +3294,41 @@ function buildSettingsPanel() {
           input.addEventListener('change', () => { SETTINGS[item.key] = input.value.trim(); commit(); });
           advBody.append(label, input);
         } else if (item.type === 'number') {
-          const label = el('label', '', uiT(item.label) + ' ');
-          const input = el('input'); input.type = 'number'; input.min = '2'; input.max = '8';
+          /* acceptpack (Round E, 9 Dec 2026): the sign belt rides THIS
+           *  key alone - defaultNegativePercent shows its MAGNITUDE 0-100
+           *  with the minus rendered OUTSIDE the input (the label tail),
+           *  commits the NEGATIVE voice the writer ships, and takes ANY
+           *  finite number (the 2..-and-up family clamp is the other
+           *  number rows' own law, untouched). */
+          const dnpScope = item.key === 'defaultNegativePercent';
+          const label = el('label', '', uiT(item.label) + (dnpScope ? ' \u2212 ' : ' '));
+          const input = el('input'); input.type = 'number';
+          if (dnpScope) { input.min = '0'; input.max = '100'; input.step = 'any'; }   /* rider #4: the % family takes decimals (the standing step gap, closed) */
+          else { input.min = '2'; input.max = '8'; }
           input.style.cssText = 'width:5em;padding:4px 8px;border:1px solid #d7dee6;border-radius:6px;font-size:.85rem';
           SETTING_LABELS[item.key] = uiT(item.label);
-          refreshers.push(() => { input.value = SETTINGS[item.key]; });
-          input.value = SETTINGS[item.key];
+          refreshers.push(() => {
+            input.value = dnpScope ? String(Math.abs(SETTINGS[item.key])) : SETTINGS[item.key];
+          });
+          input.value = dnpScope ? String(Math.abs(SETTINGS[item.key])) : SETTINGS[item.key];
           label.append(input);
           label.append(el('span', 'hint', item.hint ? uiT(item.hint) : ''));
           input.addEventListener('change', () => {
-            const n = parseInt(input.value, 10);
-            SETTINGS[item.key] = Number.isFinite(n) && n >= 2 ? n : DEFAULT_SETTINGS[item.key];
-            input.value = SETTINGS[item.key];
+            if (dnpScope) {
+              /* acceptpack rider #4: the magnitude lives in [0,100] - an
+               *  out-of-domain or junk commit dies at the gate: the field
+               *  reverts to the standing voice and writes nothing (junk
+               *  previously reset to the stored default; commit() then
+               *  persists the unchanged truth, a no-op on reject). */
+              const n = Number(input.value);
+              if (Number.isFinite(n) && n >= 0 && n <= 100)
+                SETTINGS[item.key] = -Math.abs(n);
+              input.value = String(Math.abs(SETTINGS[item.key]));
+            } else {
+              const n = parseInt(input.value, 10);
+              SETTINGS[item.key] = Number.isFinite(n) && n >= 2 ? n : DEFAULT_SETTINGS[item.key];
+              input.value = SETTINGS[item.key];
+            }
             commit();
           });
           advBody.append(label);
@@ -2375,6 +3434,7 @@ function openSettingsMenu() {
   const panel = document.getElementById('settings');
   const trig = document.getElementById('bar-settings');
   if (!panel || !trig) return;
+  closeViewMenu();   /* acceptpack: the bar's single-popup law, both directions */
   panel.hidden = false;
   positionSettingsMenu();
   syncSettingsTrigger();
@@ -2399,26 +3459,129 @@ function toggleSettingsMenu() {
   else closeSettingsMenu();
 }
 
-/** V4: the Help & FAQ overlay \u2014 the bar's small native <dialog>: the
- *  heading re-uses the round's own ui.help.label mint, the five short
- *  paragraphs ride the help.body.* set, and the close button re-uses the
- *  existing about.close word (reuse where one truly fits \u2014 no mint).
- *  Lazily built once; the setUiLang routes never stack it. */
-function buildHelpDialog() {
-  let wrap = document.getElementById('help');
-  if (wrap) return wrap;
-  wrap = el('dialog');
+/** acceptpack (Round E, 9 Dec 2026): the view-menu trio - the same
+ *  open/close/toggle discipline the settings dropdown owns, with the two
+ *  this popup's own laws added: the open parks focus INTO the
+ *  REMEMBERED chip (rider #1: the in-menu focus slot remembered across
+ *  opens + rebuilds - birth = the first chip; the noise checklist is a
+ *  real keyboard list, never a focus trap next to the trigger), and
+ *  every close RESTORES focus to the
+ *  button (the help-dialog focus laws). The bar's single-popup law holds
+ *  in both directions: the view open retires an open settings menu and
+ *  an open view menu steps aside for the settings open. View state is
+ *  the module's alone - nothing here ever reads or writes storage. */
+/* acceptpack rider #1 (9 Dec): the remembered in-menu focus slot - the
+ * chips' focus listeners record their index; every open (and every bar
+ * rebuild while open) parks focus back there. Birth = the first chip. */
+let viewFocusIdx = 0;
+function syncViewTrigger() {
+  const btn = document.getElementById('bar-view');
+  const menu = document.getElementById('view-menu');
+  if (!btn) return;
+  btn.setAttribute('aria-expanded', String(!!menu && !menu.hidden));
+}
+
+function openViewMenu() {
+  const menu = document.getElementById('view-menu');
+  const btn = document.getElementById('bar-view');
+  if (!menu || !btn) return;
+  closeSettingsMenu();   /* the bar's single-popup law, both directions */
+  menu.hidden = false;
+  syncViewTrigger();
+  const boxes = menu.querySelectorAll('input[type="checkbox"]');
+  const box = boxes[Math.min(viewFocusIdx, boxes.length - 1)];
+  if (box) box.focus();   /* rider #1: the REMEMBERED chip - birth = the first */
+}
+
+function closeViewMenu() {
+  const menu = document.getElementById('view-menu');
+  const btn = document.getElementById('bar-view');
+  if (!menu || menu.hidden) return;
+  menu.hidden = true;
+  syncViewTrigger();
+  if (btn) btn.focus();   /* focus restore: every close lands back on the trigger */
+}
+
+function toggleViewMenu() {
+  const menu = document.getElementById('view-menu');
+  if (!menu) return;
+  if (menu.hidden) openViewMenu();
+  else closeViewMenu();
+}
+
+/** B/auditfaq (9 Dec 2026): the #help dialog becomes THE CATEGORIZED +
+ *  SEARCHABLE FAQ - seven born-open per-locale section folds over the
+ *  real workflow, three question/answer pairs each, every byte
+ *  uiT-composed inside the round's own i18n universe (zero hardcoded
+ *  copy here; the superseded five-paragraph help.body set is GONE from
+ *  the dictionary - its census move enumerated at the B1 cut).
+ *  freshHelpDialog composes the surface; buildHelpDialog stays the
+ *  lazy-once gate; the client-side search runs over the composed
+ *  per-locale question + answer text, case-insensitive, never over key
+ *  names, and the round's own no-results line rides the total miss. */
+function freshHelpDialog() {
+  const wrap = el('dialog');
   wrap.id = 'help';
   wrap.append(el('h2', '', uiT('ui.help.label')));
-  wrap.append(el('p', '', uiT('help.body.what')));
-  wrap.append(el('p', '', uiT('help.body.local')));
-  wrap.append(el('p', '', uiT('help.body.review-flags')));
-  wrap.append(el('p', '', uiT('help.body.moodle-path')));
-  wrap.append(el('p', '', uiT('help.body.selftest')));
+  const search = el('input');
+  search.type = 'search';
+  search.setAttribute('placeholder', uiT('help.faq.search-hint'));
+  search.setAttribute('aria-label', uiT('help.faq.search-hint'));
+  search.style.cssText = 'display:block;width:100%;box-sizing:border-box;margin:2px 0 8px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;font-size:.9rem';
+  search.value = FAQ_SEARCH;
+  search.addEventListener('input', () => { FAQ_SEARCH = search.value; applyFaqFilter(wrap); });
+  wrap.append(search);
+  for (let s = 1; s <= 7; s++) {
+    const det = el('details', 'adv');
+    det.open = true;   /* born open - the whole FAQ stands readable at first sight; a section hides only while a live search says so */
+    const sum = el('summary');
+    sum.textContent = uiT('help.faq.s' + s);
+    det.append(sum);
+    for (let p = 1; p <= 3; p++) {
+      det.append(el('p', '', uiT('help.faq.s' + s + '.q' + p)));
+      det.append(el('p', '', uiT('help.faq.s' + s + '.a' + p)));
+    }
+    wrap.append(det);
+  }
+  const none = el('p', 'note', uiT('help.faq.no-results'));
+  none.hidden = true;
+  wrap.append(none);
   const close = el('button', 'svbtn', uiT('about.close'));
   close.type = 'button';
   close.addEventListener('click', () => { barDialogShut(wrap); });
   wrap.append(close);
+  applyFaqFilter(wrap);   /* the held search state re-applies to every fresh mount - a locale switch re-measures the same needle against the new culture */
+  return wrap;
+}
+
+/** B/auditfaq: the client-side search filter - case-insensitive
+ *  substring over the composed question + answer text; a fold stays
+ *  visible while any of its six paragraphs holds the needle, and the
+ *  no-results line shows exactly while a needle is set and nothing
+ *  matches (never on the empty search - the full view is the default). */
+function applyFaqFilter(dlg) {
+  dlg = dlg || document.getElementById('help');
+  if (!dlg) return;
+  const input = dlg.querySelector(':scope > input');
+  const needle = (input ? input.value : '').toLowerCase();
+  let visible = 0;
+  for (const det of Array.from(dlg.querySelectorAll(':scope > details.adv'))) {
+    const hit = !needle || Array.from(det.querySelectorAll(':scope > p'))
+      .some((p) => p.textContent.toLowerCase().includes(needle));
+    det.hidden = !hit;
+    if (hit) visible++;
+  }
+  const none = dlg.querySelector(':scope > p.note');
+  if (none) none.hidden = !needle || visible > 0;
+}
+
+/** B/auditfaq: the lazy-once gate - the bar route and the locale
+ *  re-mount both build through freshHelpDialog; the setUiLang routes
+ *  never stack it (one id, one node). */
+function buildHelpDialog() {
+  let wrap = document.getElementById('help');
+  if (wrap) return wrap;
+  wrap = freshHelpDialog();
   document.body.append(wrap);
   wireDialogChrome(wrap);
   return wrap;
@@ -2672,6 +3835,8 @@ function buildAppBar() {
   if (!mainEl) return;
   const settings = document.getElementById('settings');   /* adopted below \u2014 swap, never stack */
   const openCarried = !!(settings && !settings.hidden);
+  const viewCarried = !!(document.getElementById('view-menu') &&
+    !document.getElementById('view-menu').hidden);   /* acceptpack riders: the checklist popup carries its open state through the rebuild too */
   const picker = document.getElementById('lang-picker');
   const oldBar = document.getElementById('app-bar');
   const bar = el('header');
@@ -2728,8 +3893,129 @@ function buildAppBar() {
   helpBtn.type = 'button';
   helpBtn.append(el('span', 'pic', '\u2753'));   /* V4 design-parity: the mock\u2019s natively-coloured mark, not a bare ASCII question */
   helpBtn.append(el('span', 'lbl', uiT('ui.help.label')));
-  helpBtn.addEventListener('click', () => { openBarOverlay('help', buildHelpDialog, helpBtn); });
+  helpBtn.addEventListener('click', () => {
+    /* B/auditfaq: the RESET-ON-OPEN law - the search state clears
+       BEFORE the modal opens, so a reopened dialog never shows a stale
+       filtered view; the live input follows the state and the fresh
+       view re-filters (the reset-on-open is the ONE state-clearing
+       route: the locale re-mount re-applies the held state verbatim). */
+    FAQ_SEARCH = '';
+    openBarOverlay('help', buildHelpDialog, helpBtn);
+    const dlg = document.getElementById('help');
+    if (dlg) {
+      const inp = dlg.querySelector(':scope > input');
+      if (inp) inp.value = '';
+      applyFaqFilter(dlg);
+    }
+  });
   row.append(helpBtn);
+  /* acceptpack (Round E, 9 Dec 2026 + the same-day riders #1+#2) THE
+     VIEW-MENU SEAT: the same slot between Help & FAQ and the broom
+     (adjacency chain unchanged: help,
+     this seat, broom, theme, Donate LAST) carries the author's noise
+     checklist - ONE button.bar-item, ICON-ONLY on the broom/donate
+     idiom (rider #1: no .lbl span; the name rides the aria-label +
+     title pair through ui.view.bar-label, aria-expanded managed)
+     opening ONE #view-menu FIELDSET popup, inline-styled on the
+     #settings idiom,
+     hidden at birth. Rider #1 redrew the body: the legend clips out
+     of sight (AT-only, 1px + clip-path - the tree keeps it) with the
+     re-minted SHORT hint visible above a FIVE-COLUMN icon-chip grid -
+     every chip ONE label wrapping one clip-hidden (1px, opaque,
+     clip-path) yet focusable + operable native checkbox plus one
+     emoji span.pic (aria-hidden); the accessible name lives on the
+     INPUT (aria-label, the uiT name) with the label's own title
+     beside it; ON/OFF never by colour alone (ON = var(--okbg) field +
+     var(--ok) border, OFF = transparent field + var(--line) border +
+     the icon at .35 opacity); the FOCUS RING is a JS-painted
+     boxShadow (the zero-css/app.css rider choice, disclosed in the
+     round report) - NO transitions anywhere, so the
+     prefers-reduced-motion law holds by construction; every chip
+     clears the 44px target floor. FOURTEEN chips in the fixed
+     VIEW_NOISE_KEYS order (rider #2's four families appended), ALL
+     checked at birth (ALL-ON default = today's exact look), each in
+     its OWN label: the five category rows re-voice
+     the SAME ui.audit.cat.* heads the panel renders, the five standing
+     family rows ride their minted ui.view.* labels, marked-manual +
+     hand-edited reuse the standing ui.folds.* chip names, marked-source
+     + multi-correct ride their fresh mints. Session-only VIEW state,
+     never localStorage: the ONE change carrier per box owns the module
+     state + one card re-render (the bar + menu never rebuild here - the
+     checklist stays put, and the cosmetic ON/OFF repaint rides its own
+     SECOND listener behind the carrier); every bar rebuild re-derives
+     every check from VIEW_NOISE and carries the open state + the
+     remembered chip focus (the openCarried idiom). View-only by
+     construction: zero model bytes, zero export bytes, zero
+     persistence - the reload alone forgets. */
+  const auditSlot = el('div', 'bar-audit');
+  auditSlot.id = 'bar-audit';
+  const viewBtn = el('button', 'bar-item');
+  viewBtn.id = 'bar-view';
+  viewBtn.type = 'button';
+  viewBtn.setAttribute('aria-label', uiT('ui.view.bar-label'));
+  viewBtn.setAttribute('title', uiT('ui.view.bar-label'));
+  viewBtn.setAttribute('aria-expanded', 'false');
+  viewBtn.append(el('span', 'pic', '\uD83D\uDC41'));   /* rider #1: icon-only like the broom - the name rides the aria-label + title pair, never a .lbl */
+  viewBtn.addEventListener('click', () => { toggleViewMenu(); });
+  auditSlot.append(viewBtn);
+  const viewMenu = el('fieldset');
+  viewMenu.id = 'view-menu';
+  viewMenu.style.cssText = 'position:absolute;top:100%;z-index:50;margin:0;max-height:calc(100vh - 76px);overflow-y:auto;width:min(360px, calc(100vw - 32px));border:1px solid var(--line);border-radius:10px;background:var(--card);box-shadow:0 8px 22px rgba(21,32,43,.16);padding:10px 14px 12px;font-size:.9rem;color:var(--ink)';
+  viewMenu.hidden = true;
+  const vmLegend = el('legend', '', uiT('ui.view.legend'));
+  vmLegend.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:0';   /* rider #1: AT-only legend - clipped from sight, never from the tree */
+  viewMenu.append(vmLegend);
+  const vmHint = el('span', 'hint', uiT('ui.view.hint'));
+  vmHint.style.cssText = 'display:block;font-size:.78rem;color:var(--muted);margin:2px 0 8px';
+  viewMenu.append(vmHint);
+  const vmCat = { parse: 1, dropped: 1, flags: 1, grading: 1, source: 1 };
+  const vmIcon = VIEW_NOISE_GLYPHS;   /* rider #3: the ONE glyph source - the registry beside VIEW_NOISE_KEYS */
+  const vmNameOf = (key) =>
+    key === 'marked-manual' ? uiT('ui.folds.marked-manual')
+    : key === 'marked-source' ? uiT('ui.view.marked-source')
+    : key === 'hand-edited' ? uiT('ui.folds.hand-edited')
+    : key === 'multi-correct' ? uiT('ui.view.multi-correct')
+    : uiT(vmCat[key] ? 'ui.audit.cat.' + key : 'ui.view.' + key);
+  const VM_RING = '0 0 0 2px var(--card), 0 0 0 4px var(--ink)';   /* rider #1: a 2px card gap + the ink ring - JS-painted, the zero-css choice */
+  const vmGrid = el('div');
+  vmGrid.style.cssText = 'display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:2px 0 0';
+  let vmIdx = 0;
+  for (const key of VIEW_NOISE_KEYS) {
+    const vmName = vmNameOf(key);
+    const chipLab = el('label');
+    chipLab.title = vmName;   /* mouse hover names the chip */
+    chipLab.style.cssText = 'position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:0;padding:4px 2px;cursor:pointer;user-select:none;border:1px solid var(--line);border-radius:8px;background:transparent';
+    const cb = el('input');
+    cb.type = 'checkbox';
+    cb.checked = VIEW_NOISE.has(key);
+    cb.setAttribute('aria-label', vmName);   /* the chip's accessible name - rider #1 took the visible label icon-only */
+    cb.style.cssText = 'position:absolute;width:1px;height:1px;opacity:0;clip-path:inset(50%);margin:0;padding:0;border:0';
+    cb.addEventListener('change', () => {   /* the ONE change carrier: module state + the cards alone */
+      if (cb.checked) VIEW_NOISE.add(key); else VIEW_NOISE.delete(key);
+      renderAllCards();
+    });
+    const pic = el('span', 'pic', vmIcon[key]);
+    pic.setAttribute('aria-hidden', 'true');
+    pic.style.cssText = 'font-size:1.15rem;line-height:1.25;pointer-events:none';
+    chipLab.append(cb, pic);
+    const vmPaint = () => {   /* rider #1: ON/OFF never colour alone - border + field flip and the icon dims on OFF */
+      chipLab.style.background = cb.checked ? 'var(--okbg)' : 'transparent';
+      chipLab.style.borderColor = cb.checked ? 'var(--ok)' : 'var(--line)';
+      pic.style.opacity = cb.checked ? '1' : '.35';
+    };
+    vmPaint();
+    cb.addEventListener('change', () => { vmPaint(); });   /* the cosmetic repaint - pure chrome, second listener behind the ONE carrier */
+    const idx = vmIdx++;
+    cb.addEventListener('focus', () => {   /* the JS focus ring + the remembered slot (rider #1) */
+      viewFocusIdx = idx;
+      chipLab.style.boxShadow = VM_RING;
+    });
+    cb.addEventListener('blur', () => { chipLab.style.boxShadow = ''; });
+    vmGrid.append(chipLab);
+  }
+  viewMenu.append(vmGrid);
+  auditSlot.append(viewMenu);
+  row.append(auditSlot);
   /* v5: the workspace broom \u2014 the v4 manifest\u2019s own open slot (between
    *  Help and Donate; Donate LAST keeps its law). Icon-only like the
    *  Donate anchor, named everywhere by the aria-label belt. */
@@ -2773,6 +4059,14 @@ function buildAppBar() {
    *  Esc, the outside pointer, the re-toggle and the other popups (the
    *  user field report: every settings interaction ate the dropdown). */
   bar.addEventListener('focusout', (ev) => {
+    const vm = document.getElementById('view-menu');
+    if (vm && !vm.hidden) {
+      const vrt = ev.relatedTarget;
+      if (!vrt || vrt === document.body || vrt === document.documentElement) return;   /* G: body/null residue \u2014 never an exit */
+      if (bar.contains(vrt)) return;   /* still inside the bar or its popup */
+      closeViewMenu();   /* acceptpack: the same real-exit law the settings dropdown owns */
+      return;
+    }
     const panel = document.getElementById('settings');
     if (!panel || panel.hidden) return;
     const rt = ev.relatedTarget;
@@ -2781,6 +4075,20 @@ function buildAppBar() {
     closeSettingsMenu();
   });
   if (openCarried) positionSettingsMenu();
+  /* acceptpack riders #1+#2: the checklist popup CARRIES through every
+   *  bar rebuild (the openCarried idiom): a rebuild while open re-opens
+   *  the fresh sheet, re-derives every check from VIEW_NOISE and parks
+   *  focus back on the remembered chip - never a silent close. */
+  if (viewCarried) {
+    const vmCarried = document.getElementById('view-menu');
+    if (vmCarried) {
+      vmCarried.hidden = false;
+      const vBoxes = vmCarried.querySelectorAll('input[type="checkbox"]');
+      const vTarget = vBoxes[Math.min(viewFocusIdx, vBoxes.length - 1)];
+      if (vTarget) vTarget.focus();
+    }
+  }
+  syncViewTrigger();
   syncSettingsTrigger();
 }
 
@@ -2794,6 +4102,15 @@ function wireAppBarGlobalRules() {
   if (APP_BAR_RULES_WIRED) return;
   APP_BAR_RULES_WIRED = true;
   document.addEventListener('pointerdown', (ev) => {
+    const vm = document.getElementById('view-menu');
+    if (vm && !vm.hidden) {
+      const vt = ev.target;   /* untrusted dispatches land here the same way */
+      const vbtn = document.getElementById('bar-view');
+      if (vt && vm.contains(vt)) return;   /* inside the checklist: its own world */
+      if (vt && vbtn && (vt === vbtn || vbtn.contains(vt))) return;   /* on the trigger: its own toggle route (click) */
+      closeViewMenu();   /* acceptpack: any outside pointer closes - bar items, cards, the page */
+      return;   /* the view menu owns the moment; the settings panel is hidden by its own single-popup law */
+    }
     const panel = document.getElementById('settings');
     if (!panel || panel.hidden) return;
     const t = ev.target;   /* an untrusted dispatch lands here the same way */
@@ -2809,6 +4126,12 @@ function wireAppBarGlobalRules() {
   document.addEventListener('keydown', (ev) => {
     const anyDialog = document.querySelector('dialog[open]');
     if (ev.key === 'Escape') {
+      const vm = document.getElementById('view-menu');
+      if (vm && !vm.hidden) {
+        if (anyDialog) return;   /* an open overlay outranks the view menu too */
+        closeViewMenu();   /* acceptpack: Esc from anywhere inside the popup (it bubbles) closes + restores focus */
+        return;   /* the view menu owns the moment */
+      }
       const panel = document.getElementById('settings');
       if (!panel || panel.hidden) return;
       if (anyDialog) return;   /* an open overlay outranks the dropdown */
@@ -3035,6 +4358,23 @@ function plainFlag(code) {
  *  Keeps the fold-state of open questions so the click feels instant. */
 function rerenderPaper(entry) {
   if (!entry.cardEl) return;
+  /* accfix (Round C, 8 Dec 2026) TYPING-IS-TRUTH: while a source-panel
+   *  textarea of this card is FOCUSED, the rebuild defers - the author's
+   *  in-flight typing is the truth; the same node, its value and its
+   *  caret must survive every scheduled rebuild the debounced live
+   *  applies fire (every apply schedules one rerender). The pending flag
+   *  rides the entry; the panel's focusout handler recomposes the card
+   *  at the first unfocused moment. Only SOURCE-panel textareas defer
+   *  (the raw-bytes surface the accfix item-4 mandate owns) - every
+   *  other rebuild path is untouched. Any rebuild that runs clears the
+   *  flag, so no stale deferral ever survives. */
+  const typing = document.activeElement;
+  if (typing && typing.tagName === 'TEXTAREA' && entry.cardEl.contains(typing) &&
+      typing.closest && typing.closest('.srcpanel')) {
+    entry.recomposeAfterFocus = true;
+    return;
+  }
+  entry.recomposeAfterFocus = false;
   const openIds = new Set(Array.from(entry.cardEl.querySelectorAll('details.q[open]'))
     .map((d) => d.dataset.qid));
   entry.cardEl = renderPaperCard(null, entry.paper, null,
@@ -3084,6 +4424,49 @@ function renderAllCards() {
   renderGroupingSection();   /* V2: the QOG home restates its blocks after every full render \u2014 the panel owns the only details.qgroup left */
 }
 
+/** acceptpack (Round E, 9 Dec 2026) THE CUE-WORDS LIVE FIX, compose-on-replay.
+ *  The author's 9 Dec evidence: both settings routes committed (the box
+ *  change + the 300ms typed-list debounce) yet ZERO cue bolds reached an
+ *  edited region's model, card or export - even after a full reset +
+ *  re-parse. The root (this round's own live probe, the a2 seat): the
+ *  deliberate edit-honesty law - applySessionEdits replays every edited
+ *  region's STORED bytes verbatim over the freshly parsed model - sits
+ *  AFTER the parse's own cue composition, so every edited stem, answer or
+ *  option text erased the just-composed markers before the finalise
+ *  resolve could see them. The fix mirrors the parse's own composition
+ *  over EXACTLY the replay-erased regions: markCueWordsOnLine +
+ *  resolveCueMarkers re-compose with the parser's own gates (the cue box
+ *  inside the matcher; the answers switch for option texts; no-marker
+ *  input resolves to itself), so an edited region now carries its cue
+ *  bold exactly like an unedited one. The quiet worlds are byte-held:
+ *  cue OFF or no listed word = an identity chain (the matcher's own
+ *  switch law + the resolve's marker-free identity), so the standing
+ *  golden pins hold through the fix. Author additions ride their own
+ *  capture bytes and stay untouched (the same scope the replay erases -
+ *  e.stem, e.grader, e.optTexts - nothing more). The const is the row
+ *  gate: every acceptpack/cue leg reads its typeof, so a stale served
+ *  bundle reads the same red the pre-build tree does. */
+const CUE_REAPPLY = 'acceptpack/live-cue-bridge: after applySessionEdits replays the author bytes over the parsed model, the same 05/09 cue factories re-compose the replay-erased regions (stem, grader answer, option texts) so the cue family reaches an edited region exactly like an unedited one - live-first proven at the a2 seat on the round\'s own day servers, 9 Dec 2026.';
+function reapplyCueToEdits(store, fileName, paper) {
+  for (const [key, e] of (store.entries ? store.entries() : [])) {
+    const hash = key.indexOf('#');
+    if (hash < 0 || key.slice(0, hash) !== fileName || !e) continue;
+    const q = paper.questions.find((x) => x.id === key.slice(hash + 1));
+    if (!q) continue;
+    if (typeof e.stem === 'string')
+      q.html = resolveCueMarkers(markCueWordsOnLine(q.html));
+    if (typeof e.grader === 'string' && q.type !== 'multichoice')
+      q.graderInfo = resolveCueMarkers(markCueWordsOnLine(q.graderInfo));
+    if (q.type === 'multichoice' && e.optTexts) {
+      (q.options || []).forEach((o) => {
+        if (o.origIdx != null && typeof e.optTexts[o.origIdx] === 'string')
+          o.html = resolveCueMarkers(markCueWordsOnLine(o.html),
+            !!SETTINGS.cueWordsBoldInAnswers);
+      });
+    }
+  }
+}
+
 /** Live re-parse (D-11): parse every held file from the CURRENT settings,
  *  re-apply manual overrides, rebuild the preview blobs, re-render. Called by
  *  every settings change and every drop. Re-entrancy guard (verifier advisory,
@@ -3130,6 +4513,7 @@ async function reparseAll() {
      * and after picture replacements so edited bytes address final media
      * names. Unedited questions get their origIdx row tags here. */
     applySessionEdits(SESSION_EDITS, file.name, paper);
+    reapplyCueToEdits(SESSION_EDITS, file.name, paper);   /* acceptpack: the cue families re-compose over the replay-erased regions (the live-fix's own carrier - author bytes first, the composition second, mirrors the parse) */
     applyEditorMedia(EDITOR_MEDIA, file.name, paper);   // J/F4: editor picture bytes re-attach after the edit replay (refs live first, bytes second)
     for (const q of paper.questions)
       (q.options || []).forEach((o, i) => { if (o.origIdx == null && o.addIdx == null) o.origIdx = i; });
@@ -3427,22 +4811,14 @@ function renderPaperCard(host, paper, error, prefs) {
     card.append(chip(uiT('ui.card.not-recognised'), 'bad'));
     for (const f of (paper.flags || []))
       card.append(chip(f.code + ': ' + f.message, 'bad'));
-    if (paper.droppedLines.length || paper.parseWarnings.length) {
-      /* U/Rider U6: the fold carries .reviewfold and its warn-prefixed rows
-       *  .note-warn - the css voice hooks (the colour lives in the sheet). */
-      const det = el('details', 'q reviewfold');
-      const summary = el('summary');
-      summary.append(el('span', 'qname', uiT('ui.folds.review-list')));
-      summary.append(el('span', 'note',
-        uiT('ui.folds.review-summary', paper.droppedLines.length, paper.parseWarnings.length)));
-      det.append(summary);
-      const rbody = el('div', 'body');
-      for (const t of paper.droppedLines) rbody.append(el('div', 'note', t));
-      for (const t of paper.parseWarnings) rbody.append(el('div', 'note note-warn', uiT('ui.picknote.prefix') + t));
-      det.append(rbody);
-      det.open = true;   /* V4B: born open - the review list never hides behind a collapsed header at birth. */
-      card.append(det);
-    }
+    /* B/auditfaq (9 Dec 2026): THE AUDIT PANEL - the review fold at
+       BOTH mounts becomes the fixed five-category taxonomy over the
+       parse's own evidence (parse, dropped, flags incl. the paper-level
+       row, grading, source); buildAuditPanel owns the mount + filter
+       law and returns null when nothing is in view. The U6 hooks law
+       carries - .reviewfold on the fold, .note-warn on the parse rows. */
+    const auditFold = buildAuditPanel(paper);
+    if (auditFold) card.append(auditFold);
     if (prefs && prefs.replaceCard) prefs.replaceCard.replaceWith(card);
     else host.append(card);
     return card;
@@ -3618,7 +4994,10 @@ function renderPaperCard(host, paper, error, prefs) {
   card.append(status);
   if (kept.length) {
     card.append(marksLine);
-    if (marksTotal === 0) card.append(buildMarksZeroBanner());
+    /* acceptpack rider #2 (the registration sweep): the marks family
+     *  owns the card's zero-marks alert banner too - the per-fold
+     *  voices and this role=alert mount read the ONE key. */
+    if (marksTotal === 0 && VIEW_NOISE.has('marks')) card.append(buildMarksZeroBanner());
   }
   const grouped = PAPER_GROUPING.get(paper.fileName);   // E/Round E3 (declared with E2): absent = grouping OFF
   const removedQs = QUESTION_ORDER.has(paper.fileName)
@@ -3789,48 +5168,138 @@ function renderPaperCard(host, paper, error, prefs) {
      *  '(N marks)' chip text and the essay its qtype text), and the paint
      *  names its producer HONESTLY: a marks-run a toggle gates out never
      *  paints 'text'. */
-    const rung = resolvedMarksSource(q);
-    const rungCls = rung === 'text' ? 'ok' : rung === 'default' ? 'warn' : 'manual';
-    const voice = q.type === 'multichoice'
-      ? chip(uiT('ui.folds.marks-chip', resolvedDisplayMarks(q)), rungCls + ' mkv')
-      : el('span', 'qtype ' + rungCls + ' mkv', uiT('ui.folds.essay-qtype', resolvedDisplayMarks(q)));
-    if (rung === 'default') {
-      const assumed = uiT('ui.folds.marks-assumed', resolvedDisplayMarks(q));
-      voice.title = assumed;
-      voice.setAttribute('aria-label', assumed);
+    /* acceptpack (Round E, 9 Dec 2026): the marks family - the view
+     *  checklist's 'marks' key owns THIS voice's mount alone (every chip
+     *  + note beside it stands): off = zero .mkv nodes on the fold, on =
+     *  today's exact rung-painted voice. */
+    if (VIEW_NOISE.has('marks')) {
+      const rung = resolvedMarksSource(q);
+      const rungCls = rung === 'text' ? 'ok' : rung === 'default' ? 'warn' : 'manual';
+      const voice = q.type === 'multichoice'
+        ? chip(uiT('ui.folds.marks-chip', resolvedDisplayMarks(q)), rungCls + ' mkv')
+        : el('span', 'qtype ' + rungCls + ' mkv', uiT('ui.folds.essay-qtype', resolvedDisplayMarks(q)));
+      voice.prepend(vmGlyphEl('marks'));   /* rider #3: the registry glyph leads the family's voice */
+      if (rung === 'default') {
+        const assumed = uiT('ui.folds.marks-assumed', resolvedDisplayMarks(q));
+        voice.title = assumed;
+        voice.setAttribute('aria-label', assumed);
+      }
+      summary.append(voice);
     }
-    summary.append(voice);
     /* D-10/D-11: per-question marking-style chip (inline styles at a glance) */
     if (q.type === 'multichoice') {
       const style = q.markingStyle;
-      if (style === 'manual') summary.append(chip(uiT('ui.folds.marked-manual'), 'manual'));
-      else if (style) summary.append(chip(uiT('ui.folds.marked-via', uiT(STYLE_LABEL[style] || style)), 'ok'));
-      else summary.append(chip(uiT('ui.folds.not-marked'), 'bad'));
+      /* acceptpack rider #2 (the four new families): marked-manual owns
+       *  the manual-marking chip (and the fold's manual note below - it
+       *  reuses the ui.folds.marked-manual name), while marked-source
+       *  owns the marked-via + not-marked pair - the marking-style
+       *  state stays whole, the chips split by family. */
+      /* acceptpack rider #3: each chip leads with its family's own
+       *  registry glyph - the menu legend and the page speak one icon
+       *  language. */
+      if (style === 'manual' && VIEW_NOISE.has('marked-manual')) {
+        const chipManual = chip(uiT('ui.folds.marked-manual'), 'manual');
+        chipManual.prepend(vmGlyphEl('marked-manual'));
+        summary.append(chipManual);
+      } else if (style && VIEW_NOISE.has('marked-source')) {
+        const chipVia = chip(uiT('ui.folds.marked-via', uiT(STYLE_LABEL[style] || style)), 'ok');
+        chipVia.prepend(vmGlyphEl('marked-source'));
+        summary.append(chipVia);
+      } else if (!style && VIEW_NOISE.has('marked-source')) {
+        const chipNot = chip(uiT('ui.folds.not-marked'), 'bad');
+        chipNot.prepend(vmGlyphEl('marked-source'));
+        summary.append(chipNot);
+      }
+    }
+    /* equs (Round A, 8 Dec 2026): the PER-QUESTION GRADING/SHUFFLE BADGES —
+     * the live localized pair (the resolved negative % with its ORIGIN
+     * marker read from the session entry, the resolved shuffle tri-state),
+     * composed between the marking-style chip and the equation chip.
+     * Pure reads of the same truth the writer exports: zero model
+     * bytes, zero export bytes; a live render on every rerender. */
+    /* acceptpack (Round E, 9 Dec 2026): the shuffle + negmark families
+     *  gate their BADGE mounts by each badge's own composed title (the
+     *  pure factory never learns the view; its descriptors stand for
+     *  every other consumer - the shuffle CYCLE chip in the grading row
+     *  rides a different title and belongs to no view family). */
+    const vmShuffleTitle = uiT('ui.folds.shuffle-badge-title');
+    const vmNegTitle = uiT('ui.folds.neg-badge-title');
+    for (const gd of gradingBadges(paper, q)) {
+      if (!VIEW_NOISE.has('shuffle') && gd.title === vmShuffleTitle) continue;
+      if (!VIEW_NOISE.has('negmark') && gd.title === vmNegTitle) continue;
+      const gchip = chip(gd.text, gd.cls);
+      gchip.title = gd.title;
+      gchip.setAttribute('aria-label', gd.title);
+      if (gd.title === vmNegTitle) gchip.prepend(vmGlyphEl('negmark'));
+      else if (gd.title === vmShuffleTitle) gchip.prepend(vmGlyphEl('shuffle'));   /* rider #3: the badge leads with its family's glyph */
+      summary.append(gchip);
     }
     /* D-15: equation chip — labelled, monospace LaTeX, at question level
      * (D-17 item 4a: counts every equation — stem, options, marking notes) */
     const eqTxt = questionEquationChip(q);
     if (eqTxt) summary.append(chip(eqTxt, 'eq'));
-    /* D-17: replacement visibility at fold level — the per-question chip from
-     * the record (“picture replaced: image3.emf → image3.png”). */
-    for (const rep of (q.replacements || []))
-      summary.append(chip(uiT('ui.folds.pic-replaced', rep.from, rep.to), 'ok'));
-    /* J/F4: editor pictures stay visible at fold level (D-17 philosophy:
-     *  never silent) — an inserted picture advertises its media name; an
-     *  in-place byte swap says so and that the file name was kept. */
-    for (const m of editorMediaMarks(paper, q))
-      summary.append(chip(m.insert ? uiT('ui.folds.pic-added', m.name)
-        : uiT('ui.folds.pic-replaced-kept', m.name), 'ok'));
-    /* D-28: always-visible hand-edited state — the chip stays for as long as
-     *  the session edit entry exists (D-17: never silent). An emptied stem
-     *  escalates to the loud variant. */
-    const edits0 = SESSION_EDITS.get(paper.fileName + '#' + q.id);
-    if (edits0) {
-      if (typeof edits0.stem === 'string' && !normSpace(plainFromModelHtml(edits0.stem)))
-        summary.append(chip(uiT('ui.folds.stem-empty'), 'bad'));
-      else summary.append(chip(uiT('ui.folds.hand-edited'), 'edited'));
+    /* acceptpack rider #2 (the hand-edited family): every on-card
+     *  EDIT-STATE BADGE packs under the ONE key - the pic-replaced +
+     *  pic-added/kept announcement chips (disclosed packing:
+     *  edit-state badges like their siblings), the hand-edited chip
+     *  and the escalated stem-empty variant; the export's own edit
+     *  trail (never-silent D-17 law) stays mounted OUTSIDE this gate. */
+    if (VIEW_NOISE.has('hand-edited')) {
+      /* rider #3: every chip in this edit-state pack leads with the family glyph. */
+      const vmPack = (txt, cls) => {
+        const c = chip(txt, cls);
+        c.prepend(vmGlyphEl('hand-edited'));
+        return c;
+      };
+      /* D-17: replacement visibility at fold level — the per-question chip from
+       *  the record (“picture replaced: image3.emf → image3.png”). */
+      for (const rep of (q.replacements || []))
+        summary.append(vmPack(uiT('ui.folds.pic-replaced', rep.from, rep.to), 'ok'));
+      /* J/F4: editor pictures stay visible at fold level (D-17 philosophy:
+       *  never silent) — an inserted picture advertises its media name; an
+       *  in-place byte swap says so and that the file name was kept. */
+      for (const m of editorMediaMarks(paper, q))
+        summary.append(vmPack(m.insert ? uiT('ui.folds.pic-added', m.name)
+          : uiT('ui.folds.pic-replaced-kept', m.name), 'ok'));
+      /* D-28: always-visible hand-edited state — the chip stays for as long as
+       *  the session edit entry exists (D-17: never silent). An emptied stem
+       *  escalates to the loud variant. */
+      const edits0 = SESSION_EDITS.get(paper.fileName + '#' + q.id);
+      if (edits0) {
+        if (typeof edits0.stem === 'string' && !normSpace(plainFromModelHtml(edits0.stem)))
+          summary.append(vmPack(uiT('ui.folds.stem-empty'), 'bad'));
+        else summary.append(vmPack(uiT('ui.folds.hand-edited'), 'edited'));
+      }
     }
-    if (q.flags.length) summary.append(chip('⚑ ' + q.flags.map((f) => f.code).join(' ⚑ '), 'warn'));
+    /* acceptpack rider #2 (the registration law, LOUD): the on-card
+     *  flag chip was the sweep's UNGATED family - it registers now:
+     *  every code but the multiple-correct one rides the flags key,
+     *  while a 'multiple-correct-answers' code rides the multi-correct
+     *  key alone (informational, never blocking). All-ON keeps today's
+     *  single combined chip byte-exact. */
+    if (q.flags.length) {
+      const vmMc = q.flags.filter((f) => f.code === 'multiple-correct-answers');
+      const vmOther = q.flags.filter((f) => f.code !== 'multiple-correct-answers');
+      const vmShowMc = VIEW_NOISE.has('multi-correct');
+      const vmShowFlags = VIEW_NOISE.has('flags');
+      /* rider #3: the family glyphs lead the chip and the interior flag
+       *  separators re-source the ONE registry, so the standing text
+       *  bytes stay identical; the prepend runs in reverse so the spans
+       *  land in registry order. */
+      const vmSep = ' ' + VIEW_NOISE_GLYPHS.flags + ' ';
+      const vmFlag = (glyphKeys, codes) => {
+        const c = chip(codes.join(vmSep), 'warn');
+        for (let gi = glyphKeys.length - 1; gi >= 0; gi--)
+          c.prepend(vmGlyphEl(glyphKeys[gi]));
+        return c;
+      };
+      if (vmShowMc && vmShowFlags)
+        summary.append(vmFlag(['flags', 'multi-correct'], q.flags.map((f) => f.code)));
+      else if (vmShowFlags && vmOther.length)
+        summary.append(vmFlag(['flags'], vmOther.map((f) => f.code)));
+      else if (vmShowMc && vmMc.length)
+        summary.append(vmFlag(['multi-correct'], vmMc.map((f) => f.code)));
+    }
     det.append(summary);
 
     const body = el('div', 'body');
@@ -3838,6 +5307,18 @@ function renderPaperCard(host, paper, error, prefs) {
     /* D-14: rich preview — the parser html with images (blob: URLs, preview
      * only; the export XML/ZIP stays byte-pristine). EMF/WMF → placeholder. */
     body.append(el('div', 'note', uiT('ui.folds.preview-note')));
+    /* accfix (Round C, 8 Dec 2026) item 3 - the in-app edit hint
+     *  (adjudicated: the typeset-inside-the-editable was REJECTED - it
+     *  would serialise chrome back into the model): while any BOUND
+     *  region of this question carries math bytes, the note tells the
+     *  author the raw pair is the editing truth; the render lands outside
+     *  the editable's walls (the serialiser's standing capture law). */
+    if (editOn) {
+      const mth = /\$\$[\s\S]+?\$\$|\\\([\s\S]+?\\\)|w2m-math/;
+      if (mth.test(q.html || '') || mth.test(q.graderInfo || '') ||
+          (q.options || []).some((o) => mth.test(o.html || '')))
+        body.append(el('div', 'note', uiT('ui.folds.math-note')));
+    }
     if (editOn) body.append(questionEditBar(paper, q));
     const rich = el('div', 'preview-rich');
     /* v4h: the fileName third arg lets the crop consult (02) swap a warmed
@@ -3848,12 +5329,47 @@ function renderPaperCard(host, paper, error, prefs) {
     body.append(rich);
     if (q.type === 'multichoice') {
       body.append(el('div', 'note', uiT('ui.folds.options-note')));
+      /* acceptpack (Round E, 9 Dec 2026): birth values come from the
+       *  writer's own resolved ladder, computed ONCE per question - the
+       *  % inputs mount BESIDE CORRECT MARKS alone (the wrong rows show
+       *  none: the advisor's census measured four live inputs per
+       *  single-correct question, three of them on wrong rows - Case A
+       *  now shows the ONE correct-side input), and an un-voiced correct
+       *  row opens showing the exact share today's export ships. */
+      const resolvedFracs = answerFractionsFor(q);
       q.options.forEach((opt, i) => {
-        const rowWrap = el('div', 'optwrap ' + (opt.correct ? 'correct' : 'wrong'));
+        /* acceptpack: the correct family paints its own class alone -
+           the .wrong rows never move; correct-off un-paints, never a
+           row removal. */
+        const rowWrap = el('div', 'optwrap' +
+          (!opt.correct ? ' wrong' : (VIEW_NOISE.has('correct') ? ' correct' : '')));
         const row = el('label', 'optrow');
         const cb = el('input', 'mark-input'); cb.type = 'checkbox'; cb.checked = !!opt.correct;
         cb.title = uiT('ui.folds.mark-title');
+        if (opt.correct && VIEW_NOISE.has('correct')) row.append(vmGlyphEl('correct'));   /* rider #3: beside the edge marker, behind the family's own paint gate, never inside the text */
         row.append(cb);
+        /* gsp (V15, 8 Dec 2026): the per-answer % input rides beside the
+         *  marking tick (both read + edit modes, MCQ only): a small signed
+         *  number input, entry-backed through the fracs carrier; blank = no
+         *  override, the automatic ladder holds. Its own aria name; a click
+         *  inside targets the input itself, never the tick; the change
+         *  handler follows the marks-input law. The where pick hoists here
+         *  so both modes share it. */
+        const where = opt.origIdx != null ? { opt, origIdx: opt.origIdx }
+          : { opt, addIdx: opt.addIdx };
+        if (opt.correct) {   /* acceptpack: the wrong-side % rows retire - correct marks alone */
+          const pct = el('input', 'pct-input');
+          pct.type = 'number';
+          pct.step = 'any';
+          pct.style.cssText = 'width:4.5em;padding:2px 6px;border:1px solid var(--line);border-radius:6px;font-size:.8rem';
+          pct.placeholder = uiT('ui.grading.pct-placeholder');
+          pct.title = uiT('ui.grading.pct-title');
+          pct.setAttribute('aria-label', pct.title);
+          pct.value = typeof opt.sessionFrac === 'number' ? String(opt.sessionFrac)
+            : (resolvedFracs[i] || '');
+          pct.addEventListener('change', () => onAnswerPctChange(paper, q, where, pct));
+          row.append(pct);
+        }
         /* D-19 round 2 (verifier find): options WITHOUT a rich-preview block
          * typeset their equations INLINE right in the label row — the 8
          * option-hosted equations after the D-18 once-only dedup; options
@@ -3868,7 +5384,6 @@ function renderPaperCard(host, paper, error, prefs) {
            * the student-view suite stay untouched). */
           row.append(el('span', 'ornum', moodleOptionNumber(i)));
           rowWrap.append(row);
-          const where = opt.origIdx != null ? { opt, origIdx: opt.origIdx } : { opt, addIdx: opt.addIdx };
           let editable;
           if (richOpt) {
             editable = el('div', 'preview-rich orichEdit');
@@ -3899,19 +5414,36 @@ function renderPaperCard(host, paper, error, prefs) {
           rowWrap.append(del);
         } else {
           /* D-21: the painted prefix is moodleOptionNumber(i) — the EXACT
-           * label Moodle's renderer paints for the chosen scheme. */
+           *  label Moodle's renderer paints for the chosen scheme.
+           *  equs (Round A, 8 Dec 2026): the READ-MODE twin of the label
+           *  dedup — the rich-option label is a text mirror (both math
+           *  families stripped whole), the equation exactly once in the
+           *  block; the noText placeholder holds exactly when the text
+           *  was empty, never for an all-math text. */
           row.append(richOpt
-            ? el('span', 'otext', moodleOptionNumber(i) + (opt.text || uiT('ui.noText')))
+            ? el('span', 'otext', moodleOptionNumber(i) +
+              (opt.text ? labelTextWithoutMath(opt.text) : uiT('ui.noText')))
             : optionTextSpan(moodleOptionNumber(i), opt.text));
           rowWrap.append(row);
           if (richOpt) {
             const om = el('div', 'preview-rich');
             om.style.margin = '2px 0 4px 26px';
-            om.innerHTML = previewMarkup(opt.html, blobMap, paper.fileName);
+            /* equs (Round A, 8 Dec 2026): the sv block pass's AUTHOR twin —
+             *  read mode only; the edit-mode editable (the Capture Path)
+             *  above keeps its verbatim markup. */
+            om.innerHTML = wrapRichOptionMath(
+              previewMarkup(opt.html, blobMap, paper.fileName));
             rowWrap.append(om);
           }
         }
-        for (const f of opt.flags || []) rowWrap.append(chip(f.code, 'warn'));
+        for (const f of opt.flags || []) {   /* riders #2+#3: the family's GLYPH is
+           *  decoration and gates by its own key; the flag message itself is
+           *  substance and never hides under a cosmetics key. */
+          const ofc = chip(f.code, 'warn');
+          const fKey = f.code === 'multiple-correct-answers' ? 'multi-correct' : 'flags';
+          if (VIEW_NOISE.has(fKey)) ofc.prepend(vmGlyphEl(fKey));
+          rowWrap.append(ofc);
+        }
         cb.addEventListener('change', () => onOverrideClick(paper.fileName, paper, q, i));
         body.append(rowWrap);
       });
@@ -3923,8 +5455,116 @@ function renderPaperCard(host, paper, error, prefs) {
         addRow.append(addBtn);
         body.append(addRow);
       }
-      if (q.markingStyle === 'manual')
-        body.append(el('div', 'note', uiT('ui.folds.manual-note')));
+      /* gsp (V15, 8 Dec 2026): the MCQ fold's GRADING ROW - the per-question
+       *  shuffle tri-state (a cycle chip: follow-global -> always-on ->
+       *  always-off -> follow-global) + the per-question wrong-default %
+       *  input + the warn-not-block notes beneath (UI-side only: a fraction
+       *  value NEVER trips the export guard). Both modes ride it; the state
+       *  reads the entry-backed model voice at every render; every change
+       *  follows the marks-input law - entry write + live model write +
+       *  ONE scheduleRerender. The row carries its OWN class 'gsprow',
+       *  never 'editrow': that class is the standing add-row family's
+       *  own (the u3 census law reads every div.editrow button as the
+       *  add-option control), and a grading row holding the shuffle chip
+       *  inside it would break that law's every() - found live at the
+       *  first regreen driver. */
+      const growEl = el('div', 'gsprow');
+      growEl.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;margin-top:6px';
+      const shufChip = el('button');
+      shufChip.type = 'button';
+      shufChip.style.cssText = 'border:1px solid var(--line);border-radius:999px;padding:2px 10px;font:inherit;font-size:.8rem;background:transparent;cursor:pointer';
+      shufChip.textContent = uiT(q.sessionShuffle === 'on' ? 'ui.grading.shuffle-on'
+        : q.sessionShuffle === 'off' ? 'ui.grading.shuffle-off'
+        : 'ui.grading.shuffle-follow');
+      shufChip.title = uiT('ui.grading.shuffle-title');
+      shufChip.setAttribute('aria-label', shufChip.title);
+      shufChip.addEventListener('click', () => {
+        const key = paper.fileName + '#' + q.id;
+        const next = q.sessionShuffle === 'on' ? 'off'
+          : q.sessionShuffle === 'off' ? null : 'on';
+        if (next) {
+          sessionEditEntry(key).shuffle = next;
+          q.sessionShuffle = next;
+        } else {
+          const e = SESSION_EDITS.get(key);
+          if (e) { delete e.shuffle; if (!entryHasEdits(e)) SESSION_EDITS.delete(key); }
+          delete q.sessionShuffle;
+        }
+        console.log('SHUFFLE_PERQ', JSON.stringify({ file: paper.fileName,
+          question: q.id, state: next || 'follow' }));
+        scheduleRerender(paper);
+      });
+      growEl.append(shufChip);
+      if (VIEW_NOISE.has('negmark')) {   /* acceptpack: the negative-marking family - badge + values row as ONE row */
+        const negpctLbl = el('label', 'ctl');
+        negpctLbl.append(document.createTextNode(uiT('ui.grading.negpct-label') + ' \u2212 '));
+        const negpctIn = el('input');
+        negpctIn.type = 'number';
+        negpctIn.step = 'any';
+        negpctIn.min = '0';
+        negpctIn.max = '100';
+        negpctIn.style.cssText = 'width:4.5em;padding:2px 8px;border:1px solid var(--line);border-radius:6px;font-size:.85rem';
+        negpctIn.placeholder = uiT('ui.grading.pct-placeholder');
+        negpctIn.title = uiT('ui.grading.negpct-title');
+        negpctIn.setAttribute('aria-label', negpctIn.title);
+        negpctIn.value = typeof q.sessionNegPct === 'number' ? String(Math.abs(q.sessionNegPct)) : '';
+        negpctIn.addEventListener('change', () => {
+          const key = paper.fileName + '#' + q.id;
+          const raw = negpctIn.value === '' ? NaN : Number(negpctIn.value);
+          /* acceptpack rider #4: the wrong-take magnitude lives in [0,100]
+           *  - a non-blank out-of-domain or junk commit dies at the gate:
+           *  the box reverts to the standing voice, no entry, no model
+           *  byte (junk previously cleared the voice; blank still clears). */
+          if (negpctIn.value !== '' && !(Number.isFinite(raw) && raw >= 0 && raw <= 100)) {
+            negpctIn.value = typeof q.sessionNegPct === 'number' && Number.isFinite(q.sessionNegPct) ?
+              String(Math.abs(q.sessionNegPct)) : '';
+            return;
+          }
+          if (Number.isFinite(raw)) {
+            /* acceptpack sign belt: the field takes the wrong-take
+               magnitude 0-100 with the minus rendered OUTSIDE the input
+               (its own label); the COMMIT writes the NEGATIVE voice the
+               writer ships - the author route owns the origin. */
+            const entry = sessionEditEntry(key);
+            entry.negPct = -Math.abs(raw);
+            delete entry.negPctSeeded;   /* equs: the author route owns the origin - explicit */
+            q.sessionNegPct = -Math.abs(raw);
+            console.log('NEG_PCT', JSON.stringify({ file: paper.fileName, question: q.id, value: -Math.abs(raw) }));
+          } else {
+            const e = SESSION_EDITS.get(key);
+            if (e) { delete e.negPct; delete e.negPctSeeded; if (!entryHasEdits(e)) SESSION_EDITS.delete(key); }
+            delete q.sessionNegPct;
+            console.log('NEG_PCT', JSON.stringify({ file: paper.fileName, question: q.id, value: null }));
+          }
+          scheduleRerender(paper);
+        });
+        negpctLbl.append(negpctIn);
+        growEl.append(negpctLbl);
+      }
+      /* acceptpack rider #2 (the registration sweep): the MCQ fold's
+       *  grading-note rows ride the SAME grading key the panel's
+       *  grading section reads - previously ungated, registered now. */
+      if (VIEW_NOISE.has('grading'))
+        for (const w of fractionWarnsFor(q)) {
+          /* B/auditfaq (9 Dec 2026): the ONE gradingNoteText factor -
+             the MCQ fold and the audit panel render the SAME ui.grading
+             text for the same question (the census pair), zero
+             hand-copied chrome on either side. */
+          const txt = gradingNoteText(q, w);
+          if (txt) {
+            const gnote = el('div', 'note', txt);
+            gnote.prepend(vmGlyphEl('grading'));   /* rider #3: the note leads with the family glyph (the panel rows stay plain by scope) */
+            growEl.append(gnote);
+          }
+        }
+      body.append(growEl);
+      /* acceptpack rider #2: the marked-manual family owns the fold's
+       *  manual-marking note too (badge + fold render under one key). */
+      if (q.markingStyle === 'manual' && VIEW_NOISE.has('marked-manual')) {
+        const mnote = el('div', 'note', uiT('ui.folds.manual-note'));
+        mnote.prepend(vmGlyphEl('marked-manual'));   /* rider #3 */
+        body.append(mnote);
+      }
     } else {
       /* K/Round K ("add the missing answer"): a flagged essay with NO model
        * answer renders an EMPTY answer region to type into — the same
@@ -3933,9 +5573,20 @@ function renderPaperCard(host, paper, error, prefs) {
        * NEVER see graderinfo by construction — the student-view NEVER-list
        * stays untouched). Read mode without an answer stays quiet: the
        * flag chip and the Add-the-missing-answer route carry the state. */
-      if (q.graderInfo || (editOn && modelAnswerMissing(q))) {
-        body.append(el('div', 'note', uiT('ui.folds.indicative-note')));
-        const gi = el('div', 'preview-rich' + (q.graderInfo ? '' : ' grader-missing'));
+      /* acceptpack (Round E, 9 Dec 2026): the comments family gates the
+       *  grader-notes case alone; the answer-missing edit AFFORDANCE (no
+       *  graderInfo, edit mode) stays mounted - it is editing chrome, not
+       *  a note. The carried block now names its family: 'preview-rich
+       *  gnotes' at this seat. */
+      const giGhost = !q.graderInfo && editOn && modelAnswerMissing(q);
+      if (VIEW_NOISE.has('comments') ? (!!q.graderInfo || giGhost) : giGhost) {
+        const inote = el('div', 'note', uiT('ui.folds.indicative-note'));
+        /* riders #2+#3: the comments glyph is family decoration - it rides the
+         *  key alone; the note itself (author substance + the edit affordance
+         *  that mounts even with the key off) never hides. */
+        if (VIEW_NOISE.has('comments')) inote.prepend(vmGlyphEl('comments'));
+        body.append(inote);
+        const gi = el('div', 'preview-rich' + (q.graderInfo ? ' gnotes' : ' grader-missing'));
         if (q.graderInfo) gi.innerHTML = previewMarkup(q.graderInfo, blobMap, paper.fileName);
         else gi.dataset.ph = uiT('ui.folds.grader-ghost');   /* G2: empty-answer ghost via attr(data-ph) — follows the locale */
         if (editOn) {
@@ -4011,7 +5662,13 @@ function renderPaperCard(host, paper, error, prefs) {
      * chips, writer and export bytes never see this layer. */
     applyMathView(body, SETTINGS.mathView);
 
-    for (const f of q.flags) body.append(chip(f.code + ': ' + f.message, 'warn'));
+    for (const f of q.flags) {   /* riders #2+#3: the GLYPH rides its key (decoration);
+      *  the flag message never hides (substance - the guardbox precedent). */
+      const fbc = chip(f.code + ': ' + f.message, 'warn');
+      const fKey = f.code === 'multiple-correct-answers' ? 'multi-correct' : 'flags';
+      if (VIEW_NOISE.has(fKey)) fbc.prepend(vmGlyphEl(fKey));
+      body.append(fbc);
+    }
     /* K/Round K (EASE: the flagged card itself carries the route to the
      * remedy, the label names the outcome): one click turns editing on if
      * needed, opens this fold and puts the caret in the empty answer
@@ -4036,6 +5693,16 @@ function renderPaperCard(host, paper, error, prefs) {
       });
       body.append(addBtn);
     }
+    /* edtex (V16, 8 Dec 2026): the fold's LAST content section - the
+     *  source panel. edit-mode only (the panel edits model bytes, exactly
+     *  like the editbar); its open state is the toolbar's own toggle
+     *  (SOURCE_OPEN, session-only). It composes AFTER the markers, chips
+     *  and add-answer button, and AFTER applyMathView - the panel is form
+     *  values (textareas), never math spans, so the typeset pass cannot
+     *  see it. Pure chrome: with or without the panel, the export reads
+     *  the same model and writes the same bytes. */
+    if (editOn && SOURCE_OPEN.has(paper.fileName + '#' + q.id))
+      body.append(sourcePanel(paper, q));
     det.append(body);
     /* D-18 (spec 1): reopen preferences always win; on the FIRST render after
      * a fresh parse a flagged fold defaults OPEN — a default, not a
@@ -4122,21 +5789,16 @@ function renderPaperCard(host, paper, error, prefs) {
     card.append(buildAddQuestionRow(paper));
   /* Gate-3 review list (D-13 wording): dropped boilerplate, [after stop
    *  phrase] lines and parse notes stay reviewable — never silently deleted. */
-  if (paper.droppedLines.length || paper.parseWarnings.length) {
-    /* U/Rider U6: .reviewfold on the fold, .note-warn on the warn rows. */
-    const det = el('details', 'q reviewfold');
-    const summary = el('summary');
-    summary.append(el('span', 'qname', uiT('ui.folds.review-list')));
-    summary.append(el('span', 'note',
-      uiT('ui.folds.review-summary', paper.droppedLines.length, paper.parseWarnings.length)));
-    det.append(summary);
-    const body = el('div', 'body');
-    for (const t of paper.droppedLines) body.append(el('div', 'note', t));
-    for (const t of paper.parseWarnings) body.append(el('div', 'note note-warn', uiT('ui.picknote.prefix') + t));
-    det.append(body);
-    det.open = true;   /* V4B: born open - the review list never hides behind a collapsed header at birth. */
-    card.append(det);
-  }
+  /* B/auditfaq (9 Dec 2026): THE AUDIT PANEL - the same builder as the
+     zero-question mount: the card's review fold groups the parse's own
+     dropped lines and parse warnings with the flags, grading and
+     source evidence of the kept questions, every category labeled +
+     counted in the fixed taxonomy order, the view narrowed by the
+     top-bar filter. The U6 hooks law carries - .reviewfold on the
+     fold, .note-warn on the parse rows; the export bytes never hear
+     about any of it (view-only collector). */
+  const auditFold = buildAuditPanel(paper);
+  if (auditFold) card.append(auditFold);
 
   // D-11 export: validate, bundle (moodle.xml + images when present), offer
   // the download — gated by the Gate-3 export guard and the output mode.
@@ -4397,6 +6059,25 @@ function wireUi() {
   }
   if (!SELFTEST_MODE) registerUiRerenderer(() => buildSettingsPanel());
   registerUiRerenderer(() => { reparseAll(); });
+  /* B/auditfaq: the FAQ re-mount - a locale switch rebuilds the
+     per-locale surface exactly once (remove + rebuild, the 13-about
+     idiom; ZERO stacking), an OPEN overlay survives the re-mount
+     still open, and the held search state re-applies verbatim to the
+     fresh mounts (the honest re-measure at the new culture). The
+     !old guard keeps it inert until the dialog first mounts; the
+     about walker's normal-mode-only gate is deliberately absent
+     here - the self-test page drives this law too. */
+  registerUiRerenderer(() => {
+    const old = document.getElementById('help');
+    if (!old) return;
+    const wasOpen = !!old.open;
+    old.remove();
+    buildHelpDialog();
+    if (wasOpen) {
+      const dlg = document.getElementById('help');
+      if (dlg && typeof dlg.showModal === 'function') { try { dlg.showModal(); } catch (e) {} }
+    }
+  });
   zone.addEventListener('click', () => input.click());
   zone.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') input.click(); });
   input.addEventListener('change', () => { if (input.files.length) handleFiles(Array.from(input.files)); input.value = ''; });

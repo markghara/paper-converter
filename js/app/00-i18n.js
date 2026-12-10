@@ -177,11 +177,96 @@ const I18N = {
     'ui.theme.state.light': 'light',
     'ui.theme.state.dark': 'dark',
     'ui.theme.state.auto': 'auto',
-    'help.body.what': 'Converts a lecturer-prepared Word exam paper (.docx) into a Moodle XML question-bank file, ready to import.',
-    'help.body.local': 'Everything runs locally in this page: no uploads, no accounts and no network requests \u2014 exam papers never leave your machine.',
-    'help.body.review-flags': 'Review before export: red highlights and ticks mark the answers the parser found, and amber notes escalate anything that needs a second look \u2014 every mark is editable per question before download.',
-    'help.body.moodle-path': 'In Moodle: Question bank \u2192 Import \u2192 Moodle XML format.',
-    'help.body.selftest': 'Self-test: open this page with ?selftest=1 to run the built-in check suites (docs/backlog.md tracks the gate status).',
+    /* acceptpack (Round E, 9 Dec 2026): THE VIEW NOISE-CHECKLIST - the
+       B audit-filter select retired with its dropdown; the same bar
+       seat now carries the checklist button + its fieldset popup.
+       bar-label is the opener button's aria name, hint its hover title
+       (the aria belt), legend the popup's own fieldset legend; the
+       family rows name the per-card families - the category rows
+       above them reuse the standing taxonomy labels (the
+       reuse-where-fits law). ALL-ON at birth = today's exact look;
+       session-only, view-only. The round's net i18n census move: 8 view
+       strings minted - the 2 audit-filter strings retired + the
+       wrongpos warn fn minted at the warn family - the en universe
+       509 \u2192 516 keys (382 \u2192 388 strings, 127 \u2192 128 fns),
+               mirrored in pl + fa.
+        acceptpack riders #1 + #2 (9 Dec, same seat, same round): the
+        checklist redraws as an icon-only trigger + a five-column
+        icon-chip grid, the hint re-mints SHORT (value-only, the key
+        holds), and the four new families register - marked-manual +
+        hand-edited REUSE the standing ui.folds.* chips' accessible
+        names while marked-source + multi-correct mint fresh beside
+        comments: +2 strings per locale, the census lands 518 keys
+        (390 strings + 128 fns). */
+    'ui.view.bar-label': 'Choose what shows in review',
+    'ui.view.hint': 'View only \u2014 resets on reload.',
+    'ui.view.legend': 'Show in review',
+    'ui.view.marks': 'Marks chip',
+    'ui.view.shuffle': 'Shuffle badge',
+    'ui.view.negmark': 'Negative marking',
+    'ui.view.correct': 'Correct-answer highlight',
+    'ui.view.comments': 'Comments / grader notes',
+    'ui.view.marked-source': 'Marked from source',
+    'ui.view.multi-correct': 'Multiple correct',
+    /* B/auditfaq (9 Dec 2026): the #help dialog becomes the categorised
+       + searchable FAQ - seven born-open section folds over the real
+       workflow, three question/answer pairs per fold, every byte
+       uiT-composed (the search hint doubles as the search input placeholder
+       + accessible name; the no-results line rides the total miss).
+       The five-paragraph help.body set is superseded HERE: its five
+       keys leave the dictionary, the content lives on re-worded in
+       the pairs below. */
+    'help.faq.search-hint': 'Search the FAQ',
+    'help.faq.no-results': 'No FAQ entry matches this search.',
+    'help.faq.s1': 'Loading a paper',
+    'help.faq.s1.q1': 'Which files can I load?',
+    'help.faq.s1.a1': 'A lecturer-prepared Word exam paper \u2014 the file name ends with the docx suffix; anything else is refused.',
+    'help.faq.s1.q2': 'How do I add a paper?',
+    'help.faq.s1.a2': 'Drop the file onto the big drop zone, or click the zone and pick the file. The paper parses right here and gets its own card.',
+    'help.faq.s1.q3': 'Does my paper leave this machine?',
+    'help.faq.s1.a3': 'Never. Everything runs locally in this page \u2014 no uploads, no accounts and no network requests.',
+    'help.faq.s2': 'Reviewing and the audit panel',
+    'help.faq.s2.q1': 'What do the coloured marks mean?',
+    'help.faq.s2.a1': 'Red highlights and ticks mark the answers the parser found, and amber notes escalate anything needing a second look. Every mark is editable per question before export.',
+    'help.faq.s2.q2': 'What is the audit panel?',
+    'help.faq.s2.a2': 'The born-open fold at the top of each card. It groups every review note into five counted categories \u2014 parse warnings, dropped lines, flags, grading and source \u2014 so the state of a paper reads at a glance.',
+    'help.faq.s2.q3': 'How does the top-bar filter work?',
+    'help.faq.s2.a3': 'Pick a category in the select beside Help and every card shows only that category\u2019s section. The choice is session-only \u2014 a reload brings the full panel back.',
+    'help.faq.s3': 'Answers and marking',
+    'help.faq.s3.q1': 'How are correct answers found?',
+    'help.faq.s3.a1': 'The parser reads the paper\u2019s own cues \u2014 highlighted text, shaded bars and answer-key sections \u2014 and ticks what it finds. Any option can be corrected before export.',
+    'help.faq.s3.q2': 'What do the grading notes mean?',
+    'help.faq.s3.a2': 'Marking fractions are checked as you set them: a total outside the safe range, a negative mark or a sum that does not resolve each raise an amber note on the question.',
+    'help.faq.s3.q3': 'Where do manual marks show?',
+    'help.faq.s3.a3': 'Options whose marks you set by hand carry a manual-marks note in the card\u2019s audit trail, so the export never guesses what you chose.',
+    'help.faq.s4': 'Math and LaTeX',
+    'help.faq.s4.q1': 'How is maths in the paper captured?',
+    'help.faq.s4.a1': 'TeX in the paper\u2019s two house families \u2014 dollar displays and the inline paired parentheses \u2014 is captured and kept as LaTeX; Moodle renders the maths on import.',
+    'help.faq.s4.q2': 'Can I edit a formula?',
+    'help.faq.s4.a2': 'Yes. The editor keeps the raw TeX beside the rendered span; what you type becomes the stored formula, and the preview and the export follow it.',
+    'help.faq.s4.q3': 'A paste looks plain \u2014 what now?',
+    'help.faq.s4.a3': 'Edit it once and the capture stores your new text; the rendered span and the exported bytes both match the stored formula.',
+    'help.faq.s5': 'Pictures and media',
+    'help.faq.s5.q1': 'Do embedded pictures export?',
+    'help.faq.s5.a1': 'Yes. Named pictures travel inside the Moodle XML file, named per question so Moodle keeps them apart.',
+    'help.faq.s5.q2': 'Can I replace a picture?',
+    'help.faq.s5.a2': 'Yes \u2014 swap the bytes right in the preview. A picture that other questions share keeps its replacement even when you revert one question \u2014 resetting the paper (or reloading) returns it everywhere.',
+    'help.faq.s5.q3': 'What about Word\u2019s picture cropping?',
+    'help.faq.s5.a3': 'Word\u2019s own crop travels with the picture: with the word-crop setting on, the exported image carries the crop; off by default, the full image exports.',
+    'help.faq.s6': 'Settings',
+    'help.faq.s6.q1': 'Where do the settings live?',
+    'help.faq.s6.a1': 'The gear button in the top bar opens the settings drawer \u2014 marking, answer detection, grouping and the export mode all live there.',
+    'help.faq.s6.q2': 'When do settings apply?',
+    'help.faq.s6.a2': 'Immediately and everywhere: each settings change re-parses the whole set, and every paper you drop parses under the current choices.',
+    'help.faq.s6.q3': 'What does the theme button do?',
+    'help.faq.s6.a3': 'It walks light, dark and auto \u2014 auto follows your system\u2019s colour scheme live.',
+    'help.faq.s7': 'Export and Moodle',
+    'help.faq.s7.q1': 'How do I export?',
+    'help.faq.s7.a1': 'The export writes a Moodle XML question-bank file \u2014 one file per paper, or one combined file for the whole set.',
+    'help.faq.s7.q2': 'How do I import into Moodle?',
+    'help.faq.s7.a2': 'In Moodle: Question bank \u2192 Import \u2192 Moodle XML format. Pick the downloaded file and the questions land in the bank.',
+    'help.faq.s7.q3': 'How can I check the converter itself?',
+    'help.faq.s7.a3': 'Open this page with ?selftest=1 to run the built-in check suites \u2014 docs/backlog.md tracks the gate status.',
 
     /* ── parser/writer surfaces (G1 boundary: modules 03, 05, 06, 09, 10) ──
        Every review chip message, parse warning and review-list prefix the
@@ -387,6 +472,10 @@ const I18N = {
     'ui.toolbar.colour-text': (name) => name + ' text',
     'ui.toolbar.clear-label': '\u2715 formatting',
     'ui.toolbar.clear': 'Clear bold/italic/colour from the selection',
+    /* edtex (V16, 8 Dec): the inline LaTeX pair - label is the literal
+       delimiter pair, title is the behaviour. */
+    'ui.toolbar.math-inline':
+      'Insert inline LaTeX math \\( \u2026 \\) around the selected text (or the bare pair at the caret) \u2014 it typesets at once in this preview; the model keeps the TeX bytes exactly as typed, and Moodle renders the final maths on import.',
     'ui.toolbar.picture-label': '\ud83d\uddbc picture',
     'ui.toolbar.picture':
       'Insert a picture at the caret in this question\u2019s text or the answer (click into the text first). If the text already has exactly one picture, the pick replaces that picture\u2019s bytes \u2014 its file name, position and reference are kept. PNG, JPEG, GIF or WebP.',
@@ -396,6 +485,10 @@ const I18N = {
     'ui.toolbar.move-down': 'Move down',
     'ui.toolbar.move-down-title':
       'Move this question one place down in this paper \u2014 the preview, the student view and the download all follow the new order. Session-only: \u21ba Reset this paper restores the original order.',
+    /* edtex (V16, 8 Dec): the source view/edit toggle. */
+    'ui.toolbar.source-label': 'source',
+    'ui.toolbar.source':
+      'Show this question\u2019s source \u2014 the model html behind the stem, the options and the model answer \u2014 and edit it directly. Applied source edits are real content on the same path as the toolbar\u2019s edits; the download writes exactly these bytes.',
     'ui.toolbar.discard-added': '\u21ba Discard added question',
     'ui.toolbar.discard-added-title':
       'Discard this added question entirely \u2014 it was never in the .docx, so it does not go to the \u201cRemoved from this export\u201d list: its text, options, typed answer and manual marking leave this conversion at once, via an immediate re-parse. Reloading the page does the same. The .docx on disk is never touched.',
@@ -472,6 +565,23 @@ const I18N = {
     /* Composite entry: "{label} {parts}" — the '·' joiner stays code-side
        (locale-neutral separator), so fa/pl reorder only words. */
     'ui.audit.entry': (label, rest) => label + ' ' + rest,
+    /* B/auditfaq (9 Dec 2026): the audit panel taxonomy family - the
+       five fixed categories in their fixed order (the cat labels ride
+       the filter options; the count fns render the chip heads + the
+       at-a-glance census line, Western digits in every culture), plus
+       the paper-level flag-row label. The locale-neutral joiner stays
+       code-side. */
+    'ui.audit.cat.parse': 'Parse warnings',
+    'ui.audit.cat.dropped': 'Dropped lines',
+    'ui.audit.cat.flags': 'Flags',
+    'ui.audit.cat.grading': 'Grading',
+    'ui.audit.cat.source': 'Source editor',
+    'ui.audit.paperflag': 'Whole paper',
+    'ui.audit.count.parse': (n) => 'parse: ' + n,
+    'ui.audit.count.dropped': (n) => 'dropped: ' + n,
+    'ui.audit.count.flags': (n) => 'flags: ' + n,
+    'ui.audit.count.grading': (n) => 'grading: ' + n,
+    'ui.audit.count.source': (n) => 'source: ' + n,
 
     /* ui.echo.* — the per-run settings echo (usability row 3). The prose
        maps resolve SETTINGS tokens (data — never localised) to these keys;
@@ -580,6 +690,12 @@ const I18N = {
       'Typeset \u2014 proper stacked fractions & big operators (what students should see)',
     'ui.settings.mathView-raw':
       'Raw LaTeX source ($$\u2026$$) \u2014 the honest byte-for-byte mirror of the upload',
+    /* equs (Round A, 8 Dec 2026): the mathView affordance \u2014 one hint line
+       beside the radio (the naive-user law): what the PREVIEW shows, that
+       the upload is identical either way, and that Moodle renders the final
+       maths on import. */
+    'ui.settings.mathView-hint':
+      'How equations appear in the PREVIEW and the editor \u2014 the typeset view draws every equation as students will see it; the raw view mirrors the exact $$\u2026$$ (and \\( \u2026 \\)) source bytes. The upload is identical either way; Moodle renders the final maths on import.',
     'ui.settings.allCapsCueWords-label': 'Bold cue words (not, except\u2026)',
     'ui.settings.allCapsCueWords-hint':
       'Whole-word matches of the cue-word list below in ANY capitalisation \u2014 \u201cnot\u201d, \u201cNot\u201d, \u201cNOT\u201d, \u201cexcept\u201d, \u201cExcept\u201d, \u201cEXCEPT\u201d all bold; words that merely start the same (\u201cNothing\u201d, \u201cNotice\u201d) never do. Mid-question too (\u201c\u2026is not correct?\u201d).',
@@ -588,7 +704,7 @@ const I18N = {
       'Off (default): cue words bold in question text and marking notes only \u2014 the answer options keep today\u2019s exact bytes. On: the same cue bolding applies inside the answer options themselves. Never affects which option is correct, the marks, or the essay model answers.',
     'ui.settings.emphasisWords-label': 'Cue words to bold (comma-separated)',
     'ui.settings.emphasisWords-hint':
-      'Matched as whole words in any capitalisation. Add your own \u2014 e.g. TRUE, ALWAYS, NEVER (the case you type is kept, every casing matches). Default: NOT, EXCEPT.',
+      'Matched as whole words in any capitalisation. Add your own \u2014 e.g. TRUE, ALWAYS, NEVER (the case you type is kept, every casing matches). Default: NOT, EXCEPT. Applies live while you type \u2014 about a third of a second after the last keystroke; leaving the field applies at once.',
     'ui.settings.colourQuestionText-label': 'Keep text colours in the question text',
     'ui.settings.colourQuestionText-hint':
       'Copy Word\u2019s text colours from stems and short-answer questions into the Moodle file and the preview \u2014 any colour, kept exactly (e.g. colour-cued words meant for students). Off (default): every exported byte stays identical to today. Answer-marking colours (red by default, and any you configured) are never copied \u2014 even when this is on.',
@@ -634,6 +750,53 @@ const I18N = {
     'ui.settings.categoryBase-hint': 'Blank = derived from the cover page (module + period + section).',
     'ui.settings.minOptions-label': 'Minimum options per MCQ:',
     'ui.settings.minOptions-hint': 'Fewer than this raises a review flag.',
+    /* gsp (Round V15, 8 Dec 2026): the round's ONE mint, x3 cultures \u2014 the
+       grading + settings pack. 17 keys: 14 strings + 3 fns. The settings
+       family gains the three panel rows (the show-standard-instruction
+       toggle default ON, the strip-paper-formatting master default ON, the
+       default-negative-% number row default 0); the new ui.grading.* family
+       ships the per-question shuffle tri-state, the per-question
+       wrong-default-% label and the per-answer % titles; the three fns carry
+       the fraction WARN-NOT-BLOCK messages (UI-side only \u2014 they never gate
+       the export). en universe 414 \u2192 431 keys (299 \u2192 313 strings +
+       115 \u2192 118 fns). */
+    'ui.settings.showStandardInstruction-label': 'Show Moodle\u2019s standard instruction above MCQs',
+    'ui.settings.showStandardInstruction-hint':
+      'Default ON \u2014 Moodle shows its own instruction line above every multiple-choice question. Off = the question text alone; the toggle remains available per question inside Moodle.',
+    'ui.settings.stripFormatting-label': 'Strip paper formatting on import',
+    'ui.settings.stripFormatting-hint':
+      'Default ON \u2014 the import removes the .docx file\u2019s own bold/italic/underline/text-colour styling from questions and options (edits made in this app still apply; subscripts, superscripts, line breaks, tables, images and equations are never touched). Off = the file\u2019s formatting is kept byte-for-byte.',
+    'ui.settings.defaultNegativePercent-label': 'Default negative % for wrong options (0\u2013100):',
+    'ui.settings.defaultNegativePercent-hint':
+      'Type the magnitude 0\u2013100 (e.g. 25) \u2014 the app stores and applies it as the negative voice (wrong options take \u221225%) on NEW questions added this session; imported questions are never changed by this setting, and a per-question value always wins.',
+    'ui.grading.shuffle-title': 'Answer order',
+    'ui.grading.shuffle-follow': 'Follow the export setting',
+    'ui.grading.shuffle-on': 'Shuffle this question',
+    'ui.grading.shuffle-off': 'Keep this question\u2019s order',
+    'ui.grading.negpct-label': 'Wrong options take % (0\u2013100):',
+    'ui.grading.negpct-title': 'Moodle marks every wrong option of this question at this negative percentage of the question total \u2014 type the magnitude 0\u2013100; the minus enters the stored value at the commit boundary, so Moodle ships the negative value. Applies to this question only.',
+    'ui.grading.pct-placeholder': '0\u2013100',
+    'ui.grading.pct-title': 'Moodle marks this CORRECT option at this percentage of the question total instead of the automatic split \u2014 the remaining correct options auto re-split to keep the total at exactly 100. Type a magnitude 0\u2013100.',
+    'ui.grading.warn-range': (v) => v + '% is outside -100\u2026100 \u2014 Moodle rejects such a fraction on import.',
+    'ui.grading.warn-sum': (s) => 'The options resolve to ' + s + '%, more than the 100% a question awards \u2014 Moodle keeps the values but the marking will be lopsided.',
+    'ui.grading.warn-sign': (v) => 'A marked-correct option carries a negative value (' + v + '%) \u2014 students lose marks for choosing it; only do this on purpose.',
+    /* acceptpack (Round E, 9 Dec 2026): the wrong-side positive-voice warn
+       - the stale-voice reveal, WARN-NOT-BLOCK (the writer's own sign
+       guard is the belt; this advice only says it out loud). */
+    'ui.grading.warn-wrongpos': (v) => 'A wrong-marked option carries a positive value (' + v + '%) \u2014 wrong options never resolve positive: the export hard-guards the sign and writes it as \u2212' + Math.abs(v) + '%. Check the marking tick if this is unintended.',
+    /* edtex (V16, 8 Dec): the source panel - raw model bytes per region. */
+    'ui.source.note':
+      'Source view: the actual model html behind this question\u2019s editable regions \u2014 the download writes exactly these bytes. Edits here are real edits: every change you type saves itself, nothing stripped or re-formatted.',
+    'ui.source.stem': 'Stem',
+    'ui.source.option': (n) => 'Option ' + n,
+    'ui.source.grader': 'Model answer',
+    'ui.source.warn':
+      (label) => 'Applied \u2014 the ' + label + ' html is not well-formed, so it may preview oddly. The bytes are saved exactly as typed; fix them here any time.',
+    /* accfix (Round C, 8 Dec 2026): the acts row died with the live-apply
+       mandate - every source field applies itself after a 300ms trailing
+       debounce; this note discloses the window in plain words. */
+    'ui.source.live-note':
+      'Live apply: every change saves itself \u2014 about a third of a second after you stop typing, the field writes into the paper and the download (badly-formed markup still saves, with a warning). While you type, the panel and your caret stay put; the card refreshes when you leave the field.',
     /* The two advanced folds' shared summary + the panel action button. */
     'ui.settings.show-advanced': 'Show advanced',
     'ui.settings.restore-defaults': 'Restore defaults',
@@ -892,12 +1055,28 @@ const I18N = {
     'ui.folds.marked-manual': 'marked via manual choice',
     'ui.folds.marked-via': (style) => 'marked via ' + style,
     'ui.folds.not-marked': 'not marked \u2014 tick the correct option below',
+    /* equs (Round A, 8 Dec 2026): the per-question grading/shuffle badges --
+       fold-summary chips composed after the marking-style chip (12-ui
+       gradingBadges). The negative pair is a fn (the % rides in) guarded by
+       its hover title; the shuffle pair of strings resolves the tri-state. */
+    'ui.folds.neg-seeded-badge': (pct) => 'wrong options take ' + pct + '% \u00b7 set by the Settings default',
+    'ui.folds.neg-explicit-badge': (pct) => 'wrong options take ' + pct + '% \u00b7 set on this question',
+    'ui.folds.neg-badge-title': 'Grading for this question: wrong options take the shown % of the marks, and Moodle ships exactly this value \u2014 a negative value means wrong answers take that share AWAY. \u201cSet by the Settings default\u201d = the % was seeded when the question was added (Settings \u2192 Default negative % for wrong options); \u201cset on this question\u201d = typed on the question itself.',
+    'ui.folds.shuffle-badge-on': 'answers shuffled \u00b7 forced on this question',
+    'ui.folds.shuffle-badge-off': 'answers fixed \u00b7 forced off on this question',
+    'ui.folds.shuffle-badge-follow-on': 'answers shuffled \u00b7 follows the export setting',
+    'ui.folds.shuffle-badge-follow-off': 'answers fixed \u00b7 follows the export setting',
+    'ui.folds.shuffle-badge-title': 'Answer order as Moodle will ship it \u2014 a forced on/off on the question beats the export setting; otherwise the export setting decides.',
     'ui.folds.pic-replaced': (from, to) => 'picture replaced: ' + from + ' \u2192 ' + to,
     'ui.folds.pic-added': (nm) => 'picture added: ' + nm,
     'ui.folds.pic-replaced-kept': (nm) => 'picture replaced (new bytes, name kept): ' + nm,
     'ui.folds.stem-empty': 'hand-edited stem is now empty',
     'ui.folds.hand-edited': 'hand-edited (this conversion only)',
     'ui.folds.preview-note': 'Preview \u2014 what students will see in Moodle:',
+    /* accfix (Round C, 8 Dec 2026): the raw-pair edit hint - mounted on a
+       question fold in edit mode while any bound region carries math. */
+    'ui.folds.math-note':
+      'An editable part of this question carries an equation: inside the editor the math stays as its raw pair ($$ \u2026 $$ or \\( \u2026 \\)) \u2014 what you edit is exactly the math source; the rendered equation reappears on the next read.',
     'ui.folds.options-note':
       'options (\u2713 = marked correct \u2014 tick/untick to override manually; tick several for a multiple-answer question):',
     'ui.folds.mark-title': 'Mark / unmark this option as a correct answer (manual override)',
@@ -1025,11 +1204,96 @@ const I18N = {
     'ui.theme.state.light': 'jasny',
     'ui.theme.state.dark': 'ciemny',
     'ui.theme.state.auto': 'automatyczny',
-    'help.body.what': 'Zamienia przygotowan\u0105 przez wyk\u0142adowc\u0119 prac\u0119 egzaminacyjn\u0105 Word (.docx) na plik XML banku pyta\u0144 Moodle, gotowy do importu.',
-    'help.body.local': 'Wszystko dzia\u0142a lokalnie na tej stronie: bez wysy\u0142ania plik\u00F3w, bez kont i bez \u017C\u0105da\u0144 sieciowych \u2014 prace egzaminacyjne nigdy nie opuszczaj\u0105 Twojego komputera.',
-    'help.body.review-flags': 'Sprawd\u017A przed eksportem: czerwone pod\u015Bwietlenia i znaczniki wskazuj\u0105 odpowiedzi odnalezione przez parser, a bursztynowe notatki zwracaj\u0105 uwag\u0119 na wszystko, co wymaga drugiego spojrzenia \u2014 ka\u017Cdy znacznik jest edytowalny przy ka\u017Cdym pytaniu przed pobraniem.',
-    'help.body.moodle-path': 'W Moodle: Question bank \u2192 Import \u2192 Moodle XML format.',
-    'help.body.selftest': 'Autotest: otw\u00F3rz t\u0119 stron\u0119 z dopiskiem ?selftest=1, aby uruchomi\u0107 wbudowane zestawy kontrolne (docs/backlog.md \u015Bledzi stan bramek).',
+    /* acceptpack (Round E, 9 Dec 2026): THE VIEW NOISE-CHECKLIST - the
+       B audit-filter select retired with its dropdown; the same bar
+       seat now carries the checklist button + its fieldset popup.
+       bar-label is the opener button's aria name, hint its hover title
+       (the aria belt), legend the popup's own fieldset legend; the
+       family rows name the per-card families - the category rows
+       above them reuse the standing taxonomy labels (the
+       reuse-where-fits law). ALL-ON at birth = today's exact look;
+       session-only, view-only. The round's net i18n census move: 8 view
+       strings minted - the 2 audit-filter strings retired + the
+       wrongpos warn fn minted at the warn family - the en universe
+       509 \u2192 516 keys (382 \u2192 388 strings, 127 \u2192 128 fns),
+               mirrored in pl + fa.
+        acceptpack riders #1 + #2 (9 Dec, same seat, same round): the
+        checklist redraws as an icon-only trigger + a five-column
+        icon-chip grid, the hint re-mints SHORT (value-only, the key
+        holds), and the four new families register - marked-manual +
+        hand-edited REUSE the standing ui.folds.* chips' accessible
+        names while marked-source + multi-correct mint fresh beside
+        comments: +2 strings per locale, the census lands 518 keys
+        (390 strings + 128 fns). */
+    'ui.view.bar-label': 'Wybierz, co wida\u0107 w panelu audytu',
+    'ui.view.hint': 'Tylko podgl\u0105d \u2014 po od\u015Bwie\u017Ceniu wraca.',
+    'ui.view.legend': 'Poka\u017C w panelu audytu',
+    'ui.view.marks': 'Znacznik punktacji',
+    'ui.view.shuffle': 'Znacznik tasowania',
+    'ui.view.negmark': 'Punktacja ujemna',
+    'ui.view.correct': 'Wyr\u00F3\u017Cnienie poprawnej odpowiedzi',
+    'ui.view.comments': 'Komentarze / notatki oceniaj\u0105cego',
+    'ui.view.marked-source': 'Oznaczone z pliku',
+    'ui.view.multi-correct': 'Wiele poprawnych',
+    /* B/auditfaq (9 Dec 2026): the #help dialog becomes the categorised
+       + searchable FAQ - seven born-open section folds over the real
+       workflow, three question/answer pairs per fold, every byte
+       uiT-composed (the search hint doubles as the search input placeholder
+       + accessible name; the no-results line rides the total miss).
+       The five-paragraph help.body set is superseded HERE: its five
+       keys leave the dictionary, the content lives on re-worded in
+       the pairs below. */
+    'help.faq.search-hint': 'Szukaj w FAQ',
+    'help.faq.no-results': '\u017Baden wpis nie pasuje do tego wyszukiwania.',
+    'help.faq.s1': 'Wczytywanie pracy',
+    'help.faq.s1.q1': 'Jakie pliki mog\u0119 wczyta\u0107?',
+    'help.faq.s1.a1': 'Prac\u0119 egzaminacyjn\u0105 Worda przygotowan\u0105 przez wyk\u0142adowc\u0119 \u2014 nazwa pliku ko\u0144czy si\u0119 sufiksem docx; wszystko inne jest odrzucane.',
+    'help.faq.s1.q2': 'Jak doda\u0107 prac\u0119?',
+    'help.faq.s1.a2': 'Upu\u015B\u0107 plik na stref\u0119 upuszczania albo kliknij stref\u0119 i wybierz plik. Praca jest przetwarzana na tej stronie i dostaje w\u0142asn\u0105 kart\u0119.',
+    'help.faq.s1.q3': 'Czy praca opuszcza m\u00F3j komputer?',
+    'help.faq.s1.a3': 'Nigdy. Wszystko dzia\u0142a lokalnie na tej stronie \u2014 bez wysy\u0142ania, bez kont i bez \u017C\u0105da\u0144 sieciowych.',
+    'help.faq.s2': 'Przegl\u0105d i panel audytu',
+    'help.faq.s2.q1': 'Co oznaczaj\u0105 kolorowe oznaczenia?',
+    'help.faq.s2.a1': 'Czerwone pod\u015Bwietlenia i znaczniki wskazuj\u0105 odpowiedzi odnalezione przez parser, a bursztynowe notatki zwracaj\u0105 uwag\u0119 na wszystko, co wymaga drugiego spojrzenia. Ka\u017Cde oznaczenie jest edytowalne przy pytaniu przed eksportem.',
+    'help.faq.s2.q2': 'Czym jest panel audytu?',
+    'help.faq.s2.a2': 'Sekcja rozwini\u0119ta od razu, u g\u00F3ry ka\u017Cdej karty. Grupuje wszystkie notatki przegl\u0105du w pi\u0119\u0107 policzonych kategorii \u2014 ostrze\u017Cenia parsowania, pomini\u0119te wiersze, znaczniki, punktacj\u0119 i \u017Ar\u00F3d\u0142a \u2014 wi\u0119c stan pracy wida\u0107 jednym rzutem oka.',
+    'help.faq.s2.q3': 'Jak dzia\u0142a filtr na pasku?',
+    'help.faq.s2.a3': 'Wybierz kategori\u0119 w polu obok pozycji Pomoc, a ka\u017Cda karta poka\u017Ce tylko wybran\u0105 kategori\u0119. Wyb\u00F3r \u017Cyje tylko w tej sesji \u2014 po ponownym wczytaniu strony wraca pe\u0142ny panel.',
+    'help.faq.s3': 'Odpowiedzi i punkty',
+    'help.faq.s3.q1': 'Jak odnajdywane s\u0105 poprawne odpowiedzi?',
+    'help.faq.s3.a1': 'Parser czyta wskaz\u00F3wki samej pracy \u2014 pod\u015Bwietlony tekst, paski w tle i sekcje klucza odpowiedzi \u2014 i zaznacza to, co znajdzie. Ka\u017Cd\u0105 opcj\u0119 mo\u017Cna poprawi\u0107 przed eksportem.',
+    'help.faq.s3.q2': 'Co oznaczaj\u0105 notatki o punktacji?',
+    'help.faq.s3.a2': 'U\u0142amki punktowe s\u0105 sprawdzane w trakcie ustawiania: suma poza bezpiecznym zakresem, warto\u015B\u0107 ujemna albo suma, kt\u00F3ra nie daje zera, ka\u017Cda wystawia bursztynow\u0105 notatk\u0119 przy pytaniu.',
+    'help.faq.s3.q3': 'Gdzie wida\u0107 r\u0119czne punkty?',
+    'help.faq.s3.a3': 'Opcje z punktami ustawionymi r\u0119cznie nios\u0105 notatk\u0119 w \u015Bcie\u017Cce audytu karty, wi\u0119c eksport nie zgaduje, co wybrano.',
+    'help.faq.s4': 'Wzory matematyczne',
+    'help.faq.s4.q1': 'Jak zapisywane s\u0105 wzory?',
+    'help.faq.s4.a1': 'TeX w dw\u00F3ch domowych rodzinach zapisu \u2014 wy\u015Bwietlanie w dolarach i liniowe nawiasy \u2014 jest przechwytywany i zapisywany jako LaTeX; Moodle renderuje wzory po imporcie.',
+    'help.faq.s4.q2': 'Czy mog\u0119 edytowa\u0107 wz\u00F3r?',
+    'help.faq.s4.a2': 'Tak. Edytor trzyma surowy TeX obok wyrenderowanego fragmentu; to, co wpiszesz, staje si\u0119 zapisanym wzorem, a podgl\u0105d i eksport pod\u0105\u017Caj\u0105 za nim.',
+    'help.faq.s4.q3': 'Wklejony wz\u00F3r wygl\u0105da zwykle \u2014 co robi\u0107?',
+    'help.faq.s4.a3': 'Edytuj go raz, a przechwycenie zapisze nowy tekst; wyrenderowany fragment i wyeksportowane bajty b\u0119d\u0105 zgodne z zapisanym wzorem.',
+    'help.faq.s5': 'Obrazy i multimedia',
+    'help.faq.s5.q1': 'Czy wstawione obrazy s\u0105 eksportowane?',
+    'help.faq.s5.a1': 'Tak. Nazwane obrazy podr\u00F3\u017Cuj\u0105 wewn\u0105trz pliku Moodle XML, z nazw\u0105 per pytanie, \u017Ceby Moodle je rozr\u00F3\u017Cnia\u0142.',
+    'help.faq.s5.q2': 'Czy mog\u0119 podmieni\u0107 obraz?',
+    'help.faq.s5.a2': 'Tak \u2014 zamie\u0144 bajty wprost w podgl\u0105dzie. Obraz u\u017Cywany te\u017C przez inne pytania zachowuje podmian\u0119 nawet przy przywracaniu jednego pytania \u2014 reset pracy (lub ponowne wczytanie strony) przywraca go wsz\u0119dzie.',
+    'help.faq.s5.q3': 'A kadrowanie obrazu z Worda?',
+    'help.faq.s5.a3': 'W\u0142asny kadr Worda w\u0119druje z obrazem: przy w\u0142\u0105czonym ustawieniu kadrowania wyeksportowany obraz niesie kadr; domy\u015Blnie wy\u0142\u0105czone, eksportowany jest pe\u0142ny obraz.',
+    'help.faq.s6': 'Ustawienia',
+    'help.faq.s6.q1': 'Gdzie s\u0105 ustawienia?',
+    'help.faq.s6.a1': 'Przycisk z ko\u0142em z\u0119batym na g\u00F3rnym pasku otwiera szuflad\u0119 ustawie\u0144 \u2014 punktacja, wykrywanie odpowiedzi, grupowanie i tryb eksportu \u2014 wszystko jest tam.',
+    'help.faq.s6.q2': 'Kiedy ustawienia obowi\u0105zuj\u0105?',
+    'help.faq.s6.a2': 'Dla ca\u0142ego wczytanego zestawu: ka\u017Cda zmiana ustawie\u0144 przetwarza wszystko od nowa, a ka\u017Cdy upuszczony plik parsuje si\u0119 pod bie\u017C\u0105cymi wyborami.',
+    'help.faq.s6.q3': 'Co robi przycisk motywu?',
+    'help.faq.s6.a3': 'Przechodzi mi\u0119dzy jasnym, ciemnym i automatycznym \u2014 automatyczny pod\u0105\u017Ca za schematem kolor\u00F3w systemu na \u017Cywo.',
+    'help.faq.s7': 'Eksport i Moodle',
+    'help.faq.s7.q1': 'Jak wyeksportowa\u0107?',
+    'help.faq.s7.a1': 'Eksport zapisuje plik Moodle XML banku pyta\u0144 \u2014 po jednym pliku na prac\u0119 albo jeden wsp\u00F3lny plik dla ca\u0142ego zestawu.',
+    'help.faq.s7.q2': 'Jak zaimportowa\u0107 do Moodle?',
+    'help.faq.s7.a2': 'W Moodle: Question bank \u2192 Import \u2192 Moodle XML format. Wybierz pobrany plik i pytania trafi\u0105 do banku.',
+    'help.faq.s7.q3': 'Jak sprawdzi\u0107 sam konwerter?',
+    'help.faq.s7.a3': 'Otw\u00F3rz t\u0119 stron\u0119 z dopiskiem ?selftest=1, aby uruchomi\u0107 wbudowane zestawy kontrolne \u2014 docs/backlog.md \u015Bledzi stan bramek.',
     'flagmsg.missing-model-answer': 'Nie znaleziono bloku odpowiedzi wzorcowej (wyr\u00F3\u017Cnione \u201EIndicative answer(s)\u201D lub \u201EAnswer:\u201D).',
     'flagmsg.no-correct-answer': 'Dodane tutaj \u2014 brak odpowiedzi i brak oznaczonej poprawnej odpowiedzi. Dodaj odpowiedzi poni\u017Cej i zaznacz jedn\u0105; do tego czasu tego pytania nie da si\u0119 wyeksportowa\u0107.',
     'flagmsg.no-correct-answer.parse': '\u017Badna odpowied\u017A nie jest oznaczona znacznikiem s\u0142ownym, wyr\u00F3\u017Cnieniem, wype\u0142nieniem t\u0142a, czerwonym tekstem ani podkre\u015Bleniem \u2014 oznacz poprawn\u0105 odpowied\u017A w programie Word przed importem.',
@@ -1110,12 +1374,17 @@ const I18N = {
     'ui.toolbar.colour-text': (name) => 'Tekst ' + name.toLowerCase(),
     'ui.toolbar.clear-label': '\u2715 formatowanie',
     'ui.toolbar.clear': 'Wyczy\u015B\u0107 pogrubienie/kursyw\u0119/kolor z zaznaczenia',
+    'ui.toolbar.math-inline':
+      'Wstaw wz\u00F3r LaTeX \\( \u2026 \\) wok\u00F3\u0142 zaznaczonego tekstu (lub sam\u0105 par\u0119 w miejscu kursora) \u2014 od razu sk\u0142ada si\u0119 w tym podgl\u0105dzie; model zachowuje bajty TeX-a bez zmian, a Moodle renderuje ostateczne wzory po imporcie.',
     'ui.toolbar.picture-label': '\uD83D\uDDBC obraz',
     'ui.toolbar.picture': 'Wstaw obraz w miejscu kursora w tre\u015Bci tego pytania lub w odpowiedzi (najpierw kliknij w tekst). Je\u015Bli tekst ma ju\u017C dok\u0142adnie jeden obraz, wybrany plik podmienia jego bajty \u2014 nazwa pliku, pozycja i odniesienie zostaj\u0105 zachowane. PNG, JPEG, GIF lub WebP.',
     'ui.toolbar.move-up': 'Przenie\u015B w g\u00F3r\u0119',
     'ui.toolbar.move-up-title': 'Przenie\u015B to pytanie o jedno miejsce w g\u00F3r\u0119 w tej pracy \u2014 podgl\u0105d, widok studenta i pobieranie pod\u0105\u017Caj\u0105 za nowym porz\u0105dkiem. Tylko w tej sesji: \u21BA Przywr\u00F3\u0107 t\u0119 prac\u0119 wraca do pierwotnego porz\u0105dku.',
     'ui.toolbar.move-down': 'Przenie\u015B w d\u00F3\u0142',
     'ui.toolbar.move-down-title': 'Przenie\u015B to pytanie o jedno miejsce w d\u00F3\u0142 w tej pracy \u2014 podgl\u0105d, widok studenta i pobieranie pod\u0105\u017Caj\u0105 za nowym porz\u0105dkiem. Tylko w tej sesji: \u21BA Przywr\u00F3\u0107 t\u0119 prac\u0119 wraca do pierwotnego porz\u0105dku.',
+    'ui.toolbar.source-label': '\u017Ar\u00F3d\u0142o',
+    'ui.toolbar.source':
+      'Poka\u017C \u017Ar\u00F3d\u0142o tego pytania \u2014 model HTML tworz\u0105cy tre\u015B\u0107 pytania, opcje i odpowied\u017A wzorcow\u0105 \u2014 i edytuj go bezpo\u015Brednio. Zastosowane edycje \u017Ar\u00F3d\u0142a s\u0105 pe\u0142noprawn\u0105 tre\u015Bci\u0105, tak\u0105 sam\u0105 jak edycje z paska narz\u0119dzi; pobierany plik zawiera dok\u0142adnie te bajty.',
     'ui.toolbar.discard-added': '\u21BA Odrzu\u0107 dodane pytanie',
     'ui.toolbar.discard-added-title': 'Odrzu\u0107 to dodane pytanie w ca\u0142o\u015Bci \u2014 nigdy nie by\u0142o w pliku .docx, wi\u0119c nie trafia na list\u0119 \u201EUsuni\u0119te z tego eksportu\u201D: jego tekst, odpowiedzi, wpisana odpowied\u017A i r\u0119czne oznaczenie znikaj\u0105 z tej konwersji od razu, przez natychmiastowe ponowne sparsowanie. Prze\u0142adowanie strony daje ten sam skutek. Plik .docx na dysku nigdy nie jest ruszany.',
     'ui.toolbar.remove': '\u2715 Usu\u0144 pytanie',
@@ -1158,6 +1427,23 @@ const I18N = {
     'ui.audit.picture-replaced': (nm) => 'podmieniono bajty obrazu: ' + nm,
     'ui.audit.moved': (pos) => 'przeniesiono na pozycj\u0119 ' + pos,
     'ui.audit.entry': (label, rest) => label + ' ' + rest,
+    /* B/auditfaq (9 Dec 2026): the audit panel taxonomy family - the
+       five fixed categories in their fixed order (the cat labels ride
+       the filter options; the count fns render the chip heads + the
+       at-a-glance census line, Western digits in every culture), plus
+       the paper-level flag-row label. The locale-neutral joiner stays
+       code-side. */
+    'ui.audit.cat.parse': 'Ostrze\u017Cenia parsowania',
+    'ui.audit.cat.dropped': 'Pomini\u0119te wiersze',
+    'ui.audit.cat.flags': 'Znaczniki',
+    'ui.audit.cat.grading': 'Punktacja',
+    'ui.audit.cat.source': 'Edytor \u017Ar\u00F3d\u0142a',
+    'ui.audit.paperflag': 'Ca\u0142a praca',
+    'ui.audit.count.parse': (n) => 'parsowanie: ' + n,
+    'ui.audit.count.dropped': (n) => 'pomini\u0119te: ' + n,
+    'ui.audit.count.flags': (n) => 'znaczniki: ' + n,
+    'ui.audit.count.grading': (n) => 'punktacja: ' + n,
+    'ui.audit.count.source': (n) => '\u017Ar\u00F3d\u0142a: ' + n,
     'ui.echo.defaults': 'U\u017Cyte ustawienia: domy\u015Blne (\u015Bcie\u017Cka bez konfiguracji).',
     'ui.echo.changed': 'U\u017Cyte ustawienia (zmienione wzgl\u0119dem domy\u015Blnych): ',
     'ui.echo.segment': (l, v) => l + ' = ' + v,
@@ -1233,12 +1519,16 @@ const I18N = {
     'ui.settings.mathView-label': 'Podgl\u0105d matematyki:',
     'ui.settings.mathView-typeset': 'Z\u0142o\u017Cone \u2014 poprawnie pi\u0119trowe u\u0142amki i du\u017Ce operatory (to, co studenci powinni widzie\u0107)',
     'ui.settings.mathView-raw': 'Surowe \u017Ar\u00F3d\u0142o LaTeX ($$\u2026$$) \u2014 dok\u0142adne odbicie bajtowe przesy\u0142anego pliku',
+    /* equs (Round A, 8 Dec 2026): the mathView affordance \u2014 one hint line
+       beside the radio (the naive-user law), the en twin translated. */
+    'ui.settings.mathView-hint':
+      'Jak wzory wygl\u0105daj\u0105 w podgl\u0105dzie i edytorze \u2014 widok z\u0142o\u017Cony rysuje ka\u017Cdy wz\u00F3r tak, jak zobacz\u0105 go studenci; widok surowy daje dos\u0142owne bajty \u017Ar\u00F3d\u0142a $$\u2026$$ (i \\( \u2026 \\)). Przes\u0142any plik jest identyczny w obu trybach; Moodle renderuje ostateczne wzory po imporcie.',
     'ui.settings.allCapsCueWords-label': 'Pogrubienie s\u0142\u00F3w sygnalnych (not, except\u2026)',
     'ui.settings.allCapsCueWords-hint': 'Dopasowanie ca\u0142ych s\u0142\u00F3w z listy poni\u017Cej w DOWOLNEJ kapitalizacji \u2014 \u201Enot\u201D, \u201ENot\u201D, \u201ENOT\u201D, \u201Eexcept\u201D, \u201EExcept\u201D, \u201EEXCEPT\u201D wszystkie pogrubione; s\u0142owa tylko zaczynaj\u0105ce si\u0119 tak samo (\u201ENothing\u201D, \u201ENotice\u201D) nigdy. Tak\u017Ce w \u015Brodku pytania (\u201E\u2026is not correct?\u201D).',
     'ui.settings.cueWordsBoldInAnswers-label': 'Pogrubiaj te\u017C s\u0142owa sygnalne w odpowiedziach',
     'ui.settings.cueWordsBoldInAnswers-hint': 'Wy\u0142\u0105czone (domy\u015Blnie): s\u0142owa sygnalne pogrubione tylko w tre\u015Bci pyta\u0144 i notatkach do oceniania \u2014 odpowiedzi zachowuj\u0105 dzisiejsze dok\u0142adne bajty. W\u0142\u0105czone: to samo pogrubienie obowi\u0105zuje w samych odpowiedziach. Nigdy nie wp\u0142ywa na to, kt\u00F3ra odpowied\u017A jest poprawna, na punkty ani na wzorcowe odpowiedzi pyta\u0144 otwartych.',
     'ui.settings.emphasisWords-label': 'S\u0142owa sygnalne do pogrubienia (oddzielone przecinkami)',
-    'ui.settings.emphasisWords-hint': 'Dopasowywane jako ca\u0142e s\u0142owa w dowolnej kapitalizacji. Dodaj w\u0142asne \u2014 np. TRUE, ALWAYS, NEVER (zachowana wielko\u015B\u0107 liter, jak\u0105 wpiszesz; dopasowanie w ka\u017Cdej postaci). Domy\u015Blne: NOT, EXCEPT.',
+    'ui.settings.emphasisWords-hint': 'Dopasowywane jako ca\u0142e s\u0142owa w dowolnej kapitalizacji. Dodaj w\u0142asne \u2014 np. TRUE, ALWAYS, NEVER (zachowana wielko\u015B\u0107 liter, jak\u0105 wpiszesz; dopasowanie w ka\u017Cdej postaci). Domy\u015Blne: NOT, EXCEPT. Dzia\u0142a na \u017Cywo podczas pisania \u2014 oko\u0142o trzeciej cz\u0119\u015Bci sekundy po ostatnim naci\u015Bni\u0119ciu klawisza; opuszczenie pola stosuje zmian\u0119 natychmiast.',
     'ui.settings.colourQuestionText-label': 'Zachowuj kolory tekstu w tre\u015Bci pytania',
     'ui.settings.colourQuestionText-hint': 'Kopiuje kolory tekstu z programu Word z trzon\u00F3w pyta\u0144 i pyta\u0144 kr\u00F3tkiej odpowiedzi do pliku Moodle i podgl\u0105du \u2014 dowolny kolor, zachowany dok\u0142adnie (np. s\u0142owa wskazane kolorem, przeznaczone dla student\u00F3w). Wy\u0142\u0105czone (domy\u015Blnie): ka\u017Cdy wyeksportowany bajt pozostaje identyczny z dzisiejszym. Kolory oznaczania odpowiedzi (domy\u015Blnie czerwony i wszystkie skonfigurowane) nigdy nie s\u0105 kopiowane \u2014 nawet gdy to jest w\u0142\u0105czone.',
     'ui.settings.colourAnswerOptions-label': 'Zachowuj kolory tekstu w odpowiedziach',
@@ -1273,6 +1563,44 @@ const I18N = {
     'ui.settings.categoryBase-hint': 'Puste = wyliczone ze strony tytu\u0142owej (modu\u0142 + okres + sekcja).',
     'ui.settings.minOptions-label': 'Minimum odpowiedzi na MCQ:',
     'ui.settings.minOptions-hint': 'Mniejsza liczba podnosi flag\u0119 do przejrzenia.',
+    /* gsp (Round V15, 8 Dec 2026): kultura pl \u2014 jedyna emisja rundy, x3:
+       pakiet oceniania + ustawie\u0144 (PROVISIONAL wording like every mint;
+       pure-ASCII escapes per the standing encoder discipline). 17 kluczy:
+       14 string\u00f3w + 3 fn. Uniwersum pl 414 \u2192 431 (299 \u2192 313 string\u00f3w +
+       115 \u2192 118 fn). */
+    'ui.settings.showStandardInstruction-label': 'Pokazuj instrukcj\u0119 standardow\u0105 Moodle nad pytaniami',
+    'ui.settings.showStandardInstruction-hint':
+      'Domy\u015blnie W\u0141\u0104CZONE \u2014 Moodle pokazuje ponad ka\u017cdym pytaniem wielokrotnego wyboru sw\u00f3j standardowy wiersz instrukcji. Wy\u0142\u0105czone: pytanie zostaje samo w sobie; prze\u0142\u0105czka na poziomie pytania pozostaje dost\u0119pna w Moodle.',
+    'ui.settings.stripFormatting-label': 'Usuwaj formatowanie pliku przy imporcie',
+    'ui.settings.stripFormatting-hint':
+      'Domy\u015blnie W\u0141\u0104CZONE \u2014 import usuwa w\u0142asne pogrubienia, kursywy, podkre\u015blenia i kolory tekstu pliku (edycje wykonane w tej aplikacji nadal obowi\u0105zuj\u0105; indeksy dolne/g\u00f3rne, \u0142amania linii, tabele, obrazy i r\u00f3wnania nigdy nie s\u0105 ruszane). Wy\u0142\u0105czone: formatowanie pliku zostaje co do bajta.',
+    'ui.settings.defaultNegativePercent-label': 'Domy\u015Blny ujemny % za z\u0142e opcje (0\u2013100):',
+    'ui.settings.defaultNegativePercent-hint':
+      'Wpisz warto\u015B\u0107 0\u2013100 (np. 25) \u2014 aplikacja zapisuje j\u0105 ze znakiem minus (z\u0142e opcje zabieraj\u0105 \u221225%) i stosuje tylko w NOWYCH pytaniach dodanych w tej sesji; ju\u017C zaimportowanych pyta\u0144 nigdy to nie zmienia; warto\u015B\u0107 przy pytaniu zawsze wygrywa.',
+    'ui.grading.shuffle-title': 'Kolejno\u015b\u0107 odpowiedzi',
+    'ui.grading.shuffle-follow': 'Wed\u0142ug ustawienia eksportu',
+    'ui.grading.shuffle-on': 'Mieszaj to pytanie',
+    'ui.grading.shuffle-off': 'Zachowaj kolejno\u015b\u0107 tego pytania',
+    'ui.grading.negpct-label': 'Z\u0142e opcje zabieraj\u0105 % (0\u2013100):',
+    'ui.grading.negpct-title': 'Moodle rozlicza ka\u017Cd\u0105 z\u0142\u0105 opcj\u0119 tego pytania jako ten ujemny procent ca\u0142o\u015Bci pytania \u2014 wpisz warto\u015B\u0107 0\u2013100; minus trafia do zapisanej warto\u015Bci w chwili zatwierdzenia, wi\u0119c Moodle dostaje warto\u015B\u0107 ujemn\u0105. Dotyczy tylko tego pytania.',
+    'ui.grading.pct-placeholder': '0\u2013100',
+    'ui.grading.pct-title': 'Moodle rozlicza T\u0118 POPRAWN\u0104 opcj\u0119 jako ten procent ca\u0142o\u015Bci pytania, zamiast automatycznego podzia\u0142u \u2014 pozosta\u0142e poprawne opcje dobieraj\u0105 si\u0119 tak, by suma pozosta\u0142a dok\u0142adnie 100. Wpisz warto\u015B\u0107 0\u2013100.',
+    'ui.grading.warn-range': (v) => v + '% le\u017cy poza zakresem -100\u2026100 \u2014 Moodle odrzuci tak\u0105 warto\u015b\u0107 przy imporcie.',
+    'ui.grading.warn-sum': (s) => 'Opcje sumuj\u0105 si\u0119 do ' + s + '%, ponad 100% przyznawanych przez pytanie \u2014 Moodle zachowa warto\u015bci, ale punktacja b\u0119dzie nier\u00f3wna.',
+    'ui.grading.warn-sign': (v) => 'Opcja zaznaczona jako poprawna ma warto\u015b\u0107 ujemn\u0105 (' + v + '%) \u2014 studenci trac\u0105 punkty za jej wyb\u00f3r; r\u00f3b to tylko \u015bwiadomie.',
+    /* acceptpack (Round E, 9 Dec 2026): the wrong-side positive-voice warn
+       - the stale-voice reveal, WARN-NOT-BLOCK (the writer's own sign
+       guard is the belt; this advice only says it out loud). */
+    'ui.grading.warn-wrongpos': (v) => 'Opcja zaznaczona jako z\u0142a ma warto\u015B\u0107 dodatni\u0105 (' + v + '%) \u2014 z\u0142e opcje nigdy nie wychodz\u0105 na plus: eksport pilnuje znaku i zapisuje j\u0105 jako \u2212' + Math.abs(v) + '%. Je\u015Bli to nie Tw\u00F3j zamiar, sprawd\u017A zaznaczenie.',
+    'ui.source.note':
+      'Widok \u017Ar\u00F3d\u0142a: rzeczywisty model HTML za edytowalnymi fragmentami tego pytania \u2014 pobierany plik zawiera dok\u0142adnie te bajty. Edycje tutaj to prawdziwe edycje: ka\u017Cda wpisana zmiana zapisuje si\u0119 sama, nic nie jest usuwane ani przeformatowywane.',
+    'ui.source.stem': 'Tre\u015B\u0107 pytania',
+    'ui.source.option': (n) => 'Opcja ' + n,
+    'ui.source.grader': 'Odpowied\u017A wzorcowa',
+    'ui.source.warn':
+      (label) => 'Zastosowano \u2014 ale ' + label + ' nie jest poprawnie zbudowanym HTML-em, wi\u0119c podgl\u0105d mo\u017Ce wygl\u0105da\u0107 dziwnie. Bajty zapisano dok\u0142adnie tak, jak wpisano; mo\u017Cesz je tu poprawi\u0107 w dowolnej chwili.',
+    'ui.source.live-note':
+      'Zapis na \u017Cywo: ka\u017Cda zmiana zapisuje si\u0119 sama \u2014 oko\u0142o trzeciej cz\u0119\u015Bci sekundy po zako\u0144czeniu pisania pole zapisuje si\u0119 do pracy i pobieranego pliku (niepoprawne znaczniki te\u017C si\u0119 zapisuj\u0105, z ostrze\u017Ceniem). Podczas pisania panel i kursor zostaj\u0105 na miejscu; karta od\u015Bwie\u017Ca si\u0119 po opuszczeniu pola.',
     'ui.settings.show-advanced': 'Poka\u017C zaawansowane',
     'ui.settings.restore-defaults': 'Przywr\u00F3\u0107 domy\u015Blne',
     'ui.settings.grouping-empty':
@@ -1406,12 +1734,24 @@ const I18N = {
     'ui.folds.marked-manual': 'oznaczone wyborem r\u0119cznym',
     'ui.folds.marked-via': (style) => 'oznaczone przez ' + style,
     'ui.folds.not-marked': 'nieoznaczone \u2014 zaznacz poprawn\u0105 odpowied\u017A poni\u017Cej',
+    /* equs (Round A, 8 Dec 2026): per-question grading/shuffle badges (the
+       fold-summary chips composed after the marking-style chip) \u2014 pl. */
+    'ui.folds.neg-seeded-badge': (pct) => 'z\u0142e opcje zabieraj\u0105 ' + pct + '% \u00b7 z ustawienia domy\u015Blnego',
+    'ui.folds.neg-explicit-badge': (pct) => 'z\u0142e opcje zabieraj\u0105 ' + pct + '% \u00b7 ustawione w tym pytaniu',
+    'ui.folds.neg-badge-title': 'Naliczanie punkt\u00F3w: z\u0142e opcje zabieraj\u0105 podany procent punkt\u00F3w i Moodle wysy\u0142a dok\u0142adnie t\u0119 warto\u015B\u0107 \u2014 warto\u015B\u0107 ujemna oznacza, \u017Ce z\u0142a odpowied\u017A odejmuje w\u0142a\u015Bnie ten udzia\u0142. \u201EZ ustawienia domy\u015Blnego\u201D = procent wpisany automatycznie przy dodaniu pytania (Ustawienia \u2192 Domy\u015Blny ujemny % za z\u0142e opcje); \u201Eustawione w tym pytaniu\u201D = wpisany bezpo\u015Brednio w samym pytaniu.',
+    'ui.folds.shuffle-badge-on': 'odpowiedzi tasowane \u00b7 wymuszone w tym pytaniu',
+    'ui.folds.shuffle-badge-off': 'odpowiedzi w sta\u0142ej kolejno\u015Bci \u00b7 wymuszone w tym pytaniu',
+    'ui.folds.shuffle-badge-follow-on': 'odpowiedzi tasowane \u00b7 wed\u0142ug ustawienia eksportu',
+    'ui.folds.shuffle-badge-follow-off': 'odpowiedzi w sta\u0142ej kolejno\u015Bci \u00b7 wed\u0142ug ustawienia eksportu',
+    'ui.folds.shuffle-badge-title': 'Kolejno\u015B\u0107 odpowiedzi, jak\u0105 wy\u015Ble Moodle \u2014 wymuszenie w\u0142\u0105czone/wy\u0142\u0105czone w tym pytaniu wygrywa z ustawieniem eksportu; w przeciwnym razie decyduje ustawienie eksportu.',
     'ui.folds.pic-replaced': (from, to) => 'obraz podmieniony: ' + from + ' \u2192 ' + to,
     'ui.folds.pic-added': (nm) => 'obraz dodany: ' + nm,
     'ui.folds.pic-replaced-kept': (nm) => 'obraz podmieniony (nowe bajty, stara nazwa pliku): ' + nm,
     'ui.folds.stem-empty': 'r\u0119cznie edytowany trzon pytania jest teraz pusty',
     'ui.folds.hand-edited': 'edytowane r\u0119cznie (tylko ta konwersja)',
     'ui.folds.preview-note': 'Podgl\u0105d \u2014 to, co studenci zobacz\u0105 w Moodle:',
+    'ui.folds.math-note':
+      'Edytowalny fragment tego pytania zawiera r\u00F3wnanie: w edytorze matematyka pozostaje jako para surowych znacznik\u00F3w ($$ \u2026 $$ albo \\( \u2026 \\)) \u2014 edytujesz dok\u0142adnie \u017Ar\u00F3d\u0142o matematyki; wyrenderowana posta\u0107 wr\u00F3ci przy nast\u0119pnym odczycie.',
     'ui.folds.options-note': 'odpowiedzi (\u2713 = zaznaczona jako poprawna \u2014 zaznacz/odznacz, by nadpisa\u0107 r\u0119cznie; zaznacz kilka, by utworzy\u0107 pytanie o wiele poprawnych odpowiedzi):',
     'ui.folds.mark-title': 'Oznacz / odznacz t\u0119 odpowied\u017A jako poprawn\u0105 (nadpisanie r\u0119czne)',
     'ui.folds.optdel-keep': 'przynajmniej jedna odpowied\u017A musi zosta\u0107',
@@ -1501,11 +1841,96 @@ const I18N = {
     'ui.theme.state.light': '\u0631\u0648\u0634\u0646',
     'ui.theme.state.dark': '\u062A\u0627\u0631\u06CC\u06A9',
     'ui.theme.state.auto': '\u062E\u0648\u062F\u06A9\u0627\u0631',
-    'help.body.what': '\u06CC\u06A9 \u0628\u0631\u06AF\u0647\u200C\u06CC \u0627\u0645\u062A\u062D\u0627\u0646\u06CC Word (.docx) \u0622\u0645\u0627\u062F\u0647\u200C\u0633\u0627\u0632\u06CC\u200C\u0634\u062F\u0647 \u062A\u0648\u0633\u0637 \u0645\u062F\u0631\u0633 \u0631\u0627 \u0628\u0647 \u0641\u0627\u06CC\u0644 XML \u0628\u0627\u0646\u06A9 \u0633\u0624\u0627\u0644\u200C\u0647\u0627\u06CC Moodle \u062A\u0628\u062F\u06CC\u0644 \u0645\u06CC\u200C\u062F\u0647\u062F\u060C \u0622\u0645\u0627\u062F\u0647\u200C\u06CC \u062F\u0631\u0648\u0646\u200C\u0631\u06CC\u0632\u06CC.',
-    'help.body.local': '\u0647\u0645\u0647\u200C\u0686\u06CC\u0632 \u0628\u0647\u200C\u0635\u0648\u0631\u062A \u0645\u062D\u0644\u06CC \u062F\u0631 \u0647\u0645\u06CC\u0646 \u0635\u0641\u062D\u0647 \u0627\u062C\u0631\u0627 \u0645\u06CC\u200C\u0634\u0648\u062F: \u0628\u062F\u0648\u0646 \u0628\u0627\u0631\u06AF\u0630\u0627\u0631\u06CC\u060C \u0628\u062F\u0648\u0646 \u062D\u0633\u0627\u0628 \u06A9\u0627\u0631\u0628\u0631\u06CC \u0648 \u0628\u062F\u0648\u0646 \u062F\u0631\u062E\u0648\u0627\u0633\u062A \u0634\u0628\u06A9\u0647\u200C\u0627\u06CC \u2014 \u0628\u0631\u06AF\u0647\u200C\u0647\u0627\u06CC \u0627\u0645\u062A\u062D\u0627\u0646\u06CC \u0647\u0631\u06AF\u0632 \u0627\u0632 \u0631\u0627\u06CC\u0627\u0646\u0647\u200C\u06CC \u0634\u0645\u0627 \u062E\u0627\u0631\u062C \u0646\u0645\u06CC\u200C\u0634\u0648\u0646\u062F.',
-    'help.body.review-flags': '\u067E\u06CC\u0634 \u0627\u0632 \u0628\u0631\u0648\u0646\u200C\u0628\u0631\u06CC \u0628\u0631\u0631\u0633\u06CC \u06A9\u0646\u06CC\u062F: \u0647\u0627\u06CC\u0644\u0627\u06CC\u062A\u200C\u0647\u0627\u06CC \u0642\u0631\u0645\u0632 \u0648 \u062A\u06CC\u06A9\u200C\u0647\u0627 \u067E\u0627\u0633\u062E\u200C\u0647\u0627\u06CC \u06CC\u0627\u0641\u062A\u0647\u200C\u0634\u062F\u0647 \u0631\u0627 \u0646\u0634\u0627\u0646 \u0645\u06CC\u200C\u062F\u0647\u0646\u062F \u0648 \u06CC\u0627\u062F\u062F\u0627\u0634\u062A\u200C\u0647\u0627\u06CC \u06A9\u0647\u0631\u0628\u0627\u06CC\u06CC \u0647\u0631 \u0686\u06CC\u0632\u06CC \u0631\u0627 \u06A9\u0647 \u0628\u0647 \u0646\u06AF\u0627\u0647 \u062F\u0648\u0645\u06CC \u0646\u06CC\u0627\u0632 \u062F\u0627\u0631\u062F \u0628\u0631\u062C\u0633\u062A\u0647 \u0645\u06CC\u200C\u06A9\u0646\u0646\u062F \u2014 \u0647\u0631 \u0639\u0644\u0627\u0645\u062A \u067E\u06CC\u0634 \u0627\u0632 \u062F\u0627\u0646\u0644\u0648\u062F \u0628\u0631\u0627\u06CC \u0647\u0631 \u067E\u0631\u0633\u0634 \u0642\u0627\u0628\u0644 \u0648\u06CC\u0631\u0627\u06CC\u0634 \u0627\u0633\u062A.',
-    'help.body.moodle-path': '\u062F\u0631 Moodle: Question bank \u2192 Import \u2192 Moodle XML format.',
-    'help.body.selftest': '\u062E\u0648\u062F\u0622\u0632\u0645\u0648\u0646: \u0647\u0645\u06CC\u0646 \u0635\u0641\u062D\u0647 \u0631\u0627 \u0628\u0627 ?selftest=1 \u0628\u0627\u0632 \u06A9\u0646\u06CC\u062F \u062A\u0627 \u0645\u062C\u0645\u0648\u0639\u0647\u200C\u0647\u0627\u06CC \u0628\u0631\u0631\u0633\u06CC \u062F\u0627\u062E\u0644\u06CC \u0627\u062C\u0631\u0627 \u0634\u0648\u0646\u062F (docs/backlog.md \u0648\u0636\u0639\u06CC\u062A \u06AF\u06CC\u062A\u200C\u0647\u0627 \u0631\u0627 \u062F\u0646\u0628\u0627\u0644 \u0645\u06CC\u200C\u06A9\u0646\u062F).',
+    /* acceptpack (Round E, 9 Dec 2026): THE VIEW NOISE-CHECKLIST - the
+       B audit-filter select retired with its dropdown; the same bar
+       seat now carries the checklist button + its fieldset popup.
+       bar-label is the opener button's aria name, hint its hover title
+       (the aria belt), legend the popup's own fieldset legend; the
+       family rows name the per-card families - the category rows
+       above them reuse the standing taxonomy labels (the
+       reuse-where-fits law). ALL-ON at birth = today's exact look;
+       session-only, view-only. The round's net i18n census move: 8 view
+       strings minted - the 2 audit-filter strings retired + the
+       wrongpos warn fn minted at the warn family - the en universe
+       509 \u2192 516 keys (382 \u2192 388 strings, 127 \u2192 128 fns),
+               mirrored in pl + fa.
+        acceptpack riders #1 + #2 (9 Dec, same seat, same round): the
+        checklist redraws as an icon-only trigger + a five-column
+        icon-chip grid, the hint re-mints SHORT (value-only, the key
+        holds), and the four new families register - marked-manual +
+        hand-edited REUSE the standing ui.folds.* chips' accessible
+        names while marked-source + multi-correct mint fresh beside
+        comments: +2 strings per locale, the census lands 518 keys
+        (390 strings + 128 fns). */
+    'ui.view.bar-label': '\u0627\u0646\u062A\u062E\u0627\u0628 \u0645\u0648\u0627\u0631\u062F\u06CC \u06A9\u0647 \u062F\u0631 \u067E\u0646\u0644 \u0645\u0645\u06CC\u0632\u06CC \u062F\u06CC\u062F\u0647 \u0645\u06CC\u200C\u0634\u0648\u0646\u062F',
+    'ui.view.hint': '\u0641\u0642\u0637 \u0646\u0645\u0627\u06CC\u0634 \u2014 \u0628\u0627 \u062A\u0627\u0632\u0647\u200C\u0633\u0627\u0632\u06CC \u0628\u0631\u0645\u06CC\u200C\u06AF\u0631\u062F.',
+    'ui.view.legend': '\u0646\u0645\u0627\u06CC\u0634 \u062F\u0631 \u067E\u0646\u0644 \u0645\u0645\u06CC\u0632\u06CC',
+    'ui.view.marks': '\u0628\u0631\u0686\u0633\u0628 \u0646\u0645\u0631\u0647',
+    'ui.view.shuffle': '\u0646\u0634\u0627\u0646 \u062A\u0631\u062A\u06CC\u0628 \u062A\u0635\u0627\u062F\u0641\u06CC \u06AF\u0632\u06CC\u0646\u0647\u200C\u0647\u0627',
+    'ui.view.negmark': '\u0646\u0645\u0631\u0647 \u0645\u0646\u0641\u06CC',
+    'ui.view.correct': '\u0628\u0631\u062C\u0633\u062A\u0647\u200C\u0633\u0627\u0632\u06CC \u067E\u0627\u0633\u062E \u062F\u0631\u0633\u062A',
+    'ui.view.comments': '\u062F\u06CC\u062F\u06AF\u0627\u0647\u200C\u0647\u0627 / \u06CC\u0627\u062F\u062F\u0627\u0634\u062A\u200C\u0647\u0627\u06CC \u062A\u0635\u062D\u06CC\u062D',
+    'ui.view.marked-source': '\u0639\u0644\u0627\u0645\u062A\u200C\u062E\u0648\u0631\u062F\u0647 \u0627\u0632 \u0641\u0627\u06CC\u0644',
+    'ui.view.multi-correct': '\u0686\u0646\u062F\u067E\u0627\u0633\u062E\u06CC',
+    /* B/auditfaq (9 Dec 2026): the #help dialog becomes the categorised
+       + searchable FAQ - seven born-open section folds over the real
+       workflow, three question/answer pairs per fold, every byte
+       uiT-composed (the search hint doubles as the search input placeholder
+       + accessible name; the no-results line rides the total miss).
+       The five-paragraph help.body set is superseded HERE: its five
+       keys leave the dictionary, the content lives on re-worded in
+       the pairs below. */
+    'help.faq.search-hint': '\u062C\u0633\u062A\u200C\u0648\u062C\u0648 \u062F\u0631 \u067E\u0631\u0633\u0634\u200C\u0647\u0627\u06CC \u0645\u062A\u062F\u0627\u0648\u0644',
+    'help.faq.no-results': '\u0647\u06CC\u0686 \u067E\u0631\u0633\u0634\u06CC \u0628\u0627 \u0627\u06CC\u0646 \u062C\u0633\u062A\u200C\u0648\u062C\u0648 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F.',
+    'help.faq.s1': '\u0628\u0627\u0631\u06AF\u0630\u0627\u0631\u06CC \u0622\u0632\u0645\u0648\u0646',
+    'help.faq.s1.q1': '\u0686\u0647 \u0641\u0627\u06CC\u0644\u200C\u0647\u0627\u06CC\u06CC \u0645\u06CC\u200C\u062A\u0648\u0627\u0646\u0645 \u0628\u0627\u0631\u06AF\u0630\u0627\u0631\u06CC \u06A9\u0646\u0645\u061F',
+    'help.faq.s1.a1': '\u0628\u0631\u06AF\u0647\u0654 \u0622\u0632\u0645\u0648\u0646 Word \u06A9\u0647 \u0645\u062F\u0631\u0633 \u0622\u0645\u0627\u062F\u0647 \u06A9\u0631\u062F\u0647 \u2014 \u0646\u0627\u0645 \u0641\u0627\u06CC\u0644 \u0628\u0647 \u067E\u0633\u0648\u0646\u062F docx \u062E\u062A\u0645 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0647\u0631 \u0686\u06CC\u0632 \u062F\u06CC\u06AF\u0631\u06CC \u0631\u062F \u0645\u06CC\u200C\u0634\u0648\u062F.',
+    'help.faq.s1.q2': '\u0686\u06AF\u0648\u0646\u0647 \u0622\u0632\u0645\u0648\u0646\u06CC \u0627\u0636\u0627\u0641\u0647 \u06A9\u0646\u0645\u061F',
+    'help.faq.s1.a2': '\u0641\u0627\u06CC\u0644 \u0631\u0627 \u0631\u0648\u06CC \u0646\u0627\u062D\u06CC\u0647\u0654 \u0631\u0647\u0627\u06A9\u0631\u062F\u0646 \u0628\u06A9\u0634\u06CC\u062F \u06CC\u0627 \u0631\u0648\u06CC \u0646\u0627\u062D\u06CC\u0647 \u06A9\u0644\u06CC\u06A9 \u06A9\u0646\u06CC\u062F \u0648 \u0641\u0627\u06CC\u0644 \u0631\u0627 \u0628\u0631\u06AF\u0632\u06CC\u0646\u06CC\u062F. \u0622\u0632\u0645\u0648\u0646 \u062F\u0631 \u0647\u0645\u06CC\u0646 \u0635\u0641\u062D\u0647 \u062A\u062C\u0632\u06CC\u0647 \u0645\u06CC\u200C\u0634\u0648\u062F \u0648 \u06A9\u0627\u0631\u062A \u062E\u0648\u062F\u0634 \u0631\u0627 \u0645\u06CC\u200C\u06AF\u06CC\u0631\u062F.',
+    'help.faq.s1.q3': '\u0622\u06CC\u0627 \u0622\u0632\u0645\u0648\u0646\u0645 \u0627\u0632 \u0627\u06CC\u0646 \u062F\u0633\u062A\u06AF\u0627\u0647 \u0628\u06CC\u0631\u0648\u0646 \u0645\u06CC\u200C\u0631\u0648\u062F\u061F',
+    'help.faq.s1.a3': '\u0647\u0631\u06AF\u0632. \u0647\u0645\u0647\u200C\u0686\u06CC\u0632 \u0628\u0647\u200C\u0635\u0648\u0631\u062A \u0645\u062D\u0644\u06CC \u062F\u0631 \u0647\u0645\u06CC\u0646 \u0635\u0641\u062D\u0647 \u0627\u062C\u0631\u0627 \u0645\u06CC\u200C\u0634\u0648\u062F \u2014 \u0628\u062F\u0648\u0646 \u0628\u0627\u0631\u06AF\u0630\u0627\u0631\u06CC\u060C \u0628\u062F\u0648\u0646 \u062D\u0633\u0627\u0628 \u0648 \u0628\u062F\u0648\u0646 \u062F\u0631\u062E\u0648\u0627\u0633\u062A \u0634\u0628\u06A9\u0647.',
+    'help.faq.s2': '\u0628\u0627\u0632\u0628\u06CC\u0646\u06CC \u0648 \u067E\u0646\u0644 \u0645\u0645\u06CC\u0632\u06CC',
+    'help.faq.s2.q1': '\u0627\u06CC\u0646 \u0639\u0644\u0627\u0645\u062A\u200C\u0647\u0627\u06CC \u0631\u0646\u06AF\u06CC \u0686\u0647 \u0645\u0639\u0646\u0627\u06CC\u06CC \u062F\u0627\u0631\u0646\u062F\u061F',
+    'help.faq.s2.a1': '\u0647\u0627\u06CC\u0644\u0627\u06CC\u062A\u200C\u0647\u0627 \u0648 \u062A\u06CC\u06A9\u200C\u0647\u0627\u06CC \u0642\u0631\u0645\u0632 \u067E\u0627\u0633\u062E\u200C\u0647\u0627\u06CC \u06CC\u0627\u0641\u062A\u200C\u0634\u062F\u0647\u0654 \u062A\u062C\u0632\u06CC\u0647\u200C\u06AF\u0631 \u0631\u0627 \u0646\u0634\u0627\u0646 \u0645\u06CC\u200C\u062F\u0647\u0646\u062F \u0648 \u06CC\u0627\u062F\u062F\u0627\u0634\u062A\u200C\u0647\u0627\u06CC \u06A9\u0647\u0631\u0628\u0627\u06CC\u06CC \u0647\u0631 \u0686\u06CC\u0632\u0650 \u0646\u06CC\u0627\u0632\u0645\u0646\u062F \u0646\u06AF\u0627\u0647 \u062F\u0648\u0645 \u0631\u0627 \u0628\u0631\u062C\u0633\u062A\u0647 \u0645\u06CC\u200C\u06A9\u0646\u0646\u062F. \u0647\u0631 \u0639\u0644\u0627\u0645\u062A \u067E\u06CC\u0634 \u0627\u0632 \u062E\u0631\u0648\u062C\u06CC\u060C \u062F\u0631 \u0647\u0645\u0627\u0646 \u067E\u0631\u0633\u0634 \u0642\u0627\u0628\u0644 \u0648\u06CC\u0631\u0627\u06CC\u0634 \u0627\u0633\u062A.',
+    'help.faq.s2.q2': '\u067E\u0646\u0644 \u0645\u0645\u06CC\u0632\u06CC \u0686\u06CC\u0633\u062A\u061F',
+    'help.faq.s2.a2': '\u0628\u062E\u0634\u0650 \u0647\u0645\u06CC\u0634\u0647\u200C\u06AF\u0634\u0648\u062F\u0647 \u062F\u0631 \u0628\u0627\u0644\u0627\u06CC \u0647\u0631 \u06A9\u0627\u0631\u062A. \u0647\u0645\u0647\u0654 \u06CC\u0627\u062F\u062F\u0627\u0634\u062A\u200C\u0647\u0627\u06CC \u0628\u0627\u0632\u0628\u06CC\u0646\u06CC \u0631\u0627 \u062F\u0631 \u067E\u0646\u062C \u062F\u0633\u062A\u0647\u0654 \u0634\u0645\u0631\u062F\u0647 \u06AF\u0631\u0648\u0647 \u0645\u06CC\u200C\u06A9\u0646\u062F \u2014 \u0647\u0634\u062F\u0627\u0631\u0647\u0627\u06CC \u062A\u062C\u0632\u06CC\u0647\u060C \u0633\u0637\u0631\u0647\u0627\u06CC \u062D\u0630\u0641\u200C\u0634\u062F\u0647\u060C \u0646\u0634\u0627\u0646\u200C\u0647\u0627\u060C \u0646\u0645\u0631\u0647\u200C\u062F\u0647\u06CC \u0648 \u0645\u0646\u0628\u0639 \u2014 \u062A\u0627 \u0648\u0636\u0639\u06CC\u062A \u0622\u0632\u0645\u0648\u0646 \u0628\u0627 \u06CC\u06A9 \u0646\u06AF\u0627\u0647 \u062F\u06CC\u062F\u0647 \u0634\u0648\u062F.',
+    'help.faq.s2.q3': '\u067E\u0627\u0644\u0627\u06CC\u0647\u0654 \u0646\u0648\u0627\u0631 \u0628\u0627\u0644\u0627 \u0686\u06AF\u0648\u0646\u0647 \u06A9\u0627\u0631 \u0645\u06CC\u200C\u06A9\u0646\u062F\u061F',
+    'help.faq.s2.a3': '\u062F\u0631 \u0641\u06CC\u0644\u062F \u06A9\u0646\u0627\u0631 \u00AB\u0631\u0627\u0647\u0646\u0645\u0627\u00BB \u06CC\u06A9 \u062F\u0633\u062A\u0647 \u0631\u0627 \u0628\u0631\u06AF\u0632\u06CC\u0646\u06CC\u062F \u062A\u0627 \u0647\u0631 \u06A9\u0627\u0631\u062A \u062A\u0646\u0647\u0627 \u0628\u062E\u0634 \u0647\u0645\u0627\u0646 \u062F\u0633\u062A\u0647 \u0631\u0627 \u0646\u0634\u0627\u0646 \u062F\u0647\u062F. \u0627\u06CC\u0646 \u0627\u0646\u062A\u062E\u0627\u0628 \u0641\u0642\u0637 \u062F\u0631 \u0647\u0645\u06CC\u0646 \u0646\u0634\u0633\u062A \u0645\u06CC\u200C\u0645\u0627\u0646\u062F \u2014 \u0628\u0627 \u0628\u0627\u0631\u06AF\u0630\u0627\u0631\u06CC \u062F\u0648\u0628\u0627\u0631\u0647\u060C \u067E\u0646\u0644 \u06A9\u0627\u0645\u0644 \u0628\u0631\u0645\u06CC\u200C\u06AF\u0631\u062F\u062F.',
+    'help.faq.s3': '\u067E\u0627\u0633\u062E\u200C\u0647\u0627 \u0648 \u0646\u0645\u0631\u0647\u200C\u062F\u0647\u06CC',
+    'help.faq.s3.q1': '\u067E\u0627\u0633\u062E\u200C\u0647\u0627\u06CC \u062F\u0631\u0633\u062A \u0686\u06AF\u0648\u0646\u0647 \u067E\u06CC\u062F\u0627 \u0645\u06CC\u200C\u0634\u0648\u0646\u062F\u061F',
+    'help.faq.s3.a1': '\u062A\u062C\u0632\u06CC\u0647\u200C\u06AF\u0631 \u0646\u0634\u0627\u0646\u0647\u200C\u0647\u0627\u06CC \u062E\u0648\u062F\u0650 \u0622\u0632\u0645\u0648\u0646 \u0631\u0627 \u0645\u06CC\u200C\u062E\u0648\u0627\u0646\u062F \u2014 \u0645\u062A\u0646 \u0647\u0627\u06CC\u0644\u0627\u06CC\u062A\u200C\u0634\u062F\u0647\u060C \u0646\u0648\u0627\u0631\u0647\u0627\u06CC \u0633\u0627\u06CC\u0647\u200C\u062F\u0627\u0631 \u0648 \u0628\u062E\u0634\u200C\u0647\u0627\u06CC \u06A9\u0644\u06CC\u062F \u067E\u0627\u0633\u062E \u2014 \u0648 \u0622\u0646\u0686\u0647 \u0631\u0627 \u0628\u06CC\u0627\u0628\u062F \u062A\u06CC\u06A9 \u0645\u06CC\u200C\u0632\u0646\u062F. \u0647\u0631 \u06AF\u0632\u06CC\u0646\u0647 \u067E\u06CC\u0634 \u0627\u0632 \u062E\u0631\u0648\u062C\u06CC \u0642\u0627\u0628\u0644 \u0627\u0635\u0644\u0627\u062D \u0627\u0633\u062A.',
+    'help.faq.s3.q2': '\u06CC\u0627\u062F\u062F\u0627\u0634\u062A\u200C\u0647\u0627\u06CC \u0646\u0645\u0631\u0647\u200C\u062F\u0647\u06CC \u0686\u0647 \u0645\u06CC\u200C\u06AF\u0648\u06CC\u0646\u062F\u061F',
+    'help.faq.s3.a2': '\u06A9\u0633\u0631\u0647\u0627\u06CC \u0646\u0645\u0631\u0647 \u062F\u0631 \u0647\u0645\u0627\u0646 \u062D\u06CC\u0646\u0650 \u062A\u0646\u0638\u06CC\u0645 \u0628\u0631\u0631\u0633\u06CC \u0645\u06CC\u200C\u0634\u0648\u0646\u062F: \u0645\u062C\u0645\u0648\u0639 \u0628\u06CC\u0631\u0648\u0646 \u0627\u0632 \u0628\u0627\u0632\u0647\u0654 \u0627\u0645\u0646\u060C \u0639\u0644\u0627\u0645\u062A \u0645\u0646\u0641\u06CC \u06CC\u0627 \u0645\u062C\u0645\u0648\u0639\u06CC \u06A9\u0647 \u0628\u0647 \u0635\u0641\u0631 \u0646\u0645\u06CC\u200C\u0631\u0633\u062F\u060C \u0647\u0631 \u06CC\u06A9 \u06CC\u0627\u062F\u062F\u0627\u0634\u062A \u06A9\u0647\u0631\u0628\u0627\u06CC\u06CC \u0631\u0648\u06CC \u0647\u0645\u0627\u0646 \u067E\u0631\u0633\u0634 \u0628\u0631\u0645\u06CC\u200C\u06AF\u0630\u0627\u0631\u0646\u062F.',
+    'help.faq.s3.q3': '\u0646\u0645\u0631\u0647\u200C\u0647\u0627\u06CC \u062F\u0633\u062A\u06CC \u06A9\u062C\u0627 \u062F\u06CC\u062F\u0647 \u0645\u06CC\u200C\u0634\u0648\u0646\u062F\u061F',
+    'help.faq.s3.a3': '\u06AF\u0632\u06CC\u0646\u0647\u200C\u0647\u0627\u06CC\u06CC \u06A9\u0647 \u0646\u0645\u0631\u0647\u0654 \u062F\u0633\u062A\u06CC \u06AF\u0630\u0627\u0634\u062A\u0647\u200C\u0627\u06CC\u062F \u062F\u0631 \u0631\u062F\u0651 \u0645\u0645\u06CC\u0632\u06CC \u06A9\u0627\u0631\u062A \u06CC\u0627\u062F\u062F\u0627\u0634\u062A \u0645\u06CC\u200C\u06AF\u06CC\u0631\u0646\u062F \u062A\u0627 \u062E\u0631\u0648\u062C\u06CC \u0647\u0631\u06AF\u0632 \u062D\u062F\u0633 \u0646\u0632\u0646\u062F \u0686\u0647 \u0627\u0646\u062A\u062E\u0627\u0628\u06CC \u06A9\u0631\u062F\u0647\u200C\u0627\u06CC\u062F.',
+    'help.faq.s4': '\u0631\u06CC\u0627\u0636\u06CC\u0627\u062A \u0648 LaTeX',
+    'help.faq.s4.q1': '\u0631\u06CC\u0627\u0636\u06CC\u0627\u062A\u0650 \u062F\u0631\u0648\u0646 \u0622\u0632\u0645\u0648\u0646 \u0686\u06AF\u0648\u0646\u0647 \u062B\u0628\u062A \u0645\u06CC\u200C\u0634\u0648\u062F\u061F',
+    'help.faq.s4.a1': 'TeX \u062F\u0631 \u062F\u0648 \u062E\u0627\u0646\u0648\u0627\u062F\u0647\u0654 \u0646\u0634\u0627\u0646\u0647\u200C\u06AF\u0630\u0627\u0631\u06CC \u062E\u0627\u0646\u0647 \u2014 \u0646\u0645\u0627\u06CC\u0634 \u062F\u0644\u0627\u0631\u06CC \u0648 \u067E\u0631\u0627\u0646\u062A\u0632 \u062F\u0631\u0648\u0646\u200C\u062E\u0637\u06CC \u2014 \u06AF\u0631\u0641\u062A\u0647 \u0645\u06CC\u200C\u0634\u0648\u062F \u0648 \u0628\u0647\u200C\u0635\u0648\u0631\u062A LaTeX \u0646\u06AF\u0647 \u062F\u0627\u0634\u062A\u0647 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B Moodle \u0641\u0631\u0645\u0648\u0644\u200C\u0647\u0627\u06CC \u0646\u0647\u0627\u06CC\u06CC \u0631\u0627 \u067E\u0633 \u0627\u0632 \u062F\u0631\u0648\u0646\u200C\u0631\u06CC\u0632\u06CC \u0646\u0645\u0627\u06CC\u0634 \u0645\u06CC\u200C\u062F\u0647\u062F.',
+    'help.faq.s4.q2': '\u0645\u06CC\u200C\u062A\u0648\u0627\u0646\u0645 \u0641\u0631\u0645\u0648\u0644\u06CC \u0631\u0627 \u0648\u06CC\u0631\u0627\u06CC\u0634 \u06A9\u0646\u0645\u061F',
+    'help.faq.s4.a2': '\u0628\u0644\u0647. \u0648\u06CC\u0631\u0627\u06CC\u0634\u06AF\u0631 \u0645\u062A\u0646 \u062E\u0627\u0645 TeX \u0631\u0627 \u06A9\u0646\u0627\u0631 \u0628\u0627\u0632\u06AF\u0634\u062A \u0646\u0645\u0627\u06CC\u0634\u200C\u062F\u0627\u062F\u0647 \u0646\u06AF\u0647 \u0645\u06CC\u200C\u062F\u0627\u0631\u062F\u061B \u0622\u0646\u0686\u0647 \u0628\u0646\u0648\u06CC\u0633\u06CC\u062F \u0641\u0631\u0645\u0648\u0644\u0650 \u0630\u062E\u06CC\u0631\u0647\u200C\u0634\u062F\u0647 \u0645\u06CC\u200C\u0634\u0648\u062F \u0648 \u067E\u06CC\u0634\u200C\u0646\u0645\u0627\u06CC\u0634 \u0648 \u062E\u0631\u0648\u062C\u06CC \u0627\u0632 \u0622\u0646 \u067E\u06CC\u0631\u0648\u06CC \u0645\u06CC\u200C\u06A9\u0646\u0646\u062F.',
+    'help.faq.s4.q3': '\u0686\u0633\u0628\u0627\u0646\u062F\u0646\u06CC \u0633\u0627\u062F\u0647 \u062F\u06CC\u062F\u0647 \u0645\u06CC\u200C\u0634\u0648\u062F \u2014 \u0686\u0647 \u06A9\u0646\u0645\u061F',
+    'help.faq.s4.a3': '\u06CC\u06A9 \u0628\u0627\u0631 \u0648\u06CC\u0631\u0627\u06CC\u0634\u0634 \u06A9\u0646\u06CC\u062F \u062A\u0627 \u062B\u0628\u062A\u060C \u0645\u062A\u0646\u0650 \u062A\u0627\u0632\u0647 \u0631\u0627 \u0630\u062E\u06CC\u0631\u0647 \u06A9\u0646\u062F\u061B \u0628\u0627\u0632\u06AF\u0634\u062A\u0650 \u0631\u0646\u062F\u0631\u0634\u062F\u0647 \u0648 \u0628\u0627\u06CC\u062A\u200C\u0647\u0627\u06CC \u062E\u0631\u0648\u062C\u06CC \u0647\u0631 \u062F\u0648 \u0628\u0627 \u0641\u0631\u0645\u0648\u0644 \u0630\u062E\u06CC\u0631\u0647\u200C\u0634\u062F\u0647 \u0647\u0645\u06AF\u0627\u0645 \u0645\u06CC\u200C\u0645\u0627\u0646\u0646\u062F.',
+    'help.faq.s5': '\u062A\u0635\u0627\u0648\u06CC\u0631 \u0648 \u0631\u0633\u0627\u0646\u0647',
+    'help.faq.s5.q1': '\u062A\u0635\u0627\u0648\u06CC\u0631 \u062C\u0627\u0633\u0627\u0632\u06CC\u200C\u0634\u062F\u0647 \u062E\u0631\u0648\u062C\u06CC \u06AF\u0631\u0641\u062A\u0647 \u0645\u06CC\u200C\u0634\u0648\u0646\u062F\u061F',
+    'help.faq.s5.a1': '\u0628\u0644\u0647. \u062A\u0635\u0627\u0648\u06CC\u0631 \u0646\u0627\u0645\u200C\u062F\u0627\u0631 \u062F\u0631\u0648\u0646 \u0641\u0627\u06CC\u0644 Moodle XML \u0633\u0641\u0631 \u0645\u06CC\u200C\u06A9\u0646\u0646\u062F\u060C \u0628\u0627 \u0646\u0627\u0645\u0650 \u0647\u0631 \u067E\u0631\u0633\u0634\u060C \u062A\u0627 Moodle \u0622\u0646\u200C\u0647\u0627 \u0631\u0627 \u0627\u0632 \u0647\u0645 \u0628\u0627\u0632\u0634\u0646\u0627\u0633\u062F.',
+    'help.faq.s5.q2': '\u0645\u06CC\u200C\u062A\u0648\u0627\u0646\u0645 \u062A\u0635\u0648\u06CC\u0631\u06CC \u0631\u0627 \u062C\u0627\u06CC\u06AF\u0632\u06CC\u0646 \u06A9\u0646\u0645\u061F',
+    'help.faq.s5.a2': '\u0628\u0644\u0647 \u2014 \u0628\u0627\u06CC\u062A\u200C\u0647\u0627 \u0631\u0627 \u062F\u0631 \u062E\u0648\u062F\u0650 \u067E\u06CC\u0634\u200C\u0646\u0645\u0627\u06CC\u0634 \u0639\u0648\u0636 \u06A9\u0646\u06CC\u062F. \u062A\u0635\u0648\u06CC\u0631\u06CC \u06A9\u0647 \u067E\u0631\u0633\u0634\u200C\u0647\u0627\u06CC \u062F\u06CC\u06AF\u0631 \u0647\u0645 \u0627\u0633\u062A\u0641\u0627\u062F\u0647 \u0645\u06CC\u200C\u06A9\u0646\u0646\u062F\u060C \u062C\u0627\u06CC\u06AF\u0632\u06CC\u0646\u06CC\u200C\u0627\u0634 \u0631\u0627 \u062D\u062A\u06CC \u0628\u0627 \u0628\u0627\u0632\u06AF\u0631\u062F\u0627\u0646\u06CC\u0650 \u06CC\u06A9 \u067E\u0631\u0633\u0634 \u0646\u06AF\u0647 \u0645\u06CC\u200C\u062F\u0627\u0631\u062F \u2014 \u0628\u0627\u0632\u0646\u0634\u0627\u0646\u06CC \u0622\u0632\u0645\u0648\u0646 (\u06CC\u0627 \u0628\u0627\u0631\u06AF\u0630\u0627\u0631\u06CC \u062F\u0648\u0628\u0627\u0631\u0647) \u0622\u0646 \u0631\u0627 \u0647\u0645\u0647\u200C\u062C\u0627 \u0628\u0631\u0645\u06CC\u200C\u06AF\u0631\u062F\u0627\u0646\u062F.',
+    'help.faq.s5.q3': '\u0628\u0631\u0634 \u062A\u0635\u0648\u06CC\u0631 \u062F\u0631 Word \u0686\u0647 \u0645\u06CC\u200C\u0634\u0648\u062F\u061F',
+    'help.faq.s5.a3': '\u0628\u0631\u0634\u0650 \u062E\u0648\u062F\u0650 Word \u0647\u0645\u0631\u0627\u0647 \u062A\u0635\u0648\u06CC\u0631 \u062E\u0648\u0627\u0646\u062F\u0647 \u0645\u06CC\u200C\u0634\u0648\u062F: \u0628\u0627 \u0631\u0648\u0634\u0646\u200C\u0628\u0648\u062F\u0646 \u062A\u0646\u0638\u06CC\u0645 \u0628\u0631\u0634 \u0648\u0627\u0698\u0647\u060C \u062A\u0635\u0648\u06CC\u0631\u0650 \u062E\u0631\u0648\u062C\u06CC \u0628\u0631\u0634 \u0631\u0627 \u0628\u0627 \u062E\u0648\u062F \u062F\u0627\u0631\u062F\u061B \u067E\u06CC\u0634\u200C\u0641\u0631\u0636 \u062E\u0627\u0645\u0648\u0634 \u0627\u0633\u062A \u0648 \u062A\u0635\u0648\u06CC\u0631\u0650 \u06A9\u0627\u0645\u0644 \u0633\u0641\u0631 \u0645\u06CC\u200C\u06A9\u0646\u062F.',
+    'help.faq.s6': '\u062A\u0646\u0638\u06CC\u0645\u200C\u0647\u0627',
+    'help.faq.s6.q1': '\u062A\u0646\u0638\u06CC\u0645\u200C\u0647\u0627 \u06A9\u062C\u0627 \u0647\u0633\u062A\u0646\u062F\u061F',
+    'help.faq.s6.a1': '\u062F\u06A9\u0645\u0647\u0654 \u0686\u0631\u062E\u200C\u062F\u0646\u062F\u0647 \u062F\u0631 \u0646\u0648\u0627\u0631 \u0628\u0627\u0644\u0627 \u06A9\u0634\u0648\u06CC \u062A\u0646\u0638\u06CC\u0645\u200C\u0647\u0627 \u0631\u0627 \u0628\u0627\u0632 \u0645\u06CC\u200C\u06A9\u0646\u062F \u2014 \u0646\u0645\u0631\u0647\u200C\u062F\u0647\u06CC\u060C \u0634\u0646\u0627\u0633\u0627\u06CC\u06CC \u067E\u0627\u0633\u062E\u200C\u0647\u0627\u060C \u06AF\u0631\u0648\u0647\u200C\u0628\u0646\u062F\u06CC \u0648 \u062D\u0627\u0644\u062A \u062E\u0631\u0648\u062C\u06CC \u0647\u0645\u0647 \u0622\u0646\u062C\u0627\u06CC\u0646\u062F.',
+    'help.faq.s6.q2': '\u062A\u0646\u0638\u06CC\u0645\u200C\u0647\u0627 \u06A9\u0650\u06CC \u0627\u0639\u0645\u0627\u0644 \u0645\u06CC\u200C\u0634\u0648\u0646\u062F\u061F',
+    'help.faq.s6.a2': '\u0647\u0645\u06CC\u0634\u0647 \u0648 \u0647\u0645\u0647\u200C\u062C\u0627: \u0647\u0631 \u062A\u063A\u06CC\u06CC\u0631\u0650 \u062A\u0646\u0638\u06CC\u0645\u200C\u0647\u0627 \u06A9\u0644 \u0645\u062C\u0645\u0648\u0639\u0647 \u0631\u0627 \u0627\u0632 \u0646\u0648 \u062A\u062C\u0632\u06CC\u0647 \u0645\u06CC\u200C\u06A9\u0646\u062F \u0648 \u0647\u0631 \u0641\u0627\u06CC\u0644\u0650 \u062A\u0627\u0632\u0647 \u0628\u0627 \u0627\u0646\u062A\u062E\u0627\u0628\u200C\u0647\u0627\u06CC \u06A9\u0646\u0648\u0646\u06CC \u062A\u062C\u0632\u06CC\u0647 \u0645\u06CC\u200C\u0634\u0648\u062F.',
+    'help.faq.s6.q3': '\u062F\u06A9\u0645\u0647\u0654 \u067E\u0648\u0633\u062A\u0647 \u0686\u0647 \u0645\u06CC\u200C\u06A9\u0646\u062F\u061F',
+    'help.faq.s6.a3': '\u0645\u06CC\u0627\u0646 \u0631\u0648\u0634\u0646\u060C \u062A\u0627\u0631\u06CC\u06A9 \u0648 \u062E\u0648\u062F\u06A9\u0627\u0631 \u0645\u06CC\u200C\u06AF\u0631\u062F\u062F \u2014 \u062E\u0648\u062F\u06A9\u0627\u0631 \u0637\u0631\u062D\u0650 \u0631\u0646\u06AF\u06CC \u0633\u06CC\u0633\u062A\u0645 \u0634\u0645\u0627 \u0631\u0627 \u0632\u0646\u062F\u0647 \u062F\u0646\u0628\u0627\u0644 \u0645\u06CC\u200C\u06A9\u0646\u062F.',
+    'help.faq.s7': '\u062E\u0631\u0648\u062C\u06CC \u0648 Moodle',
+    'help.faq.s7.q1': '\u0686\u06AF\u0648\u0646\u0647 \u062E\u0631\u0648\u062C\u06CC \u0628\u06AF\u06CC\u0631\u0645\u061F',
+    'help.faq.s7.a1': '\u062E\u0631\u0648\u062C\u06CC \u06CC\u06A9 \u0641\u0627\u06CC\u0644 Moodle XML \u0627\u0632 \u0628\u0627\u0646\u06A9 \u067E\u0631\u0633\u0634\u200C\u0647\u0627 \u0645\u06CC\u200C\u0646\u0648\u06CC\u0633\u062F \u2014 \u06CC\u06A9 \u0641\u0627\u06CC\u0644 \u0628\u0631\u0627\u06CC \u0647\u0631 \u0622\u0632\u0645\u0648\u0646\u060C \u06CC\u0627 \u06CC\u06A9 \u0641\u0627\u06CC\u0644 \u062A\u0631\u06A9\u06CC\u0628\u06CC \u0628\u0631\u0627\u06CC \u06A9\u0644 \u0645\u062C\u0645\u0648\u0639\u0647.',
+    'help.faq.s7.q2': '\u0686\u06AF\u0648\u0646\u0647 \u062F\u0631 Moodle \u062F\u0631\u0648\u0646\u200C\u0631\u06CC\u0632\u06CC \u06A9\u0646\u0645\u061F',
+    'help.faq.s7.a2': '\u062F\u0631 Moodle: Question bank \u2192 Import \u2192 Moodle XML format. \u0641\u0627\u06CC\u0644\u0650 \u06AF\u0631\u0641\u062A\u0647\u200C\u0634\u062F\u0647 \u0631\u0627 \u0628\u0631\u06AF\u0632\u06CC\u0646\u06CC\u062F \u0648 \u067E\u0631\u0633\u0634\u200C\u0647\u0627 \u062F\u0631 \u0628\u0627\u0646\u06A9 \u0645\u06CC\u200C\u0646\u0634\u06CC\u0646\u0646\u062F.',
+    'help.faq.s7.q3': '\u0686\u06AF\u0648\u0646\u0647 \u062E\u0648\u062F\u0650 \u0645\u0628\u062F\u0644 \u0631\u0627 \u0628\u06CC\u0627\u0632\u0645\u0627\u06CC\u0645\u061F',
+    'help.faq.s7.a3': '\u0647\u0645\u06CC\u0646 \u0635\u0641\u062D\u0647 \u0631\u0627 \u0628\u0627 ?selftest=1 \u0628\u0627\u0632 \u06A9\u0646\u06CC\u062F \u062A\u0627 \u0645\u062C\u0645\u0648\u0639\u0647\u200C\u0647\u0627\u06CC \u0628\u0627\u0632\u0628\u06CC\u0646\u06CC \u062F\u0631\u0648\u0646\u06CC \u0627\u062C\u0631\u0627 \u0634\u0648\u0646\u062F \u2014 docs/backlog.md \u0648\u0636\u0639\u06CC\u062A \u062F\u0631\u0648\u0627\u0632\u0647\u200C\u0647\u0627 \u0631\u0627 \u062F\u0646\u0628\u0627\u0644 \u0645\u06CC\u200C\u06A9\u0646\u062F.',
     'flagmsg.missing-model-answer': '\u0647\u06CC\u0686 \u0628\u0644\u0648\u06A9 \u067E\u0627\u0633\u062E \u0646\u0645\u0648\u0646\u0647\u200C\u0627\u06CC \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F (\u0647\u0627\u06CC\u0644\u0627\u06CC\u062A\u200C\u0634\u062F\u0647 \u00ABIndicative answer(s)\u00BB \u06CC\u0627 \u00ABAnswer:\u00BB).',
     'flagmsg.no-correct-answer': '\u0627\u06CC\u0646\u062C\u0627 \u0627\u0636\u0627\u0641\u0647 \u0634\u062F \u2014 \u0647\u0646\u0648\u0632 \u0646\u0647 \u06AF\u0632\u06CC\u0646\u0647\u200C\u0627\u06CC \u0647\u0633\u062A \u0648 \u0646\u0647 \u067E\u0627\u0633\u062E \u0635\u062D\u06CC\u062D\u06CC \u0639\u0644\u0627\u0645\u062A \u062E\u0648\u0631\u062F\u0647. \u06AF\u0632\u06CC\u0646\u0647\u200C\u0647\u0627 \u0631\u0627 \u062F\u0631 \u0632\u06CC\u0631 \u0628\u06CC\u0641\u0632\u0627\u06CC\u06CC\u062F \u0648 \u06CC\u06A9\u06CC \u0631\u0627 \u062A\u06CC\u06A9 \u0628\u0632\u0646\u06CC\u062F\u061B \u062A\u0627 \u0622\u0646 \u0632\u0645\u0627\u0646 \u0627\u06CC\u0646 \u0633\u0624\u0627\u0644 \u0642\u0627\u0628\u0644 \u0635\u0627\u062F\u0631\u06A9\u0631\u062F\u0646 \u0646\u06CC\u0633\u062A.',
     'flagmsg.no-correct-answer.parse': '\u0647\u06CC\u0686 \u06AF\u0632\u06CC\u0646\u0647\u200C\u0627\u06CC \u0628\u0627 \u0646\u0634\u0627\u0646\u06AF\u0631 \u0639\u0628\u0627\u0631\u062A\u06CC\u060C \u0647\u0627\u06CC\u0644\u0627\u06CC\u062A\u060C \u0633\u0627\u06CC\u0647\u060C \u0645\u062A\u0646 \u0642\u0631\u0645\u0632 \u06CC\u0627 \u0632\u06CC\u0631\u062E\u0637 \u0639\u0644\u0627\u0645\u062A\u200C\u06AF\u0630\u0627\u0631\u06CC \u0646\u0634\u062F\u0647 \u2014 \u067E\u06CC\u0634 \u0627\u0632 \u062F\u0631\u0648\u0646\u200C\u0631\u06CC\u0632\u06CC\u060C \u067E\u0627\u0633\u062E \u0635\u062D\u06CC\u062D \u0631\u0627 \u062F\u0631 Word \u0639\u0644\u0627\u0645\u062A \u0628\u0632\u0646\u06CC\u062F.',
@@ -1586,12 +2011,17 @@ const I18N = {
     'ui.toolbar.colour-text': (name) => '\u0645\u062A\u0646 ' + name,
     'ui.toolbar.clear-label': '\u2715 \u0642\u0627\u0644\u0628\u200C\u0628\u0646\u062F\u06CC',
     'ui.toolbar.clear': '\u067E\u0627\u06A9\u200C\u06A9\u0631\u062F\u0646 \u062F\u0631\u0634\u062A\u06CC/\u0645\u0648\u0631\u0628\u06CC/\u0631\u0646\u06AF \u0627\u0632 \u06AF\u0632\u06CC\u0646\u0634',
+    'ui.toolbar.math-inline':
+      '\u0641\u0631\u0645\u0648\u0644 LaTeX \u0631\u0627 \u0628\u0647 \u0634\u06A9\u0644 \\( \u2026 \\) \u062F\u0648\u0631 \u0645\u062A\u0646 \u0627\u0646\u062A\u062E\u0627\u0628\u200C\u0634\u062F\u0647 \u062F\u0631\u062C \u06A9\u0646\u06CC\u062F (\u06CC\u0627 \u062A\u0646\u0647\u0627 \u062C\u0641\u062A \u0645\u0639\u0627\u062F\u0644 \u062F\u0631 \u062C\u0627\u06CC \u0645\u06A9\u0627\u0646\u200C\u0646\u0645\u0627) \u2014 \u0628\u0644\u0627\u0641\u0627\u0635\u0644\u0647 \u062F\u0631 \u0647\u0645\u06CC\u0646 \u067E\u06CC\u0634\u200C\u0646\u0645\u0627\u06CC\u0634 \u062D\u0631\u0648\u0641\u200C\u0686\u06CC\u0646\u06CC \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0645\u062F\u0644 \u0628\u0627\u06CC\u062A\u200C\u0647\u0627\u06CC TeX \u0631\u0627 \u062F\u0642\u06CC\u0642\u0627\u064B \u0645\u0627\u0646\u0646\u062F \u062A\u0627\u06CC\u067E \u062D\u0641\u0638 \u0645\u06CC\u200C\u06A9\u0646\u062F \u0648 Moodle \u0641\u0631\u0645\u0648\u0644\u200C\u0647\u0627\u06CC \u0646\u0647\u0627\u06CC\u06CC \u0631\u0627 \u067E\u0633 \u0627\u0632 \u0628\u0627\u0631\u06AF\u0630\u0627\u0631\u06CC \u0646\u0645\u0627\u06CC\u0634 \u0645\u06CC\u200C\u062F\u0647\u062F.',
     'ui.toolbar.picture-label': '\uD83D\uDDBC \u062A\u0635\u0648\u06CC\u0631',
     'ui.toolbar.picture': '\u062F\u0631 \u0645\u062D\u0644 \u0645\u06A9\u0627\u0646\u200C\u0646\u0645\u0627 \u062F\u0631 \u0645\u062A\u0646 \u0627\u06CC\u0646 \u0633\u0624\u0627\u0644 \u06CC\u0627 \u067E\u0627\u0633\u062E\u060C \u062A\u0635\u0648\u06CC\u0631 \u062F\u0631\u062C \u06A9\u0646\u06CC\u062F (\u0646\u062E\u0633\u062A \u062F\u0631 \u0645\u062A\u0646 \u06A9\u0644\u06CC\u06A9 \u06A9\u0646\u06CC\u062F). \u0627\u06AF\u0631 \u0645\u062A\u0646 \u0627\u0632 \u0642\u0628\u0644 \u062F\u0642\u06CC\u0642\u0627\u064B \u06CC\u06A9 \u062A\u0635\u0648\u06CC\u0631 \u062F\u0627\u0634\u062A\u0647 \u0628\u0627\u0634\u062F\u060C \u0627\u0646\u062A\u062E\u0627\u0628 \u062A\u0627\u0632\u0647 \u0628\u0627\u06CC\u062A\u200C\u0647\u0627\u06CC \u0647\u0645\u0627\u0646 \u062A\u0635\u0648\u06CC\u0631 \u0631\u0627 \u062C\u0627\u06CC\u06AF\u0632\u06CC\u0646 \u0645\u06CC\u200C\u06A9\u0646\u062F \u2014 \u0646\u0627\u0645 \u0641\u0627\u06CC\u0644\u060C \u062C\u0627\u06CC \u0648 \u0627\u0631\u062C\u0627\u0639\u0634 \u062D\u0641\u0638 \u0645\u06CC\u200C\u0634\u0648\u062F. PNG\u060C JPEG\u060C GIF \u06CC\u0627 WebP.',
     'ui.toolbar.move-up': '\u0627\u0646\u062A\u0642\u0627\u0644 \u0628\u0647 \u0628\u0627\u0644\u0627',
     'ui.toolbar.move-up-title': '\u0627\u06CC\u0646 \u0633\u0624\u0627\u0644 \u0631\u0627 \u06CC\u06A9 \u062C\u0627\u06CC \u0628\u0647 \u0628\u0627\u0644\u0627 \u062F\u0631 \u0627\u06CC\u0646 \u0622\u0632\u0645\u0648\u0646 \u0628\u0628\u0631\u06CC\u062F \u2014 \u067E\u06CC\u0634\u200C\u0646\u0645\u0627\u06CC\u0634\u060C \u0646\u0645\u0627\u06CC \u062F\u0627\u0646\u0634\u062C\u0648 \u0648 \u062F\u0627\u0646\u0644\u0648\u062F \u0647\u0645\u0647 \u0627\u0632 \u062A\u0631\u062A\u06CC\u0628 \u062A\u0627\u0632\u0647 \u067E\u06CC\u0631\u0648\u06CC \u0645\u06CC\u200C\u06A9\u0646\u0646\u062F. \u0641\u0642\u0637 \u0647\u0645\u06CC\u0646 \u0646\u0634\u0633\u062A: \u21BA \u0628\u0627\u0632\u0646\u0634\u0627\u0646\u06CC \u0627\u06CC\u0646 \u0622\u0632\u0645\u0648\u0646 \u062A\u0631\u062A\u06CC\u0628 \u0627\u0635\u0644\u06CC \u0631\u0627 \u0628\u0631\u0645\u06CC\u200C\u06AF\u0631\u062F\u0627\u0646\u062F.',
     'ui.toolbar.move-down': '\u0627\u0646\u062A\u0642\u0627\u0644 \u0628\u0647 \u067E\u0627\u06CC\u06CC\u0646',
     'ui.toolbar.move-down-title': '\u0627\u06CC\u0646 \u0633\u0624\u0627\u0644 \u0631\u0627 \u06CC\u06A9 \u062C\u0627\u06CC \u0628\u0647 \u067E\u0627\u06CC\u06CC\u0646 \u062F\u0631 \u0627\u06CC\u0646 \u0622\u0632\u0645\u0648\u0646 \u0628\u0628\u0631\u06CC\u062F \u2014 \u067E\u06CC\u0634\u200C\u0646\u0645\u0627\u06CC\u0634\u060C \u0646\u0645\u0627\u06CC \u062F\u0627\u0646\u0634\u062C\u0648 \u0648 \u062F\u0627\u0646\u0644\u0648\u062F \u0647\u0645\u0647 \u0627\u0632 \u062A\u0631\u062A\u06CC\u0628 \u062A\u0627\u0632\u0647 \u067E\u06CC\u0631\u0648\u06CC \u0645\u06CC\u200C\u06A9\u0646\u0646\u062F. \u0641\u0642\u0637 \u0647\u0645\u06CC\u0646 \u0646\u0634\u0633\u062A: \u21BA \u0628\u0627\u0632\u0646\u0634\u0627\u0646\u06CC \u0627\u06CC\u0646 \u0622\u0632\u0645\u0648\u0646 \u062A\u0631\u062A\u06CC\u0628 \u0627\u0635\u0644\u06CC \u0631\u0627 \u0628\u0631\u0645\u06CC\u200C\u06AF\u0631\u062F\u0627\u0646\u062F.',
+    'ui.toolbar.source-label': '\u0645\u0646\u0628\u0639',
+    'ui.toolbar.source':
+      '\u0645\u0646\u0628\u0639 \u0627\u06CC\u0646 \u0633\u0624\u0627\u0644 \u0631\u0627 \u0646\u0645\u0627\u06CC\u0634 \u062F\u0647\u06CC\u062F \u2014 \u0645\u062F\u0644 HTML \u067E\u0634\u062A \u0645\u062A\u0646 \u0633\u0624\u0627\u0644\u060C \u06AF\u0632\u06CC\u0646\u0647\u200C\u0647\u0627 \u0648 \u067E\u0627\u0633\u062E \u0646\u0645\u0648\u0646\u0647 \u2014 \u0648 \u0622\u0646 \u0631\u0627 \u0645\u0633\u062A\u0642\u06CC\u0645 \u0648\u06CC\u0631\u0627\u06CC\u0634 \u06A9\u0646\u06CC\u062F. \u0648\u06CC\u0631\u0627\u06CC\u0634\u200C\u0647\u0627\u06CC \u0645\u0646\u0628\u0639\u060C \u0645\u0627\u0646\u0646\u062F \u0648\u06CC\u0631\u0627\u06CC\u0634\u200C\u0647\u0627\u06CC \u0646\u0648\u0627\u0631 \u0627\u0628\u0632\u0627\u0631\u060C \u0645\u062D\u062A\u0648\u0627\u06CC \u0648\u0627\u0642\u0639\u06CC \u0647\u0633\u062A\u0646\u062F\u061B \u062F\u0627\u0646\u0644\u0648\u062F \u062F\u0642\u06CC\u0642\u0627\u064B \u0647\u0645\u06CC\u0646 \u0628\u0627\u06CC\u062A\u200C\u0647\u0627 \u0631\u0627 \u0645\u06CC\u200C\u0646\u0648\u06CC\u0633\u062F.',
     'ui.toolbar.discard-added': '\u21BA \u062F\u0648\u0631\u0627\u0646\u062F\u0627\u062E\u062A\u0646 \u0633\u0624\u0627\u0644 \u0627\u0641\u0632\u0648\u062F\u0647',
     'ui.toolbar.discard-added-title': '\u0627\u06CC\u0646 \u0633\u0624\u0627\u0644 \u0627\u0641\u0632\u0648\u062F\u0647 \u0631\u0627 \u0628\u0647\u200C\u06A9\u0644\u06CC \u062F\u0648\u0631 \u0628\u06CC\u0646\u062F\u0627\u0632\u06CC\u062F \u2014 \u0647\u0631\u06AF\u0632 \u062F\u0631 \u0641\u0627\u06CC\u0644 .docx \u0646\u0628\u0648\u062F\u0647\u060C \u067E\u0633 \u0628\u0647 \u0641\u0647\u0631\u0633\u062A \u00AB\u0627\u0632 \u0627\u06CC\u0646 \u062E\u0631\u0648\u062C\u06CC \u062D\u0630\u0641\u200C\u0634\u062F\u0647\u00BB \u0646\u0645\u06CC\u200C\u0631\u0648\u062F: \u0645\u062A\u0646\u0634\u060C \u06AF\u0632\u06CC\u0646\u0647\u200C\u0647\u0627\u060C \u067E\u0627\u0633\u062E \u062A\u0627\u06CC\u067E\u200C\u0634\u062F\u0647 \u0648 \u0639\u0644\u0627\u0645\u062A \u062F\u0633\u062A\u06CC\u200C\u0627\u0634 \u0628\u0644\u0627\u0641\u0627\u0635\u0644\u0647\u060C \u0627\u0632 \u0637\u0631\u06CC\u0642 \u06CC\u06A9 \u062A\u062C\u0632\u06CC\u0647\u0654 \u0641\u0648\u0631\u06CC\u060C \u0627\u0632 \u0627\u06CC\u0646 \u062A\u0628\u062F\u06CC\u0644 \u0628\u06CC\u0631\u0648\u0646 \u0645\u06CC\u200C\u0631\u0648\u0646\u062F. \u0628\u0627\u0631\u06AF\u0630\u0627\u0631\u06CC \u062F\u0648\u0628\u0627\u0631\u0647\u0654 \u0635\u0641\u062D\u0647 \u0647\u0645\u06CC\u0646 \u06A9\u0627\u0631 \u0631\u0627 \u0645\u06CC\u200C\u06A9\u0646\u062F. \u0641\u0627\u06CC\u0644 .docx \u0631\u0648\u06CC \u062F\u06CC\u0633\u06A9 \u0647\u0631\u06AF\u0632 \u062F\u0633\u062A \u0646\u0645\u06CC\u200C\u062E\u0648\u0631\u062F.',
     'ui.toolbar.remove': '\u2715 \u062D\u0630\u0641 \u0633\u0624\u0627\u0644',
@@ -1635,6 +2065,23 @@ const I18N = {
     'ui.audit.picture-replaced': (nm) => '\u0628\u0627\u06CC\u062A\u200C\u0647\u0627\u06CC \u062A\u0635\u0648\u06CC\u0631 \u062C\u0627\u06CC\u06AF\u0632\u06CC\u0646 \u0634\u062F: ' + nm,
     'ui.audit.moved': (pos) => '\u0628\u0647 \u062C\u0627\u06CC\u06AF\u0627\u0647 ' + pos + ' \u0645\u0646\u062A\u0642\u0644 \u0634\u062F',
     'ui.audit.entry': (label, rest) => label + ' ' + rest,
+    /* B/auditfaq (9 Dec 2026): the audit panel taxonomy family - the
+       five fixed categories in their fixed order (the cat labels ride
+       the filter options; the count fns render the chip heads + the
+       at-a-glance census line, Western digits in every culture), plus
+       the paper-level flag-row label. The locale-neutral joiner stays
+       code-side. */
+    'ui.audit.cat.parse': '\u0647\u0634\u062F\u0627\u0631\u0647\u0627\u06CC \u062A\u062C\u0632\u06CC\u0647',
+    'ui.audit.cat.dropped': '\u0633\u0637\u0631\u0647\u0627\u06CC \u062D\u0630\u0641\u200C\u0634\u062F\u0647',
+    'ui.audit.cat.flags': '\u0646\u0634\u0627\u0646\u200C\u0647\u0627',
+    'ui.audit.cat.grading': '\u0646\u0645\u0631\u0647\u200C\u062F\u0647\u06CC',
+    'ui.audit.cat.source': '\u0648\u06CC\u0631\u0627\u06CC\u0634\u06AF\u0631 \u0645\u0646\u0628\u0639',
+    'ui.audit.paperflag': '\u06A9\u0644\u0650 \u0622\u0632\u0645\u0648\u0646',
+    'ui.audit.count.parse': (n) => '\u062A\u062C\u0632\u06CC\u0647: ' + n,
+    'ui.audit.count.dropped': (n) => '\u062D\u0630\u0641\u200C\u0634\u062F\u0647: ' + n,
+    'ui.audit.count.flags': (n) => '\u0646\u0634\u0627\u0646\u200C\u0647\u0627: ' + n,
+    'ui.audit.count.grading': (n) => '\u0646\u0645\u0631\u0647\u200C\u062F\u0647\u06CC: ' + n,
+    'ui.audit.count.source': (n) => '\u0645\u0646\u0628\u0639: ' + n,
     'ui.echo.defaults': '\u062A\u0646\u0638\u06CC\u0645\u200C\u0647\u0627\u06CC \u0628\u0647\u200C\u06A9\u0627\u0631\u0631\u0641\u062A\u0647: \u067E\u06CC\u0634\u200C\u0641\u0631\u0636\u200C\u0647\u0627 (\u0645\u0633\u06CC\u0631 \u0628\u062F\u0648\u0646 \u067E\u06CC\u06A9\u0631\u0628\u0646\u062F\u06CC).',
     'ui.echo.changed': '\u062A\u0646\u0638\u06CC\u0645\u200C\u0647\u0627\u06CC \u0628\u0647\u200C\u06A9\u0627\u0631\u0631\u0641\u062A\u0647 (\u0645\u062A\u0641\u0627\u0648\u062A \u0627\u0632 \u067E\u06CC\u0634\u200C\u0641\u0631\u0636\u200C\u0647\u0627): ',
     'ui.echo.segment': (l, v) => l + ' = ' + v,
@@ -1706,12 +2153,16 @@ const I18N = {
     'ui.settings.mathView-label': '\u067E\u06CC\u0634\u200C\u0646\u0645\u0627\u06CC\u0634 \u0631\u06CC\u0627\u0636\u06CC:',
     'ui.settings.mathView-typeset': '\u062D\u0631\u0648\u0641\u200C\u0686\u06CC\u0646\u06CC\u200C\u0634\u062F\u0647 \u2014 \u06A9\u0633\u0631\u0647\u0627\u06CC \u0686\u0646\u062F\u0637\u0628\u0642\u0647 \u0648 \u0639\u0645\u0644\u06AF\u0631\u0647\u0627\u06CC \u0628\u0632\u0631\u06AF (\u0622\u0646\u0686\u0647 \u062F\u0627\u0646\u0634\u062C\u0648 \u0628\u0627\u06CC\u062F \u0628\u0628\u06CC\u0646\u062F)',
     'ui.settings.mathView-raw': '\u062E\u0627\u0645 LaTeX ($$\u2026$$) \u2014 \u0628\u0627\u0632\u062A\u0627\u0628 \u062F\u0642\u06CC\u0642 \u0648 \u0628\u0627\u06CC\u062A\u200C\u0628\u0647\u200C\u0628\u0627\u06CC\u062A \u067E\u0631\u0648\u0646\u062F\u0647\u0654 \u0628\u0627\u0631\u06AF\u0630\u0627\u0631\u06CC',
+    /* equs (Round A, 8 Dec 2026): the mathView affordance \u2014 one hint line
+       beside the radio (the naive-user law), the en twin translated. */
+    'ui.settings.mathView-hint':
+      '\u0686\u06AF\u0648\u0646\u0647 \u0641\u0631\u0645\u0648\u0644\u200C\u0647\u0627 \u062F\u0631 \u067E\u06CC\u0634\u200C\u0646\u0645\u0627\u06CC\u0634 \u0648 \u0648\u06CC\u0631\u0627\u06CC\u0634\u06AF\u0631 \u062F\u06CC\u062F\u0647 \u0645\u06CC\u200C\u0634\u0648\u0646\u062F \u2014 \u062D\u0627\u0644\u062A \u062D\u0631\u0648\u0641\u200C\u0686\u06CC\u0646\u06CC\u200C\u0634\u062F\u0647 \u0647\u0631 \u0645\u0639\u0627\u062F\u0644\u0647 \u0631\u0627 \u0645\u0627\u0646\u0646\u062F \u062F\u06CC\u062F \u062F\u0627\u0646\u0634\u062C\u0648\u06CC\u0627\u0646 \u0645\u06CC\u200C\u06A9\u0634\u062F\u061B \u062D\u0627\u0644\u062A \u062E\u0627\u0645 \u0647\u0645\u0627\u0646 \u0628\u0627\u06CC\u062A\u200C\u0647\u0627 \u062F\u0642\u06CC\u0642 \u0645\u0646\u0628\u0639 $$\u2026$$ (\u0648 \\( \u2026 \\)) \u0631\u0627 \u0646\u0645\u0627\u06CC\u0634 \u0645\u06CC\u200C\u062F\u0647\u062F. \u067E\u0631\u0648\u0646\u062F\u0647\u0654 \u0628\u0627\u0631\u06AF\u0630\u0627\u0631\u06CC \u062F\u0631 \u0647\u0631 \u062F\u0648 \u062D\u0627\u0644\u062A \u06CC\u06A9\u0633\u0627\u0646 \u0627\u0633\u062A\u061B Moodle \u0641\u0631\u0645\u0648\u0644\u200C\u0647\u0627\u06CC \u0646\u0647\u0627\u06CC\u06CC \u0631\u0627 \u067E\u0633 \u0627\u0632 \u0628\u0627\u0631\u06AF\u0630\u0627\u0631\u06CC \u0646\u0645\u0627\u06CC\u0634 \u0645\u06CC\u200C\u062F\u0647\u062F.',
     'ui.settings.allCapsCueWords-label': '\u062F\u0631\u0634\u062A\u200C\u06A9\u0631\u062F\u0646 \u0648\u0627\u0698\u0647\u200C\u0647\u0627\u06CC \u06A9\u0644\u06CC\u062F\u06CC (not, except\u2026)',
     'ui.settings.allCapsCueWords-hint': '\u062A\u0637\u0628\u06CC\u0642\u0650 \u0648\u0627\u0698\u0647\u200C\u0628\u0647\u200C\u0648\u0627\u0698\u0647\u0654 \u0641\u0647\u0631\u0633\u062A \u067E\u0627\u06CC\u06CC\u0646 \u0628\u0627 \u0647\u0631 \u0628\u0632\u0631\u06AF\u200C\u0646\u0648\u06CC\u0633\u06CC \u2014 \u00ABnot\u00BB\u060C \u00ABNot\u00BB\u060C \u00ABNOT\u00BB\u060C \u00ABexcept\u00BB\u060C \u00ABExcept\u00BB\u060C \u00ABEXCEPT\u00BB \u0647\u0645\u06AF\u06CC \u062F\u0631\u0634\u062A \u0645\u06CC\u200C\u0634\u0648\u0646\u062F\u061B \u0648\u0627\u0698\u0647\u200C\u0647\u0627\u06CC\u06CC \u06A9\u0647 \u0641\u0642\u0637 \u0647\u0645\u06CC\u0646\u200C\u0637\u0648\u0631 \u0622\u063A\u0627\u0632 \u0645\u06CC\u200C\u0634\u0648\u0646\u062F (\u00ABNothing\u00BB\u060C \u00ABNotice\u00BB) \u0647\u0631\u06AF\u0632. \u0648\u0633\u0637 \u0633\u0624\u0627\u0644 \u0647\u0645 (\u00AB\u2026is not correct?\u00BB).',
     'ui.settings.cueWordsBoldInAnswers-label': '\u0647\u0645\u0686\u0646\u06CC\u0646 \u062F\u0631\u0634\u062A\u200C\u06A9\u0631\u062F\u0646 \u0648\u0627\u0698\u0647\u200C\u0647\u0627\u06CC \u06A9\u0644\u06CC\u062F\u06CC \u062F\u0631 \u06AF\u0632\u06CC\u0646\u0647\u200C\u0647\u0627',
     'ui.settings.cueWordsBoldInAnswers-hint': '\u062E\u0627\u0645\u0648\u0634 (\u067E\u06CC\u0634\u200C\u0641\u0631\u0636): \u0648\u0627\u0698\u0647\u200C\u0647\u0627\u06CC \u06A9\u0644\u06CC\u062F\u06CC \u0641\u0642\u0637 \u062F\u0631 \u0645\u062A\u0646 \u0633\u0624\u0627\u0644 \u0648 \u06CC\u0627\u062F\u062F\u0627\u0634\u062A\u200C\u0647\u0627\u06CC \u062A\u0635\u062D\u06CC\u062D \u062F\u0631\u0634\u062A \u0645\u06CC\u200C\u0634\u0648\u0646\u062F \u2014 \u06AF\u0632\u06CC\u0646\u0647\u200C\u0647\u0627 \u0628\u0627\u06CC\u062A\u200C\u0647\u0627\u06CC \u0627\u0645\u0631\u0648\u0632 \u062E\u0648\u062F \u0631\u0627 \u0646\u06AF\u0647 \u0645\u06CC\u200C\u062F\u0627\u0631\u0646\u062F. \u0631\u0648\u0634\u0646: \u0647\u0645\u06CC\u0646 \u062F\u0631\u0634\u062A\u200C\u06A9\u0631\u062F\u0646 \u062F\u0631 \u062E\u0648\u062F \u06AF\u0632\u06CC\u0646\u0647\u200C\u0647\u0627 \u0647\u0645 \u0627\u0639\u0645\u0627\u0644 \u0645\u06CC\u200C\u0634\u0648\u062F. \u0647\u0631\u06AF\u0632 \u0628\u0631 \u0627\u06CC\u0646\u06A9\u0647 \u06A9\u062F\u0627\u0645 \u06AF\u0632\u06CC\u0646\u0647 \u0635\u062D\u06CC\u062D \u0627\u0633\u062A\u060C \u0628\u0631 \u0646\u0645\u0631\u0647\u200C\u0647\u0627 \u0648 \u0628\u0631 \u067E\u0627\u0633\u062E\u200C\u0647\u0627\u06CC \u0646\u0645\u0648\u0646\u0647\u0654 \u062A\u0634\u0631\u06CC\u062D\u06CC\u200C\u0647\u0627 \u0627\u062B\u0631 \u0646\u062F\u0627\u0631\u062F.',
     'ui.settings.emphasisWords-label': '\u0648\u0627\u0698\u0647\u200C\u0647\u0627\u06CC \u06A9\u0644\u06CC\u062F\u06CC \u0628\u0631\u0627\u06CC \u062F\u0631\u0634\u062A\u200C\u06A9\u0631\u062F\u0646 (\u062C\u062F\u0627 \u0634\u062F\u0647 \u0628\u0627 \u06A9\u0627\u0645\u0627)',
-    'ui.settings.emphasisWords-hint': '\u0628\u0647\u200C\u0635\u0648\u0631\u062A \u0648\u0627\u0698\u0647\u0654 \u06A9\u0627\u0645\u0644 \u0628\u0627 \u0647\u0631 \u0628\u0632\u0631\u06AF\u200C\u0646\u0648\u06CC\u0633\u06CC \u062A\u0637\u0628\u06CC\u0642 \u0645\u06CC\u200C\u062E\u0648\u0631\u0646\u062F. \u0645\u0648\u0627\u0631\u062F \u062F\u0644\u062E\u0648\u0627\u0647 \u0627\u0636\u0627\u0641\u0647 \u06A9\u0646\u06CC\u062F \u2014 \u0645\u062B\u0644\u0627\u064B TRUE, ALWAYS, NEVER (\u0634\u06A9\u0644 \u062A\u0627\u06CC\u067E\u06CC \u0634\u0645\u0627 \u062D\u0641\u0638 \u0645\u06CC\u200C\u0634\u0648\u062F \u0648 \u0647\u0631 \u0634\u06A9\u0644\u06CC \u062A\u0637\u0628\u06CC\u0642 \u0645\u06CC\u200C\u062E\u0648\u0631\u062F). \u067E\u06CC\u0634\u200C\u0641\u0631\u0636: NOT, EXCEPT.',
+    'ui.settings.emphasisWords-hint': '\u0628\u0647\u200C\u0635\u0648\u0631\u062A \u0648\u0627\u0698\u0647\u0654 \u06A9\u0627\u0645\u0644 \u0628\u0627 \u0647\u0631 \u0628\u0632\u0631\u06AF\u200C\u0646\u0648\u06CC\u0633\u06CC \u062A\u0637\u0628\u06CC\u0642 \u0645\u06CC\u200C\u062E\u0648\u0631\u0646\u062F. \u0645\u0648\u0627\u0631\u062F \u062F\u0644\u062E\u0648\u0627\u0647 \u0627\u0636\u0627\u0641\u0647 \u06A9\u0646\u06CC\u062F \u2014 \u0645\u062B\u0644\u0627\u064B TRUE, ALWAYS, NEVER (\u0634\u06A9\u0644 \u062A\u0627\u06CC\u067E\u06CC \u0634\u0645\u0627 \u062D\u0641\u0638 \u0645\u06CC\u200C\u0634\u0648\u062F \u0648 \u0647\u0631 \u0634\u06A9\u0644\u06CC \u062A\u0637\u0628\u06CC\u0642 \u0645\u06CC\u200C\u062E\u0648\u0631\u062F). \u067E\u06CC\u0634\u200C\u0641\u0631\u0636: NOT, EXCEPT. \u0647\u0646\u06AF\u0627\u0645 \u062A\u0627\u06CC\u067E \u0632\u0646\u062F\u0647 \u0627\u0639\u0645\u0627\u0644 \u0645\u06CC\u200C\u0634\u0648\u062F \u2014 \u062D\u062F\u0648\u062F \u06CC\u06A9\u200C\u0633\u0648\u0645 \u062B\u0627\u0646\u06CC\u0647 \u067E\u0633 \u0627\u0632 \u0622\u062E\u0631\u06CC\u0646 \u062D\u0631\u0641\u061B \u062A\u0631\u06A9 \u0641\u06CC\u0644\u062F \u0641\u0648\u0631\u0627\u064B \u0627\u0639\u0645\u0627\u0644 \u0645\u06CC\u200C\u06A9\u0646\u062F.',
     'ui.settings.colourQuestionText-label': '\u062D\u0641\u0638 \u0631\u0646\u06AF\u200C\u0647\u0627\u06CC \u0645\u062A\u0646 \u062F\u0631 \u0645\u062A\u0646 \u0633\u0624\u0627\u0644',
     'ui.settings.colourQuestionText-hint': '\u0631\u0646\u06AF\u200C\u0647\u0627\u06CC \u0645\u062A\u0646 Word \u0627\u0632 \u0645\u062A\u0646 \u0633\u0624\u0627\u0644\u200C\u0647\u0627 \u0648 \u0633\u0624\u0627\u0644\u200C\u0647\u0627\u06CC \u06A9\u0648\u062A\u0627\u0647\u200C\u067E\u0627\u0633\u062E \u0628\u0647 \u0641\u0627\u06CC\u0644 Moodle \u0648 \u067E\u06CC\u0634\u200C\u0646\u0645\u0627\u06CC\u0634 \u06A9\u067E\u06CC \u0645\u06CC\u200C\u0634\u0648\u0646\u062F \u2014 \u0647\u0631 \u0631\u0646\u06AF\u06CC\u060C \u062F\u0642\u06CC\u0642\u0627\u064B \u0647\u0645\u0627\u0646\u200C\u0637\u0648\u0631 \u06A9\u0647 \u0647\u0633\u062A (\u0645\u062B\u0644\u0627\u064B \u0648\u0627\u0698\u0647\u200C\u0647\u0627\u06CC \u0627\u0634\u0627\u0631\u0647\u200C\u06AF\u0631\u0650 \u0631\u0646\u06AF\u06CC \u06A9\u0647 \u0628\u0631\u0627\u06CC \u062F\u0627\u0646\u0634\u062C\u0648 \u062F\u0631 \u0646\u0638\u0631 \u06AF\u0631\u0641\u062A\u0647 \u0634\u062F\u0647). \u062E\u0627\u0645\u0648\u0634 (\u067E\u06CC\u0634\u200C\u0641\u0631\u0636): \u0647\u0631 \u0628\u0627\u06CC\u062A \u0635\u0627\u062F\u0631\u0634\u062F\u0647 \u0647\u0645\u0627\u0646 \u0627\u0645\u0631\u0648\u0632 \u0645\u06CC\u200C\u0645\u0627\u0646\u062F. \u0631\u0646\u06AF\u200C\u0647\u0627\u06CC \u0639\u0644\u0627\u0645\u062A\u200C\u06AF\u0630\u0627\u0631\u06CC \u067E\u0627\u0633\u062E (\u067E\u06CC\u0634\u200C\u0641\u0631\u0636 \u0642\u0631\u0645\u0632 \u0648 \u0647\u0631 \u0686\u0647 \u067E\u06CC\u06A9\u0631\u0628\u0646\u062F\u06CC \u06A9\u0631\u062F\u0647\u200C\u0627\u06CC\u062F) \u0647\u0631\u06AF\u0632 \u06A9\u067E\u06CC \u0646\u0645\u06CC\u200C\u0634\u0648\u0646\u062F \u2014 \u062D\u062A\u06CC \u0648\u0642\u062A\u06CC \u0627\u06CC\u0646 \u062A\u0646\u0638\u06CC\u0645 \u0631\u0648\u0634\u0646 \u0627\u0633\u062A.',
     'ui.settings.colourAnswerOptions-label': '\u062D\u0641\u0638 \u0631\u0646\u06AF\u200C\u0647\u0627\u06CC \u0645\u062A\u0646 \u062F\u0631 \u06AF\u0632\u06CC\u0646\u0647\u200C\u0647\u0627',
@@ -1746,6 +2197,45 @@ const I18N = {
     'ui.settings.categoryBase-hint': '\u062E\u0627\u0644\u06CC = \u0628\u0631\u06AF\u0631\u0641\u062A\u0647 \u0627\u0632 \u0635\u0641\u062D\u0647\u0654 \u062C\u0644\u062F (\u0645\u0627\u0698\u0648\u0644 + \u062F\u0648\u0631\u0647 + \u0628\u062E\u0634).',
     'ui.settings.minOptions-label': '\u062D\u062F\u0627\u0642\u0644 \u06AF\u0632\u06CC\u0646\u0647\u200C\u0647\u0627\u06CC \u0647\u0631 MCQ:',
     'ui.settings.minOptions-hint': '\u06A9\u0645\u062A\u0631 \u0627\u0632 \u0627\u06CC\u0646 \u0645\u0642\u062F\u0627\u0631\u060C \u067E\u0631\u0686\u0645\u06CC \u0628\u0631\u0627\u06CC \u0628\u0631\u0631\u0633\u06CC \u0628\u0631\u0645\u06CC\u200C\u0627\u0646\u06AF\u06CC\u0632\u062F.',
+    /* gsp (Round V15, 8 Dec 2026): kulture fa \u2014 jedyna emisja rundy, x3
+       (PROVISIONAL wording like every mint; pure-ASCII escapes per the v4h
+       encoder discipline; Western digits throughout like the v7 mints).
+       17 kluczy: 14 string\u00f3w + 3 fn. Uniwersum fa 414 \u2192 431 (299 \u2192 313
+       string\u00f3w + 115 \u2192 118 fn). */
+    'ui.settings.showStandardInstruction-label': '\u0646\u0645\u0627\u06CC\u0634 \u062F\u0633\u062A\u0648\u0631\u200C\u06A9\u0627\u0631 \u0627\u0633\u062A\u0627\u0646\u062F\u0627\u0631\u062F Moodle \u062F\u0631 \u067E\u06CC\u0634\u200C\u0646\u0645\u0627\u06CC\u0634',
+    'ui.settings.showStandardInstruction-hint':
+      '\u067E\u06CC\u0634\u200C\u0641\u0631\u0636 \u0631\u0648\u0634\u0646 \u2014 Moodle \u0628\u0627\u0644\u0627\u06CC \u0647\u0631 \u067E\u0631\u0633\u0634 \u0686\u0646\u062F\u06AF\u0632\u06CC\u0646\u0647\u200C\u0627\u06CC \u062E\u0637 \u062F\u0633\u062A\u0648\u0631\u06A9\u0627\u0631 \u0627\u0633\u062A\u0627\u0646\u062F\u0627\u0631\u062F \u062E\u0648\u062F \u0631\u0627 \u0646\u0634\u0627\u0646 \u0645\u06CC\u200C\u062F\u0647\u062F. \u062E\u0627\u0645\u0648\u0634: \u067E\u0631\u0633\u0634 \u062A\u0646\u0647\u0627 \u0645\u06CC\u200C\u0645\u0627\u0646\u062F\u061B \u067E\u0633 \u062A\u0646\u0638\u06CC\u0645 \u0647\u0631 \u067E\u0631\u0633\u0634 \u062F\u0631 \u062F\u0633\u062A\u0631\u0633 \u062F\u0631\u0648\u0646 Moodle \u0645\u06CC\u200C\u0645\u0627\u0646\u062F.',
+    'ui.settings.stripFormatting-label': '\u062D\u0630\u0641 \u0642\u0627\u0644\u0628\u200C\u0628\u0646\u062F\u06CC \u0645\u0627\u0644\u06CC \u067E\u0631\u0648\u0646\u062F\u0647 \u0647\u0646\u06AF\u0627\u0645 \u062F\u0631\u0648\u0646\u200C\u0631\u06CC\u0632\u06CC',
+    'ui.settings.stripFormatting-hint':
+      '\u067E\u06CC\u0634\u200C\u0641\u0631\u0636 \u0631\u0648\u0634\u0646 \u2014 \u062F\u0631\u0648\u0646\u200C\u0631\u06CC\u0632\u06CC \u0628\u064F\u0644\u062F\u060C \u06A9\u062C\u060C \u0632\u06CC\u0631\u062E\u0637\u200C\u062F\u0627\u0631 \u0648 \u0631\u0646\u06AF \u0645\u0627\u0644\u06CC \u062E\u0648\u062F \u067E\u0631\u0648\u0646\u062F\u0647 \u0631\u0627 \u0627\u0632 \u067E\u0631\u0633\u0634\u200C\u0647\u0627 \u0648 \u06AF\u0632\u06CC\u0646\u0647\u200C\u0647\u0627 \u0628\u0631\u0645\u06CC\u200C\u062F\u0627\u0631\u062F (\u0648\u06CC\u0631\u0627\u06CC\u0634\u200C\u0647\u0627\u06CC \u0627\u06CC\u0646 \u0628\u0631\u0646\u0627\u0645\u0647 \u0647\u0646\u0648\u0632 \u0627\u0639\u0645\u0627\u0644 \u0645\u06CC\u200C\u0634\u0648\u0646\u062F\u061B \u0632\u06CC\u0631\u0646\u0648\u06CC\u0633\u200C\u0647\u0627\u060C \u0628\u0627\u0644\u0627\u0646\u0648\u06CC\u0633\u200C\u0647\u0627\u060C \u0634\u06A9\u0633\u062A \u062E\u0637\u0648\u0637\u060C \u062C\u062F\u0648\u0644\u200C\u0647\u0627\u060C \u062A\u0635\u0627\u0648\u06CC\u0631 \u0648 \u0645\u0639\u0627\u062F\u0644\u0647\u200C\u0647\u0627 \u0647\u0631\u06AF\u0632 \u062F\u0633\u062A\u200C\u0646\u062E\u0648\u0631\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u0646\u062F). \u062E\u0627\u0645\u0648\u0634: \u0642\u0627\u0644\u0628\u200C\u0628\u0646\u062F\u06CC \u067E\u0631\u0648\u0646\u062F\u0647 \u0647\u0645\u06CC\u0646\u200C\u06AF\u0648\u0646\u0647 \u0646\u06AF\u0647\u062F\u0627\u0634\u062A\u0647 \u0645\u06CC\u200C\u0634\u0648\u062F.',
+    'ui.settings.defaultNegativePercent-label': '\u062F\u0631\u0635\u062F \u0645\u0646\u0641\u06CC \u067E\u06CC\u0634\u200C\u0641\u0631\u0636 \u0628\u0631\u0627\u06CC \u06AF\u0632\u06CC\u0646\u0647\u200C\u0647\u0627\u06CC \u0646\u0627\u062F\u0631\u0633\u062A (0\u2013100):',
+    'ui.settings.defaultNegativePercent-hint':
+      '\u0645\u0642\u062F\u0627\u0631 0 \u062A\u0627 100 \u0631\u0627 \u0628\u0646\u0648\u06CC\u0633\u06CC\u062F (\u0645\u062B\u0644\u0627\u064B 25) \u2014 \u0628\u0631\u0646\u0627\u0645\u0647 \u0622\u0646 \u0631\u0627 \u0628\u0627 \u0639\u0644\u0627\u0645\u062A \u0645\u0646\u0641\u06CC \u0630\u062E\u06CC\u0631\u0647 \u0645\u06CC\u200C\u06A9\u0646\u062F \u0648 \u0641\u0642\u0637 \u062F\u0631 \u067E\u0631\u0633\u0634\u200C\u0647\u0627\u06CC \u062A\u0627\u0632\u0647\u200C\u0627\u06CC \u06A9\u0647 \u062F\u0631 \u0647\u0645\u06CC\u0646 \u0646\u0634\u0633\u062A \u0627\u0636\u0627\u0641\u0647 \u0645\u06CC\u200C\u06A9\u0646\u06CC\u062F \u0627\u0639\u0645\u0627\u0644 \u0645\u06CC\u200C\u0634\u0648\u062F (\u06AF\u0632\u06CC\u0646\u0647\u200C\u0647\u0627\u06CC \u0646\u0627\u062F\u0631\u0633\u062A \u221225% \u0645\u06CC\u200C\u06AF\u06CC\u0631\u0646\u062F)\u061B \u067E\u0631\u0633\u0634\u200C\u0647\u0627\u06CC \u0645\u0648\u062C\u0648\u062F \u0647\u0631\u06AF\u0632 \u0628\u0627 \u0627\u06CC\u0646 \u062A\u0646\u0638\u06CC\u0645 \u0639\u0648\u0636 \u0646\u0645\u06CC\u200C\u0634\u0648\u0646\u062F\u061B \u0645\u0642\u062F\u0627\u0631 \u0647\u0631 \u067E\u0631\u0633\u0634 \u0647\u0645\u06CC\u0634\u0647 \u0628\u0631\u0646\u062F\u0647 \u0627\u0633\u062A.',
+    'ui.grading.shuffle-title': '\u062A\u0631\u062A\u06CC\u0628 \u06AF\u0632\u06CC\u0646\u0647\u200C\u0647\u0627',
+    'ui.grading.shuffle-follow': '\u0647\u0645\u0631\u0627\u0647 \u062A\u0646\u0638\u06CC\u0645 \u0628\u0631\u0648\u0646\u200C\u0631\u06CC\u0632\u06CC',
+    'ui.grading.shuffle-on': '\u0628\u0631 \u0632\u062F\u0646 \u0627\u06CC\u0646 \u067E\u0631\u0633\u0634',
+    'ui.grading.shuffle-off': '\u062D\u0641\u0638 \u062A\u0631\u062A\u06CC\u0628 \u0627\u06CC\u0646 \u067E\u0631\u0633\u0634',
+    'ui.grading.negpct-label': '\u06AF\u0632\u06CC\u0646\u0647\u200C\u0647\u0627\u06CC \u0646\u0627\u062F\u0631\u0633\u062A % \u0645\u06CC\u200C\u06AF\u06CC\u0631\u0646\u062F (0\u2013100):',
+    'ui.grading.negpct-title': 'Moodle \u0647\u0631 \u06AF\u0632\u06CC\u0646\u0647\u0654 \u0646\u0627\u062F\u0631\u0633\u062A \u0627\u06CC\u0646 \u067E\u0631\u0633\u0634 \u0631\u0627 \u0647\u0645\u06CC\u0646 \u062F\u0631\u0635\u062F \u0645\u0646\u0641\u06CC \u0627\u0632 \u06A9\u0644\u0650 \u067E\u0631\u0633\u0634 \u0645\u06CC\u200C\u0634\u0645\u0631\u062F \u2014 \u0645\u0642\u062F\u0627\u0631 0 \u062A\u0627 100 \u0631\u0627 \u0628\u0646\u0648\u06CC\u0633\u06CC\u062F\u061B \u0639\u0644\u0627\u0645\u062A \u0645\u0646\u0641\u06CC \u0647\u0646\u06AF\u0627\u0645 \u0630\u062E\u06CC\u0631\u0647\u200C\u0634\u062F\u0646 \u0627\u0636\u0627\u0641\u0647 \u0645\u06CC\u200C\u0634\u0648\u062F\u060C \u067E\u0633 Moodle \u0645\u0642\u062F\u0627\u0631 \u0645\u0646\u0641\u06CC \u0631\u0627 \u0645\u06CC\u200C\u06AF\u06CC\u0631\u062F. \u0641\u0642\u0637 \u0628\u0631\u0627\u06CC \u0647\u0645\u06CC\u0646 \u067E\u0631\u0633\u0634.',
+    'ui.grading.pct-placeholder': '0\u2013100',
+    'ui.grading.pct-title': 'Moodle \u0627\u06CC\u0646 \u06AF\u0632\u06CC\u0646\u0647\u0654 \u062F\u0631\u0633\u062A \u0631\u0627 \u0628\u0647\u200C\u062C\u0627\u06CC \u062A\u0642\u0633\u06CC\u0645 \u062E\u0648\u062F\u06A9\u0627\u0631 \u0628\u0627 \u0647\u0645\u06CC\u0646 \u062F\u0631\u0635\u062F \u0627\u0632 \u06A9\u0644\u0650 \u067E\u0631\u0633\u0634 \u0645\u06CC\u200C\u0634\u0645\u0631\u062F \u2014 \u0628\u0642\u06CC\u0647\u0654 \u06AF\u0632\u06CC\u0646\u0647\u200C\u0647\u0627\u06CC \u062F\u0631\u0633\u062A \u062E\u0648\u062F\u0634\u0627\u0646 \u0628\u0627\u0632\u062A\u0642\u0633\u06CC\u0645 \u0645\u06CC\u200C\u0634\u0648\u0646\u062F \u062A\u0627 \u062C\u0645\u0639 \u062F\u0642\u06CC\u0642\u0627\u064B 100 \u0628\u0645\u0627\u0646\u062F. \u0645\u0642\u062F\u0627\u0631 0 \u062A\u0627 100 \u0631\u0627 \u0628\u0646\u0648\u06CC\u0633\u06CC\u062F.',
+    'ui.grading.warn-range': (v) => v + '% \u0628\u06CC\u0631\u0648\u0646 \u0627\u0632 \u0628\u0627\u0632\u0647\u0654 -100\u2026100 \u0627\u0633\u062A \u2014 Moodle \u0647\u0646\u06AF\u0627\u0645 \u062F\u0631\u0648\u0646\u200C\u0631\u06CC\u0632\u06CC \u0686\u0646\u06CC\u0646 \u0645\u0642\u062F\u0627\u0631\u06CC \u0631\u0627 \u0631\u062F \u0645\u06CC\u200C\u06A9\u0646\u062F.',
+    'ui.grading.warn-sum': (s) => '\u06AF\u0632\u06CC\u0646\u0647\u200C\u0647\u0627 \u0628\u0647 ' + s + '% \u0645\u06CC\u200C\u0631\u0633\u0646\u062F\u060C \u0628\u06CC\u0634 \u0627\u0632 100% \u06A9\u0647 \u067E\u0631\u0633\u0634 \u0645\u06CC\u200C\u062F\u0647\u062F \u2014 Moodle \u0645\u0642\u0627\u062F\u06CC\u0631 \u0631\u0627 \u0646\u06AF\u0647 \u0645\u06CC\u200C\u062F\u0627\u0631\u062F \u0627\u0645\u0627 \u0646\u0645\u0631\u0647\u200C\u062F\u0647\u06CC \u06A9\u062C \u0645\u06CC\u200C\u0634\u0648\u062F.',
+    'ui.grading.warn-sign': (v) => '\u06AF\u0632\u06CC\u0646\u0647\u0654 \u062F\u0631\u0633\u062A\u060C \u0645\u0642\u062F\u0627\u0631 \u0645\u0646\u0641\u06CC \u062F\u0627\u0631\u062F (' + v + '%) \u2014 \u062F\u0627\u0646\u0634\u062C\u0648\u06CC\u0627\u0646 \u0628\u0627 \u0627\u0646\u062A\u062E\u0627\u0628\u0634 \u0646\u0645\u0631\u0647 \u0627\u0632 \u062F\u0633\u062A \u0645\u06CC\u200C\u062F\u0647\u0646\u062F\u061B \u0641\u0642\u0637 \u0622\u06AF\u0627\u0647\u0627\u0646\u0647 \u0686\u0646\u06CC\u0646 \u06A9\u0646\u06CC\u062F.',
+    /* acceptpack (Round E, 9 Dec 2026): the wrong-side positive-voice warn
+       - the stale-voice reveal, WARN-NOT-BLOCK (the writer's own sign
+       guard is the belt; this advice only says it out loud). */
+    'ui.grading.warn-wrongpos': (v) => '\u06AF\u0632\u06CC\u0646\u0647\u200C\u0627\u06CC \u06A9\u0647 \u0646\u0627\u062F\u0631\u0633\u062A \u0639\u0644\u0627\u0645\u062A \u062E\u0648\u0631\u062F\u0647 \u0645\u0642\u062F\u0627\u0631 \u0645\u062B\u0628\u062A \u062F\u0627\u0631\u062F (' + v + '%) \u2014 \u06AF\u0632\u06CC\u0646\u0647\u200C\u0647\u0627\u06CC \u0646\u0627\u062F\u0631\u0633\u062A \u0647\u0631\u06AF\u0632 \u0645\u062B\u0628\u062A \u062F\u0631 \u0646\u0645\u06CC\u200C\u0622\u06CC\u0646\u062F: \u0628\u0631\u0648\u0646\u200C\u0631\u06CC\u0632\u06CC \u0639\u0644\u0627\u0645\u062A \u0631\u0627 \u0645\u06CC\u200C\u0633\u0646\u062C\u062F \u0648 \u0622\u0646 \u0631\u0627 \u2212' + Math.abs(v) + '% \u0645\u06CC\u200C\u0646\u0648\u06CC\u0633\u062F. \u0627\u06AF\u0631 \u0645\u0646\u0638\u0648\u0631\u062A\u0627\u0646 \u0627\u06CC\u0646 \u0646\u0628\u0648\u062F\u060C \u0639\u0644\u0627\u0645\u062A\u200C\u06AF\u0630\u0627\u0631\u06CC \u0631\u0627 \u0628\u0631\u0631\u0633\u06CC \u06A9\u0646\u06CC\u062F.',
+    'ui.source.note':
+      '\u0646\u0645\u0627\u06CC\u06CC \u0645\u0646\u0628\u0639: \u0645\u062F\u0644 HTML \u0648\u0627\u0642\u0639\u06CC \u067E\u0634\u062A \u0642\u0633\u0645\u062A\u200C\u0647\u0627\u06CC \u0642\u0627\u0628\u0644 \u0648\u06CC\u0631\u0627\u06CC\u0634 \u0627\u06CC\u0646 \u0633\u0624\u0627\u0644 \u2014 \u062F\u0627\u0646\u0644\u0648\u062F \u062F\u0642\u06CC\u0642\u0627\u064B \u0647\u0645\u06CC\u0646 \u0628\u0627\u06CC\u062A\u200C\u0647\u0627 \u0631\u0627 \u0645\u06CC\u200C\u0646\u0648\u06CC\u0633\u062F. \u0648\u06CC\u0631\u0627\u06CC\u0634\u200C\u0647\u0627\u06CC \u0627\u06CC\u0646\u200C\u062C\u0627 \u0648\u06CC\u0631\u0627\u06CC\u0634 \u0648\u0627\u0642\u0639\u06CC\u200C\u0627\u0646\u062F: \u0647\u0631 \u062A\u063A\u06CC\u06CC\u0631\u06CC \u06A9\u0647 \u062A\u0627\u06CC\u067E \u06A9\u0646\u06CC\u062F \u062E\u0648\u062F\u0634 \u0630\u062E\u06CC\u0631\u0647 \u0645\u06CC\u200C\u0634\u0648\u062F\u061B \u0647\u06CC\u0686 \u0686\u06CC\u0632\u06CC \u062D\u0630\u0641 \u06CC\u0627 \u062A\u063A\u06CC\u06CC\u0631 \u0642\u0627\u0644\u0628 \u062F\u0627\u062F\u0647 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F.',
+
+    'ui.source.stem': '\u0645\u062A\u0646 \u0633\u0624\u0627\u0644',
+    'ui.source.option': (n) => '\u06AF\u0632\u06CC\u0646\u0647 ' + n,
+    'ui.source.grader': '\u067E\u0627\u0633\u062E \u0646\u0645\u0648\u0646\u0647',
+    'ui.source.warn':
+      (label) => '\u0627\u0639\u0645\u0627\u0644 \u0634\u062F \u2014 \u0627\u0645\u0627 ' + label + ' HTML \u0628\u0627 \u0633\u0627\u062E\u062A\u0627\u0631 \u062F\u0631\u0633\u062A \u0646\u06CC\u0633\u062A\u060C \u067E\u0633 \u0634\u0627\u06CC\u062F \u062F\u0631 \u067E\u06CC\u0634\u200C\u0646\u0645\u0627\u06CC\u0634 \u0639\u062C\u06CC\u0628 \u0628\u0647 \u0646\u0638\u0631 \u0628\u0631\u062F. \u0628\u0627\u06CC\u062A\u200C\u0647\u0627 \u062F\u0642\u06CC\u0642\u0627\u064B \u0645\u0627\u0646\u0646\u062F \u062A\u0627\u06CC\u067E \u0630\u062E\u06CC\u0631\u0647 \u0634\u062F\u0646\u062F\u061B \u0647\u0631 \u0648\u0642\u062A \u0628\u062E\u0648\u0627\u0647\u06CC\u062F \u0627\u06CC\u0646\u200C\u062C\u0627 \u062F\u0631\u0633\u062A\u0634 \u06A9\u0646\u06CC\u062F.',
+    'ui.source.live-note':
+      '\u0630\u062E\u06CC\u0631\u0647\u0654 \u0632\u0646\u062F\u0647: \u0647\u0631 \u062A\u063A\u06CC\u06CC\u0631 \u062E\u0648\u062F\u0634 \u0630\u062E\u06CC\u0631\u0647 \u0645\u06CC\u200C\u0634\u0648\u062F \u2014 \u062D\u062F\u0648\u062F \u06CC\u06A9\u200C\u0633\u0648\u0645 \u062B\u0627\u0646\u06CC\u0647 \u067E\u0633 \u0627\u0632 \u062A\u0648\u0642\u0641 \u062A\u0627\u06CC\u067E\u060C \u0641\u06CC\u0644\u062F \u062F\u0631 \u06A9\u0627\u0631 \u0648 \u0641\u0627\u06CC\u0644 \u062F\u0627\u0646\u0644\u0648\u062F \u0646\u0648\u0634\u062A\u0647 \u0645\u06CC\u200C\u0634\u0648\u062F (\u0646\u0634\u0627\u0646\u200C\u0647\u0627\u06CC \u0646\u0627\u062F\u0631\u0633\u062A \u0647\u0645 \u0630\u062E\u06CC\u0631\u0647 \u0645\u06CC\u200C\u0634\u0648\u0646\u062F\u060C \u0628\u0627 \u0647\u0634\u062F\u0627\u0631). \u062A\u0627 \u062A\u0627\u06CC\u067E \u0645\u06CC\u200C\u06A9\u0646\u06CC\u062F \u067E\u0646\u0644 \u0648 \u0645\u06A9\u0627\u0646\u200C\u0646\u0645\u0627 \u0633\u0631 \u062C\u0627\u06CC \u062E\u0648\u062F \u0645\u06CC\u200C\u0645\u0627\u0646\u0646\u062F\u061B \u06A9\u0627\u0631\u062A \u067E\u0633 \u0627\u0632 \u062A\u0631\u06A9 \u0641\u06CC\u0644\u062F \u062A\u0627\u0632\u0647 \u0645\u06CC\u200C\u0634\u0648\u062F.',
     'ui.settings.show-advanced': '\u0646\u0645\u0627\u06CC\u0634 \u067E\u06CC\u0634\u0631\u0641\u062A\u0647',
     'ui.settings.restore-defaults': '\u0628\u0627\u0632\u06AF\u0631\u062F\u0627\u0646\u062F\u0646 \u067E\u06CC\u0634\u200C\u0641\u0631\u0636\u200C\u0647\u0627',
     'ui.settings.grouping-empty':
@@ -1877,12 +2367,24 @@ const I18N = {
     'ui.folds.marked-manual': '\u0639\u0644\u0627\u0645\u062A\u200C\u062E\u0648\u0631\u062F\u0647 \u0628\u0627 \u0627\u0646\u062A\u062E\u0627\u0628 \u062F\u0633\u062A\u06CC',
     'ui.folds.marked-via': (style) => '\u0639\u0644\u0627\u0645\u062A\u200C\u062E\u0648\u0631\u062F\u0647 \u0628\u0627 ' + style,
     'ui.folds.not-marked': '\u0628\u06CC\u200C\u0639\u0644\u0627\u0645\u062A \u2014 \u06AF\u0632\u06CC\u0646\u0647\u0654 \u0635\u062D\u06CC\u062D \u0631\u0627 \u062F\u0631 \u067E\u0627\u06CC\u06CC\u0646 \u062A\u06CC\u06A9 \u0628\u0632\u0646\u06CC\u062F',
+    /* equs (Round A, 8 Dec 2026): per-question grading/shuffle badges (the
+       fold-summary chips composed after the marking-style chip) \u2014 fa. */
+    'ui.folds.neg-seeded-badge': (pct) => '\u06AF\u0632\u06CC\u0646\u0647\u200C\u0647\u0627\u06CC \u0646\u0627\u062F\u0631\u0633\u062A ' + pct + '% \u0645\u06CC\u200C\u06AF\u06CC\u0631\u0646\u062F \u00b7 \u0627\u0632 \u067E\u06CC\u0634\u200C\u0641\u0631\u0636 \u062A\u0646\u0638\u06CC\u0645\u0627\u062A',
+    'ui.folds.neg-explicit-badge': (pct) => '\u06AF\u0632\u06CC\u0646\u0647\u200C\u0647\u0627\u06CC \u0646\u0627\u062F\u0631\u0633\u062A ' + pct + '% \u0645\u06CC\u200C\u06AF\u06CC\u0631\u0646\u062F \u00b7 \u062F\u0631 \u0647\u0645\u06CC\u0646 \u067E\u0631\u0633\u0634 \u062A\u0646\u0638\u06CC\u0645 \u0634\u062F\u0647',
+    'ui.folds.neg-badge-title': '\u0646\u0645\u0631\u0647\u200C\u062F\u0647\u06CC \u0627\u06CC\u0646 \u067E\u0631\u0633\u0634: \u06AF\u0632\u06CC\u0646\u0647\u200C\u0647\u0627\u06CC \u0646\u0627\u062F\u0631\u0633\u062A \u0646\u0634\u0627\u0646\u200C\u062F\u0627\u062F\u0647\u200C\u0634\u062F\u0647 \u0627\u0632 \u0646\u0645\u0631\u0647 \u0645\u06CC\u200C\u06AF\u06CC\u0631\u0646\u062F \u0648 Moodle \u062F\u0642\u06CC\u0642\u0627\u064B \u0647\u0645\u06CC\u0646 \u0645\u0642\u062F\u0627\u0631 \u0631\u0627 \u0645\u06CC\u200C\u0641\u0631\u0633\u062A\u062F \u2014 \u0645\u0642\u062F\u0627\u0631 \u0645\u0646\u0641\u06CC \u06CC\u0639\u0646\u06CC \u06AF\u0632\u06CC\u0646\u0647\u0654 \u0646\u0627\u062F\u0631\u0633\u062A \u0647\u0645\u06CC\u0646 \u0633\u0647\u0645 \u0631\u0627 \u0627\u0632 \u0646\u0645\u0631\u0647 \u06A9\u0645 \u0645\u06CC\u200C\u06A9\u0646\u062F. \u00AB\u0627\u0632 \u067E\u06CC\u0634\u200C\u0641\u0631\u0636 \u062A\u0646\u0638\u06CC\u0645\u0627\u062A\u00BB = \u0647\u0646\u06AF\u0627\u0645 \u0627\u0641\u0632\u0648\u062F\u0646 \u067E\u0631\u0633\u0634 \u062E\u0648\u062F\u06A9\u0627\u0631 \u0646\u0648\u0634\u062A\u0647 \u0634\u062F\u0647 (\u062F\u0631 \u0628\u062E\u0634 \u062A\u0646\u0638\u06CC\u0645\u0627\u062A: \u062F\u0631\u0635\u062F \u0645\u0646\u0641\u06CC \u067E\u06CC\u0634\u200C\u0641\u0631\u0636 \u0628\u0631\u0627\u06CC \u06AF\u0632\u06CC\u0646\u0647\u200C\u0647\u0627\u06CC \u0646\u0627\u062F\u0631\u0633\u062A)\u061B \u00AB\u062F\u0631 \u0647\u0645\u06CC\u0646 \u067E\u0631\u0633\u0634 \u062A\u0646\u0638\u06CC\u0645 \u0634\u062F\u0647\u00BB = \u0645\u0642\u062F\u0627\u0631\u06CC \u06A9\u0647 \u062E\u0648\u062F \u0634\u0645\u0627 \u062F\u0631 \u0647\u0645\u06CC\u0646 \u067E\u0631\u0633\u0634 \u0648\u0627\u0631\u062F \u06A9\u0631\u062F\u0647\u200C\u0627\u06CC\u062F.',
+    'ui.folds.shuffle-badge-on': '\u062A\u0631\u062A\u06CC\u0628 \u06AF\u0632\u06CC\u0646\u0647\u200C\u0647\u0627 \u062A\u0635\u0627\u062F\u0641\u06CC \u00b7 \u0648\u0627\u062C\u0628 \u062F\u0631 \u0647\u0645\u06CC\u0646 \u067E\u0631\u0633\u0634',
+    'ui.folds.shuffle-badge-off': '\u062A\u0631\u062A\u06CC\u0628 \u06AF\u0632\u06CC\u0646\u0647\u200C\u0647\u0627 \u062B\u0627\u0628\u062A \u00b7 \u0648\u0627\u062C\u0628 \u062F\u0631 \u0647\u0645\u06CC\u0646 \u067E\u0631\u0633\u0634',
+    'ui.folds.shuffle-badge-follow-on': '\u062A\u0631\u062A\u06CC\u0628 \u06AF\u0632\u06CC\u0646\u0647\u200C\u0647\u0627 \u062A\u0635\u0627\u062F\u0641\u06CC \u00b7 \u0647\u0645\u0631\u0627\u0647 \u062A\u0646\u0638\u06CC\u0645 \u0628\u0631\u0648\u0646\u200C\u0631\u06CC\u0632\u06CC',
+    'ui.folds.shuffle-badge-follow-off': '\u062A\u0631\u062A\u06CC\u0628 \u06AF\u0632\u06CC\u0646\u0647\u200C\u0647\u0627 \u062B\u0627\u0628\u062A \u00b7 \u0647\u0645\u0631\u0627\u0647 \u062A\u0646\u0638\u06CC\u0645 \u0628\u0631\u0648\u0646\u200C\u0631\u06CC\u0632\u06CC',
+    'ui.folds.shuffle-badge-title': '\u062A\u0631\u062A\u06CC\u0628 \u06AF\u0632\u06CC\u0646\u0647\u200C\u0647\u0627 \u0647\u0645\u0627\u0646\u200C\u0637\u0648\u0631\u06CC \u06A9\u0647 Moodle \u0645\u06CC\u200C\u0641\u0631\u0633\u062A\u062F \u2014 \u0627\u0646\u062A\u062E\u0627\u0628 \u0627\u062C\u0628\u0627\u0631\u06CC \u0631\u0648\u0634\u0646/\u062E\u0627\u0645\u0648\u0634 \u062F\u0631 \u0647\u0645\u06CC\u0646 \u067E\u0631\u0633\u0634 \u0628\u0631 \u062A\u0646\u0638\u06CC\u0645 \u0628\u0631\u0648\u0646\u200C\u0631\u06CC\u0632\u06CC \u063A\u0644\u0628\u0647 \u0645\u06CC\u200C\u06A9\u0646\u062F\u061B \u062F\u0631 \u063A\u06CC\u0631 \u0627\u06CC\u0646 \u0635\u0648\u0631\u062A \u062A\u0646\u0638\u06CC\u0645 \u0628\u0631\u0648\u0646\u200C\u0631\u06CC\u0632\u06CC \u062A\u0639\u06CC\u06CC\u0646 \u0645\u06CC\u200C\u06A9\u0646\u062F.',
     'ui.folds.pic-replaced': (from, to) => '\u062A\u0635\u0648\u06CC\u0631 \u062C\u0627\u06CC\u06AF\u0632\u06CC\u0646 \u0634\u062F: ' + from + ' \u2192 ' + to,
     'ui.folds.pic-added': (nm) => '\u062A\u0635\u0648\u06CC\u0631 \u0627\u0641\u0632\u0648\u062F\u0647 \u0634\u062F: ' + nm,
     'ui.folds.pic-replaced-kept': (nm) => '\u062A\u0635\u0648\u06CC\u0631 \u062C\u0627\u06CC\u06AF\u0632\u06CC\u0646 \u0634\u062F (\u0628\u0627\u06CC\u062A\u200C\u0647\u0627\u06CC \u062A\u0627\u0632\u0647\u060C \u0646\u0627\u0645 \u0642\u0628\u0644\u06CC): ' + nm,
     'ui.folds.stem-empty': '\u0645\u062A\u0646 \u0633\u0624\u0627\u0644\u0650 \u0648\u06CC\u0631\u0627\u06CC\u0634\u200C\u0634\u062F\u0647 \u0628\u0627 \u062F\u0633\u062A \u0627\u06A9\u0646\u0648\u0646 \u062E\u0627\u0644\u06CC \u0627\u0633\u062A',
     'ui.folds.hand-edited': '\u0648\u06CC\u0631\u0627\u06CC\u0634\u200C\u0634\u062F\u0647 \u0628\u0627 \u062F\u0633\u062A (\u0641\u0642\u0637 \u0647\u0645\u06CC\u0646 \u062A\u0628\u062F\u06CC\u0644)',
     'ui.folds.preview-note': '\u067E\u06CC\u0634\u200C\u0646\u0645\u0627\u06CC\u0634 \u2014 \u0622\u0646\u0686\u0647 \u062F\u0627\u0646\u0634\u062C\u0648\u06CC\u0627\u0646 \u062F\u0631 Moodle \u062E\u0648\u0627\u0647\u0646\u062F \u062F\u06CC\u062F:',
+    'ui.folds.math-note':
+      '\u0628\u062E\u0634 \u0642\u0627\u0628\u0644 \u0648\u06CC\u0631\u0627\u06CC\u0634 \u0627\u06CC\u0646 \u067E\u0631\u0633\u0634 \u062F\u0627\u0631\u0627\u06CC \u0645\u0639\u0627\u062F\u0644\u0647 \u0627\u0633\u062A: \u062F\u0631 \u0648\u06CC\u0631\u0627\u06CC\u0634\u06AF\u0631 \u0631\u06CC\u0627\u0636\u06CC \u0628\u0647\u200C\u0635\u0648\u0631\u062A \u062C\u0641\u062A \u062E\u0627\u0645 \u062E\u0648\u062F ($$ \u2026 $$ \u06CC\u0627 \\( \u2026 \\)) \u0645\u06CC\u200C\u0645\u0627\u0646\u062F \u2014 \u0686\u06CC\u0632\u06CC \u06A9\u0647 \u0648\u06CC\u0631\u0627\u06CC\u0634 \u0645\u06CC\u200C\u06A9\u0646\u06CC\u062F \u062F\u0642\u06CC\u0642\u0627\u064B \u0645\u062A\u0646 \u0645\u0646\u0628\u0639 \u0631\u06CC\u0627\u0636\u06CC \u0627\u0633\u062A\u061B \u0634\u06A9\u0644 \u06A9\u0634\u06CC\u062F\u0647\u200C\u0634\u062F\u0647 \u062F\u0631 \u062E\u0648\u0627\u0646\u062F\u0646 \u0628\u0639\u062F\u06CC \u0628\u0631\u0645\u06CC\u200C\u06AF\u0631\u062F\u062F.',
     'ui.folds.options-note': '\u06AF\u0632\u06CC\u0646\u0647\u200C\u0647\u0627 (\u2713 = \u0639\u0644\u0627\u0645\u062A\u200C\u062E\u0648\u0631\u062F\u0647 \u0628\u0647\u200C\u0639\u0646\u0648\u0627\u0646 \u0635\u062D\u06CC\u062D \u2014 \u0628\u0631\u0627\u06CC \u062A\u063A\u06CC\u06CC\u0631 \u062F\u0633\u062A\u06CC \u062A\u06CC\u06A9 \u0628\u0632\u0646\u06CC\u062F \u06CC\u0627 \u0628\u0631\u062F\u0627\u0631\u06CC\u062F\u061B \u0628\u0631\u0627\u06CC \u0633\u0624\u0627\u0644 \u0686\u0646\u062F\u067E\u0627\u0633\u062E\u06CC \u0686\u0646\u062F \u06AF\u0632\u06CC\u0646\u0647 \u0631\u0627 \u062A\u06CC\u06A9 \u0628\u0632\u0646\u06CC\u062F):',
     'ui.folds.mark-title': '\u0639\u0644\u0627\u0645\u062A\u200C\u0632\u062F\u0646 \u06CC\u0627 \u0628\u0631\u062F\u0627\u0634\u062A\u0646 \u0639\u0644\u0627\u0645\u062A \u0627\u06CC\u0646 \u06AF\u0632\u06CC\u0646\u0647 \u0628\u0647\u200C\u0639\u0646\u0648\u0627\u0646 \u067E\u0627\u0633\u062E \u0635\u062D\u06CC\u062D (\u062A\u063A\u06CC\u06CC\u0631 \u062F\u0633\u062A\u06CC)',
     'ui.folds.optdel-keep': '\u062F\u0633\u062A\u200C\u06A9\u0645 \u06CC\u06A9 \u06AF\u0632\u06CC\u0646\u0647 \u0628\u0627\u06CC\u062F \u0628\u0645\u0627\u0646\u062F',

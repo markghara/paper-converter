@@ -89,6 +89,13 @@ function resolvedQuestionMarks(q) {
   return isMcq ? SETTINGS.marksMcqDefault : SETTINGS.marksSaqDefault;
 }
 
+/* cuepost (Round F, 10 Dec 2026): the suite gate for THE POST-STRIP CUE
+ *  REMINT inside finaliseQuestion below (the CUE_REAPPLY idiom, minted at
+ *  the fix's own seat): a stale served 09 bundle reads the new suite leg
+ *  red through this typeof gate. The law it fences: once the cue-words
+ *  switch is ON the listed words bold on every exported surface
+ *  regardless of the strip switch - the author's live red, 9-10 Dec. */
+const CUE_POSTSTRIP = 'cuepost/post-strip-remint: the strip eats the file\'s own <strong> before the cue resolution can paint - the same 05 composed-line factory re-mints the STRIPPED bytes, an author-bolded cue word heals with no re-parse dance, the quiet worlds byte-held - live-proven at the author seat, 10 Dec 2026.';
 async function parseDocx(file) {
   const pkg = await loadDocxPackage(file);
   const numbering = makeNumberingResolver(pkg.numberingXml);
@@ -905,9 +912,11 @@ async function parseDocx(file) {
       // markers inside the "(correct answer)" phrase would defeat the
       // phrase-level html strip. Both toggles off ⇒ no markers exist ⇒
       // fast path returns the html untouched (bytes equal pre-E1 exactly).
-      // J/D-29: options are the one surface that passes cueAnswers — here
-      // is the ONLY place the new cue-words-bold-in-answers switch acts.
-      for (const o of q.options) o.html = paintAuthorColours(o.html, optMode, !!SETTINGS.cueWordsBoldInAnswers);
+      // equs (Round A, 8 Dec 2026) CUE/STRIP DECOUPLING: paintAuthorColours
+      // is the COLOUR pass alone (two args — the J/D-29 cueAnswers third
+      // arg is gone from every surface); the cue markers WAIT until the
+      // finalise-END resolution below, so the strip can no longer eat them.
+      for (const o of q.options) o.html = paintAuthorColours(o.html, optMode);
       const res = resolveMarking(q.options);
       q.markingStyle = res.style;   // null | 'wording' | 'highlight' | 'shading' | 'red' | 'underline'
       for (let i = 0; i < q.options.length; i++) q.options[i].correct = res.indices.includes(i);
@@ -955,6 +964,51 @@ async function parseDocx(file) {
       if (!q.text.trim() && !q.html.includes('<img') && q.mathCount === 0)
         q.flags.push({ code:'empty-stem', message: uiT('flagmsg.empty-stem') });
       collectNumericTrackFlags(q);
+      /* gsp (V15, 8 Dec 2026): the STRIP MASTER gate - parse-time, LAST-BUT-ONE
+       *  in this finalisation: the strip never runs on author-made changes
+       *  (session edits replay AFTER the parse, in their own load pipeline).
+       *  Removes the file's own strong/em/u/colour formatting from every
+       *  exported surface of this question (the cue-marker form SPARED —
+       *  the equs decoupling; see stripPaperFormatting). OFF = byte-faithful
+       *  legacy; stored-absent reads ON (the loader copies only
+       *  DEFAULT-known keys). */
+      if (SETTINGS.stripFormatting) {
+        q.html = stripPaperFormatting(q.html);
+        for (const o of q.options) o.html = stripPaperFormatting(o.html);
+        /* cuepost (Round F, 10 Dec 2026): THE POST-STRIP CUE REMINT - the
+         *  author's live red healed at the root: a listed word the FILE
+         *  already bolded minted no marker at parse (the author-bold skip,
+         *  the anti-double-wrap law), the strip above then ATE that author
+         *  strong and the resolve below found no marker - the word sat
+         *  PLAIN and only a settings re-tick (a manual remint) revived it.
+         *  The demanded law: cue ON bolds the listed words regardless of
+         *  the strip state. FIX: the 05 composed-line factory re-mints ON
+         *  THE STRIPPED BYTES - the author strong is gone, the now-plain
+         *  word matches whole-word and the resolve below paints it bold; a
+         *  word split at the bold boundary (No<strong>t</strong>) heals the
+         *  same way (the boundary tags died with the strip). BYTES: strip
+         *  OFF never enters this block (that world byte-held whole); cue
+         *  OFF or an emptied list idles the factory (its own head gates)
+         *  so the strip-ON + cue-OFF world byte-holds by construction;
+         *  existing markers skip (the marker-skip law) and the options
+         *  resolve below stays under the answers sub-switch -
+         *  CUE_POSTSTRIP is the suite's stale-bundle red. */
+        q.html = markCueWordsOnLine(q.html);
+        for (const o of q.options) o.html = markCueWordsOnLine(o.html);
+      }
+      /* equs (Round A, 8 Dec 2026) CUE/STRIP DECOUPLING: the cue resolution
+       *  is the FINAL stage, AFTER the strip gate. ORDER: paint (colour
+       *  only) -> wording strip -> resolveMarking -> flags -> STRIP ->
+       *  RESOLVE. Strip OFF: the gate skips and the same replacements run
+       *  on the same bytes (nothing between the old paint site and here
+       *  mutates the cue markers) = the byte-faithful legacy, every
+       *  standing cue-ON pin held. Strip ON + cue ON: the strip SPARED the
+       *  markers, so the cue bolds land ON TOP of the stripped model —
+       *  the NEW LAW, every surface (the options only with the answers
+       *  switch on). Strip ON + cue OFF: no marker exists, a no-op,
+       *  exactly today's bytes. */
+      q.html = resolveCueMarkers(q.html);
+      for (const o of q.options) o.html = resolveCueMarkers(o.html, !!SETTINGS.cueWordsBoldInAnswers);
       return q;
     }
     // essay
@@ -975,6 +1029,29 @@ async function parseDocx(file) {
     deriveEssayMarks(q, marksPlains);   // v4d: the derivation's one home - grade + missing-marks from the very plains the literal's grade summed (byte-equal; the live sites call this same helper)
     if (!q.text.trim()) q.flags.push({ code:'empty-question', message: uiT('flagmsg.empty-question') });
     collectNumericTrackFlags(q);
+    /* gsp (V15, 8 Dec 2026): the STRIP MASTER gate - the essay twin of the
+     *  MCQ gate: the question body + the model-answer surface. Same laws:
+     *  parse-time, LAST-BUT-ONE (the equs cue resolution follows), the
+     *  strip never runs on author-made changes; the cue-marker sparing
+     *  (the equs decoupling) rides the helper; OFF = byte-faithful legacy;
+     *  stored-absent reads ON. */
+    if (SETTINGS.stripFormatting) {
+      q.html = stripPaperFormatting(q.html);
+      q.graderInfo = stripPaperFormatting(q.graderInfo);
+      /* cuepost (Round F, 10 Dec 2026): the essay twin of the post-strip
+       *  cue remint - the body + the model answer, the same laws as the
+       *  MCQ hunk above (strip OFF never enters, cue OFF idles the
+       *  factory, existing markers skip; the resolve below is the default
+       *  branch - both surfaces paint their cue bolds). */
+      q.html = markCueWordsOnLine(q.html);
+      q.graderInfo = markCueWordsOnLine(q.graderInfo);
+    }
+    /* equs (Round A, 8 Dec 2026): the essay twin of the final-stage cue
+     *  resolution — body + grader resolve their markers to standing cue
+     *  bolds (no essay surface ever passed cueAnswers, so both read the
+     *  default branch; bytes as pinned wherever strip OFF carried them). */
+    q.html = resolveCueMarkers(q.html);
+    q.graderInfo = resolveCueMarkers(q.graderInfo);
     return q;
   }
 

@@ -391,6 +391,15 @@
      #fff ≈ 7:1, on #eef5fc ≈ 7.3:1. Plain-English labels unchanged. */
   button.danger { color:var(--bad); border-color:#e2b6b2; }
   .editbar .sep { width:1px; height:20px; background:var(--line); margin:0 2px; }
+  /* equs (Round A, 8 Dec 2026): the source toggle's pressed face — the
+     editbar's srcbtn source button carries src-open while the question's
+     source panel is open (class + css per the item-2 mandate, ONE rule,
+     the standing token family, no new hex). Contrast-checked pair:
+     #fff on --primary #2c6fb1 (the download button's own pair).
+     Chrome only: the class mints from the SOURCE_OPEN key at every card
+     rebuild and leaves the same way (every close path deletes the key
+     + rerenders), so no stale state exists. */
+  .editbar button.srcbtn.src-open { background:var(--primary); color:#fff; border-color:var(--primary); }
   [contenteditable="true"] { outline:1px dashed #9bb4d0; outline-offset:2px; border-radius:2px; }
   [contenteditable="true"]:focus { outline:2px solid var(--primary); background:var(--editbg); }
   .optrow .ornum { min-width:20px; }

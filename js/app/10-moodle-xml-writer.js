@@ -168,6 +168,99 @@ function splitAnswerFractions(n) {
   return parts;
 }
 
+/* ===== gsp (V15, 8 Dec 2026): THE FRACTION MODEL + the per-question shuffle
+ *  + the ssi consult - the writer-side pieces of the grading + settings pack.
+ *  LAWS: a question with NO session fraction voices resolves the LEGACY
+ *  ladder exactly (splitAnswerFractions pieces in option order + literal 0s -
+ *  an untouched question never moves an export byte); with voices the
+ *  resolution ladder is (1) a per-answer session override verbatim on the
+ *  CORRECT side - a WRONG-side override ships as its NEGATED magnitude
+ *  (-Math.abs, the acceptpack sign belt: the wrong side can never resolve
+ *  positive), (2) else a wrong-marked answer takes the per-question default
+ *  negative (q.sessionNegPct) AS ITS NEGATED MAGNITUDE (the same belt), (3)
+ *  else legacy - the un-overridden CORRECT answers auto-split the headroom
+ *  (100 minus the overridden-correct sum) by the 7-dp last-absorbs law,
+ *  headroom <= 0 leaves them 0. NOTHING clamps a magnitude, NOTHING
+ *  rewrites a correct-side author value: the sign laws above are the
+ *  writer's own honesty belt, and the UI-side warns (fractionWarnsFor,
+ *  12-ui) never reach the writer. */
+
+/** The emission format: String(Math.round(v * 1e7) / 1e7) - integers short,
+ *  decimals trimmed to 7dp, negatives carried as-is, -0 normalised to 0. */
+function formatAnswerFraction(v) {
+  const n = Math.round(v * 1e7) / 1e7;
+  return Object.is(n, -0) ? '0' : String(n);
+}
+
+/** The generalized 7-dp last-absorbs split: n parts summing to EXACTLY
+ *  total; at total=100/n this reproduces splitAnswerFractions byte-for-byte
+ *  (the legacy walk is this helper's special case). */
+function splitBudget(total, n) {
+  if (n <= 0) return [];
+  const parts = [];
+  let used = 0;
+  for (let i = 0; i < n - 1; i++) {
+    const v = Math.round((total / n) * 1e7) / 1e7;
+    parts.push(formatAnswerFraction(v));
+    used += v;
+  }
+  parts.push(formatAnswerFraction(Math.round((total - used) * 1e7) / 1e7));
+  return parts;
+}
+
+/** Per-option EMISSION-READY fraction strings for one MCQ question. No
+ *  session voices = the exact legacy strings (single-correct "100" + zeros;
+ *  multi-correct the splitAnswerFractions walk - byte-equal today). With
+ *  voices, the ladder above. */
+function answerFractionsFor(q) {
+  const opts = (q && q.options) || [];
+  const overrideOf = (o) =>
+    (typeof o.sessionFrac === 'number' && Number.isFinite(o.sessionFrac)) ? o.sessionFrac : null;
+  const qNeg = (q && typeof q.sessionNegPct === 'number' && Number.isFinite(q.sessionNegPct))
+    ? q.sessionNegPct : null;
+  const anyVoice = qNeg !== null || opts.some((o) => overrideOf(o) !== null);
+  if (!anyVoice) {
+    /* the zero-override byte-law: exactly today's pieces + zeros */
+    const pieces = splitAnswerFractions(opts.filter((o) => o.correct).length);
+    let gave = 0;
+    return opts.map((o) => (o.correct ? pieces[gave++] : '0'));
+  }
+  const out = opts.map((o) => overrideOf(o));
+  const overriddenCorrectSum = opts.reduce((s, o) =>
+    s + (o.correct && overrideOf(o) !== null ? overrideOf(o) : 0), 0);
+  const headroom = 100 - overriddenCorrectSum;
+  const restCorrect = opts.filter((o) => o.correct && overrideOf(o) === null).length;
+  const split = headroom > 0 ? splitBudget(headroom, restCorrect) : [];
+  let gave = 0;
+  for (let i = 0; i < opts.length; i++) {
+    const o = opts[i];
+    if (overrideOf(o) !== null) {
+      /* acceptpack (Round E, 9 Dec 2026) sign belt: the correct side ships
+       *  verbatim, the wrong side ships its NEGATED magnitude - a wrong
+       *  answer can never resolve a positive fraction. */
+      out[i] = formatAnswerFraction(o.correct ? overrideOf(o) : -Math.abs(overrideOf(o)));
+      continue;
+    }
+    if (!o.correct) {
+      out[i] = qNeg !== null ? formatAnswerFraction(-Math.abs(qNeg)) : '0';
+      continue;
+    }
+    out[i] = split[gave++] !== undefined ? split[gave - 1] : '0';
+  }
+  return out;
+}
+
+/** The per-question SHUFFLE tri-state (gsp): a forced question wins over the
+ *  global ('on' -> true, 'off' -> false); a question with no session voice
+ *  is the EXACT standing global expression - follow-global is byte-identical
+ *  to today by construction. */
+function resolvedShuffle(q) {
+  if (q && q.sessionShuffle === 'on') return 'true';
+  if (q && q.sessionShuffle === 'off') return 'false';
+  return SETTINGS.shuffleAnswers ? 'true' : 'false';
+}
+
+
 /** Append ONE paper's category blocks + questions to the XML line buffer.
  *  state: { usedNames: Map shared across papers (combined dedupe), mediaPrefix:
  *  '' for single exports; for combined exports a per-paper string that is
@@ -303,17 +396,24 @@ function appendPaperXml(L, paper, state) {
       L.push('    <idnumber></idnumber>');
       const correctIdx = [];
       (q.options || []).forEach((o, i) => { if (o.correct) correctIdx.push(i); });
-      const fractions = splitAnswerFractions(correctIdx.length);
+      /* gsp (V15, 8 Dec 2026): per-option emission-ready fractions via the
+       *  FRACTION MODEL - with NO session voices this resolves the legacy
+       *  ladder exactly (the splitAnswerFractions pieces + literal 0s: an
+       *  untouched question never moves an export byte); with voices the
+       *  per-answer overrides + the per-question default negative + the
+       *  multi-correct headroom split apply. NOTHING clamps: the UI warns,
+       *  the writer obeys. */
+      const fractions = answerFractionsFor(q);
       L.push('    <single>' + (correctIdx.length > 1 ? 'false' : 'true') + '</single>');
-      L.push('    <shuffleanswers>' + (SETTINGS.shuffleAnswers ? 'true' : 'false') + '</shuffleanswers>');
+      L.push('    <shuffleanswers>' + resolvedShuffle(q) + '</shuffleanswers>');
       L.push('    <answernumbering>' + xmlEsc(SETTINGS.answerNumbering) + '</answernumbering>');
-      L.push('    <showstandardinstruction>0</showstandardinstruction>');
+      L.push('    <showstandardinstruction>' + (SETTINGS.showStandardInstruction ? '1' : '0') + '</showstandardinstruction>');
       L.push('    <correctfeedback format="html"><text>Your answer is correct.</text></correctfeedback>');
       L.push('    <partiallycorrectfeedback format="html"><text>Your answer is partially correct.</text></partiallycorrectfeedback>');
       L.push('    <incorrectfeedback format="html"><text>Your answer is incorrect.</text></incorrectfeedback>');
-      let gave = 0;
+      let fi = 0;
       for (const opt of q.options || []) {
-        const frac = opt.correct ? fractions[gave++] : 0;
+        const frac = fractions[fi++];
         L.push('    <answer fraction="' + frac + '" format="html">');
         L.push('      <text>' + cdata(answerTextTransform(opt.html || '')) + '</text>' +
           embeddedFileDecls(q, opt.html, state));
@@ -622,8 +722,26 @@ function applySessionEdits(store, fileName, paper) {
      *  live override unset exactly as it was. */
     if (typeof e.marks === 'number' && Number.isFinite(e.marks)) q.sessionMarks = e.marks;
     else delete q.sessionMarks;
-    if (q.type === 'multichoice' && (e.optTexts || e.deleted || e.added)) {
+    /* gsp (V15, 8 Dec 2026): the three new session carriers replay with the
+     *  rest of the entry - the matches-else-deletes house pattern (a cleared
+     *  voice never lingers through a re-parse). shuffle is the tri-state
+     *  'on' | 'off' (absent = follow-global, the byte-exact standing
+     *  behavior); negPct is the question's wrong-options default negative;
+     *  fracs is the per-answer % map, o keyed by the ORIGINAL option index
+     *  and a by the ADDED index - the same two indices the option replay
+     *  itself uses. */
+    if (e.shuffle === 'on' || e.shuffle === 'off') q.sessionShuffle = e.shuffle;
+    else delete q.sessionShuffle;
+    if (typeof e.negPct === 'number' && Number.isFinite(e.negPct)) q.sessionNegPct = e.negPct;
+    else delete q.sessionNegPct;
+    if (q.type === 'multichoice' && (e.optTexts || e.deleted || e.added || e.fracs)) {
       const texts = e.optTexts || {};
+      const frO = (e.fracs && e.fracs.o) || {};
+      const frA = (e.fracs && e.fracs.a) || {};
+      const fracAt = (map, key, altKey) => {
+        const v = map[key] !== undefined ? map[key] : map[altKey];
+        return (typeof v === 'number' && Number.isFinite(v)) ? v : undefined;
+      };
       const next = [];
       (q.options || []).forEach((o, i) => {
         if (e.deleted && e.deleted.has(i)) return;
@@ -632,14 +750,19 @@ function applySessionEdits(store, fileName, paper) {
           o.plain = plainFromModelHtml(texts[i]);
           o.text = normSpace(o.plain);
         }
+        const fv = fracAt(frO, i, String(i));
+        if (fv !== undefined) o.sessionFrac = fv; else delete o.sessionFrac;
         o.origIdx = i; o.addIdx = null;
         next.push(o);
       });
       (e.added || []).forEach((a, k) => {
         const plain = plainFromModelHtml(a.html);
-        next.push({ html: a.html, plain, text: normSpace(plain),
+        const fv = fracAt(frA, k, String(k));
+        const nv = { html: a.html, plain, text: normSpace(plain),
           marks: a.marks == null ? null : a.marks, correct: false, flags: [],
-          origIdx: null, addIdx: k });
+          origIdx: null, addIdx: k };
+        if (fv !== undefined) nv.sessionFrac = fv; else delete nv.sessionFrac;
+        next.push(nv);
       });
       q.options = next;
     }

@@ -139,6 +139,25 @@ const DEFAULT_SETTINGS = {
      <a:srcRect/> and every uncropped picture -- are byte-identical in
      every state. */
   applyWordCrops: false,
+  /* gsp (Round V15, 7 Dec) - the grading + settings trio. All three are
+     writer/parse-visible only where the author acts: (1) the ssi toggle
+     rides the per-question <showstandardinstruction> emission (the
+     writer's own consult; the panel row sits in the conversion family);
+     (2) the strip master toggle gates the PARSE-TIME formatting
+     normalizer (09's finaliseQuestion, LAST in the styling pipeline -
+     paper-derived wrappers die while ON, marking detection + flags stay
+     computed pre-strip; session edits replay AFTER the parse, so the
+     strip never runs on author-made changes, VERBATIM LAW); stored
+     settings WITHOUT the field keep the default = ON (the loader's
+     DEFAULT-known-keys law, so old stored settings never break);
+     (3) the settings-level default negative % seeds ONLY the
+     author-added MCQs (the onAddQuestion click writes it into that
+     question's session entry) - ZERO parse-time auto-apply, so an
+     untouched parsed question NEVER picks it up and untouched exports
+     stay byte-legacy. */
+  showStandardInstruction: true,   // per-question <showstandardinstruction>1|0</showstandardinstruction>; back-compat: stored-absent reads as 1
+  stripFormatting: true,          // parse-time strip of paper-derived strong/em/u/colour spans; OFF = byte-faithful legacy
+  defaultNegativePercent: 0,      // seeds NEW (session-added) questions' wrong answers; 0 = no seed
 };
 const SETTINGS = Object.assign({}, DEFAULT_SETTINGS);
 

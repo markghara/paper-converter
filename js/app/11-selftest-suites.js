@@ -544,7 +544,116 @@ const G2_PINS = {
   *  count assert already green at its filled literal 414/299/115,
   *  confirmed node-side before any draw; regreen owes this row
   *  5/5). */
-  localeKeySetsSha256: '0E2F077F68EED875C4D5E58B377BAA333A051601AA5C34712D440CC06FE7EDEE',
+  /* gsp (Round V part 15 - the grading + settings pack, 7-8 Dec): the
+   *  round's ONE mint, x3 cultures, 17 keys - the three settings rows
+   *  (showStandardInstruction, stripFormatting, defaultNegativePercent)
+   *  + the ui.grading family (the four shuffle-tri-state labels, the
+   *  negative-default label + title, the per-answer % placeholder +
+   *  title) + the three warn fns (range / sum / sign) - so the en
+   *  census moves 414/299/115 to 431/313/118 and the pl+fa key-set
+   *  freeze re-mints down the same cut, the V4/V5/V7/V9/V10/V11/V12
+   *  tandem discipline. The faComposeSample freeze STAYS: the sample
+   *  composes no new key (byte-held, licensed). Measured node-side
+   *  first (the v4e vm ground truth over the landed 00-i18n,
+   *  431/313/118 x3 confirmed before any fill or draw) - the got
+   *  recorded verbatim before filling:
+   *  V15 got=5B66D0D7EFC9DFC51E47CE5D0F5C499029C6B92F6B867A1207471C92328A69A9
+   *  (the census literal down at the completeness row rides the same
+   *  tandem - it moved with the mint; the rows that read this freeze
+   *  go green the moment the pin lands; live first-red + regreen of
+   *  both worlds close the loop). */
+  /* edtex (Round V part 16 - the editor source + LaTeX inline-pair
+   *  pack, 8 Dec 2026): TWO features, ONE mint house - the TEN keys
+   *  x3 cultures (the toolbar source pair source-label + source, the
+   *  math-inline title beside the standing picture title, and the
+   *  seven ui.source.* panel strings: note, stem, the option fn,
+   *  grader, the warn fn, apply, cancel) - so the en census moves
+   *  431/313/118 to 441/321/120 and the pl+fa key-set freeze
+   *  re-mints down the same cut, the V15 tandem discipline carried.
+   *  Measured node-side first (the v4e vm ground truth over the
+   *  landed 00-i18n, 441/321/120 x3 confirmed, delta +10 keys =
+   *  8 strings + 2 fns, before any fill or draw; the got banked
+   *  verbatim at edtex-census-mint.txt before this fill):
+   *  V16 got=542DE8EAB69F692AD7EB76211AA81AEFB7A59206CFB94A00A5D37C2C97FCD04D
+   */
+  /* equs (Round A of the 8 Dec 2026 day queue - the editor usability +
+   *  equation integrity pack): the four-item pack mints NINE keys to
+   *  every culture - one hint beside the mathView radio (the naive-user
+   *  affordance) + the eight fold-badge keys (the two negative fns +
+   *  their hover title, the shuffle quartet + its title) - so the en
+   *  census moves 441/321/120 to 450/328/122 and the pl+fa key-set
+   *  freeze re-mints down the same cut, the V15/V16 tandem discipline
+   *  carried. Measured node-side first (the v4e vm ground truth over
+   *  the landed 00-i18n, 450/328/122 x3 confirmed, delta +9 keys =
+   *  7 strings + 2 fns, before any fill or draw; the got banked
+   *  verbatim at equs-census-mint.txt before this fill):
+   *  A1 got=0EFBAF7124F4C8C13EBF661D094764A53F4B6FFDAF65C456825A4D53C8409C57
+   *  (faComposeSampleSha256 stays the landed pin - the fixed sample
+   *  list composes none of the NINE, and the ui.toolbar.math-inline
+   *  retune is VALUE-ONLY, so every compose freeze holds; the i18n/
+   *  cycle row proves it at the regreen) */
+  /* accfix (Round C of the 8 Dec 2026 day queue - the author's
+   *  acceptance fix pack): a NET-ZERO key swap in every culture - the
+   *  two dead act keys LEFT ('ui.source.apply', 'ui.source.cancel': the
+   *  source panel's acts row died with them under the live-apply
+   *  mandate), and TWO keys minted ('ui.source.live-note' - the
+   *  disclosed 300ms window in plain words - and 'ui.folds.math-note' -
+   *  the raw-pair edit hint). The census COUNT holds on the swap
+   *  (450/328/122 x3: -2 strings + 2 strings, exactly the delta the
+   *  accfix/source-live (a) row measures); the pl+fa key-set freeze
+   *  re-mints down the same cut. Measured node-side first (the v4e vm
+   *  ground truth over the landed 00-i18n, 450/328/122 x3
+   *  re-confirmed, before any re-pin; the got banked verbatim at
+   *  accfix-census-mint.txt before this fill):
+   *  C1 got=2B90E086952E6240920806BA40F51DAC9FDF8006B6CB92F01F674BDC9FF2C94F
+   *  (faComposeSampleSha256 stays the landed pin - the fixed sample
+   *  list composes none of the four touched keys, and the ui.source.note
+   *  + emphasisWords-hint retunes are VALUE-ONLY, so every compose
+   *  freeze holds; the i18n/cycle row proves it at the regreen) */
+  /* auditfaq (Round B of the 9 Dec 2026 morning queue - the
+   *  audit-visibility + FAQ pack): a REAL MINT to every culture - the
+   *  FAQ set (51 strings: 7 section heads + 42 pair strings + the
+   *  search-hint + no-results pair), the taxonomy labels (5 category
+   *  labels + the paper-row label), the bar-filter pair (2) = 59
+   *  strings, plus the five parameterised per-category count
+   *  functions = 64 minted keys; the five superseded help.body
+   *  strings LEAVE (their content re-worded lives in the FAQ pairs) -
+   *  net +59, the census triple 450/328/122 -> 509/382/127 in every
+   *  culture (the pre-bank's '+63' shorthand an arithmetic slip,
+   *  disclosed in the round stop report). The pl+fa key-set freeze
+   *  re-mints down the same cut, the V15/V16/A1/C1 tandem discipline
+   *  carried. THIS LEDGER RUNS STALE-FIRST: the pin below holds the
+   *  C1/D-standing value at the round open - the bornred draws run it
+   *  GREEN against the pre-build tree (the unmoved universe), the
+   *  mint lands, the node-side measure (the v4e vm over the landed
+   *  00-i18n, the got banked verbatim at auditfaq-census-mint.txt)
+   *  reads RED with the measured got=, and the fill stands here only
+   *  then - splice-verified against the bank bytes, never retyped:
+   *  B1 got=E1A919BF6DE5C6FEEEE151CEA05D15B64F40EC2651EAF63B92A222972124EA57
+   *  (faComposeSampleSha256 stays the landed pin - the fixed sample
+   *  list composes none of the round-B keys; the i18n/cycle row
+   *  proves it at the regreen) */
+  /* acceptpack Round E (9 Dec, + its same-day riders #1+#2): the view
+   * noise-checklist pack moved the universe TWICE in one round - the E
+   * mint (8 view strings in - the 2 audit-filter strings out + the
+   * wrongpos warn fn: 509 -> 516 keys, 382 -> 388 strings, 127 -> 128
+   * fns) with the mid-round freeze measured at
+   * got=56D836FBD6CBB134CAF621C98ADA702064D020B4ADDD9770E104EA91A178B67A
+   * (the pre-rider 516 hop, superseded by the rider adds, disclosed) -
+   * then the riders' +2 strings (ui.view.marked-source +
+   * ui.view.multi-correct beside comments in every culture; the hint
+   * re-mint VALUE-ONLY at the same seat): final 518 keys (390 strings
+   * + 128 fns) x3. The standing pin held the B1 value through BOTH
+   * hops per the deliberate-red law (the E mint landed mid-round with
+   * the fill authorised only in the close chain; the regreen proves
+   * the value below). Node-side ground truth (the v4e vm over the
+   * landed post-rider 00-i18n), the got recorded verbatim before
+   * filling:
+   *   localeKeySetsSha256 got=F2E627387DEA90F6A7B31F4EC2083CA027391F698F3765137AE37E4059E3B2D2
+   * (faComposeSampleSha256 stays the landed pin - the fixed sample
+   * list composes none of the view keys nor the two rider strings; the
+   * i18n/cycle row proves it at the regreen) */
+  localeKeySetsSha256: 'F2E627387DEA90F6A7B31F4EC2083CA027391F698F3765137AE37E4059E3B2D2',
   faComposeSampleSha256: '1F94266E863F221C158AAF3FBFF1FE49573C69959CBE733DBFA7880C8D20B55C',
 };
 
@@ -3103,23 +3212,32 @@ function checkContinuousUnits(assert) {
   assert('[unit] E1 fast path: markerless html returns untouched (OFF byte-exactness)',
     paintAuthorColours('<p>plain <strong>bold</strong> $$x$$</p>', 'paint') ===
       '<p>plain <strong>bold</strong> $$x$$</p>', '');
-  /* J/D-29 cue-marker resolution — the three Behaviours every surface gets:
-     default keep (attribute stripped, bytes identical to pre-J cue output),
-     answers-off unwrap (plain text), and nesting inside painted colour. */
+  /* J/D-29 cue-marker resolution - RE-PINNED equs (Round A, 8 Dec 2026): the
+   *  cue/strip decoupling moved this J tail OUT of paintAuthorColours (now
+   *  the colour pass alone - 05) into resolveCueMarkers, finalise's
+   *  post-strip stage (09). The three J/D-29 Behaviours stand at THAT
+   *  boundary: default keep (attribute stripped), answers-off unwrap
+   *  (plain text), and nesting inside painted colour; the paint itself is
+   *  now marker-BLIND (the cue bolds survive it to reach the strip gate -
+   *  the first live regreen draw found these rows red on the old coupled
+   *  contract, the re-pin banked as deviation 7). */
   assert('[unit] cue resolution: default surfaces keep the bold, attribute stripped (both colour modes)',
-    paintAuthorColours('a <strong data-cue>not</strong> b', 'strip') === 'a <strong>not</strong> b' &&
-      paintAuthorColours('a <strong data-cue>NOT</strong> b', 'paint') === 'a <strong>NOT</strong> b',
-      paintAuthorColours('a <strong data-cue>not</strong> b', 'strip'));
+    resolveCueMarkers('a <strong data-cue>not</strong> b') === 'a <strong>not</strong> b' &&
+      paintAuthorColours('a <strong data-cue>NOT</strong> b', 'paint') === 'a <strong data-cue>NOT</strong> b',
+    resolveCueMarkers('a <strong data-cue>not</strong> b'));
   assert('[unit] cue resolution: answers-off (cueAnswers=false) unwraps the marker to plain text',
-    paintAuthorColours('a <strong data-cue>not</strong> b', 'strip', false) === 'a not b' &&
-      paintAuthorColours('a <strong data-cue>not</strong> b', 'paint', false) === 'a not b',
-      paintAuthorColours('a <strong data-cue>not</strong> b', 'strip', false));
+    resolveCueMarkers('a <strong data-cue>not</strong> b', false) === 'a not b' &&
+      resolveCueMarkers('a <strong data-cue>not</strong> b', undefined) === 'a <strong>not</strong> b' &&
+      resolveCueMarkers('a b c', false) === 'a b c',
+    resolveCueMarkers('a <strong data-cue>not</strong> b', false));
   assert('[unit] cue resolution: nests inside a painted colour span; cue switch off fast-path never sees a marker',
-    paintAuthorColours('<span data-c="ABCDEF">x<strong data-cue>not</strong></span>', 'paint', false) ===
-      '<span style="color:#ABCDEF">xnot</span>' &&
-      paintAuthorColours('<span data-c="ABCDEF">x<strong data-cue>not</strong></span>', 'paint') ===
-      '<span style="color:#ABCDEF">x<strong>not</strong></span>',
-      paintAuthorColours('<span data-c="ABCDEF">x<strong data-cue>not</strong></span>', 'paint', false));
+    paintAuthorColours('<span data-c="ABCDEF">x<strong data-cue>not</strong></span>', 'paint') ===
+      '<span style="color:#ABCDEF">x<strong data-cue>not</strong></span>' &&
+      resolveCueMarkers(paintAuthorColours('<span data-c="ABCDEF">x<strong data-cue>not</strong></span>', 'paint')) ===
+      '<span style="color:#ABCDEF">x<strong>not</strong></span>' &&
+      paintAuthorColours('a plain strong <strong>bold</strong> pair', 'strip') ===
+      'a plain strong <strong>bold</strong> pair',
+    resolveCueMarkers(paintAuthorColours('<span data-c="ABCDEF">x<strong data-cue>not</strong></span>', 'paint')));
   if (REAL_PRESENT) {
     assert('[unit] E1 cut: plain escaped prefix cuts exactly as before E1',
       cutEscapedPrefix(REAL_NEEDLES.e1PlainSrc, REAL_NEEDLES.sixtyLabel) === REAL_NEEDLES.e1PlainRest, '');
@@ -4585,12 +4703,13 @@ async function checkAddedMcq(paper, assert) {
     addMcqBtn.click();
     const card = PAPERS[0].cardEl;
     const foldA2 = foldOf(card, 'A2');
-    assert('add-mcq: one click appends the blank MCQ-02 at the end — fold present and opened by the route, everything before it byte-stable',
+    assert('add-mcq: one click appends the blank MCQ-02 at the end — fold present and opened by the route, everything before it byte-stable, the question-fold census riding the data-qid seat (four QUESTION folds) while the round-E audit review fold this fixture own flag census mounts stands as the fifth details.q, pinned in the same breath so the count measures questions, never audit chrome',
       !!foldA2 && foldA2.open === true &&
         previewLabel(ID(seedPaper, 'A2')) === 'MCQ-02' && ID(seedPaper, 'A2').name === 'A02' &&
         seedPaper.questions.length === 4 &&
         seedPaper.questions.slice(0, 3).map((q) => q.name).join(',') === 'A01,B01,B02' &&
-        card.querySelectorAll('details.q').length === 4,
+        card.querySelectorAll('details.q[data-qid]').length === 4 &&
+        card.querySelectorAll('details.q.reviewfold').length === 1,
       seedPaper.questions.map((q) => q.name).join(','));
     const A2 = ID(seedPaper, 'A2');
     const rec = ADDED_QUESTIONS.get(name + '#A2');
@@ -6063,10 +6182,19 @@ async function checkOrderStamps(paper, assert) {
     EDITING_ON.add(name);
     renderAllCards();
     c0 = PAPERS[0].cardEl;
+    /* rider #3 cross-precedent (10 Dec re-pin): the comments glyph LEADS the
+     *  indicative note under the all-ON view, and the glyphs seat mounts the
+     *  two lawful forms (glyph-led under the key on, glyphless as the
+     *  answer-missing edit affordance under the key off) - the box finder
+     *  takes either, EXACT-equal both ways: the registry glyph prepends with
+     *  zero padding bytes, so the === 0 prefix habit retires the way the
+     *  sweep retired every other leading-glyph pin. */
+    const noteTxt = 'indicative answer (shown to markers only, via graderinfo):';
     const noteGi = Array.from(foldOf(c0, 'B1').querySelectorAll('.note'))
-      .find((n) => n.textContent.indexOf('indicative answer (shown to markers only, via graderinfo):') === 0);
+      .find((n) => n.textContent === noteTxt ||
+        n.textContent === VIEW_NOISE_GLYPHS.comments + noteTxt);
     const gi = noteGi ? noteGi.nextElementSibling : null;
-    assert('order-stamps: R1 in edit mode \u2014 the essay\u2019s model-answer contenteditable (the flagged-empty answer region, class grader-missing) sits right after the indicative-answer note and declares itself to the accessibility tree: role="textbox", the verbatim aria-label "Model answer \u2014 edit the indicative answer markers will see (graderinfo)", and a live editable region',
+    assert('order-stamps: R1 in edit mode \u2014 the essay\u2019s model-answer contenteditable (the flagged-empty answer region, class grader-missing) sits right after the indicative-answer note (the glyph-led form under the all-ON view \u2014 the 10 Dec re-pin, exact-equal with either lawful form of the note) and declares itself to the accessibility tree: role="textbox", the verbatim aria-label "Model answer \u2014 edit the indicative answer markers will see (graderinfo)", and a live editable region',
       !!gi && gi.classList.contains('preview-rich') && gi.classList.contains('grader-missing') &&
         gi.getAttribute('role') === 'textbox' &&
         gi.getAttribute('aria-label') === 'Model answer \u2014 edit the indicative answer markers will see (graderinfo)' &&
@@ -6268,8 +6396,22 @@ function checkI18nCompleteness(assert) {
      *  tandem discipline: the G2 freeze above re-mints with it (the
      *  fill is idempotence-guarded, carried in the dated ledger line;
      *  the first-red draw ran the stale pin \u2014 the authorised trio). */
-  assert('i18n/completeness: the en universe holds the census (414 keys: 299 strings + 115 parameterised functions; J1/J3/J4 + the R1 rider the prior cuts, U1 the auto-admit audit fn, U2 the paste-to-add set, V1 the folded-rules caption, V2 the QOG-home empty line, V4 the app bar\\u2019s nine, V5 the marks ladder\\u2019s thirteen, V6 the workspace broom\\u2019s two, V7 the marks display\\u2019s one, V8 the theme trio\\u2019s four, V9 the marks-provenance restatement\\u2019s one, V10 the word-crop pair, V11 the revert keep-note, V12 the first-load chips)',
-    enKeys.length === 414 && fnCount === 115, 'got=' + enKeys.length + ' keys / ' + fnCount + ' fns');
+    /* B/auditfaq (9 Dec): the audit-visibility + FAQ pack's census cut.
+     *  The mint: the FAQ set (7 section heads + 42 pair strings + the
+     *  search-hint + no-results pair = 51 strings), the five-category
+     *  taxonomy labels (5), the paper-level flag-row label (1), the
+     *  bar-filter pair (2) = 59 strings, plus the five parameterised
+     *  per-category count functions = 64 minted keys; the five
+     *  superseded help.body strings leave the dictionary (their
+     *  content re-worded lives in the FAQ pairs) - net +59, the trio
+     *  450/328/122 -> 509/382/127 in every culture. The pre-bank's
+     *  '+63 keys' shorthand was an arithmetic slip (64 minted, net
+     *  +59) - the planned TRIO was always the truth; disclosed in
+     *  the round stop report. Same tandem discipline: the G2 freeze
+     *  below re-mints with it (the first measure records the got=
+     *  verbatim before the fill stands). */
+  assert('i18n/completeness: the en universe holds the census (518 keys: 390 strings + 128 parameterised functions; J1/J3/J4 + the R1 rider the prior cuts, U1 the auto-admit audit fn, U2 the paste-to-add set, V1 the folded-rules caption, V2 the QOG-home empty line, V4 the app bar\u2019s nine, V5 the marks ladder\u2019s thirteen, V6 the workspace broom\u2019s two, V7 the marks display\u2019s one, V8 the theme trio\u2019s four, V9 the marks-provenance restatement\u2019s one, V10 the word-crop pair, V11 the revert keep-note, V12 the first-load chips, V15 the grading + settings pack\u2019s seventeen, V16 the editor-source + LaTeX pack\u2019s ten, A1 the equs usability pack\u2019s nine, C1 the acceptance pack\u2019s net-zero key swap \u2014 2 strings out, 2 strings in, exactly both sides of every culture \u2014 and B1 THE AUDIT-VISIBILITY + FAQ PACK\u2019S sixty-four minted (the FAQ set\u2019s 51 strings: 7 section heads + 42 pair strings + the search pair; the taxonomy\u2019s 5 category labels + the paper-row label; the bar-filter pair; the 5 count functions) with the FIVE superseded help.body strings OUT \u2014 net +59, exactly both sides of every culture \u2014 plus THE ACCEPTPACK MINT (Round E, 9 Dec, + its same-day riders): the view checklist\u2019s 8 strings in (bar-label, hint, legend, marks, shuffle, negmark, correct, comments) with the 2 audit-filter strings OUT + the wrongpos warn fn minted \u2014 509 \u2192 516 keys (382 \u2192 388 strings, 127 \u2192 128 fns) \u2014 then the riders\u2019 +2 strings beside comments (ui.view.marked-source + ui.view.multi-correct; the hint re-mint VALUE-ONLY between) \u2014 final 518 keys (390 strings + 128 fns), net +9 over the B1 era, exactly both sides of every culture; the mid-round 516 hop superseded by the rider adds, disclosed)',
+    enKeys.length === 518 && fnCount === 128, 'got=' + enKeys.length + ' keys / ' + fnCount + ' fns');
   for (const lang of ['pl', 'fa']) {
     const table = I18N[lang];
     const keys = Object.keys(table);
@@ -9047,11 +9189,15 @@ async function checkV4AppBar(paper, assert) {
     const barLang = document.getElementById('bar-lang');
     const brandEl = document.getElementById('bar-brand');
     const compBar = bar ? getComputedStyle(bar) : null;
-    assert('v4-appbar: THE BAR \u2014 #app-bar mounts as main\u2019s FIRST child (page-level: above the h1, above every card, computed position:sticky at top:0 so it never scrolls away), the flow-start order is the author\u2019s (brand \u2192 Settings \u2192 Language \u2192 About & License \u2192 Help & FAQ \u2192 the slots v5/v6 fill \u2192 Donate LAST), every item carries its own label beside its pictograph, the brand renders per-locale through the round\u2019s own shell.brand mint (title-case, the one sanctioned house), and the ONE #lang-picker node lives INSIDE its .bar-lang slot \u2014 reparented at boot, never cloned (exactly one picker in the document, its select still the live #ui-lang-select), zero bar node ever stacks',
+    assert('v4-appbar: THE BAR \u2014 #app-bar mounts as main\u2019s FIRST child (page-level: above the h1, above every card, computed position:sticky at top:0 so it never scrolls away), the flow-start order is the author\u2019s (brand \u2192 Settings \u2192 Language \u2192 About & License \u2192 Help & FAQ \u2192 the slots v5/v6 fill \u2192 Donate LAST; B/auditfaq re-pin retired at acceptpack, Round E, 9 Dec, + its same-day riders: the same bar-audit seat now carries the VIEW-MENU BUTTON + its FOURTEEN-CHIP icon checklist popup \u2014 the noise checklist, ALL-ON at birth, session-only, view-only zero-drift, the rider redraw: an icon-only trigger named by the aria-label + title belt (the broom/donate idiom) opening a five-column icon-chip grid of clip-hidden-but-focusable native checkboxes with the riders\u2019 four new families registered \u2014 while the seat itself stays directly after Help & FAQ, directly before the broom, Donate LAST holds), every labeled slot carries its own label beside its pictograph while the icon-only slots carry the aria belt alone (the view trigger since rider #1: named everywhere by aria-label + title, zero .lbl - disclosed), the brand renders per-locale through the round\u2019s own shell.brand mint (title-case, the one sanctioned house), and the ONE #lang-picker node lives INSIDE its .bar-lang slot \u2014 reparented at boot, never cloned (exactly one picker in the document, its select still the live #ui-lang-select), zero bar node ever stacks (zero #audit-filter selects remain \u2014 the B dropdown retired; exactly one #view-menu fieldset per bar node, the re-derived checklist view)',
       !!bar && !!mainEl && mainEl.firstElementChild === bar && !!compBar &&
         compBar.position === 'sticky' && compBar.top === '0px' &&
         !!row && pos.every((p) => p >= 0) && pos.every((p, i) => i === 0 || p > pos[i - 1]) &&
         orderIds[orderIds.length - 1] === 'bar-donate' &&
+        orderIds.indexOf('bar-audit') === orderIds.indexOf('bar-help') + 1 &&
+        document.querySelectorAll('#audit-filter').length === 0 &&
+        document.querySelectorAll('#bar-audit button.bar-item').length === 1 &&
+        document.querySelectorAll('#bar-audit fieldset#view-menu input[type="checkbox"]').length === 14 &&
         document.querySelectorAll('#app-bar').length === 1 &&
         document.querySelectorAll('#lang-picker').length === 1 &&
         !!picker && !!barLang && barLang.contains(picker) &&
@@ -9059,6 +9205,8 @@ async function checkV4AppBar(paper, assert) {
         !!brandEl && brandEl.textContent === uiT('shell.brand'),
       JSON.stringify({ first: mainEl && mainEl.firstElementChild ? (mainEl.firstElementChild.id || mainEl.firstElementChild.tagName) : 'none',
         pos: mainEl && bar ? compBar.position + '/' + compBar.top : 'no-bar', order: orderIds, idx: pos,
+        auditAt: orderIds.indexOf('bar-audit'),
+        vmBoxes: document.querySelectorAll('#bar-audit fieldset#view-menu input[type="checkbox"]').length,
         pickers: document.querySelectorAll('#lang-picker').length,
         brand: brandEl ? brandEl.textContent : 'none' }));
 
@@ -9264,16 +9412,34 @@ async function checkV4AppBar(paper, assert) {
       escOk && retoggleOk && focusOk && langOk,
       JSON.stringify({ esc: escOk, retoggle: retoggleOk, focus: focusOk, lang: langOk }));
 
-    /* == G. the Help & FAQ overlay: content + mechanics == */
+    /* == G. the Help & FAQ overlay: content + mechanics (B/auditfaq
+     *  re-cut, 9 Dec: the five-paragraph form is SUPERSEDED by the
+     *  categorized + searchable FAQ - seven per-locale born-open
+     *  folds, three question/answer pairs each, + the client-side
+     *  search input; the standing open/focus/close mechanics held;
+     *  the superseded help.body keys are gone from the dictionary,
+     *  the census enumeration carries the B1 re-cut) == */
     const helpBtn = document.getElementById('bar-help');
     if (helpBtn) helpBtn.click();
     const helpDlg = document.getElementById('help');
     const helpOk = !!(helpDlg && helpDlg.open);
     const helpFocusIn = helpOk ? helpDlg.contains(document.activeElement) : false;
-    const helpBody = helpDlg ? Array.from(helpDlg.querySelectorAll(':scope > p')) : [];
-    const helpKeys = ['help.body.what', 'help.body.local', 'help.body.review-flags',
-      'help.body.moodle-path', 'help.body.selftest'];
-    const helpBad = helpKeys.filter((k, i) => !helpBody[i] || helpBody[i].textContent !== uiT(k));
+    const helpSearch = helpDlg ? helpDlg.querySelector(':scope > input') : null;
+    const helpSections = helpDlg ? Array.from(helpDlg.querySelectorAll(':scope > details.adv')) : [];
+    const faqBad = [];
+    for (let s = 1; s <= 7; s++) {
+      const sec = helpSections[s - 1];
+      if (!sec) { faqBad.push('s' + s + ':absent'); continue; }
+      if (sec.open !== true) faqBad.push('s' + s + ':closed');
+      const sum = sec.querySelector(':scope > summary');
+      if (!sum || sum.textContent !== uiT('help.faq.s' + s)) faqBad.push('s' + s + ':head');
+      const qs = sec.querySelectorAll(':scope > p');
+      if (qs.length !== 6) { faqBad.push('s' + s + ':pairs=' + qs.length); continue; }
+      for (let p = 1; p <= 3; p++) {
+        if (qs[(p - 1) * 2].textContent !== uiT('help.faq.s' + s + '.q' + p)) faqBad.push('s' + s + 'q' + p);
+        if (qs[(p - 1) * 2 + 1].textContent !== uiT('help.faq.s' + s + '.a' + p)) faqBad.push('s' + s + 'a' + p);
+      }
+    }
     const helpHead = helpDlg ? helpDlg.querySelector(':scope > h2') : null;
     const helpClose = helpDlg ? Array.from(helpDlg.querySelectorAll('button'))
       .find((b) => b.textContent === uiT('about.close')) : null;
@@ -9283,11 +9449,15 @@ async function checkV4AppBar(paper, assert) {
       helpDlg.dispatchEvent(new MouseEvent('click', { bubbles: false }));
       return !helpDlg.open && document.activeElement === helpBtn;
     })();
-    assert('v4-appbar: HELP & FAQ \u2014 its bar item opens a small native <dialog> overlay (modal by platform: Esc + the backdrop click both close, focus STARTS inside the surface and RETURNS to the opener bar-help on close \u2014 the explicit __opener restore, activeElement measured), the content is the round\u2019s concise set: the heading rides the ui.help.label mint, the five short paragraphs render LIVE through the round\u2019s own help.body.* keys (what it does; everything local; the review flags: the red answer locator + the note-warn escalation; the Moodle path Question bank \u2192 Import \u2192 Moodle XML; the self-test pointer), and a close button labels itself with the EXISTING about.close house string (reuse where one truly fits \u2014 no mint)',
-      helpOk && helpFocusIn && helpBad.length === 0 && helpBody.length === 5 &&
+    assert('v4-appbar: HELP & FAQ \u2014 its bar item opens a small native <dialog> overlay (modal by platform: Esc + the backdrop click both close, focus STARTS inside the surface and RETURNS to the opener bar-help on close \u2014 the explicit __opener restore, activeElement measured), the content is the B/auditfaq re-cut (9 Dec): the heading still rides the ui.help.label mint, the surface is now THE CATEGORIZED + SEARCHABLE FAQ \u2014 ONE client-side search input (placeholder + its accessible name both the round\u2019s own help.faq.search-hint mint) and SEVEN born-open per-locale section folds over the real workflow, each fold headed by its own help.faq.sN mint holding THREE question/answer pairs rendered LIVE through the per-locale help.faq.sN.qM/.aM keys (twenty-one pairs, every byte uiT-measured; the superseded five-paragraph help.body set is GONE from the dictionary, its census move enumerated at the B1 cut), and a close button still labels itself with the EXISTING about.close house string (reuse where one truly fits \u2014 no mint)',
+      helpOk && helpFocusIn && !!helpSearch &&
+        helpSearch.getAttribute('placeholder') === uiT('help.faq.search-hint') &&
+        helpSearch.getAttribute('aria-label') === uiT('help.faq.search-hint') &&
+        helpSections.length === 7 && faqBad.length === 0 &&
         !!helpHead && helpHead.textContent === uiT('ui.help.label') && !!helpClose && helpBackdropOk,
-      JSON.stringify({ open: helpOk, focusIn: helpFocusIn, paras: helpBody.length,
-        bad: helpBad.slice(0, 3), head: helpHead ? helpHead.textContent : 'none',
+      JSON.stringify({ open: helpOk, focusIn: helpFocusIn, search: !!helpSearch,
+        sections: helpSections.length, bad: faqBad.slice(0, 6),
+        head: helpHead ? helpHead.textContent : 'none',
         backToOpener: helpBackdropOk }));
 
     /* == H. About & License reuses the 13-about-panel surface == */
@@ -10579,31 +10749,39 @@ var SELFTEST_REAL_READY = (function () {
 const SELFTEST_SUITES = [
   { name: 'unit', fixture: null, settings: null,
     run: async (paper, assert, ctx) => checkUnits(assert) },
-  { name: 'golden/default', fixture: 'golden', settings: {}, keepPaper: true,
+  { name: 'golden/default', fixture: 'golden', settings: { stripFormatting: false, showStandardInstruction: false }, keepPaper: true,
     run: async (paper, assert, ctx) => { runGoldenAsserts(paper, assert); await checkGoldenWriter(paper, assert); } },
-  { name: 'golden/red-on', fixture: 'golden', settings: { detectRedFlags: true },
+  { name: 'golden/red-on', fixture: 'golden',
+    settings: { detectRedFlags: true, stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkGoldenRedOn(paper, assert) },
-  { name: 'golden/shading-off', fixture: 'golden', settings: { detectShading: false },
+  { name: 'golden/shading-off', fixture: 'golden',
+    settings: { detectShading: false, stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkGoldenShadingOff(paper, assert) },
-  { name: 'golden/stop-phrase', fixture: 'golden', settings: () => ({ stopPhrases: [REAL_EXPECTS.stopAt] }),
+  { name: 'golden/stop-phrase', fixture: 'golden',
+    settings: () => ({ stopPhrases: [REAL_EXPECTS.stopAt],
+      stripFormatting: false, showStandardInstruction: false }),
     run: async (paper, assert, ctx) => checkGoldenStopPhrase(paper, assert) },
-  { name: 'golden/equations-off', fixture: 'golden', settings: { convertEquations: false },
+  { name: 'golden/equations-off', fixture: 'golden',
+    settings: { convertEquations: false, stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkGoldenEquationsOff(paper, assert) },
   { name: 'golden/writer-options', fixture: 'golden',
-    settings: { namePrefixMode: 'FMT', categoryBase: 'Custom bank path' },
+    settings: { namePrefixMode: 'FMT', categoryBase: 'Custom bank path',
+      stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkGoldenWriterOptions(paper, assert) },
   /* J/D-29 cue suites — the base cue switch bolds every surface except the
    * MCQ options; the NEW cue-words-bold-in-answers switch (default OFF)
    * alone controls the options. cue-only runs first and stashes its parse:
    * the answers suite byte-compares against it (suite order matters, the
    * same keepPaper contract the caps/colour suites already rely on). */
-  { name: 'golden/cue-only', fixture: 'golden', settings: { allCapsCueWords: true },
+  { name: 'golden/cue-only', fixture: 'golden',
+    settings: { allCapsCueWords: true, stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => {
       checkGoldenCueBold(paper, assert, ctx, 'cue-only');
       ctx.papers['golden-cue'] = paper;
     } },
   { name: 'golden/cue-answers-on', fixture: 'golden',
-    settings: { allCapsCueWords: true, cueWordsBoldInAnswers: true },
+    settings: { allCapsCueWords: true, cueWordsBoldInAnswers: true,
+      stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => {
       checkGoldenCueBold(paper, assert, ctx, 'cue-answers');
       checkCueAnswersSafety(paper, assert, ctx);
@@ -10612,78 +10790,90 @@ const SELFTEST_SUITES = [
    * Switch 1 — the fence never bolded a golden byte, so its pin equalled
    * the cue-answers pin and its cross-pin assert went red for nothing. */
   { name: 'golden/picture-replace', fixture: 'golden',
-    settings: { includePictures: true },   // D-20: the ZIP is the archive extra — seed it for the swap-bytes suite
+    settings: { includePictures: true,   // D-20: the ZIP is the archive extra - seed it for the swap-bytes suite
+      stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkGoldenPictureReplace(paper, assert) },
-  { name: 'golden/lettering-mirror', fixture: 'golden', settings: {},
+  { name: 'golden/lettering-mirror', fixture: 'golden', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkGoldenLettering(paper, assert) },
-  { name: 'golden/student-view', fixture: 'golden', settings: {},
+  { name: 'golden/student-view', fixture: 'golden', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkStudentView(paper, assert, 'golden/') },
-  { name: 'variant/default', fixture: 'variant', settings: {}, keepPaper: true,
+  { name: 'variant/default', fixture: 'variant', settings: { stripFormatting: false, showStandardInstruction: false }, keepPaper: true,
     run: async (paper, assert, ctx) => checkVariantDefault(paper, assert, ctx) },
-  { name: 'variant/underline-on', fixture: 'variant', settings: { detectUnderline: true },
+  { name: 'variant/underline-on', fixture: 'variant',
+    settings: { detectUnderline: true, stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkVariantUnderlineOn(paper, assert) },
-  { name: 'variant/red-on', fixture: 'variant', settings: { detectRedFlags: true },
+  { name: 'variant/red-on', fixture: 'variant',
+    settings: { detectRedFlags: true, stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkVariantRedOn(paper, assert) },
-  { name: 'variant/shading-off', fixture: 'variant', settings: { detectShading: false },
+  { name: 'variant/shading-off', fixture: 'variant',
+    settings: { detectShading: false, stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkVariantShadingOff(paper, assert) },
-  { name: 'variant/highlight-off', fixture: 'variant', settings: { detectHighlight: false },
+  { name: 'variant/highlight-off', fixture: 'variant',
+    settings: { detectHighlight: false, stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkVariantHighlightOff(paper, assert) },
-  { name: 'variant/wording-off', fixture: 'variant', settings: { detectWordingMarker: false },
+  { name: 'variant/wording-off', fixture: 'variant',
+    settings: { detectWordingMarker: false, stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkVariantWordingOff(paper, assert) },
-  { name: 'variant/lettering-mirror', fixture: 'variant', settings: {},
+  { name: 'variant/lettering-mirror', fixture: 'variant', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkGoldenLettering(paper, assert) },
-  { name: 'variant/student-view', fixture: 'variant', settings: {},
+  { name: 'variant/student-view', fixture: 'variant', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkStudentView(paper, assert, 'variant/') },
-  { name: 'synthetic-marks/default', fixture: 'synthetic-marks', settings: {}, keepPaper: true,
+  { name: 'synthetic-marks/default', fixture: 'synthetic-marks', settings: { stripFormatting: false, showStandardInstruction: false }, keepPaper: true,
     run: async (paper, assert, ctx) => checkSyntheticMarks(paper, assert, ctx, SYNTH_MARKS.zones, '') },
   { name: 'synthetic-marks/all-on', fixture: 'synthetic-marks',
-    settings: { detectRedFlags: true, detectUnderline: true },
+    settings: { detectRedFlags: true, detectUnderline: true,
+      stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkSyntheticMarks(paper, assert, ctx, SYNTH_MARKS.allOn, 'all-on ') },
-  { name: 'synthetic-multi/default', fixture: 'synthetic-multi', settings: {},
+  { name: 'synthetic-multi/default', fixture: 'synthetic-multi', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkSyntheticMulti(paper, assert) },
-  { name: 'synthetic-key/default', fixture: 'synthetic-key', settings: {},
+  { name: 'synthetic-key/default', fixture: 'synthetic-key', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkSyntheticKey(paper, assert, SYNTH_KEY.on, '', true) },
-  { name: 'synthetic-key/detect-off', fixture: 'synthetic-key', settings: { detectAnswerKey: false },
+  { name: 'synthetic-key/detect-off', fixture: 'synthetic-key',
+    settings: { detectAnswerKey: false, stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkSyntheticKey(paper, assert, SYNTH_KEY.off, 'off ', false) },
   { name: 'continuous-units', fixture: null, settings: null,
     run: async (paper, assert, ctx) => checkContinuousUnits(assert) },
-  { name: 'contA/default', fixture: 'contA', settings: {}, keepPaper: true,
+  { name: 'contA/default', fixture: 'contA', settings: { stripFormatting: false, showStandardInstruction: false }, keepPaper: true,
     run: async (paper, assert, ctx) => checkContA(paper, assert) },
-  { name: 'contB/default', fixture: 'contB', settings: {}, keepPaper: true,
+  { name: 'contB/default', fixture: 'contB', settings: { stripFormatting: false, showStandardInstruction: false }, keepPaper: true,
     run: async (paper, assert, ctx) => checkContB(paper, assert) },
-  { name: 'contB/student-view', fixture: 'contB', settings: {},
+  { name: 'contB/student-view', fixture: 'contB', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkStudentView(paper, assert, 'contB/') },
   { name: 'contA/cue-on', fixture: 'contA',
-    settings: { allCapsCueWords: true },
+    settings: { allCapsCueWords: true, stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkRealPaperCapsOn(paper, assert, ctx,
       'contA', { delta: 0, answersDelta: 0, byteEqualDefault: true }, 'contA-cue-on') },
   { name: 'contA/cue-answers-on', fixture: 'contA',
-    settings: { allCapsCueWords: true, cueWordsBoldInAnswers: true },
+    settings: { allCapsCueWords: true, cueWordsBoldInAnswers: true,
+      stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkRealPaperCapsOn(paper, assert, ctx,
       'contA', { delta: 13, answersDelta: 13,
         pin: CUE_ANSWERS_ON_PINS['contA'],
         pinKey: 'CUE_ANSWERS_ON_PINS["contA"]' }, 'contA-cue-answers') },
   { name: 'contB/cue-on', fixture: 'contB',
-    settings: { allCapsCueWords: true },
+    settings: { allCapsCueWords: true, stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkRealPaperCapsOn(paper, assert, ctx,
       'contB', { delta: 2, answersDelta: 0,
         pin: CUE_ON_PINS['contB'],
         pinKey: 'CUE_ON_PINS["contB"]' }, 'contB-cue-on') },
   { name: 'contB/cue-answers-on', fixture: 'contB',
-    settings: { allCapsCueWords: true, cueWordsBoldInAnswers: true },
+    settings: { allCapsCueWords: true, cueWordsBoldInAnswers: true,
+      stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkRealPaperCapsOn(paper, assert, ctx,
       'contB', { delta: 8, answersDelta: 6,
         pin: CUE_ANSWERS_ON_PINS['contB'],
         pinKey: 'CUE_ANSWERS_ON_PINS["contB"]' }, 'contB-cue-answers') },
-  { name: 'colour/colvar-default', fixture: 'colour-variants', settings: {}, keepPaper: true,
+  { name: 'colour/colvar-default', fixture: 'colour-variants', settings: { stripFormatting: false, showStandardInstruction: false }, keepPaper: true,
     run: async (paper, assert, ctx) => checkColourColvarDefault(paper, assert) },
   { name: 'colour/golden-both-on', fixture: 'golden',
-    settings: { colourQuestionText: true, colourAnswerOptions: true },
+    settings: { colourQuestionText: true, colourAnswerOptions: true,
+      stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkRealPaperColourOn(paper, assert, ctx, 'golden',
       { qtext: { '000000': 15 }, opts: { '000000': 6 },
         pin: COLOUR_ON_PINS['golden'] }, 'golden-colour') },
   { name: 'colour/colvar-both-on', fixture: 'colour-variants',
-    settings: { colourQuestionText: true, colourAnswerOptions: true },
+    settings: { colourQuestionText: true, colourAnswerOptions: true,
+      stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkRealPaperColourOn(paper, assert, ctx, 'colour-variants',
       { qtext: { '45B0E1': 1, '3A7C22': 1, '000000': 15 }, opts: { '000000': 6 },
         pin: COLOUR_ON_PINS['colour-variants'],
@@ -10697,10 +10887,12 @@ const SELFTEST_SUITES = [
             !!A3 && A3.html.indexOf('color:#FF0000') < 0 && A3.html.indexOf(REAL_NEEDLES.lnA) >= 0, '');
         } }, 'colvar-colour') },
   { name: 'colour/marking-guard', fixture: 'variant',
-    settings: { colourQuestionText: true, colourAnswerOptions: true, detectRedFlags: true },
+    settings: { colourQuestionText: true, colourAnswerOptions: true, detectRedFlags: true,
+      stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkColourMarkingGuard(paper, assert, ctx) },
   { name: 'colour/contA-both-on', fixture: 'contA',
-    settings: { colourQuestionText: true, colourAnswerOptions: true },
+    settings: { colourQuestionText: true, colourAnswerOptions: true,
+      stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkRealPaperColourOn(paper, assert, ctx, 'contA',
       { qtext: { '000000': 27 }, opts: { '000000': 82 },
         pin: COLOUR_ON_PINS['contA'],
@@ -10711,7 +10903,8 @@ const SELFTEST_SUITES = [
             JSON.stringify((q60 || { html: '' }).html).slice(0, 140));
         } }, 'contA-colour') },
   { name: 'colour/contB-both-on', fixture: 'contB',
-    settings: { colourQuestionText: true, colourAnswerOptions: true },
+    settings: { colourQuestionText: true, colourAnswerOptions: true,
+      stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkRealPaperColourOn(paper, assert, ctx, 'contB',
       { qtext: { '000000': 35, '191919': 1 }, opts: { '000000': 42 },
         pin: COLOUR_ON_PINS['contB'],
@@ -10723,7 +10916,8 @@ const SELFTEST_SUITES = [
             JSON.stringify((q2 || { html: '' }).html).slice(0, 180));
         } }, 'contB-colour') },
   { name: 'colour/synthetic-guard', fixture: 'synthetic-marks',
-    settings: { colourQuestionText: true, colourAnswerOptions: true },
+    settings: { colourQuestionText: true, colourAnswerOptions: true,
+      stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkSyntheticColourGuard(paper, assert, ctx) },
   /* J/D-29 cue × colour — the colour-variants twin under both cue switches:
    * the twin's option adds (3 case-fold A1/A2/A26) ride the answers switch,
@@ -10734,7 +10928,8 @@ const SELFTEST_SUITES = [
    * total), corrected here; the colvar/E1 pins never vary (cue markers
    * never colour anything). */
   { name: 'colour/colvar-cue-answers-on', fixture: 'colour-variants',
-    settings: { allCapsCueWords: true, cueWordsBoldInAnswers: true },
+    settings: { allCapsCueWords: true, cueWordsBoldInAnswers: true,
+      stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkRealPaperCapsOn(paper, assert, ctx,
       'colour-variants', { delta: 29, answersDelta: 3,
         censusNote: ' (J census 28 Nov: the golden census 26 cue stem/notes bolds + the 3 case-fold option adds)',
@@ -10756,27 +10951,27 @@ const SELFTEST_SUITES = [
    * structure handlers end to end (EDIT_PINS.liveWiringSha256). */
   { name: 'edits/unit', fixture: null, settings: null,
     run: async (paper, assert, ctx) => checkEditsUnits(assert) },
-  { name: 'edits/golden-text', fixture: 'golden', settings: {},
+  { name: 'edits/golden-text', fixture: 'golden', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkEditsGoldenText(paper, assert) },
-  { name: 'edits/golden-structure', fixture: 'golden', settings: {},
+  { name: 'edits/golden-structure', fixture: 'golden', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkEditsGoldenStructure(paper, assert) },
-  { name: 'edits/grader', fixture: 'golden', settings: {},
+  { name: 'edits/grader', fixture: 'golden', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkEditsGrader(paper, assert) },
-  { name: 'edits/golden-underline', fixture: 'golden', settings: {},
+  { name: 'edits/golden-underline', fixture: 'golden', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkEditsGoldenUnderline(paper, assert) },
   /* J/F4 suites — editor pictures ride the docx media pipeline end to end
    * (insert / replace / SA answer / F3×F4 combined / ↺ revert identity). */
-  { name: 'edits/golden-image-insert', fixture: 'golden', settings: {},
+  { name: 'edits/golden-image-insert', fixture: 'golden', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkEditsImageInsert(paper, assert) },
-  { name: 'edits/golden-image-replace', fixture: 'golden', settings: {},
+  { name: 'edits/golden-image-replace', fixture: 'golden', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkEditsImageReplace(paper, assert) },
-  { name: 'edits/golden-image-sa', fixture: 'golden', settings: {},
+  { name: 'edits/golden-image-sa', fixture: 'golden', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkEditsImageSa(paper, assert) },
-  { name: 'edits/golden-image-combined', fixture: 'golden', settings: {},
+  { name: 'edits/golden-image-combined', fixture: 'golden', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkEditsImageCombined(paper, assert) },
-  { name: 'edits/golden-image-revert', fixture: 'golden', settings: {},
+  { name: 'edits/golden-image-revert', fixture: 'golden', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkEditsImageRevert(paper, assert) },
-  { name: 'edits/live-wiring', fixture: 'golden', settings: {},
+  { name: 'edits/live-wiring', fixture: 'golden', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkEditsLiveWiring(paper, assert) },
   /* K/Round K suites — the synthetic-unanswered matrix: the untouched
    * fixture; the typed-answers lifecycle (real capture -> guard -> audit
@@ -10784,11 +10979,11 @@ const SELFTEST_SUITES = [
    * manual tick with its untick-all return through the app's own
    * re-parse. The three deliberate-red K_PINS hashes go green at first
    * measure. */
-  { name: 'unanswered/simple', fixture: 'synthetic-unanswered', settings: {},
+  { name: 'unanswered/simple', fixture: 'synthetic-unanswered', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkUnansweredDefault(paper, assert) },
-  { name: 'unanswered/typed', fixture: 'synthetic-unanswered', settings: {},
+  { name: 'unanswered/typed', fixture: 'synthetic-unanswered', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkUnansweredTyped(paper, assert) },
-  { name: 'unanswered/manual', fixture: 'synthetic-unanswered', settings: {},
+  { name: 'unanswered/manual', fixture: 'synthetic-unanswered', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkUnansweredManual(paper, assert) },
   /* C/Round C suites — the remove / add lifecycle. C1 drives the removal
    * end to end through the app's own surfaces (one click out, re-parse
@@ -10796,11 +10991,11 @@ const SELFTEST_SUITES = [
    * affordance limits); C2's two suites pin the ADDED-question exports as
    * bytes. The three deliberate-red C_PINS hashes go green at their own
    * first measures. */
-  { name: 'remove/lifecycle', fixture: 'synthetic-unanswered', settings: {},
+  { name: 'remove/lifecycle', fixture: 'synthetic-unanswered', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkRemovedLifecycle(paper, assert) },
-  { name: 'add/mcq', fixture: 'synthetic-unanswered', settings: {},
+  { name: 'add/mcq', fixture: 'synthetic-unanswered', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkAddedMcq(paper, assert) },
-  { name: 'add/saq', fixture: 'synthetic-unanswered', settings: {},
+  { name: 'add/saq', fixture: 'synthetic-unanswered', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkAddedSaq(paper, assert) },
   /* D/Round D suites — the author/preview UI asks (29 Nov). D1: the
    *  whole-card reset through the app's own surfaces on a two-paper drop —
@@ -10809,24 +11004,24 @@ const SELFTEST_SUITES = [
    *  export bytes survive bit-exact (multi-paper isolation is the hard
    *  requirement); the reset's target export is the EXISTING K DEFAULT
    *  pin — this round mints NO new export hash. */
-  { name: 'reset/lifecycle', fixture: 'synthetic-unanswered', settings: {},
+  { name: 'reset/lifecycle', fixture: 'synthetic-unanswered', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkResetPaper(paper, assert) },
   /* D/Round D4: the per-card expand/collapse control — both modes through
    *  real clicks; the tombstone fold stays outside the control; the
    *  reopen pipeline keeps the expanded state across renders. View-only. */
-  { name: 'folds/control', fixture: 'synthetic-unanswered', settings: {},
+  { name: 'folds/control', fixture: 'synthetic-unanswered', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkFoldsControl(paper, assert) },
   /* D/Round D5: the never-present contract grows — the student surface
    *  never renders the ✎ editing toggle (nor any other author control);
    *  the exit pair stays one click each way and view-only, the author
    *  card keeps its full row. */
-  { name: 'student-surface/toggle', fixture: 'synthetic-unanswered', settings: {},
+  { name: 'student-surface/toggle', fixture: 'synthetic-unanswered', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkStudentSurfaceToggle(paper, assert) },
   /* E/Round E1 (user ask 29 Nov): the quick-add row under the card-top
    *  controls — parity with the bottom row (one builder), placement,
    *  read-mode/student-surface absences, and the find()-first mechanism
    *  the standing suites ride. View-only additions ride NO new pin. */
-  { name: 'quickadd/rows', fixture: 'synthetic-unanswered', settings: {},
+  { name: 'quickadd/rows', fixture: 'synthetic-unanswered', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkQuickAddRows(paper, assert) },
   /* E/Round E2 (user ask 29 Nov): drag-and-drop + keyboard reorder — ONE
    *  effective order everywhere (folds, student view, manifest, guard,
@@ -10834,7 +11029,7 @@ const SELFTEST_SUITES = [
    *  the extended D1 reset returns the K DEFAULT pin bit-exact. Mints the
    *  two order pins (free order + its re-parse replay twin) — deliberate
    *  red until their first :9102 measure. */
-  { name: 'reorder/lifecycle', fixture: 'synthetic-unanswered', settings: {},
+  { name: 'reorder/lifecycle', fixture: 'synthetic-unanswered', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkReorderLifecycle(paper, assert) },
   /* E/Round E3 (user ask 29 Nov): the per-paper grouping toggle — MCQ
    *  vs essay/SAQ sections, which one first, one-click reversible; the
@@ -10842,7 +11037,7 @@ const SELFTEST_SUITES = [
    *  additions land in their own section. Mints the two grouping pins
    *  (essays-first + within-section move) — deliberate red until their
    *  first :9102 measure; reverses to K DEFAULT / E2 pins elsewhere. */
-  { name: 'grouping/toggle', fixture: 'synthetic-unanswered', settings: {},
+  { name: 'grouping/toggle', fixture: 'synthetic-unanswered', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkGroupingToggle(paper, assert) },
   /* E/Round E4: the order composite — every E surface at once on paper A
    *  (addition + typed answer + manual tick + removal + custom order +
@@ -10850,7 +11045,7 @@ const SELFTEST_SUITES = [
    *  exact woven audit string; the two-paper discipline (paper B's own
    *  removal + order row survive A's reset and B's re-parse, bytes
    *  before==after). The last deliberate red of the round. */
-  { name: 'order/composite', fixture: 'synthetic-unanswered', settings: {},
+  { name: 'order/composite', fixture: 'synthetic-unanswered', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkOrderComposite(paper, assert) },
   /* H/Round H (29 Nov): the Moodle import drill on the synthetic paper —
    *  H1's inline category blocks, H2's position-stamped export-only
@@ -10860,7 +11055,7 @@ const SELFTEST_SUITES = [
    *  never declared). Pins nothing of its own — every byte identity
    *  it asserts belongs to the re-minted K/E pins (cross-suite
    *  coherence). */
-  { name: 'h/order-stamps', fixture: 'synthetic-unanswered', settings: {},
+  { name: 'h/order-stamps', fixture: 'synthetic-unanswered', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkOrderStamps(paper, assert) },
   /* G/Round G2 (30 Nov): the trilingual quartet — dictionary completeness
    *  (parity + the never-translate set + the locale key-set freeze pin),
@@ -10878,7 +11073,7 @@ const SELFTEST_SUITES = [
     run: async (paper, assert, ctx) => checkI18nCycle(assert) },
   { name: 'i18n/rtl', fixture: null, settings: null,
     run: async (paper, assert, ctx) => checkI18nRtl(assert) },
-  { name: 'i18n/export-identity', fixture: 'golden', settings: {},
+  { name: 'i18n/export-identity', fixture: 'golden', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkI18nExportIdentity(paper, assert) },
   /* ========== I/Round I Stage J rows (pack vectors, 30 Nov) ==============================
    *  Eight rows on the existing fixtures (no fixture bytes move): the
@@ -10890,23 +11085,23 @@ const SELFTEST_SUITES = [
    *  every assert tagged J5-reset-restores-default, both driven through
    *  the REAL editbar button, both residue legs re-asserting the
    *  standing/own default pins bit-exact \u2014 the round mints NO new J5 pin). */
-  { name: 'gaps/fixture', fixture: 'synthetic-gaps', settings: {},
+  { name: 'gaps/fixture', fixture: 'synthetic-gaps', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkGapsFixture(paper, assert) },
-  { name: 'gaps/classifier', fixture: 'synthetic-gaps', settings: {},
+  { name: 'gaps/classifier', fixture: 'synthetic-gaps', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkGapsClassifier(paper, assert) },
-  { name: 'gaps/insert', fixture: 'synthetic-gaps', settings: {},
+  { name: 'gaps/insert', fixture: 'synthetic-gaps', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkGapsRecovery(paper, assert) },
-  { name: 'subset/synthetic-gaps', fixture: 'synthetic-gaps', settings: {},
+  { name: 'subset/synthetic-gaps', fixture: 'synthetic-gaps', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkSubsetSplit(paper, assert, J_PINS,
       'syntheticGapsMcqOnlySha256', 'syntheticGapsSaqOnlySha256', 'synthetic-gaps') },
-  { name: 'gaps/tenth', fixture: 'tenth', settings: {},
+  { name: 'gaps/tenth', fixture: 'tenth', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkTenthCounts(paper, assert) },
-  { name: 'subset/golden', fixture: 'golden', settings: {},
+  { name: 'subset/golden', fixture: 'golden', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkSubsetSplit(paper, assert, GOLDEN,
       'goldenMcqOnlySha256', 'goldenSaqOnlySha256', 'golden') },
-  { name: 'edits/golden-reset', fixture: 'golden', settings: {},
+  { name: 'edits/golden-reset', fixture: 'golden', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkEditsGoldenReset(paper, assert) },
-  { name: 'edits/colvar-reset', fixture: 'colour-variants', settings: {},
+  { name: 'edits/colvar-reset', fixture: 'colour-variants', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkEditsColvarReset(paper, assert) },
   /* ========== R1 route-fix rider (1 Dec) ====================================
    *  Five rows on the three new synthetic witnesses (every pin minted from
@@ -10926,20 +11121,21 @@ const SELFTEST_SUITES = [
    *  suite-order discipline as the cue pair). The tenth's counts pin
    *  re-mints 39 -> 43 in checkTenthCounts, disclosed like J1/J3/J4; NO
    *  standing pin moves. */
-  { name: 'r1/wordfirst', fixture: 'wordfirst', settings: {},
+  { name: 'r1/wordfirst', fixture: 'wordfirst', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkR1Wordfirst(paper, assert) },
-  { name: 'r1/empty-section', fixture: 'empty-section', settings: {},
+  { name: 'r1/empty-section', fixture: 'empty-section', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkR1EmptySection(paper, assert) },
-  { name: 'r1/html-labels-default', fixture: 'html-labels', settings: {},
+  { name: 'r1/html-labels-default', fixture: 'html-labels', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkR1HtmlLabels(paper, assert) },
   { name: 'r1/html-labels-through-off', fixture: 'html-labels',
-    settings: { stripQuestionNumbersThroughMarkup: false },
+    settings: { stripQuestionNumbersThroughMarkup: false,
+      stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => {
       checkR1LabelsOffShapes(paper, assert, 'through-off');
       ctx.papers['r1-through-off'] = paper;
     } },
   { name: 'r1/html-labels-strip-off', fixture: 'html-labels',
-    settings: { stripQuestionNumbers: false },
+    settings: { stripQuestionNumbers: false, stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => {
       checkR1LabelsOffShapes(paper, assert, 'strip-off');
       const twin = ctx.papers['r1-through-off'];
@@ -10957,7 +11153,7 @@ const SELFTEST_SUITES = [
    *  rides gaps/tenth (checkTenthCounts, now 7 asserts): census
    *  43 -> 44, the gap ledger EMPTY, the audit + autoAdmits + the
    *  review-note/dropped-lines census asserted. */
-  { name: 'u1/autoadmit', fixture: 'autoadmit', settings: {},
+  { name: 'u1/autoadmit', fixture: 'autoadmit', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkU1AutoAdmit(paper, assert) },
   /* U2 (Round U): paste-to-add on the add-question row (checkU2PasteAdd
    *  above), 16 asserts on the synthetic-unanswered seed. The third
@@ -10974,7 +11170,7 @@ const SELFTEST_SUITES = [
    *  zero-network fence, the re-parse replay of the stores and the
    *  discard-citizen leg. World B runs it too (synthetic seed, no
    *  REAL_PRESENT gate). */
-  { name: 'u2/pasteadd', fixture: 'synthetic-unanswered', settings: {},
+  { name: 'u2/pasteadd', fixture: 'synthetic-unanswered', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkU2PasteAdd(paper, assert) },
   /* U3 (Round U): inline option-remove (checkU3OptRemove above), 15
    *  asserts, all DOM-driven through the real row control. Inventory
@@ -10994,7 +11190,7 @@ const SELFTEST_SUITES = [
    *  states, the keep-guard no-op, the survivor re-tick, and the
    *  student card staying control-free. World B runs it too (synthetic
    *  seed, no REAL_PRESENT gate). */
-  { name: 'u3/optremove', fixture: 'synthetic-unanswered', settings: {},
+  { name: 'u3/optremove', fixture: 'synthetic-unanswered', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkU3OptRemove(paper, assert) },
   /* U4 (Round U): the restrained readability pass (checkU4Readability
    *  above), 15 asserts, all CSS-reading: the export-zero headline with
@@ -11012,7 +11208,7 @@ const SELFTEST_SUITES = [
    *  row parity surviving the pass. Zero i18n keys, zero JS deltas
    *  (12-ui untouched this unit). World B runs it too (synthetic
    *  seed, no REAL_PRESENT gate). */
-  { name: 'u4/readability', fixture: 'synthetic-unanswered', settings: {},
+  { name: 'u4/readability', fixture: 'synthetic-unanswered', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkU4Readability(paper, assert) },
   /* Rider U5 (3 Dec, the author's post-delivery ask): the two-line
    *  option row (checkU5OptLayout above), 7 asserts. Requirement of
@@ -11033,7 +11229,7 @@ const SELFTEST_SUITES = [
    *  dir=rtl mirror flipping the pair (the \u2715 reads FIRST from the
    *  right). World B runs it
    *  too (synthetic seed, no REAL_PRESENT gate). */
-  { name: 'u5/optlayout', fixture: 'synthetic-unanswered', settings: {},
+  { name: 'u5/optlayout', fixture: 'synthetic-unanswered', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkU5OptLayout(paper, assert) },
   /* Rider U6 (3 Dec, the author's post-delivery ask): the review list
    *  finds its voice (checkU6ReviewVoice above), 7 asserts. Hooks of
@@ -11059,7 +11255,7 @@ const SELFTEST_SUITES = [
    *  relations. Zero export bytes: the headline pins BOTH standing
    *  seed pins. World B runs this row too (staged synthetics, no
    *  REAL_PRESENT gate). */
-  { name: 'u6/reviewvoice', fixture: 'synthetic-unanswered', settings: {},
+  { name: 'u6/reviewvoice', fixture: 'synthetic-unanswered', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkU6ReviewVoice(paper, assert) },
   /* Rider U7 (3 Dec, the author's post-delivery ask): the fa About
    *  texts (checkU7AboutFa above), 7 asserts, no fixture. Values only
@@ -11086,7 +11282,7 @@ const SELFTEST_SUITES = [
    *  the freeze re-asserts G2_PINS), zero export bytes (the J2
    *  byte-silence pair headline). World B runs this row too
    *  (synthetic seed, no REAL_PRESENT gate). */
-  { name: 'u8/addcolour', fixture: 'synthetic-unanswered', settings: {},
+  { name: 'u8/addcolour', fixture: 'synthetic-unanswered', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkU8AddColour(paper, assert) },
   /* V/Round V (part 1, 3 Dec \u2014 the author's scope: "the page is too
    *  busy; reduce the page noise but keep every notification and
@@ -11102,7 +11298,7 @@ const SELFTEST_SUITES = [
    *  tile and every question highlight keep their exact voices; zero
    *  export bytes by construction (checkV1QuietPage above), 7 asserts.
    *  World B runs this row too (synthetic seed, no REAL_PRESENT gate). */
-  { name: 'v1/quiet-page', fixture: 'synthetic-unanswered', settings: {},
+  { name: 'v1/quiet-page', fixture: 'synthetic-unanswered', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkV1QuietPage(paper, assert) },
   /* V/Round V part 1 (v2, 3 Dec \u2014 the author's scope: "move 'Question
    *  order and grouping' into the settings; settings gets 2 main
@@ -11130,7 +11326,7 @@ const SELFTEST_SUITES = [
    *  deliberate re-mint beside the census), 14 asserts
    *  (checkV2SettingsGear above). World B runs this row too
    *  (synthetic seeds, no REAL_PRESENT gate). */
-  { name: 'v2/settings-gear', fixture: 'synthetic-unanswered', settings: {},
+  { name: 'v2/settings-gear', fixture: 'synthetic-unanswered', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkV2SettingsGear(paper, assert) },
   /* V/Round V part 2 (v4b, 3 Dec \u2014 the ruled re-voice + open birth):
    *  the review voice leaves the retired teal quartet for the STRONG
@@ -11151,7 +11347,7 @@ const SELFTEST_SUITES = [
    *  re-pinned to the same palette in tandem. Zero export bytes: the
    *  headline pins BOTH standing seed pins. World B runs this row
    *  too (staged synthetics, no REAL_PRESENT gate). */
-  { name: 'v3/review-amber', fixture: 'synthetic-unanswered', settings: {},
+  { name: 'v3/review-amber', fixture: 'synthetic-unanswered', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkV3ReviewAmber(paper, assert) },
   /* V/Round V part 2 (v4, 3 Dec \u2014 the app bar round): the page gets a
    *  sticky bar (checkV4AppBar above), 24 asserts \u2014 legs A-P + the N2 parity pair + the five
@@ -11170,7 +11366,7 @@ const SELFTEST_SUITES = [
     *  probes and post-close sampling \u2014 five asserts; census 24.
    *  Zero export bytes: the J2 byte-silence pair inside. World B runs
    *  this row too (staged synthetics, no REAL_PRESENT gate). */
-  { name: 'v4/app-bar', fixture: 'synthetic-unanswered', settings: {},
+  { name: 'v4/app-bar', fixture: 'synthetic-unanswered', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkV4AppBar(paper, assert) },
   /* V/Round V part 2 (v4c, 4 Dec - the fa adjudication's one-fact rider,
    *  the 6th and last): the editnote caption swaps its pencil RUNE for a
@@ -11193,7 +11389,7 @@ const SELFTEST_SUITES = [
    *  banked-minus-run text per culture; scope - the badge lives on
    *  editnote summaries only. World B runs this row too (staged
    *  synthetics, no REAL_PRESENT gate). */
-  { name: 'v4c/editnote-icon', fixture: 'synthetic-unanswered', settings: {},
+  { name: 'v4c/editnote-icon', fixture: 'synthetic-unanswered', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkV4CEditnoteIcon(paper, assert) },
   /* V/Round V part 4 (v4d, 5 Dec - the essay marks derivation goes live):
    *  the parse-time grade + missing-marks derivation lands as ONE shared
@@ -11212,7 +11408,7 @@ const SELFTEST_SUITES = [
    *  ways; (c) born + paste derived at birth; (d) export readback at
    *  the live values, MCQ hardcode frozen. World B runs this row too
    *  (staged synthetics, no REAL_PRESENT gate). */
-  { name: 'v4d/essay-live-marks', fixture: 'autoadmit', settings: {},
+  { name: 'v4d/essay-live-marks', fixture: 'autoadmit', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkV4dEssayLiveMarks(paper, assert) },
   /* V/Round V part 5 (v4e, 5 Dec - the marks ladder): ONE resolver
    *  (09, resolvedQuestionMarks) now walks every exported <defaultgrade> and
@@ -11242,7 +11438,7 @@ const SELFTEST_SUITES = [
    *  first measure drew it 0/1 crashed - SELFTEST_BYTES['autoadmit'] read
    *  undefined at a W1-only staging - forcing this repair, disclosed
    *  here). */
-  { name: 'v4e/marks-ladder', fixture: 'autoadmit', settings: {},
+  { name: 'v4e/marks-ladder', fixture: 'autoadmit', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkV4eMarksLadder(paper, assert) },
   /* V/Round V part 6 (v5, 5 Dec - the clean-workspace broom): ONE bar-
    *  family item in the v4 manifest\u2019s own open slot (between Help and
@@ -11281,7 +11477,7 @@ const SELFTEST_SUITES = [
    *  got; the settings shape never moved, so v2/settings-gear stays
    *  byte-frozen at 15/15 - no re-pin, disclosed). World B runs this
    *  row too (staged synthetics, no REAL_PRESENT gate). */
-  { name: 'v5/broom-clean', fixture: 'autoadmit', settings: {},
+  { name: 'v5/broom-clean', fixture: 'autoadmit', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkV5BroomClean(paper, assert) },
   /* V/Round V part 7 (v4f, 5 Dec - the marks-display amendment, the
    *  author-reported defect fix): display-only, in three surfaces. (i)
@@ -11312,7 +11508,7 @@ const SELFTEST_SUITES = [
    *  this battery (the v4d/v4e/v5 staging law: W1-only draws leave it
    *  dormant, never crashed); world B runs this row too (staged
    *  synthetics, no REAL_PRESENT gate). */
-  { name: 'v4f/marks-display', fixture: 'autoadmit', settings: {},
+  { name: 'v4f/marks-display', fixture: 'autoadmit', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkV4fMarksDisplay(paper, assert) },
   /* Round VI (v6, 5 Dec \u2014 the theme trio): ONE bar item cycles light
    *  (DEFAULT) / dark / auto; the resolved theme writes ONE attribute
@@ -11344,7 +11540,7 @@ const SELFTEST_SUITES = [
    *  census moves 403/293/110 to 407/296/111 and the pl+fa key-set
    *  freeze re-mints again (the G2 ledger's dated line carries the
    *  measured got). */
-  { name: 'v6/theme-auto', fixture: 'autoadmit', settings: {},
+  { name: 'v6/theme-auto', fixture: 'autoadmit', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkV6ThemeAuto(paper, assert) },
   /* Round V part 9 (v4g, 6 Dec \u2014 the marks-provenance voices): the
    *  summary\u2019s marks voice paints the rung that PRODUCED the displayed
@@ -11383,7 +11579,7 @@ const SELFTEST_SUITES = [
    *  measured got). Registers on the AUTOADMIT fixture, LAST in this
    *  battery (the v4d..v6 staging law: W1-only draws leave it
    *  dormant); world B runs this row too. */
-  { name: 'v4g/marks-provenance', fixture: 'autoadmit', settings: {},
+  { name: 'v4g/marks-provenance', fixture: 'autoadmit', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkV4gMarksProvenance(paper, assert) },
   /* v4h (Round V10, word-crop - the round's ONE row, registered
    *  LAST): ONE checked setting, applyWordCrops (DEFAULT OFF,
@@ -11427,7 +11623,7 @@ const SELFTEST_SUITES = [
    *  severable at exactly the recording line. Registers on the
    *  AUTOADMIT fixture, LAST in this battery (W1-only draws leave it
    *  dormant); world B runs this row too. */
-  { name: 'v4h/word-crop', fixture: 'autoadmit', settings: {},
+  { name: 'v4h/word-crop', fixture: 'autoadmit', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkV4hWordCrop(paper, assert) },
   /* v4i (Round V11, picture-revert - the round's ONE row, registered
    *  LAST; three riders beside it are i18n/css families verified by
@@ -11498,7 +11694,7 @@ const SELFTEST_SUITES = [
    *  in the finally. Registers on the AUTOADMIT fixture, LAST in
    *  this battery (W1-only draws leave it dormant); world B runs
    *  this row too. */
-  { name: 'v4i/picture-revert', fixture: 'autoadmit', settings: {},
+  { name: 'v4i/picture-revert', fixture: 'autoadmit', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkV4iPictureRevert(paper, assert) },
   /* ====== V-7 (v7, 6 Dec): the FIRST-LOAD CHIPS - the card header reads its
    *  own export state the moment a paper parses, and keeps reading live. The
@@ -11570,7 +11766,7 @@ const SELFTEST_SUITES = [
    *  v7-chips.docx; the j5StagingKit cleanup laws hold in the finally.
    *  Registers on the AUTOADMIT fixture, LAST in this battery (W1-only
    *  draws leave it dormant); world B runs this row too. */
-  { name: 'v7/first-load-chips', fixture: 'autoadmit', settings: {},
+  { name: 'v7/first-load-chips', fixture: 'autoadmit', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkV7FirstLoadChips(paper, assert) },
 
   /* W/Round W ("the web app manifest (PWA) round", 7 Dec 2026): the PART 3
@@ -11587,7 +11783,7 @@ const SELFTEST_SUITES = [
    *  five legs designed red on the pre-build tree); the file arms pin the
    *  no-op POST-build. Registered LAST (after v7/first-load-chips, the
    *  battery order = the registration order); world B runs this row too. */
-  { name: 'w/pwa-install', fixture: 'autoadmit', settings: {},
+  { name: 'w/pwa-install', fixture: 'autoadmit', settings: { stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkWPwaInstall(paper, assert) },
 
   /* v4j (Round V13, the student-view crop - the round's ONE row,
@@ -11613,8 +11809,218 @@ const SELFTEST_SUITES = [
    *  BEFORE the born-red drive - the disclosed deviation the relay
    *  demanded). */
   { name: 'v4j/sv-crop', fixture: 'autoadmit',
-    settings: { applyWordCrops: true },
+    settings: { applyWordCrops: true, stripFormatting: false, showStandardInstruction: false },
     run: async (paper, assert, ctx) => checkV4jSvCrop(paper, assert) },
+
+  /* gsp (Round V15, 7 Dec 2026 - the grading + settings pack): the pack's
+   *  five rows, registered LAST. The round's core adjudication is the
+   *  OVERLAY LAW: every real-fixture pin arrives via the overlay merge and
+   *  never moves - the standing suites above carry the EXPLICIT net-off
+   *  riders ({stripFormatting: false, showStandardInstruction: false} in
+   *  run.settings; every inscription outside them untouched), so the
+   *  legacy byte world is stable and every overlay pin (golden + cue +
+   *  colour + edits + subsets + K-series) keeps asserting yesterday's
+   *  bytes in both worlds. The gsp rows themselves are RELATIVE and
+   *  DETERMINISTIC only - no real-content hash ever lives in this tree:
+   *  the net-off equality reads the overlay GOLDEN pin of whichever world
+   *  runs it; the censuses count classes; the per-feature laws ride
+   *  synthetic in-code papers. gsp/legacy-pin runs the golden fixture
+   *  under the net-off rider and pins the OFF world - green from birth
+   *  by design, it pins yesterday. gsp/defaults runs the golden fixture
+   *  at the NEW defaults and asserts the ssi census, the strip census,
+   *  the class-exact delta, the determinism, the panel greying and the
+   *  stored-absent loader law. The fixture-less trio (ssi + shuffle-perq
+   *  + fractions) carries the always-emit law, the tri-state resolution
+   *  + replay carrier + student-view truth, and the fraction ladder +
+   *  warn + seed laws; every world-draw runs them (W1-only draws too), so
+   *  the W1 freeze re-mints at this round's regreen. Born-red: the
+   *  helper-guarded asserts read RED on the pre-build tree, the standing
+   *  rider rows stay green. World B runs every gsp row too (no
+   *  REAL_PRESENT gate anywhere). */
+  { name: 'gsp/legacy-pin', fixture: 'golden',
+    settings: { stripFormatting: false, showStandardInstruction: false },
+    run: async (paper, assert, ctx) => checkGspLegacyPin(paper, assert) },
+  { name: 'gsp/defaults', fixture: 'golden', settings: {},
+    run: async (paper, assert, ctx) => checkGspDefaults(paper, assert, ctx) },
+  { name: 'gsp/ssi', fixture: null, settings: null,
+    run: async (paper, assert, ctx) => checkGspSsi(assert) },
+  { name: 'gsp/shuffle-perq', fixture: null, settings: null,
+    run: async (paper, assert, ctx) => checkGspShufflePerq(assert) },
+  { name: 'gsp/fractions', fixture: null, settings: null,
+    run: async (paper, assert, ctx) => checkGspFractions(assert, ctx) },
+
+  /* edtex (Round V16, 8 Dec 2026 - the editor source + LaTeX pack): the
+   *  pack's four rows, registered LAST. Same born-red discipline as the
+   *  gsp family: every feature leg gates on a typeof presence check so
+   *  the rows read RED (detail 'absent at this build') before the 12-ui
+   *  + 00-i18n build lands, and GREEN the moment it does; synthetic
+   *  in-code papers only, relative + deterministic assertions, no
+   *  real-content hash ever lives in this tree; every row cleans its
+   *  OWN carrier keys in finally so the twin battery stays byte-stable.
+   *  No riders are added and no fixture is required (fixture: null -
+   *  the rows build their own papers), so both worlds run all four. */
+  { name: 'edtex/source-carriers', fixture: null, settings: null,
+    run: async (paper, assert, ctx) => checkEdtexSourceCarriers(assert) },
+  { name: 'edtex/source-verbatim', fixture: null, settings: null,
+    run: async (paper, assert, ctx) => checkEdtexSourceVerbatim(assert) },
+  { name: 'edtex/latex-inline', fixture: null, settings: null,
+    run: async (paper, assert, ctx) => checkEdtexLatexInline(assert) },
+  { name: 'edtex/untouched-relative', fixture: null, settings: null,
+    run: async (paper, assert, ctx) => checkEdtexUntouchedRelative(assert) },
+
+  /* equs (Round A, 8 Dec 2026 - the editor usability + equation
+   *  integrity pack): the pack's five rows, registered LAST. Born-red
+   *  discipline of the gsp/edtex families verbatim: every equs-new
+   *  surface (fn, class, key) gates on a typeof/behavior check so the
+   *  rows read RED ('absent at this build' / the measured mismatch)
+   *  at the pre-build tree and GREEN the moment the 05/09/12/00/css
+   *  build lands; synthetic in-code grounds only, relative +
+   *  deterministic, no real-content hash ever lives in this tree;
+   *  every row cleans its OWN stores in finally so the twin battery
+   *  stays byte-stable. cue-strip-golden is the ONE golden-keyed row
+   *  (world A only, the registry gate); the other four are
+   *  fixture:null and run in BOTH worlds. The gsp/defaults greying
+   *  census re-pin (the five dim rows -> the two colour rows) is this
+   *  round's ONE row edit: it reads RED live until the 12 build
+   *  removes the cue family's dimWhen, GREEN at the regreen. */
+  { name: 'equs/cue-strip-units', fixture: null, settings: null,
+    run: async (paper, assert, ctx) => checkEqusCueStripUnits(assert) },
+  { name: 'equs/cue-strip-golden', fixture: 'golden',
+    settings: { allCapsCueWords: true, cueWordsBoldInAnswers: false,
+      stripFormatting: true, showStandardInstruction: false },
+    run: async (paper, assert, ctx) => checkEqusCueStripGolden(paper, assert) },
+  { name: 'equs/source-button-active', fixture: null, settings: null,
+    run: async (paper, assert, ctx) => checkEqusSourceButtonActive(assert) },
+  { name: 'equs/math-naive-presentation', fixture: null, settings: null,
+    run: async (paper, assert, ctx) => checkEqusMathNaivePresentation(assert) },
+  { name: 'equs/grading-badges', fixture: null, settings: null,
+    run: async (paper, assert, ctx) => checkEqusGradingBadges(assert) },
+
+  /* accfix (Round C, 8 Dec 2026 - the acceptance fix pack): the pack's
+   *  four rows, registered LAST. Born-red discipline of the
+   *  gsp/edtex/equs families verbatim: every accfix-new surface (fn,
+   *  seat, key, wiring) gates on a typeof/behavior/presence check so
+   *  the rows read RED (the measured mismatch / 'absent at this
+   *  build') at the pre-build tree and GREEN the moment the
+   *  05/12/00-i18n build lands; synthetic in-code grounds + the REAL
+   *  parse over an artificial run-split Word file (synthetic-multi
+   *  bytes mutated in-suite via the vendored JSZip - a word split
+   *  across two runs in the stem, one in a highlighted option, one in
+   *  a plain option; ZERO new repo fixtures mint), relative +
+   *  deterministic assertions, no real-content hash ever lives in
+   *  this tree; every row cleans its OWN stores + SETTINGS in finally
+   *  so the twin battery stays byte-stable. Three fixture:null rows
+   *  (row-order, math-matrix, source-live) run in BOTH worlds;
+   *  cue-runs keys off the synthetic-multi pin (dropped in both
+   *  worlds' drives). The ONE standing-row edit of the round:
+   *  gsp/defaults row (i) re-pins the strip master's seat (RED on the
+   *  pre-move placement, GREEN at the 12-ui build); the equs
+   *  cue-strip-golden census literals re-brand measured-first at the
+   *  regreen wherever the REAL golden paper carries split words. */
+  { name: 'accfix/row-order', fixture: null, settings: null,
+    run: async (paper, assert, ctx) => checkAccfixRowOrder(assert) },
+  { name: 'accfix/cue-runs', fixture: 'synthetic-multi', settings: null,
+    run: async (paper, assert, ctx) => checkAccfixCueRuns(assert) },
+  { name: 'accfix/math-matrix', fixture: null, settings: null,
+    run: async (paper, assert, ctx) => checkAccfixMathMatrix(assert) },
+  { name: 'accfix/source-live', fixture: null, settings: null,
+    run: async (paper, assert, ctx) => checkAccfixSourceLive(assert) },
+
+  /* mathfix (Round D, 8 Dec 2026 - THE MATH EDIT-HONESTY PACK): the
+   *  round's suite, registered LAST. Born-red discipline verbatim: row
+   *  (a) gates the D surfaces (MATH_AUTHOR_TRUTH WeakMap / MATH_DRAINED
+   *  WeakSet / mathSpanTruthSync) so it reads RED ('absent at this
+   *  build') at the pre-build tree; the behavior rows read their
+   *  pre-build RED from measured wrong bytes driven through the REAL
+   *  editor stack (regions built by the app's own previewMarkup +
+   *  bindEditable, captures through the real blur listener, renders
+   *  via applyMathView per the card pass, the Sigma mint through the
+   *  standing inlineMathSpanHtml builder). The two author symptoms
+   *  reproduced live on the pristine build pointed at these rows
+   *  (paste-over-pair discard: pasted bytes lost to a stale data-raw
+   *  while the empty mint re-emitted from the cache; deletion-
+   *  resurrection: an emptied stamped span resurrected its cache -
+   *  the drive evidence banked in the round stop report). THE THREE
+   *  LAWS pinned: NO-RESURRECTION (an author deletion/emptying is
+   *  final), PASTE-ADOPT ($$..$$ display / \( .. \) inline / bare
+   *  TeX residue inline-wrapped per the equs boundary - pasted bytes
+   *  are the span's new raw truth, the stale cache dies), EMPTY-PAIR
+   *  HYGIENE (a bare-delimiter span never enters the model - no
+   *  litter on any face or the census). The two HOLD rows pin the
+   *  byte-identical healthy paths at BOTH trees (the bare plain
+   *  paste; the AUTHOR-UNTOUCHED span's standing cache contract).
+   *  fixture:null - runs in BOTH worlds. Synthetic names only; every
+   *  store key the suite writes is removed in finally, so the twin
+   *  battery stays byte-stable. */
+  { name: 'mathfix/edit-honesty', fixture: null, settings: null,
+    run: async (paper, assert, ctx) => checkMathfixEditHonesty(assert) },
+
+  /* auditfaq (Round B, 9 Dec 2026 - THE AUDIT-VISIBILITY + FAQ PACK):
+   *  the round's two surviving rows - the filter row RETIRED at
+   *  acceptpack (Round E, 9 Dec 2026): the B bar-audit dropdown + its
+   *  single-choice filter state model die whole; the row's one-change-route /
+   *  option-set / re-parse-state laws re-home LOUD in acceptpack/view
+   *  (the last-registered row). Born-red discipline verbatim: every
+   *  auditfaq-new surface (the taxonomy collector + builder, the
+   *  FAQ_SEARCH state, the FAQ folds + search + the locale re-mount)
+   *  gates on a typeof/presence/behavior check so the rows read RED
+   *  ('absent at this build' / the measured mismatch) at the
+   *  pre-build tree and GREEN the moment the 12-ui/00-i18n build
+   *  lands. Rows drive the REAL stack: a staged witness paper through
+   *  the real stores + renderAllCards (the broom-row discipline), the
+   *  real dialog open route; synthetic names only - every store key
+   *  the rows write is removed in finally, so the twin battery stays
+   *  byte-stable. fixture:null - runs in BOTH worlds. The LOUD
+   *  re-pins of the round ride the standing rows (v4-appbar THE BAR +
+   *  HELP & FAQ, v5-broom-clean (a), the i18n completeness literal +
+   *  this file's G2 ledger); the panel keeps exactly ONE reviewfold
+   *  per card so the u6/v3 hooks hold. */
+  { name: 'auditfaq/panel', fixture: null, settings: null,
+    run: async (paper, assert, ctx) => checkAuditfaqPanel(assert) },
+  { name: 'auditfaq/faq', fixture: null, settings: null,
+    run: async (paper, assert, ctx) => checkAuditfaqFaq(assert) },
+  /* acceptpack (Round E, 9 Dec 2026 - THE AUTHOR'S MORNING
+   *  ACCEPTANCE PACK): the round's rows (the three + the 10 Dec
+   *  independence rider), registered LAST (the
+   *  auditfaq filter row retired above - its laws re-home here).
+   *  Born-red discipline verbatim: acceptpack/view gates on
+   *  VIEW_NOISE (a module Set: the retired dropdown's state
+   *  successor - absent at this build), acceptpack/cue on
+   *  CUE_REAPPLY (the live-bridge const the 12-ui build mints -
+   *  absent at this build; a stale served bundle reads red through
+   *  the same gate), acceptpack/marking on DETERMINISTIC LAW
+   *  VIOLATION - the current tree mounts per-answer % inputs beside
+   *  WRONG options, takes the wrong-take as a signed field and
+   *  exports a stale positive wrong-side voice verbatim (the
+   *  advisor's 9 Dec morning evidence), so the row measures the
+   *  violation: no invented identifier. Rows drive the REAL stack:
+   *  the view row the real bar button + fieldset checkboxes + the
+   *  re-parse / bar-rebuild re-derivation; the cue row its OWN
+   *  witness document built in-page through the shipped JSZip
+   *  (twins-identical in both worlds, rowsSha parity law) + the
+   *  real settings surface (SETTING_LABELS label-text match) + the
+   *  commit chain; the marking row the real mounts on rendered cards
+   *  + the writer ladder + the export bytes. Composition-independent
+   *  payloads (booleans/digests, no composition-derived numerals)
+   *  so the twins replay holds. fixture:null - runs in BOTH
+   *  worlds. */
+  { name: 'acceptpack/view', fixture: null, settings: null,
+    run: async (paper, assert, ctx) => checkAcceptpackView(assert) },
+  { name: 'acceptpack/cue', fixture: null, settings: null,
+    run: async (paper, assert, ctx) => checkAcceptpackCue(assert) },
+  { name: 'acceptpack/marking', fixture: null, settings: null,
+    run: async (paper, assert, ctx) => checkAcceptpackMarking(assert) },
+  /* acceptpack rider #5 (10 Dec): the cue/strip independence matrix
+   *  pinned loud - the ON+ON cell (strip ON + cue ON: the cue bold
+   *  STANDS on the stripped model) can never regress. The author's
+   *  live symptom mapped to the round's own in-flight accfixes (the
+   *  composed-line cue mint + the CUE_REAPPLY replay bridge), so the
+   *  row measures the LAW, not a fresh fix: a real in-page JSZip
+   *  witness (a split-run cue word + an author-bold piece + a cue'd
+   *  option + a cue'd model answer) through the four settings cells
+   *  + the post-edit replay seat, on model + export bytes. */
+  { name: 'acceptpack/independence', fixture: null, settings: null,
+    run: async (paper, assert, ctx) => checkAcceptpackIndependence(assert) },
 ];
 
 async function checkV5BroomClean(paper, assert) {
@@ -11658,6 +12064,7 @@ async function checkV5BroomClean(paper, assert) {
     const orderIds = barRow ? Array.from(barRow.querySelector(':scope > .bar-row').children)
       .map((c) => c.id || '') : [];
     const helpAt = orderIds.indexOf('bar-help');
+    const auditAt = orderIds.indexOf('bar-audit');
     const broomAt = orderIds.indexOf('bar-broom');
     const donAt = orderIds.indexOf('bar-donate');
     const rect = btn ? btn.getBoundingClientRect() : null;
@@ -11667,14 +12074,20 @@ async function checkV5BroomClean(paper, assert) {
     /* v6 wedge amendment (theme trio, 6 Dec): the round\u2019s ONE bar
      *  item claims the open slot between the broom and the Donate
      *  anchor, so this clause\u2019s v4-era broom\u2192donate ADJACENCY is
-     *  retired in favour of Donate-LAST ordering (the broom still
-     *  follows bar-help directly, Donate still terminates the row);
+     *  retired in favour of Donate-LAST ordering (the broom now
+     *  follows the B bar-audit slot directly - itself directly
+     *  after bar-help, the B/auditfaq amendment of 9 Dec restated in
+     *  the row below; the acceptpack seat-swap amendment, Round E,
+     *  9 Dec, keeps the order intact - the slot's CONTENT swapped
+     *  (the dropdown retired; the view-menu button + its checklist
+     *  popup fill the same seat) - and Donate still terminates the
+     *  row);
      *  v6\u2019s own row asserts the between-slot itself. */
-    assert('v5-broom-clean: (a) THE SLOT + THE ARM - the broom is the bar\u2019s ONE new member: a button.bar-item in the v4 manifest\u2019s own open slot (immediately after bar-help, before bar-donate with Donate still LAST \u2014 the v6 amendment, 6 Dec: the theme trio\u2019s own icon-only bar item now owns the slot between the broom and the Donate anchor, so the v4-era broom\u2192donate ADJACENCY retired; the sequence spirit \u2014 help, broom, \u2026, Donate LAST \u2014 stands), icon-only like the Donate anchor and named at every tier by the round\u2019s ui.broom.label aria belt, resting un-armed and clearing the 44px floor, and click-1 ARMS ONLY: the armed look class, aria-pressed true, ONE non-blocking status toast (role=status, hidden off, the round\u2019s ui.broom.toast verbatim, fixed and pointer-events none, never a dialog, the open-dialog count unmoved) while not one byte moves (the files, the papers and the staged export all unchanged - pure chrome until the second click)',
+    assert('v5-broom-clean: (a) THE SLOT + THE ARM - the broom is the bar\u2019s ONE new member: a button.bar-item in the v4 manifest\u2019s own open slot (immediately after the B bar-audit slot, itself directly after bar-help \u2014 the acceptpack amendment, Round E, 9 Dec, ORDER-ONLY: the seat\u2019s CONTENT swapped at the same slot (the B dropdown retired; the view-menu button + its fourteen-chip icon-checklist popup now fill it) while the seat itself never moved, so the broom\u2019s adjacency holds at BOTH trees \u2014 the disclosed GREEN re-pin, no wedge, no v6 cascade; the v6 trilogy broom \u2192 theme \u2192 Donate stands; the sequence spirit \u2014 help, view-menu seat, broom, theme, Donate LAST \u2014 stands), before bar-donate with Donate still LAST \u2014 the v6 amendment, 6 Dec: the theme trio\u2019s own icon-only bar item now owns the slot between the broom and the Donate anchor, so the v4-era broom\u2192donate ADJACENCY retired; the sequence spirit \u2014 help, broom, \u2026, Donate LAST \u2014 stands), icon-only like the Donate anchor and named at every tier by the round\u2019s ui.broom.label aria belt, resting un-armed and clearing the 44px floor, and click-1 ARMS ONLY: the armed look class, aria-pressed true, ONE non-blocking status toast (role=status, hidden off, the round\u2019s ui.broom.toast verbatim, fixed and pointer-events none, never a dialog, the open-dialog count unmoved) while not one byte moves (the files, the papers and the staged export all unchanged - pure chrome until the second click)',
       !!btn && btn.tagName === 'BUTTON' && btn.type === 'button' &&
         btn.classList.contains('bar-item') &&
         btn.getAttribute('aria-label') === uiT('ui.broom.label') &&
-        helpAt >= 0 && broomAt === helpAt + 1 && donAt > broomAt &&
+        helpAt >= 0 && auditAt === helpAt + 1 && broomAt === auditAt + 1 && donAt > broomAt &&
         orderIds[orderIds.length - 1] === 'bar-donate' &&
         !!rect && rect.width >= 43.5 && rect.height >= 43.5 &&
         FILES.length === filesBefore && PAPERS.length === papersBefore &&
@@ -11877,7 +12290,7 @@ async function checkV4fMarksDisplay(paper, assert) {
       initClean && emptyWarn && typedClean && zeroClean,
       JSON.stringify({ initClean: initClean, emptyWarn: emptyWarn,
         typedClean: typedClean, zeroClean: zeroClean }));
-    /* ---- (c) the chips: ONE neutral marks chip on the MCQ summary, after
+    /* ---- (c) the chips: ONE glyph-led marks chip on the MCQ summary (rider #3's registry glyph precedes the voice), after
      * the snippet and before the style chip; essays keep their one qtype
      * chip and gain no marks chip; the real-DOM quartet flip proves the
      * re-point (the resolver's 10 against the stale parse grade 5), and
@@ -11888,12 +12301,12 @@ async function checkV4fMarksDisplay(paper, assert) {
     const chipsA1 = sA1 ? Array.from(sA1.children).filter((n) => n.classList.contains('chip')) : [];
     const chipsB1 = sB1 ? Array.from(sB1.children).filter((n) => n.classList.contains('chip')) : [];
     const chipOrderOk = chipsA1.length >= 2 &&
-      chipsA1[0].textContent === uiT('ui.folds.marks-chip', resolvedDisplayMarks(byid('A1', 'multichoice'))) &&
+      chipsA1[0].textContent === VIEW_NOISE_GLYPHS.marks + uiT('ui.folds.marks-chip', resolvedDisplayMarks(byid('A1', 'multichoice'))) &&
       chipsA1[0].previousElementSibling === sA1.querySelector('.note') &&
       chipsA1[0].nextElementSibling === chipsA1[1] &&
       chipsA1[1].getAttribute('class') !== 'chip';
     const qtypeOk = resB1 === qB1.grade && !!sB1.querySelector('.qtype') &&
-      sB1.querySelector('.qtype').textContent === uiT('ui.folds.essay-qtype', resB1);
+      sB1.querySelector('.qtype').textContent === VIEW_NOISE_GLYPHS.marks + uiT('ui.folds.essay-qtype', resB1);
     const noEssayChip = chipsB1.every((n) => n.textContent !== uiT('ui.folds.marks-chip', resB1));
     if (panelOf() && panelOf().hidden) { document.getElementById('bar-settings').click(); await settle(); }
     if (foldsOf().length && !foldsOf()[0].open)
@@ -11906,15 +12319,15 @@ async function checkV4fMarksDisplay(paper, assert) {
     await settle(); await settle();
     const qB1f = byid('B1', 'essay');
     const chipFlip = !!summaryOf('B1') &&
-      summaryOf('B1').querySelector('.qtype').textContent === uiT('ui.folds.essay-qtype', 10) &&
+      summaryOf('B1').querySelector('.qtype').textContent === VIEW_NOISE_GLYPHS.marks + uiT('ui.folds.essay-qtype', 10) &&
       qB1f.grade === 5 && resolvedDisplayMarks(qB1f) === 10;
     const saqBack = await flipCheck('marksFromTextSaq', true);
     const defZero = await setNum('marksSaqDefault', 0);
     await settle(); await settle();
     const qB1r = byid('B1', 'essay');
-    const chipBack = !!summaryOf('B1') &&
+    const chipBack = !!summaryOf('B1') &&   /* v4f re-pin (10 Dec): the qtype voice is glyph-led here exactly as at chipFlip - the sixteenth seat the sweep caught */
       summaryOf('B1').querySelector('.qtype').textContent ===
-        uiT('ui.folds.essay-qtype', resolvedDisplayMarks(qB1r)) &&
+        VIEW_NOISE_GLYPHS.marks + uiT('ui.folds.essay-qtype', resolvedDisplayMarks(qB1r)) &&
       resolvedDisplayMarks(qB1r) === 5;
     const gridHome = SETTINGS.marksFromTextSaq === true && SETTINGS.marksSaqDefault === 0 &&
       SETTINGS.marksFromTextMcq === false && SETTINGS.marksMcqDefault === 1;
@@ -12317,7 +12730,7 @@ async function checkV4gMarksProvenance(paper, assert) {
     const resA1 = resolvedDisplayMarks(qA1);
     const assumeA1 = uiT('ui.folds.marks-assumed', resA1);
     const chipHome = !!vA1 && vA1.className === 'chip warn mkv' &&
-      vA1.textContent === uiT('ui.folds.marks-chip', resA1) &&
+      vA1.textContent === VIEW_NOISE_GLYPHS.marks + uiT('ui.folds.marks-chip', resA1) &&
       vA1.previousElementSibling === snA1 &&
       getComputedStyle(vA1).borderStyle === 'dashed';
     const cueRestated = !!vA1 && vA1.title === assumeA1 &&
@@ -12334,7 +12747,7 @@ async function checkV4gMarksProvenance(paper, assert) {
     const qA1f = byid('A1', 'multichoice'), vA1f = voiceOf('A1');
     const agreeF = !!vA1f && vA1f.className ===
       'chip ' + familyOf(resolvedMarksSource(qA1f)) + ' mkv' &&
-      vA1f.textContent === uiT('ui.folds.marks-chip', resolvedDisplayMarks(qA1f));
+      vA1f.textContent === VIEW_NOISE_GLYPHS.marks + uiT('ui.folds.marks-chip', resolvedDisplayMarks(qA1f));
     await flipCheck('marksFromTextMcq', false);
     await settle(); await settle();
     const totalHome = totalNumber();
@@ -12345,7 +12758,7 @@ async function checkV4gMarksProvenance(paper, assert) {
     const manualOk = !!qA1m && qA1m.sessionMarks === 7 && !!vA1m &&
       vA1m.className === 'chip manual mkv' && !vA1m.title &&
       vA1m.getAttribute('aria-label') === null &&
-      vA1m.textContent === uiT('ui.folds.marks-chip', 7) &&
+      vA1m.textContent === VIEW_NOISE_GLYPHS.marks + uiT('ui.folds.marks-chip', 7) &&
       getComputedStyle(vA1m).borderStyle === 'none' &&
       totalNumber() === totalHome + 6;
     const killA1 = inputOf('A1');
@@ -12355,7 +12768,7 @@ async function checkV4gMarksProvenance(paper, assert) {
     const homeBack = !!qA1k && !('sessionMarks' in qA1k) && !!vA1k &&
       vA1k.className === 'chip warn mkv' && totalNumber() === totalHome &&
       vA1k.title === uiT('ui.folds.marks-assumed', resolvedDisplayMarks(qA1k));
-    assert('v4g-marks-provenance: (b) the MCQ voice PAINTS its rung and the gaps are LAW \u2014 at the DEFAULT grid the marks chip reads the standing warn family with the ONE dashed cue + the title/aria restatement (ui.folds.marks-assumed), the (N marks) text byte-identical, the canonical position right after the snippet, and the two flow-native gaps (qname\u2192snippet, snippet\u2192voice) at or over 4px computed; flipping marksFromTextMcq ON through the real panel keeps the chip in AGREEMENT with the helper whatever the stem carries; a typed 7 commits through the byte-frozen change lane to the manual family (cue and restatement gone, text the resolved 7, the card total +6) and the blank kill restores the home warn voice and the total',
+    assert('v4g-marks-provenance: (b) the MCQ voice PAINTS its rung and the gaps are LAW \u2014 at the DEFAULT grid the marks chip reads the standing warn family with the ONE dashed cue + the title/aria restatement (ui.folds.marks-assumed), the (N marks) glyph-led text byte-identical (rider #3\u2019s registry glyph precedes the voice), the canonical position right after the snippet, and the two flow-native gaps (qname\u2192snippet, snippet\u2192voice) at or over 4px computed; flipping marksFromTextMcq ON through the real panel keeps the chip in AGREEMENT with the helper whatever the stem carries; a typed 7 commits through the byte-frozen change lane to the manual family (cue and restatement gone, text the resolved 7, the card total +6) and the blank kill restores the home warn voice and the total',
       chipHome && cueRestated && gapName >= 4 && gapSnip >= 4 && mcqOnOk && agreeF && manualOk && homeBack,
       JSON.stringify({ chipHome: chipHome, cueRestated: cueRestated, gapName: gapName,
         gapSnip: gapSnip, mcqOnOk: mcqOnOk, agreeF: agreeF, manualOk: manualOk,
@@ -12367,7 +12780,7 @@ async function checkV4gMarksProvenance(paper, assert) {
     const snB1 = sB1 ? sB1.querySelector('.note') : null;
     const voiceHome = !!vB1 && vB1.className === 'qtype ok mkv' &&
       vB1.previousElementSibling === snB1 &&
-      vB1.textContent === uiT('ui.folds.essay-qtype', resolvedDisplayMarks(qB1)) &&
+      vB1.textContent === VIEW_NOISE_GLYPHS.marks + uiT('ui.folds.essay-qtype', resolvedDisplayMarks(qB1)) &&
       getComputedStyle(vB1).borderStyle === 'none' && !vB1.title;
     const noMarksChipB1 = sB1 ? Array.from(sB1.querySelectorAll('.chip')).every((n) =>
       n.textContent !== uiT('ui.folds.marks-chip', resolvedDisplayMarks(qB1))) : false;
@@ -12377,7 +12790,7 @@ async function checkV4gMarksProvenance(paper, assert) {
     await settle(); await settle();
     const qB1f = byid('B1', 'essay'), vB1f = voiceOf('B1');
     const warnCue = !!vB1f && vB1f.className === 'qtype warn mkv' &&
-      vB1f.textContent === uiT('ui.folds.essay-qtype', 10) &&
+      vB1f.textContent === VIEW_NOISE_GLYPHS.marks + uiT('ui.folds.essay-qtype', 10) &&
       getComputedStyle(vB1f).borderStyle === 'dashed' &&
       vB1f.title === uiT('ui.folds.marks-assumed', 10) &&
       vB1f.getAttribute('aria-label') === uiT('ui.folds.marks-assumed', 10);
@@ -12386,7 +12799,7 @@ async function checkV4gMarksProvenance(paper, assert) {
     await settle(); await settle();
     const qB1r = byid('B1', 'essay'), vB1r = voiceOf('B1');
     const homeBackB1 = !!vB1r && vB1r.className === 'qtype ok mkv' &&
-      vB1r.textContent === uiT('ui.folds.essay-qtype', resolvedDisplayMarks(qB1r));
+      vB1r.textContent === VIEW_NOISE_GLYPHS.marks + uiT('ui.folds.essay-qtype', resolvedDisplayMarks(qB1r));
     const staged = byid('B1', 'essay');
     staged.flags.push({ code: 'V4G-GAP' });
     scheduleRerender(live());
@@ -13665,6 +14078,3468 @@ async function checkV4jSvCrop(paper, assert) {
     for (const node of Array.from(cards.children)) node.remove();
     for (const node of saved) cards.append(node);
   }
+}
+
+/* ====== gsp (Round V15, 7 Dec 2026): the grading + settings pack \u2014 the
+ *  five suites' checkers, defined beside the runner, registered LAST in
+ *  SELFTEST_SUITES. LAWS: every row is RELATIVE + DETERMINISTIC only \u2014 no
+ *  real-content hash ever lives in this tree. The net-off equalities read
+ *  the overlay GOLDEN pin of whichever world runs them (checkGoldenWriter's
+ *  overlay-agnostic idiom); the censuses count classes; the per-feature
+ *  laws ride synthetic in-code papers whose bytes are assertable by
+ *  construction. BORN-RED: at the pre-build draw the value-table asserts
+ *  read RED (the writer still hardcodes <showstandardinstruction>0, the
+ *  parse still keeps every author format, applySessionEdits writes none
+ *  of the new carrier fields, the new helpers + panel rows do not exist)
+ *  \u2014 and gsp/legacy-pin is green from birth BY DESIGN: it pins yesterday,
+ *  proving the rider world byte-safe the moment the registration itself
+ *  lands. World B runs the fixtureless rows + every synthetic-keyed row on
+ *  its own staged ground (its registry holds the nine synthetics only); the
+ *  golden-keyed rows (gsp/legacy-pin, gsp/defaults, and every standing
+ *  golden/* row) skip it by the registry gate - the standing world-B law. */
+
+/* gsp census A: the paper-derived FORMATTING census \u2014 the strip's exact
+ *  target set, OPEN-tag counts only: real author <strong> bolds, the cue
+ *  marker form <strong data-cue>, <em>, <u>, painted colour spans
+ *  (<span style="color:#\u2026">) and the invisible paint markers
+ *  (<span data-c="\u2026">). Nothing else \u2014 the preserved set is never
+ *  counted here (see gspPreservedCensus below). */
+function gspFormatCensus(paper) {
+  const c = { strong: 0, cueStrong: 0, em: 0, u: 0, colSpan: 0, marker: 0 };
+  const walk = (html) => {
+    if (typeof html !== 'string' || !html) return;
+    c.strong += (html.match(/<strong>/g) || []).length;
+    c.cueStrong += (html.match(/<strong data-cue>/g) || []).length;
+    c.em += (html.match(/<em>/g) || []).length;
+    c.u += (html.match(/<u>/g) || []).length;
+    c.colSpan += (html.match(/<span style="color:#/g) || []).length;
+    c.marker += (html.match(/<span data-c="/g) || []).length;
+  };
+  for (const q of (paper && paper.questions) || []) {
+    walk(q.html); walk(q.graderInfo);
+    for (const o of q.options || []) walk(o.html);
+  }
+  c.total = c.strong + c.cueStrong + c.em + c.u + c.colSpan + c.marker;
+  return c;
+}
+
+/* gsp census B: the PRESERVED set \u2014 the markup the strip never touches:
+ *  sub, sup, br, the w2m-math spans, imgs and tables. The strip law keeps
+ *  every class byte-identical; gsp/defaults asserts the counts EQUAL across
+ *  the stripped and the unstripped parses of the same bytes. */
+function gspPreservedCensus(paper) {
+  const c = { sub: 0, sup: 0, br: 0, math: 0, img: 0, table: 0 };
+  const walk = (html) => {
+    if (typeof html !== 'string' || !html) return;
+    c.sub += (html.match(/<sub>/g) || []).length;
+    c.sup += (html.match(/<sup>/g) || []).length;
+    c.br += (html.match(/<br\b/g) || []).length;
+    c.math += (html.match(/class="w2m-math"/g) || []).length;
+    c.img += (html.match(/<img\b/g) || []).length;
+    c.table += (html.match(/<table\b/g) || []).length;
+  };
+  for (const q of (paper && paper.questions) || []) {
+    walk(q.html); walk(q.graderInfo);
+    for (const o of q.options || []) walk(o.html);
+  }
+  c.total = c.sub + c.sup + c.br + c.math + c.img + c.table;
+  return c;
+}
+
+/* gsp/legacy-pin: the strongest OFF law, green from birth by design \u2014 the
+ *  golden fixture parsed under the EXPLICIT net-off riders
+ *  ({stripFormatting:false, showStandardInstruction:false}) must export its
+ *  world's own GOLDEN pin byte-exact, and its model must still carry the
+ *  paper-derived formatting the strip would otherwise remove: the rider
+ *  world is byte-faithful legacy behaviour, re-proven after every round. */
+async function checkGspLegacyPin(paper, assert) {
+  const xml = buildMoodleXml(paper);
+  const sha = sha256Text(xml);
+  assert('gsp/legacy-pin: (a) THE NET-OFF BYTE LAW \u2014 under the explicit riders {stripFormatting:false, showStandardInstruction:false} the golden export equals THIS world\'s own overlay GOLDEN pin byte-exact (overlay-value-agnostic: world A measures its real pin, world B its staged twin; the strip never ran, the writer wrote the standing 0)',
+    !!GOLDEN.moodleXmlSha256 && sha === GOLDEN.moodleXmlSha256,
+    'pin=' + (GOLDEN.moodleXmlSha256 || '(absent)').slice(0, 12) + '\u2026 got=' + sha.slice(0, 12) + '\u2026');
+  const c = gspFormatCensus(paper);
+  assert('gsp/legacy-pin: (b) the net-off PARSE keeps the paper-derived formatting (the strip census > 0 on this world\'s golden model: author strongs / cue markers / ems / underlines / painted colour spans all survive strip-OFF) \u2014 the OFF world is byte-faithful legacy behaviour',
+    c.total > 0, 'census=' + JSON.stringify(c));
+}
+
+/* gsp/defaults: the NEW default world \u2014 the golden fixture parsed at the
+ *  new defaults (strip ON, ssi ON, seeding 0) and asserted RELATIVE +
+ *  DETERMINISTIC ONLY: the defaults law, the determinism twin, the ssi
+ *  census (relative to THIS paper's own MCQ count), the all-zero strip
+ *  census, the preservation equality against the net-off twin
+ *  (ctx.papers['golden'], the golden/default row's own parse), the
+ *  net-off grounding of the delta base (the twin exported at explicit
+ *  net-off equals the overlay pin), the exact line-class delta census
+ *  (every MCQ <showstandardinstruction> flips 0->1 + every diff line the
+ *  strip emptied \u2014 no other classes, no line drift), and the panel
+ *  greying + placement law. */
+async function checkGspDefaults(paper, assert, ctx) {
+  const twin = ctx && ctx.papers && ctx.papers['golden'];
+  assert('gsp/defaults: (a) THE DEFAULTS LAW \u2014 the three new DEFAULT_SETTINGS fields read exactly the ratified defaults: showStandardInstruction true (the stored-absent world reads 1: the loader copies only DEFAULT-known keys, and self-test never reads storage), stripFormatting true, defaultNegativePercent 0 (no seed)',
+    DEFAULT_SETTINGS.showStandardInstruction === true &&
+      DEFAULT_SETTINGS.stripFormatting === true &&
+      typeof DEFAULT_SETTINGS.defaultNegativePercent === 'number' &&
+      DEFAULT_SETTINGS.defaultNegativePercent === 0,
+    JSON.stringify({ ssi: DEFAULT_SETTINGS.showStandardInstruction,
+      strip: DEFAULT_SETTINGS.stripFormatting, dnp: DEFAULT_SETTINGS.defaultNegativePercent }));
+
+  const xml1 = buildMoodleXml(paper);
+  const xml2 = buildMoodleXml(paper);
+  assert('gsp/defaults: (b) DETERMINISM \u2014 two builds of the same stripped parse under the same settings are byte-equal (the new default world is asserted relatively + deterministically: no fixed hash lives in this tree)',
+    xml1 === xml2,
+    sha256Text(xml1).slice(0, 12) + '\u2026 vs ' + sha256Text(xml2).slice(0, 12) + '\u2026');
+  console.log('WRITER_XML_SHA256 gsp-defaults ' + sha256Text(xml1));
+
+  const mcqCount = effectiveQuestions(paper)
+    .filter((q) => q.type === 'multichoice').length;
+  const oneN = (xml1.match(/<showstandardinstruction>1<\/showstandardinstruction>/g) || []).length;
+  const zeroN = (xml1.match(/<showstandardinstruction>0<\/showstandardinstruction>/g) || []).length;
+  assert('gsp/defaults: (c) THE SSI CENSUS (relative) \u2014 at the new defaults every MCQ question (this paper measures ' + mcqCount + ') emits <showstandardinstruction>1</showstandardinstruction> and none emits 0 (the old default world wrote the standing 0 on every one of them; the essays never carry the element)',
+    mcqCount > 0 && oneN === mcqCount && zeroN === 0,
+    'mcq=' + mcqCount + ' ones=' + oneN + ' zeros=' + zeroN);
+
+  const sC = gspFormatCensus(paper);
+  assert('gsp/defaults: (d) THE STRIP CENSUS \u2014 the format set is ALL-ZERO on every model html surface of this parse (author strongs, cue markers, ems, underlines, painted colour spans and paint markers: strip-ON removes every paper-derived format from stems, options and graderInfo alike)',
+    sC.total === 0, 'census=' + JSON.stringify(sC));
+
+  const tC = twin ? gspFormatCensus(twin) : null;
+  assert('gsp/defaults: (e) the net-off twin (ctx.papers[\'golden\'], the golden/default row\'s own parse) still carries the paper-derived formatting (census > 0) \u2014 the delta below measures real work: classes the strip actually removes on this fixture',
+    !!tC && tC.total > 0, tC ? 'twin census=' + JSON.stringify(tC) : 'twin model missing');
+
+  const pS = gspPreservedCensus(paper);
+  const pT = twin ? gspPreservedCensus(twin) : null;
+  assert('gsp/defaults: (f) THE PRESERVATION LAW \u2014 sub/sup/br/w2m-math/img/table counts IDENTICAL across the stripped and the unstripped parses of the same fixture bytes (the strip unwraps formatting only; the kept set is untouched; this paper\'s equations stay carried: math > 0)',
+    JSON.stringify(pS) === JSON.stringify(pT) && pS.math > 0 && pS.total > 0,
+    'stripped=' + JSON.stringify(pS) + ' twin=' + JSON.stringify(pT));
+
+  /* the net-off ground: the twin exported with the toggles explicitly OFF
+   * is byte-today \u2014 the same law gsp/legacy-pin pins at the parse level,
+   * proven here at the writer level against THIS world's own golden pin,
+   * so the delta census below stands on an authenticated base. */
+  const keepSsi = SETTINGS.showStandardInstruction;
+  let e0 = null;
+  try {
+    SETTINGS.showStandardInstruction = false;
+    if (twin) e0 = buildMoodleXml(twin);
+  } finally { SETTINGS.showStandardInstruction = keepSsi; }
+  assert('gsp/defaults: (g) THE NET-OFF GROUND \u2014 the twin exported at explicit net-off equals THIS world\'s own GOLDEN pin byte-exact (the base of the delta census is authenticated yesterday: strip never ran, ssi wrote 0)',
+    !!twin && !!e0 && !!GOLDEN.moodleXmlSha256 &&
+      sha256Text(e0) === GOLDEN.moodleXmlSha256,
+    'pin=' + (GOLDEN.moodleXmlSha256 || '(absent)').slice(0, 12) + '\u2026' +
+      ' got=' + (e0 ? sha256Text(e0).slice(0, 12) : '(none)') + '\u2026');
+
+  const A = (e0 || '').split('\n'), B = xml1.split('\n');
+  let ssiDiffs = 0, stripDiffs = 0;
+  const otherLines = [];
+  const lineEq = A.length === B.length;
+  /* gsp hardening (live first-red find, world A drive, 8 Dec): the
+   *  visible-text compare is CDATA-AWARE now. The naive whole-line
+   *  tagless pass ate from the CDATA's opening '<!' to the FIRST real
+   *  tag's '>' whenever a stem carried formatting inside its CDATA
+   *  (the golden's 'n-octanol' em), mangling the comparison and
+   *  misfiling a perfectly stripped line as residue. Inside the CDATA
+   *  interior the tagless regex is exact (the writer escapes every
+   *  content '<'), and lines with no CDATA keep the whole-line form.
+   *  No runtime behaviour changes - the strip itself proved
+   *  byte-correct at the live measure (the em unwrapped to 'n', the
+   *  visible text held); this is the census window seeing truly. */
+  const innerOf = (s) => {
+    const i0 = s.indexOf('<![CDATA[');
+    if (i0 < 0) return s;
+    const i1 = s.indexOf(']]>', i0);
+    return i1 > i0 ? s.slice(i0 + 9, i1) : s;
+  };
+  const visible = (s) => innerOf(s).replace(/<[^>]*>/g, '');
+  if (lineEq) {
+    for (let i = 0; i < A.length; i++) {
+      if (A[i] === B[i]) continue;
+      if (/^ {4}<showstandardinstruction>0<\/showstandardinstruction>$/.test(A[i]) &&
+          /^ {4}<showstandardinstruction>1<\/showstandardinstruction>$/.test(B[i])) {
+        ssiDiffs++; continue;
+      }
+      const fRe = /<strong|<em>|<u>|<span style="color:#|<span data-c="/g;
+      const f0 = (A[i].match(fRe) || []).length;
+      const f1 = (B[i].match(fRe) || []).length;
+      if (f1 === 0 && f0 > 0 && visible(A[i]) === visible(B[i])) {
+        stripDiffs++; continue;
+      }
+      otherLines.push(i + ': ' + A[i].slice(0, 60));
+    }
+  }
+  assert('gsp/defaults: (h) THE DELTA CENSUS, exact \u2014 the default-world export minus the net-off export differs line-for-line by EXACTLY the two licensed classes: every MCQ <showstandardinstruction> line flips 0->1 (one per MCQ) and every html line the strip emptied (formatting tags gone, visible text byte-identical); no line-count drift, no unclassified residue',
+    !!twin && !!e0 && lineEq && ssiDiffs === mcqCount &&
+      stripDiffs >= 1 && otherLines.length === 0,
+    JSON.stringify({ lineEq: lineEq, ssiDiffs: ssiDiffs, wantSsi: mcqCount,
+      stripDiffs: stripDiffs, other: otherLines.slice(0, 3) }));
+
+  /* the greying + placement leg: the panel at the new defaults, real DOM,
+   * census-asserted (schema introspection is impossible \u2014 PANEL_SCHEMA is
+   * function-local). equs (Round A, 8 Dec 2026) re-derives the law: while
+   * strip is ON the TWO colour rows render disabled (their product is
+   * parse-time-removed formatting); the cue family rows stay LIVE (their
+   * product applies ON TOP of the stripped model \u2014 the cue/strip
+   * decoupling); the marking-detection rows stay live (flags compute
+   * pre-strip); ONE master click re-enables every formatting row live (the
+   * refresher re-evaluates without a rebuild) and clicks back; the three
+   * new rows sit where ratified. The finally belt rebuilds the app panel
+   * (the swap-never-stack law) so no residue outlives the row. */
+  const grey = (() => {
+    try {
+      buildSettingsPanel();
+      const panel = document.querySelector('#settings');
+      const rowOf = (key) => {
+        const lbl = SETTING_LABELS[key];
+        if (!lbl) return null;
+        return Array.from(panel.querySelectorAll('label'))
+          .find((l) => (l.textContent || '').indexOf(lbl) === 0) || null;
+      };
+      const rowInput = (key) => {
+        const row = rowOf(key);
+        if (!row) return null;
+        const own = row.querySelector('input');
+        if (own) return own;
+        const sib = row.nextElementSibling;
+        return sib && sib.tagName === 'INPUT' ? sib : null;
+      };
+      const order = Array.from(panel.querySelectorAll('input'));
+      const idx = (key) => { const i = rowInput(key); return i ? order.indexOf(i) : -1; };
+      /* equs (Round A, 8 Dec 2026): the cue family left the strip greying
+       *  (its product applies ON TOP of the stripped model); the census
+       *  now counts the colour pair alone, the cue rows pin LIVENESS. */
+      const dims = ['colourQuestionText', 'colourAnswerOptions'];
+      const cueRows = ['allCapsCueWords', 'cueWordsBoldInAnswers', 'emphasisWords'];
+      const dAll = (want) => dims.every((k) => {
+        const i = rowInput(k); return !!i && i.disabled === want; });
+      const strip = rowInput('stripFormatting');
+      /* gsp hardening (live first-red find, world A drive, 8 Dec): the
+       *  census counts the SETTINGS rows' own inputs alone. The third
+       *  part-fold carries one per-paper grouping block keyed
+       *  [data-file] (the v2 law), and those blocks' order radios
+       *  render disabled for single-type papers - legitimate DOM, but
+       *  never a greying rider; two such papers in the 15-fixture world
+       *  read census 7 against the law's TWO (and st2's zero). Scoped
+       *  out on every state, so the law measures the strip's own
+       *  riders only. */
+      const census = () => Array.from(panel.querySelectorAll('input:disabled'))
+        .filter((x) => !x.closest('[data-file]')).length;
+      const st1 = {
+        strip: !!strip && strip.checked === true && strip.disabled === false,
+        dAll: dAll(true),
+        census: census(),
+        live: ['detectRedFlags', 'detectShading'].every((k) => {
+          const i = rowInput(k); return !!i && i.disabled === false; }),
+        cueLive: cueRows.every((k) => {
+          const i = rowInput(k); return !!i && i.disabled === false; }),
+      };
+      if (strip) strip.click();
+      const st2 = { setting: SETTINGS.stripFormatting === false,
+        dNone: dAll(false),
+        census: census() === 0 };
+      if (strip) strip.click();
+      const st3 = { setting: SETTINGS.stripFormatting === true,
+        dAll: dAll(true),
+        census: census() };
+      const st4 = {
+        /* accfix (Round C, 8 Dec 2026): the STRIP MASTER'S SEAT RE-PINNED
+         * by the author's acceptance fix - it left the head of the
+         * conversion family (between mathView and the cue family, the
+         * V15 ratification) and now sits AFTER the whole cue family,
+         * DIRECTLY BEFORE the two colour rows it greys (the master beside
+         * its subjects). The old stripInConversionBeforeCue clause is
+         * SUPERSEDED - this row read RED on the pre-build tree by design
+         * (the born-red of item 1), GREEN the moment the 12-ui move
+         * lands. The greying law itself (st1-st3) never moves. */
+        stripAfterCueBeforeColours: idx('stripFormatting') > idx('emphasisWords') &&
+          idx('stripFormatting') < idx('colourQuestionText') &&
+          idx('colourQuestionText') < idx('colourAnswerOptions'),
+        ssiBesideShuffle: idx('showStandardInstruction') > idx('shuffleAnswers') &&
+          idx('showStandardInstruction') < idx('capitaliseAnswers'),
+        dnpAfterMinOptions: idx('defaultNegativePercent') > idx('minOptions'),
+        dnpValue: (function (k) {
+          const i = rowInput(k); return i ? String(i.value) : '(absent)'; })('defaultNegativePercent'),
+        wired: ['showStandardInstruction', 'stripFormatting', 'defaultNegativePercent']
+          .every((k) => !!SETTING_LABELS[k]),
+      };
+      return { st1: st1, st2: st2, st3: st3, st4: st4 };
+    } finally {
+      try { buildSettingsPanel(); } catch (e) { /* a belt never throws */ }
+    }
+  })();
+  assert('gsp/defaults: (i) THE GREYING + PLACEMENT LAW, accfix-re-pinned \u2014 while strip is ON the TWO colour rows render DISABLED (colourQuestionText + colourAnswerOptions: their product is parse-time-removed formatting; input.disabled, exactly 2 disabled inputs on the panel) while the cue family rows stay LIVE (allCapsCueWords + its sub cueWordsBoldInAnswers + emphasisWords: their product applies ON TOP of the stripped model \u2014 the cue/strip decoupling) and the marking-detection rows stay live (the flags compute pre-strip) and the master row itself stays editable + checked; ONE master click re-enables every formatting row live (refreshers re-evaluate, no rebuild) and clicks back to 2; placement accfix-ratified (superseding the V15 before-the-cue clause): stripFormatting AFTER the whole cue family (after emphasisWords), directly before the two colour rows it greys \u2014 the master beside its subjects \u2014 the colour pair adjacent; showStandardInstruction beside shuffleAnswers (after it, before capitaliseAnswers), defaultNegativePercent after minOptions reading 0; all three keys wired into SETTING_LABELS',
+    grey.st1.strip && grey.st1.dAll && grey.st1.census === 2 && grey.st1.live && grey.st1.cueLive &&
+      grey.st2.setting && grey.st2.dNone && grey.st2.census &&
+      grey.st3.setting && grey.st3.dAll && grey.st3.census === 2 &&
+      grey.st4.stripAfterCueBeforeColours && grey.st4.ssiBesideShuffle &&
+      grey.st4.dnpAfterMinOptions && grey.st4.dnpValue === '0' && grey.st4.wired,
+    JSON.stringify(grey));
+}
+
+/* gsp/ssi: the SHOWSTANDARDINSTRUCTION law on a synthetic paper (2 MCQs +
+ *  1 essay, in-code bytes, assertable by construction): ALWAYS-EMIT \u2014
+ *  every MCQ question carries the element under BOTH settings with the
+ *  digit per the setting (1 on / 0 off; the old writer hard-coded 0), the
+ *  essays never carry one, and the two exports differ only by the digit.
+ *  The stored-absent law (default reads 1) is asserted by gsp/defaults
+ *  leg (a); this row pins the always-emit behaviour itself. */
+async function checkGspSsi(assert) {
+  const mkPaper = () => ({ meta: { moduleCode: 'GSP' }, questions: [
+    { id: 'A1', type: 'multichoice', name: 'A1', html: 'Which one?',
+      options: [ { html: 'one', correct: true }, { html: 'two' } ] },
+    { id: 'A2', type: 'multichoice', name: 'A2', html: 'Pick the two.',
+      options: [ { html: 'x', correct: true }, { html: 'y', correct: true },
+        { html: 'z' } ] },
+    { id: 'B1', type: 'essay', name: 'B1', html: 'Discuss.' } ] });
+  const count = (xml, needle) => xml.split(needle).length - 1;
+  const keep = SETTINGS.showStandardInstruction;
+  let onXml = '', offXml = '';
+  try {
+    SETTINGS.showStandardInstruction = true;
+    onXml = buildMoodleXml(mkPaper());
+    SETTINGS.showStandardInstruction = false;
+    offXml = buildMoodleXml(mkPaper());
+  } finally { SETTINGS.showStandardInstruction = keep; }
+  const essaySeg = (xml) => xml.slice(xml.indexOf('type="essay"'));
+  assert('gsp/ssi: (a) ALWAYS-EMIT \u2014 every MCQ question (2 on this paper) carries the <showstandardinstruction> element under BOTH settings, the digit per the setting (ON: 2 one-forms + 0 zero-forms; OFF: 0 one-forms + 2 zero-forms) and the element total never moves (the writer flips the value, never adds or removes a line)',
+    count(onXml, '<showstandardinstruction>1</showstandardinstruction>') === 2 &&
+      count(onXml, '<showstandardinstruction>0</showstandardinstruction>') === 0 &&
+      count(offXml, '<showstandardinstruction>1</showstandardinstruction>') === 0 &&
+      count(offXml, '<showstandardinstruction>0</showstandardinstruction>') === 2 &&
+      count(onXml, '<showstandardinstruction>') === 2 &&
+      count(offXml, '<showstandardinstruction>') === 2 && onXml !== offXml,
+    JSON.stringify({ onOne: count(onXml, '<showstandardinstruction>1</showstandardinstruction>'),
+      onZero: count(onXml, '<showstandardinstruction>0</showstandardinstruction>'),
+      offOne: count(offXml, '<showstandardinstruction>1</showstandardinstruction>'),
+      offZero: count(offXml, '<showstandardinstruction>0</showstandardinstruction>') }));
+  assert('gsp/ssi: (b) THE ESSAY LAW \u2014 the essay block carries no showstandardinstruction element under either setting (the toggle is an MCQ law; essays keep their standing block bytes)',
+    count(essaySeg(onXml), '<showstandardinstruction>') === 0 &&
+      count(essaySeg(offXml), '<showstandardinstruction>') === 0,
+    'essay-segment carries ' + count(essaySeg(onXml), '<showstandardinstruction>') +
+      ' / ' + count(essaySeg(offXml), '<showstandardinstruction>'));
+}
+
+/* gsp/shuffle-perq: the PER-QUESTION SHUFFLE tri-state on a synthetic
+ *  paper (3 MCQs + 1 essay): the SESSION_EDITS entry carrier (shuffle:
+ *  "on" | "off", absent = follow-global), applySessionEdits writing
+ *  q.sessionShuffle at replay, resolvedShuffle's exact resolution
+ *  (forced wins over global; absent = the EXACT standing global
+ *  expression \u2014 follow-global is byte-identical to today by
+ *  construction), the export <shuffleanswers> sequence per resolved
+ *  truth under both global states (\u2014 the global setting byte-untouched
+ *  itself), the sv-note truth (the banner renders when ANY exported MCQ
+ *  resolves true, once and only once), and the essay never carrying an
+ *  element. */
+async function checkGspShufflePerq(assert) {
+  const mkPaper = () => ({ meta: { moduleCode: 'GSP' }, fileName: 'GSP.xml', questions: [
+    { id: 'A1', type: 'multichoice', name: 'A1', html: 'Forced on.',
+      options: [ { html: 'a', correct: true }, { html: 'b' } ] },
+    { id: 'A2', type: 'multichoice', name: 'A2', html: 'Forced off.',
+      options: [ { html: 'c', correct: true }, { html: 'd' } ] },
+    { id: 'A3', type: 'multichoice', name: 'A3', html: 'Follows the global.',
+      options: [ { html: 'e', correct: true }, { html: 'f' } ] },
+    { id: 'B1', type: 'essay', name: 'B1', html: 'Discuss.' } ] });
+  const shufflesOf = (xml) => (xml.match(/<shuffleanswers>(?:true|false)<\/shuffleanswers>/g) || [])
+    .map((s) => s.slice('<shuffleanswers>'.length, -'</shuffleanswers>'.length));
+  const paper = mkPaper();
+  const store = new Map([ [ 'GSP.xml#A1', { shuffle: 'on' } ],
+    [ 'GSP.xml#A2', { shuffle: 'off' } ] ]);
+  applySessionEdits(store, 'GSP.xml', paper);
+  assert('gsp/shuffle-perq: (a) THE REPLAY CARRIER \u2014 applySessionEdits writes q.sessionShuffle from the SESSION_EDITS entry ("on"/"off"); the question with NO entry key stays untouched (follow-global); the standing global setting + its DEFAULT_SETTINGS default remain byte-untouched by the carrier',
+    paper.questions[0].sessionShuffle === 'on' &&
+      paper.questions[1].sessionShuffle === 'off' &&
+      !('sessionShuffle' in paper.questions[2]) &&
+      DEFAULT_SETTINGS.shuffleAnswers === false,
+    JSON.stringify({ q1: paper.questions[0].sessionShuffle,
+      q2: paper.questions[1].sessionShuffle,
+      q3: paper.questions[2].sessionShuffle,
+      globalDefault: DEFAULT_SETTINGS.shuffleAnswers }));
+  const keep = SETTINGS.shuffleAnswers;
+  let offSeq = [], onSeq = [], allOffGlobalOn = '', svForced = -1, svNone = -1,
+    svGlobalOn = -1, followLaw = false, essaySegTxt = '';
+  try {
+    SETTINGS.shuffleAnswers = false;
+    offSeq = shufflesOf(buildMoodleXml(paper));
+    SETTINGS.shuffleAnswers = true;
+    onSeq = shufflesOf(buildMoodleXml(paper));
+    followLaw = typeof resolvedShuffle === 'function' && ((() => {
+      SETTINGS.shuffleAnswers = true;
+      const t = resolvedShuffle({ type: 'multichoice' }) ===
+        (SETTINGS.shuffleAnswers ? 'true' : 'false');
+      SETTINGS.shuffleAnswers = false;
+      const f = resolvedShuffle({ type: 'multichoice' }) ===
+        (SETTINGS.shuffleAnswers ? 'true' : 'false');
+      return t && f;
+    })());
+    SETTINGS.shuffleAnswers = false;
+    svForced = renderStudentPaper(paper, new Map())
+      .querySelectorAll('.sv-shuffle').length;
+    svNone = renderStudentPaper(mkPaper(), new Map())
+      .querySelectorAll('.sv-shuffle').length;
+    SETTINGS.shuffleAnswers = true;
+    svGlobalOn = renderStudentPaper(mkPaper(), new Map())
+      .querySelectorAll('.sv-shuffle').length;
+    const paperAllOff = mkPaper();
+    const storeAllOff = new Map([ [ 'GSP.xml#A1', { shuffle: 'off' } ],
+      [ 'GSP.xml#A2', { shuffle: 'off' } ], [ 'GSP.xml#A3', { shuffle: 'off' } ] ]);
+    applySessionEdits(storeAllOff, 'GSP.xml', paperAllOff);
+    allOffGlobalOn = buildMoodleXml(paperAllOff);
+    essaySegTxt = allOffGlobalOn.slice(allOffGlobalOn.indexOf('type="essay"'));
+  } finally { SETTINGS.shuffleAnswers = keep; }
+  assert('gsp/shuffle-perq: (b) FORCED WINS OVER GLOBAL \u2014 the export <shuffleanswers> sequence per question (A1 forced on, A2 forced off, A3 following): global OFF reads true/false/false, global ON reads true/false/true \u2014 a forced question never flips with the global, the follow-global question always does',
+    JSON.stringify(offSeq) === JSON.stringify(['true', 'false', 'false']) &&
+      JSON.stringify(onSeq) === JSON.stringify(['true', 'false', 'true']),
+    'off=' + JSON.stringify(offSeq) + ' on=' + JSON.stringify(onSeq));
+  assert('gsp/shuffle-perq: (c) THE FOLLOW-GLOBAL BYTE-LAW \u2014 resolvedShuffle(q) === (SETTINGS.shuffleAnswers ? "true" : "false") verbatim for a question with no session voice, under both global states \u2014 follow-global is byte-identical to today by construction',
+    followLaw, typeof resolvedShuffle === 'function' ? 'ok' : 'resolvedShuffle absent at this build');
+  const svCount = (xml) => (xml.match(/<shuffleanswers>true<\/shuffleanswers>/g) || []).length;
+  const svNote = renderStudentPaper(paper, new Map());
+  assert('gsp/shuffle-perq: (d) THE SV NOTE TRUTH \u2014 the student banner renders when ANY exported multichoice question resolves shuffle true, exactly once: one forced-on question under global OFF shows it (the honest per-question truth; none forced under global OFF never does; global ON unchanged: present); every question forced OFF under global ON hides it \u2014 the note is resolved-truth-driven, never global-blind',
+    svForced === 1 && svNone === 0 && svGlobalOn === 1 &&
+      svCount(allOffGlobalOn) === 0 &&
+      svNote.querySelectorAll('.sv-shuffle').length === 1,
+    JSON.stringify({ svForced: svForced, svNone: svNone, svGlobalOn: svGlobalOn,
+      allOffGlobalOnTrueCount: svCount(allOffGlobalOn) }));
+  const essayShaCount = essaySegTxt.split('<shuffleanswers>').length - 1;
+  assert('gsp/shuffle-perq: (e) THE ESSAY LAW \u2014 only the MCQ branch consults the shuffle: the essay block carries no <shuffleanswers> element (the essay question neither resolves nor emits a shuffle voice)',
+    essaySegTxt.indexOf('type="essay"') >= 0 && essayShaCount === 0,
+    'essay segment carries ' + essayShaCount + ' shuffleanswers elements');
+}
+
+/* gsp/fractions: THE FRACTION MODEL on synthetic in-code questions: the
+ *  format law (formatAnswerFraction \u2014 String(Math.round(v*1e7)/1e7)):
+ *  integers short, negatives carried, decimals trimmed to 7 dp, -0 to 0;
+ *  the RESOLUTION LADDER \u2014 (1) a per-answer session override verbatim
+ *  through the format law REGARDLESS of correctness, (2) else a
+ *  wrong-marked answer + the per-question default negative takes that %,
+ *  (3) else legacy (correct answers auto-split the headroom, wrong
+ *  answers 0); the MULTI-CORRECT HEADROOM split (100 minus the
+ *  overridden-correct sum, 7-dp LAST absorbs; headroom <= 0 leaves the
+ *  rest 0); the ZERO-OVERRIDE BYTE-LAW (no session voices = exactly
+ *  today: splitAnswerFractions(n) pieces in option order + literal 0 on
+ *  the wrong ones); the writer writing the author values verbatim into
+ *  the <answer fraction> attributes; the UNTOUCHED-QUESTION byte-law; the
+ *  essay law (penalty / surface bytes never moved by any fraction field);
+ *  the SEEDING PURITY (the pure helper: 0 adds nothing, non-zero writes
+ *  negPct only, idempotent) + the NO PARSE-TIME SEED law (the golden twin
+ *  exports byte-identically under defaultNegativePercent 0 and -37.5);
+ *  and the WARN-NOT-BLOCK helper (UI-side keys, never q.flags, never the
+ *  writer). */
+async function checkGspFractions(assert, ctx) {
+  const mkQ = (opts, negPct) => ({ id: 'A1', type: 'multichoice', name: 'A1',
+    html: 'Pick.', options: opts,
+    sessionNegPct: typeof negPct === 'number' ? negPct : undefined });
+  const opt = (correct, sessionFrac) => ({ html: 'o', correct: !!correct,
+    sessionFrac: typeof sessionFrac === 'number' ? sessionFrac : undefined });
+  const hasFracs = typeof answerFractionsFor === 'function' &&
+    typeof formatAnswerFraction === 'function';
+  assert('gsp/fractions: (a) THE FORMAT LAW \u2014 formatAnswerFraction = String(Math.round(v * 1e7) / 1e7): integers short ("100", "0", "-25"), decimals trimmed ("12.5", "33.3333333"), negatives carried ("-12.5"), -0 normalized ("0") \u2014 Moodle decimals accepted as-is; NOTHING clamps, NOTHING rewrites author values',
+    hasFracs && formatAnswerFraction(100) === '100' &&
+      formatAnswerFraction(0) === '0' &&
+      formatAnswerFraction(-25) === '-25' &&
+      formatAnswerFraction(12.5) === '12.5' &&
+      formatAnswerFraction(33.3333333) === '33.3333333' &&
+      formatAnswerFraction(-12.5) === '-12.5' &&
+      formatAnswerFraction(-0) === '0',
+    hasFracs ? 'ok' : 'answerFractionsFor / formatAnswerFraction absent at this build');
+  assert('gsp/fractions: (b) THE LADDER + THE HEADROOM SPLIT \u2014 (1) a per-answer override verbatim on the MARKED-CORRECT side only (the % inputs ride beside correct options: the acceptpack retirement); (2) a WRONG-side voice resolves HARD-GUARDED - the writer takes the magnitude NEGATED: a stale positive wrong-side voice (the legacy stores the advisor measured live, 9 Dec) exports as minus, an already-negative one verbatim; a wrong-marked answer without override takes the per-question default negative under the same sign guard; (3) legacy: the un-overridden correct answers auto-split (100 - the overridden-correct sum) by the 7-dp last-absorbs law; headroom <= 0 leaves them 0',
+    hasFracs &&
+      JSON.stringify(answerFractionsFor(mkQ([opt(true, 60), opt(true), opt(true)]))) ===
+        JSON.stringify(['60', '20', '20']) &&
+      JSON.stringify(answerFractionsFor(mkQ([opt(true, 60), opt(true, 30), opt(true)]))) ===
+        JSON.stringify(['60', '30', '10']) &&
+      JSON.stringify(answerFractionsFor(mkQ([opt(true, 110), opt(true)]))) ===
+        JSON.stringify(['110', '0']) &&
+      JSON.stringify(answerFractionsFor(mkQ([opt(false, -25), opt(false), opt(true)], -20))) ===
+        JSON.stringify(['-25', '-20', '100']) &&
+      JSON.stringify(answerFractionsFor(mkQ([opt(true, -30), opt(false)]))) ===
+        JSON.stringify(['-30', '0']) &&
+      JSON.stringify(answerFractionsFor(mkQ([opt(false, 40), opt(true)]))) ===
+        JSON.stringify(['-40', '100']) &&
+      JSON.stringify(answerFractionsFor(mkQ([opt(false, 110), opt(false)]))) ===
+        JSON.stringify(['-110', '0']),
+    hasFracs ? 'ladder leg details in-suite' : 'helpers absent at this build');
+  assert('gsp/fractions: (c) THE ZERO-OVERRIDE BYTE-LAW \u2014 a question with NO session voices resolves EXACTLY today: splitAnswerFractions(n) pieces for the marked-correct in option order (n=3 walks 33.3333333 / 33.3333333 / 33.3333334, the LAST absorbing), wrong answers the literal 0',
+    hasFracs &&
+      JSON.stringify(answerFractionsFor(mkQ([opt(false), opt(true), opt(false), opt(true), opt(true)]))) ===
+        JSON.stringify(['0', '33.3333333', '0', '33.3333333', '33.3333334']) &&
+      JSON.stringify(answerFractionsFor(mkQ([opt(true), opt(false), opt(false), opt(false)]))) ===
+        JSON.stringify(['100', '0', '0', '0']),
+    hasFracs ? 'ok' : 'helpers absent at this build');
+
+  /* the writer legs: attrs parsed straight out of real exports. */
+  const fracAttrs = (xml) => (xml.match(/<answer fraction="[^"]*"/g) || [])
+    .map((s) => s.slice('<answer fraction="'.length, -1));
+  const paper = { meta: { moduleCode: 'GSP' }, questions: [
+    mkQ([opt(true, 50), opt(false, 25), opt(true), opt(false)], -10) ] };
+  const attrsGot = fracAttrs(buildMoodleXml(paper));
+  assert('gsp/fractions: (d) THE WRITER WRITES THE AUTHOR VALUES \u2014 the export\'s <answer fraction> attributes equal the resolved ladder exactly (override 50 / the stale POSITIVE wrong-side voice 25 resolving -25 through the writer\'s own sign guard / headroom 50 / default-negative -10): nothing clamps, nothing rewrites on the correct side \u2014 the warns never reach the writer, and the WRONG side can never resolve positive (the acceptpack law, the advisor\'s measured 25-witness)',
+    JSON.stringify(attrsGot) === JSON.stringify(['50', '-25', '50', '-10']),
+    'attrs=' + JSON.stringify(attrsGot));
+  const plain = { meta: { moduleCode: 'GSP' }, questions: [
+    mkQ([opt(true), opt(false), opt(false), opt(false)]),
+    mkQ([opt(false), opt(true), opt(false), opt(true), opt(true)]) ] };
+  /* two questions share the name key: rename the entries so the dedupe
+   *  stays honest. */
+  plain.questions[1].id = 'A2'; plain.questions[1].name = 'A2';
+  const plainAttrs = fracAttrs(buildMoodleXml(plain));
+  assert('gsp/fractions: (e) THE UNTOUCHED-QUESTION BYTE-LAW \u2014 questions with no fraction fields export the LEGACY fraction bytes exactly (single-correct: 100 + zeros; multi-correct: the 7-dp split walk) \u2014 an untouched parsed question NEVER moves an export byte',
+    JSON.stringify(plainAttrs) ===
+      JSON.stringify(['100', '0', '0', '0', '0', '33.3333333', '0', '33.3333333', '33.3333334']),
+    'attrs=' + JSON.stringify(plainAttrs));
+
+  const segEssay = (xml) => xml.slice(xml.indexOf('type="essay"'));
+  const mkPaperW = (withFields) => ({ meta: { moduleCode: 'GSP' }, questions: [
+    withFields
+      ? mkQ([opt(true, 50), opt(false)], -10)
+      : mkQ([opt(true), opt(false)]),
+    { id: 'B1', type: 'essay', name: 'B1', html: 'Discuss.' } ] });
+  const withSeg = segEssay(buildMoodleXml(mkPaperW(true)));
+  const withoutSeg = segEssay(buildMoodleXml(mkPaperW(false)));
+  assert('gsp/fractions: (f) THE ESSAY LAW \u2014 fraction fields never leak to the essay block: byte-equal essay segments whether or not the MCQ peer carries overrides, no fraction attribute inside, penalty untouched at 0.0000000',
+    withSeg === withoutSeg &&
+      withSeg.indexOf('fraction=') < 0 &&
+      withSeg.indexOf('<penalty>0.0000000</penalty>') >= 0,
+    'seg-eq=' + (withSeg === withoutSeg) + ' fraction-in-essay=' +
+      (withSeg.indexOf('fraction=') >= 0));
+
+  const seedPurity = (() => {
+    if (typeof applyNewQuestionSeed !== 'function') return false;
+    const keep = SETTINGS.defaultNegativePercent;
+    try {
+      SETTINGS.defaultNegativePercent = 0;
+      const e1 = {};
+      applyNewQuestionSeed(e1);
+      const zeroOk = !('negPct' in e1) && !('negPctSeeded' in e1);
+      SETTINGS.defaultNegativePercent = -25;
+      const e2 = { shuffle: 'off' };
+      applyNewQuestionSeed(e2);
+      /* equs (Round A, 8 Dec 2026): the seed writes negPct BESIDE THE ORIGIN
+         MARKER negPctSeeded true - EXACTLY those two fields (the badge read
+         consumes the marker; the writer never does; the author's explicit
+         per-question write path deletes it). */
+      const seedOk = e2.negPct === -25 && e2.negPctSeeded === true &&
+        Object.keys(e2).length === 3;
+      const e3 = {};
+      applyNewQuestionSeed(e3); applyNewQuestionSeed(e3);
+      const idemOk = e3.negPct === -25 && e3.negPctSeeded === true &&
+        Object.keys(e3).length === 2;
+      return zeroOk && seedOk && idemOk;
+    } finally { SETTINGS.defaultNegativePercent = keep; }
+  })();
+  assert('gsp/fractions: (g) THE SEEDING PURITY \u2014 applyNewQuestionSeed is pure: the 0 setting adds NOTHING (neither key appears - no ghost), a non-zero setting writes negPct (a number) BESIDE the ORIGIN MARKER negPctSeeded true, EXACTLY those two fields (a pre-set shuffle voice survives verbatim; the equs badge read consumes the marker, the writer never does), idempotent on repeat \u2014 the setting seeds NEW questions at the add-click, never a parse (the acceptpack sign belt sits OUTSIDE the seed: the panel takes the wrong-take 0-100 with the minus rendered outside, the COMMIT writes the negative, the LOAD-time normalization settles a legacy stored positive \u2014 the seed reads a negative setting and writes one; the measured legs unchanged, the re-pin is text-only, disclosed)',
+    seedPurity, typeof applyNewQuestionSeed === 'function'
+      ? 'purity legs detailed in-suite'
+      : 'applyNewQuestionSeed absent at this build');
+
+  const twin = (ctx && ctx.papers && ctx.papers['golden']) ||
+    (ctx && ctx.papers && ctx.papers['synthetic-marks']) || null;
+  const seedParseLaw = (() => {
+    if (!twin) return false;
+    const keep = SETTINGS.defaultNegativePercent;
+    try {
+      SETTINGS.defaultNegativePercent = -37.5;
+      const a = buildMoodleXml(twin);
+      SETTINGS.defaultNegativePercent = 0;
+      const b = buildMoodleXml(twin);
+      return a === b;
+    } finally { SETTINGS.defaultNegativePercent = keep; }
+  })();
+  assert('gsp/fractions: (h) THE NO PARSE-TIME SEED LAW \u2014 a KEPT parsed twin of this world (golden where its registry holds it; world B: the synthetic-marks keeper parse) exports BYTE-IDENTICALLY under defaultNegativePercent 0 and -37.5: the writer and the parse never consult the setting, so an untouched parsed question never picks it up (untouched exports stay byte-legacy; the acceptpack sign belt stays outside the parse too: only the LOAD of STORED settings normalizes a legacy sign \u2014 never a parse, never an export)',
+    seedParseLaw, twin ? 'ok' : 'kept-twin model missing');
+
+  const warnLaw = (() => {
+    if (typeof fractionWarnsFor !== 'function') return false;
+    const range = fractionWarnsFor(mkQ([opt(true, 110)]))
+      .indexOf('ui.grading.warn-range') >= 0;
+    const sum = fractionWarnsFor(mkQ([opt(true, 60), opt(true, 50)]))
+      .indexOf('ui.grading.warn-sum') >= 0;
+    const sign = fractionWarnsFor(mkQ([opt(true, -30)]))
+      .indexOf('ui.grading.warn-sign') >= 0;
+    const wrongpos = fractionWarnsFor(mkQ([opt(false, 30)]))
+      .indexOf('ui.grading.warn-wrongpos') >= 0;
+    const wrongposNeg = fractionWarnsFor(mkQ([opt(false, -30)]))
+      .indexOf('ui.grading.warn-wrongpos') < 0;
+    const clean = JSON.stringify(
+      fractionWarnsFor(mkQ([opt(true), opt(false)], -10))) === '[]';
+    const qf = { flags: ['x'] };
+    fractionWarnsFor(qf);
+    const flagsOk = JSON.stringify(qf.flags) === JSON.stringify(['x']);
+    return range && sum && sign && wrongpos && wrongposNeg && clean && flagsOk;
+  })();
+  assert('gsp/fractions: (i) THE WARN-NOT-BLOCK LAW \u2014 fractionWarnsFor computes the UI-side warns ONLY: |value| > 100 raises the range warn, a resolved sum > 100 the sum warn, a negative override on a MARKED-CORRECT answer the sign warn (its scope verbatim the correct side), a POSITIVE override on a MARKED-WRONG answer the NEW wrongpos warn (the acceptpack law: wrong options never resolve positive \u2014 warn, never block, the magnitude rides the note; a negative on a wrong answer is ordinary negative marking, never warned), a clean question none; the call never touches q.flags (flags feed the export guard; a fraction value must never trip it) and never the writer',
+    warnLaw, typeof fractionWarnsFor === 'function'
+      ? 'warn legs detailed in-suite'
+      : 'fractionWarnsFor absent at this build');
+}
+
+/* ════ edtex (Round V16, 8 Dec 2026): the editor source + LaTeX pack ════
+ *  Four rows, synthetic in-code papers only, relative + deterministic
+ *  (no real-content hash ever lives in this tree). Every feature leg
+ *  gates on a typeof presence check so the rows read RED before the
+ *  12-ui + 00-i18n build lands and GREEN the moment it does; every row
+ *  deletes its OWN carrier keys in finally (the twin battery discipline:
+ *  the second composition must see the same world the first one did). */
+
+/** edtex/source-carriers: the source panel's core apply law. applySourceEdit
+ *  is the callable core (the U2 storePasteContent precedent): the author
+ *  bytes replace the region verbatim through the SESSION_EDITS carrier -
+ *  stem -> e.stem + q.html/q.text mirrors; option original -> e.optTexts
+ *  [origIdx] + opt mirrors; option added -> e.added[addIdx].html (minted);
+ *  grader -> e.grader + q.graderInfo + the sticky graderFromEmpty; the
+ *  no-op law mints NO entry when the bytes equal the current region. */
+async function checkEdtexSourceCarriers(assert) {
+  const hasSrc = typeof applySourceEdit === 'function';
+  const K = 'EDTEX_SYN#M1';
+  const K2 = 'EDTEX_SYN#E1';
+  const mkOpt = (i) => ({ html: 'o' + i, plain: 'o' + i, text: 'o' + i,
+    marks: null, correct: i === 0, flags: [], origIdx: i });
+  const q = { id: 'M1', type: 'multichoice', name: 'M1', html: 'Pick.',
+    text: 'Pick.', options: [mkOpt(0), mkOpt(1)], flags: [] };
+  const paper = { meta: { moduleCode: 'EDTEX' }, fileName: 'EDTEX_SYN', questions: [q] };
+  try {
+    const A = '<p>Edited <span class="w2m-math">\\(E=mc^2\\)</span></p>';
+    const before0 = !SESSION_EDITS.has(K);
+    if (hasSrc) applySourceEdit(paper, q, 'stem', A);
+    const e = SESSION_EDITS.get(K);
+    assert('edtex/source-carriers: (a) THE STEM CARRIER - applySourceEdit stores the author bytes VERBATIM (e.stem === the bytes, no serialiser walk, no strip) and mirrors them onto the live model (q.html === the bytes, q.text === the plain mirror of them), keeping the entry alive through entryHasEdits',
+      hasSrc && before0 && !!e && typeof e.stem === 'string' && e.stem === A &&
+        q.html === A && q.text === plainFromModelHtml(A),
+      hasSrc ? 'stem bytes ' + A.length + ', mirrors ok' : 'applySourceEdit absent at this build');
+    const noOpLaw = (() => {
+      if (!hasSrc) return false;
+      SESSION_EDITS.delete(K);
+      applySourceEdit(paper, q, 'stem', q.html);   /* same bytes as the current region */
+      return !SESSION_EDITS.has(K);
+    })();
+    assert('edtex/source-carriers: (b) THE NO-OP LAW - bytes equal to the region\'s current model bytes mint NO entry (the standing 12-ui capture law at the source surface): with the entry deleted, the same-bytes apply leaves SESSION_EDITS clean',
+      noOpLaw, hasSrc ? 'the no-op minted no entry' : 'applySourceEdit absent at this build');
+    const optCarriers = (() => {
+      if (!hasSrc) return false;
+      const B = '<p>Opt-B edited</p>';
+      applySourceEdit(paper, q, { opt: q.options[1], origIdx: 1 }, B);
+      const e2 = SESSION_EDITS.get(K);
+      const okOrig = !!e2 && e2.optTexts && e2.optTexts['1'] === B &&
+        q.options[1].html === B && q.options[1].plain === plainFromModelHtml(B) &&
+        q.options[1].text === normSpace(plainFromModelHtml(B));
+      const C = '<p>added row edit</p>';
+      const addedOpt = { html: '', plain: '', text: '', marks: null, correct: false,
+        flags: [], origIdx: null, addIdx: 0 };
+      q.options.push(addedOpt);
+      applySourceEdit(paper, q, { opt: addedOpt, addIdx: 0 }, C);
+      const e3 = SESSION_EDITS.get(K);
+      const okAdded = !!e3 && Array.isArray(e3.added) && e3.added[0] &&
+        typeof e3.added[0].html === 'string' && e3.added[0].html === C &&
+        addedOpt.html === C;
+      return okOrig && okAdded;
+    })();
+    assert('edtex/source-carriers: (c) THE OPTION CARRIERS - an ORIGINAL row stores e.optTexts[origIdx] verbatim + mirrors opt.html/plain/text; an ADDED row stores e.added[addIdx].html verbatim (the row minted when absent) + mirrors the live option',
+      optCarriers, hasSrc ? 'both option carriers ok' : 'applySourceEdit absent at this build');
+    const graderLaw = (() => {
+      if (!hasSrc) return false;
+      const qe = { id: 'E1', type: 'essay', name: 'E1', html: 'Discuss.',
+        text: 'Discuss.', graderInfo: '', flags: [] };
+      paper.questions.push(qe);
+      const wasMissingBefore = modelAnswerMissing(qe);
+      const D = '<p>G<span class="w2m-math">\\(\\mu\\)</span></p>';
+      applySourceEdit(paper, qe, 'grader', D);
+      const e4 = SESSION_EDITS.get(K2);
+      const one = wasMissingBefore && !!e4 && typeof e4.grader === 'string' &&
+        e4.grader === D && qe.graderInfo === D && e4.graderFromEmpty === true;
+      applySourceEdit(paper, qe, 'grader', D + D);
+      const two = !!e4 && e4.graderFromEmpty === true && qe.graderInfo === D + D;
+      return one && two;
+    })();
+    assert('edtex/source-carriers: (d) THE GRADER CARRIER - a missing model answer typed through the surface sets the STICKY graderFromEmpty (kept true across the next apply), e.grader verbatim, q.graderInfo mirrored',
+      graderLaw, hasSrc ? 'sticky + carriers ok' : 'applySourceEdit absent at this build');
+  } finally {
+    SESSION_EDITS.delete(K);
+    SESSION_EDITS.delete(K2);
+  }
+}
+
+/** edtex/source-verbatim: the export reads the same model - the writer bytes
+ *  are the author bytes: the TeX inside \( \) passes the CDATA passthrough
+ *  unchanged, a dialect-FOREIGN tag kept in the source bytes survives the
+ *  export verbatim (NO whitelist ever runs on author bytes - the 13(d)
+ *  editor-exempt law), and the grader bytes ride the graderinfo segment. */
+async function checkEdtexSourceVerbatim(assert) {
+  const hasSrc = typeof applySourceEdit === 'function';
+  const K = 'EDTEX_V#M1';
+  const K2 = 'EDTEX_V#E1';
+  const mkOpt = (i) => ({ html: 'o' + i, plain: 'o' + i, text: 'o' + i,
+    marks: null, correct: i === 0, flags: [], origIdx: i });
+  const q = { id: 'M1', type: 'multichoice', name: 'M1', html: 'Pick.',
+    text: 'Pick.', options: [mkOpt(0), mkOpt(1)], flags: [] };
+  const qe = { id: 'E1', type: 'essay', name: 'E1', html: 'Discuss.',
+    text: 'Discuss.', graderInfo: '', flags: [] };
+  const paper = { meta: { moduleCode: 'EDTEX' }, fileName: 'EDTEX_V', questions: [q, qe] };
+  try {
+    const A = '<p>Edited <span class="w2m-math">\\(E=mc^2\\)</span></p>';
+    if (hasSrc) {
+      applySourceEdit(paper, q, 'stem', A);
+      applySourceEdit(paper, qe, 'grader', '<p>G<span class="w2m-math">\\(\\mu\\)</span></p>');
+    }
+    const xml = hasSrc ? buildMoodleXml(paper) : '';
+    assert('edtex/source-verbatim: (a) THE TE PASSTHROUGH - the export contains the EXACT model stem bytes inside the questiontext CDATA (the w2m-math span with its \\(E=mc^2\\) raw reaches Moodle unchanged: backslashes, caret, braces are never escape targets) and the grader bytes inside the graderinfo segment',
+      hasSrc && xml.indexOf(A) >= 0 &&
+        xml.indexOf('<p>G<span class="w2m-math">\\(\\mu\\)</span></p>') >= 0,
+      hasSrc ? 'both segments carry the exact TeX bytes' : 'applySourceEdit absent at this build');
+    const F = '<p>Rich <center>centre</center> plain</p>';
+    if (hasSrc) applySourceEdit(paper, q, 'stem', F);
+    const xml2 = hasSrc ? buildMoodleXml(paper) : '';
+    assert('edtex/source-verbatim: (b) THE NO-WHITELIST VERBATIM LAW - a dialect-FOREIGN element kept in the author bytes (a center tag) survives the export VERBATIM: the source surface stores author html wholesale, and no whitelist, no serialiser walk, no strip ever meets it (the 13(d) editor-exempt law)',
+      hasSrc && xml2.indexOf('<center>centre</center>') >= 0,
+      hasSrc ? 'the foreign tag rode through untouched' : 'applySourceEdit absent at this build');
+  } finally {
+    SESSION_EDITS.delete(K);
+    SESSION_EDITS.delete(K2);
+  }
+}
+
+/** edtex/latex-inline: the insert button's builder + the render law. The
+ *  builder is pure; applyMathView gains the inline family: the span with a
+ *  raw \(...\) renders INLINE (no .katex-display), the EMPTY fresh pair
+ *  stays raw with NO warn, the malformed pair keeps raw + the standing
+ *  visible warn. */
+async function checkEdtexLatexInline(assert) {
+  const hasBuilder = typeof inlineMathSpanHtml === 'function';
+  const hasView = typeof applyMathView === 'function';
+  const gotEmpty = hasBuilder ? inlineMathSpanHtml('') : '';
+  const gotWrap = hasBuilder ? inlineMathSpanHtml('x^2') : '';
+  const gotEsc = hasBuilder ? inlineMathSpanHtml('a<b & c') : '';
+  assert('edtex/latex-inline: (a) THE BUILDER LAW - inlineMathSpanHtml wraps the selection in the canonical span form: the empty pair \\(\\), the selection between the delimiters, and the TeX escapables entity-escaped INSIDE the span (the landing DOM shows text, the capture re-emit produces the same canonical bytes)',
+    hasBuilder &&
+      gotEmpty === '<span class="w2m-math">\\(\\)</span>' &&
+      gotWrap === '<span class="w2m-math">\\(x^2\\)</span>' &&
+      gotEsc === '<span class="w2m-math">\\(a&lt;b &amp; c\\)</span>',
+    hasBuilder ? 'all three builder forms exact' : 'inlineMathSpanHtml absent at this build');
+  const mkSpan = (raw) => {
+    const div = document.createElement('div');
+    const sp = document.createElement('span');
+    sp.className = 'w2m-math';
+    sp.textContent = raw;
+    div.append(sp);
+    return { div, sp };
+  };
+  const inlineLaw = (() => {
+    if (!hasView) return false;
+    const host = mkSpan('\\(x^2\\)');
+    applyMathView(host.div, 'typeset');
+    if (typeof katex === 'undefined')
+      return host.sp.textContent === '\\(x^2\\)';   // vendor missing: stays raw (the standing 1056 law)
+    return host.sp.classList.contains('math-done') &&
+      host.sp.dataset.mode === 'inline' &&
+      !!host.sp.querySelector('.katex') &&
+      !host.sp.querySelector('.katex-display');
+  })();
+  assert('edtex/latex-inline: (b) THE INLINE TYPES LAW - applyMathView typesets the inline-family raw INLINE by definition: data-mode=inline, the katex child present, NEVER the .katex-display wrapper (the option-row d-19 law carried to the new family; vendor missing keeps raw, the standing law)',
+    inlineLaw, inlineLaw ? 'inline typeset verified' : 'the inline family absent at this build (the standing pass is display-only)');
+  const edgeLaw = (() => {
+    if (!hasView) return false;
+    const emptyHost = mkSpan('\\(\\)');
+    applyMathView(emptyHost.div, 'typeset');
+    const emptyOk = emptyHost.sp.textContent === '\\(\\)' &&
+      !emptyHost.sp.classList.contains('math-done') &&
+      !emptyHost.sp.classList.contains('math-fallback') &&
+      emptyHost.div.querySelectorAll('.math-render-warn').length === 0;
+    const badHost = mkSpan('\\(x{\\)');
+    applyMathView(badHost.div, 'typeset');
+    const badOk = badHost.sp.classList.contains('math-fallback') &&
+      badHost.sp.textContent === '\\(x{\\)' &&
+      badHost.div.querySelectorAll('.math-render-warn').length === 1;
+    return emptyOk && badOk;
+  })();
+  assert('edtex/latex-inline: (c) THE EMPTY-PAIR TOLERANCE + THE VISIBLE WARN - the freshly-inserted EMPTY pair stays raw with NO warn (never cried at), the malformed pair keeps its raw bytes + the standing .math-render-warn sibling (loud fail, never a blank gap, the serialiser strips the warn chrome at capture)',
+    edgeLaw, edgeLaw ? 'both edges verified' : 'the inline family absent at this build (empty/malformed unhandled: the standing pass is display-only)');
+}
+
+/** edtex/untouched-relative: the non-interference law. The revert cycle
+ *  reverts byte-clean (edit + revert returns the export to its baseline
+ *  bytes exactly) and the panel's own open-state moves ZERO model bytes. */
+async function checkEdtexUntouchedRelative(assert) {
+  const hasSrc = typeof applySourceEdit === 'function';
+  const hasPanel = typeof SOURCE_OPEN === 'object' && !!SOURCE_OPEN &&
+    typeof SOURCE_OPEN.add === 'function';
+  const K = 'EDTEX_R#M1';
+  const mkOpt = (i) => ({ html: 'o' + i, plain: 'o' + i, text: 'o' + i,
+    marks: null, correct: i === 0, flags: [], origIdx: i });
+  const q = { id: 'M1', type: 'multichoice', name: 'M1', html: 'Pick.',
+    text: 'Pick.', options: [mkOpt(0), mkOpt(1)], flags: [] };
+  const paper = { meta: { moduleCode: 'EDTEX' }, fileName: 'EDTEX_R', questions: [q] };
+  try {
+    const revertLaw = (() => {
+      if (!hasSrc) return false;
+      const xml0 = buildMoodleXml(paper);
+      applySourceEdit(paper, q, 'stem', '<p>Edited away</p>');
+      const xml1 = buildMoodleXml(paper);
+      applySourceEdit(paper, q, 'stem', 'Pick.');   /* back to the original model bytes */
+      const xml2 = buildMoodleXml(paper);
+      return xml1 !== xml0 && xml2 === xml0;
+    })();
+    assert('edtex/untouched-relative: (a) THE REVERT-CYCLE BYTE LAW - the baseline export, an edited export, and the export after reverting the source edit back to the original model bytes: E1 differs from E0 and E2 equals E0 EXACTLY (session edits revert byte-clean; an untouched paper never moves an export byte)',
+      revertLaw, hasSrc ? 'the revert returned the baseline bytes' : 'applySourceEdit absent at this build');
+    const inertLaw = (() => {
+      if (!hasSrc || !hasPanel) return false;
+      const xml0 = buildMoodleXml(paper);
+      SOURCE_OPEN.add(K);   /* the panel open-state alone */
+      const xml1 = buildMoodleXml(paper);
+      SOURCE_OPEN.delete(K);
+      return xml1 === xml0;
+    })();
+    assert('edtex/untouched-relative: (b) THE PANEL-STATE INERT LAW - the source panel\'s OPEN state is pure chrome: with the key in SOURCE_OPEN and no apply, the export bytes are IDENTICAL (the panel renders the model, it never touches it - the export reads the same model with or without the surface)',
+      inertLaw, (hasSrc && hasPanel) ? 'inert verified' :
+        ((hasSrc ? 'SOURCE_OPEN' : 'applySourceEdit') + ' absent at this build'));
+  } finally {
+    SESSION_EDITS.delete(K);
+    if (hasPanel) SOURCE_OPEN.delete(K);
+  }
+}
+
+/* ════ equs (Round A, 8 Dec 2026): the editor usability + equation ════
+ *  integrity pack \u2014 the five suite bodies behind the five rows
+ *  registered LAST in SELFTEST_SUITES. Born-red discipline: every
+ *  equs-new surface (resolveCueMarkers, labelTextWithoutMath,
+ *  typesetFocusedEditable, gradingBadges, the srcbtn/src-open chrome)
+ *  gates on a typeof or a behavior check so each row reads RED with the
+ *  designed cause in its detail at the pre-build tree and GREEN the
+ *  moment the 05/09/12/00/css build lands; synthetic in-code grounds
+ *  only, relative + deterministic, and every row restores its OWN state
+ *  (the SETTINGS voices it borrows, its SOURCE_OPEN keys, its
+ *  SESSION_EDITS keys, the scratch nodes it appended) in finally so the
+ *  twin battery stays byte-stable. */
+
+/** equs/cue-strip-units: the cue/strip DEcoupling at fn level. The strip
+ *  spares the cue-marker form (a marker strong passes with its full open
+ *  tag, an author strong still dies, em/u still drop, orphan closes
+ *  survive); with NO marker present the strip bytes are IDENTICAL to the
+ *  standing law; resolveCueMarkers carries the paint tail verbatim, late
+ *  (identity without markers, plain-strong opens by default, the
+ *  unwrap-to-text only for cueAnswers === false); and the pipeline order
+ *  proves the semantic law: strip FIRST (the paper-derived formatting
+ *  dies), resolve SECOND (the cue bolds land ON the stripped bytes). */
+async function checkEqusCueStripUnits(assert) {
+  const hasStrip = typeof stripPaperFormatting === 'function';
+  const hasResolve = typeof resolveCueMarkers === 'function';
+  const spare = (function () {
+    if (!hasStrip) return null;
+    return {
+      keep: stripPaperFormatting('x <strong data-cue>NOT</strong> y'),
+      author: stripPaperFormatting('a <strong>b</strong> c'),
+      em: stripPaperFormatting('a <em>b</em> c'),
+      u: stripPaperFormatting('a <u>b</u> c'),
+      orphan: stripPaperFormatting('a </strong> b'),
+      adjacent: stripPaperFormatting('<strong data-cue>A</strong> and <strong>b</strong>'),
+    };
+  })();
+  assert('equs/cue-strip-units: (a) THE SPARING LAW \u2014 stripPaperFormatting passes the CUE-MARKER strong through byte-for-byte (its open tag, its word, its close) while the author strong beside it still dies with its paired close, em and u still drop, and an orphan close still survives: the strip removes the paper-derived formatting exactly as before, the cue product is a DIFFERENT layer that rides ON TOP',
+    hasStrip &&
+      spare.keep === 'x <strong data-cue>NOT</strong> y' &&
+      spare.author === 'a b c' && spare.em === 'a b c' && spare.u === 'a b c' &&
+      spare.orphan === 'a </strong> b' &&
+      spare.adjacent === '<strong data-cue>A</strong> and b',
+    hasStrip ? JSON.stringify(spare) : 'stripPaperFormatting absent at this build');
+  const sinkIn = 'A <strong>s1 <em>i</em> s2</strong> B <span class="w2m-math">$$e$$</span> C <u>w</u> D </strong> E <span style="color:#000000">c</span> F';
+  const sinkGot = hasStrip ? stripPaperFormatting(sinkIn) : null;
+  assert('equs/cue-strip-units: (b) THE MARKER-FREE BYTE LAW \u2014 with NO cue marker present the strip output is BYTE-IDENTICAL to the standing law (the author strong and its nested em drop with their paired closes, the equation span and its close survive, the painted colour span drops, the orphan close survives): the sparing changes nothing outside the marker class, so the cue-off worlds stay byte-held by construction',
+    hasStrip && sinkGot === 'A s1 i s2 B <span class="w2m-math">$$e$$</span> C w D </strong> E c F',
+    hasStrip ? JSON.stringify({ got: sinkGot }) : 'stripPaperFormatting absent at this build');
+  const res = (function () {
+    if (!hasResolve) return null;
+    return {
+      identity: resolveCueMarkers('plain text with no marker'),
+      empty: resolveCueMarkers(''),
+      def: resolveCueMarkers('x <strong data-cue>NOT</strong> y'),
+      truthy: resolveCueMarkers('x <strong data-cue>NOT</strong> y', true),
+      optOff: resolveCueMarkers('x <strong data-cue>not</strong> y', false),
+      multi: resolveCueMarkers('a<strong data-cue>A</strong>b<strong data-cue>B</strong>c', false),
+    };
+  })();
+  assert('equs/cue-strip-units: (c) THE RESOLUTION TRIADS \u2014 resolveCueMarkers carries the paint tail verbatim, late: a marker-free input is the identity (bytes held), an empty input stays empty, the DEFAULT and the explicit true both rewrite the marker open to a plain <strong> (cue bolds STAND on every non-option surface), and cueAnswers === false unwraps the whole marker to its bare text (the options with the answers switch off) \u2014 the SAME replacements the tail made at parse-time, executed now at finalise end',
+    hasResolve && res.identity === 'plain text with no marker' && res.empty === '' &&
+      res.def === 'x <strong>NOT</strong> y' && res.truthy === 'x <strong>NOT</strong> y' &&
+      res.optOff === 'x not y' && res.multi === 'aAbBc',
+    hasResolve ? JSON.stringify(res) : 'resolveCueMarkers absent at this build');
+  const pipe = (function () {
+    if (!hasStrip || !hasResolve) return null;
+    const stripped = stripPaperFormatting('Keep <strong data-cue>NOT</strong> this <em>gone</em> always');
+    return {
+      stripped: stripped,
+      resolved: resolveCueMarkers(stripped),
+      plain: resolveCueMarkers(stripPaperFormatting('Plain <strong>bold</strong> stays plain')),
+    };
+  })();
+  assert('equs/cue-strip-units: (d) THE PIPELINE ORDER \u2014 strip FIRST, resolve SECOND: the strip spares the marker and eats the paper em, the resolve then lands the cue bold on the STRIPPED bytes \u2014 strip ON + cue ON = the stripped paper WITH cue words bolded \u2014 while a paper strong with no cue marker resolves to plain text: the paper-derived formatting alone still dies under the strip',
+    hasStrip && hasResolve &&
+      pipe.stripped === 'Keep <strong data-cue>NOT</strong> this gone always' &&
+      pipe.resolved === 'Keep <strong>NOT</strong> this gone always' &&
+      pipe.plain === 'Plain bold stays plain',
+    (hasStrip && hasResolve) ? JSON.stringify(pipe) :
+      ((hasStrip ? 'resolveCueMarkers' : 'stripPaperFormatting') + ' absent at this build'));
+  /* cuepost (Round F, 10 Dec 2026): leg (e) THE POST-STRIP REMINT CHAIN -
+   *  THE AUTHOR'S RED AS A UNIT LAW. The row borrows the cue voices it
+   *  needs (the accfix borrow idiom, restored in finally) and composes
+   *  the three pipeline orders at fn level: the PRE-FIX order (mint at
+   *  parse, strip, resolve) leaves an author-bolded cue word PLAIN - the
+   *  mint skipped the author strong, the strip ate it, the resolve had
+   *  no marker; the FIXED order (strip, remint ON THE STRIPPED BYTES,
+   *  resolve) lands the bold; the strip-OFF world byte-holds (the author
+   *  strong still shields the word, the resolve is the identity on
+   *  marker-free bytes). GATE: CUE_POSTSTRIP - the 09 const at the fix's
+   *  own seat; a stale served 09 bundle reads this leg red through the
+   *  typeof (the born-red/stale-bundle law, the CUE_REAPPLY idiom). */
+  const hasRemint = typeof CUE_POSTSTRIP === 'string' &&
+    typeof markCueWordsOnLine === 'function';
+  const remint = (function () {
+    if (!hasRemint) return null;
+    const keepCue = SETTINGS.allCapsCueWords;
+    const keepWords = (SETTINGS.emphasisWords || []).slice();
+    try {
+      SETTINGS.allCapsCueWords = true;
+      SETTINGS.emphasisWords = ['not'];
+      return {
+        preFix: resolveCueMarkers(stripPaperFormatting(markCueWordsOnLine('is <strong>Not</strong> correct'))),
+        fixed: resolveCueMarkers(markCueWordsOnLine(stripPaperFormatting('is <strong>Not</strong> correct'))),
+        stripOff: resolveCueMarkers(markCueWordsOnLine('is <strong>Not</strong> correct')),
+        split: resolveCueMarkers(markCueWordsOnLine(stripPaperFormatting('say No<strong>t</strong> now'))),
+      };
+    } catch (e) { return { err: String(e) }; }
+    finally { SETTINGS.allCapsCueWords = keepCue; SETTINGS.emphasisWords = keepWords; }
+  })();
+  assert('equs/cue-strip-units: (e) THE POST-STRIP REMINT CHAIN \u2014 THE AUTHOR RED (9-10 Dec) AT FN LEVEL: mint at parse first = the author-strong skip mints nothing, the strip eats the file strong, the resolve finds no marker and the word sits PLAIN (the pre-fix pipeline law, the untick/tick dance the only revive); the fixed 09 order = strip first, remint ON THE STRIPPED BYTES, resolve last: the now-plain listed word mints a marker and lands its <strong>; the bold-boundary split (No<strong>t</strong>) heals the same way (the boundary tags died with the strip); the strip-OFF world byte-holds (the author strong still shields, the resolve is the identity on marker-free bytes) \u2014 cue ON bolds the listed words regardless of the strip state, the demanded law; the gate reads the 09 CUE_POSTSTRIP seat const so a stale served bundle reads red',
+    !!remint && remint.preFix === 'is Not correct' &&
+      remint.fixed === 'is <strong>Not</strong> correct' &&
+      remint.stripOff === 'is <strong>Not</strong> correct' &&
+      remint.split === 'say <strong>Not</strong> now',
+    hasRemint ? JSON.stringify(remint) :
+      'CUE_POSTSTRIP absent at this build (stale served 09 bundle)');
+}
+
+/** equs/cue-strip-golden: the DEcoupling on the golden paper \u2014 world A
+ *  only (the golden-keyed registry gate). The cue switch ON with the
+ *  strip ON and the answers switch explicitly off: every standing cue
+ *  census count holds ON THE STRIPPED BYTES (the stems, the case-folded
+ *  words, the marking notes), the author own bolds die while the cue
+ *  bolds live (the B3 witness), the options stay clean, the strip
+ *  provably ran \u2014 and the author-reported emphasis LIST bug replays
+ *  live: fresh words added to the list bold in the stem after a re-parse
+ *  of the same paper, in this same strip-on world. */
+async function checkEqusCueStripGolden(paper, assert) {
+  const model = {};
+  for (const q of paper.questions) model[q.id] = q;
+  const stems = ['A12', 'A14', 'A17', 'A18', 'A22', 'A37', 'A38', 'B3'];
+  const stemCensus = {};
+  let stemOk = true;
+  for (const id of stems) {
+    const n = (model[id].html.match(/<strong>NOT<\/strong>/g) || []).length;
+    stemCensus[id] = n;
+    if (n !== 1) stemOk = false;
+  }
+  assert('equs/cue-strip-golden: (a) THE STEM LAW \u2014 with the strip ON and the cue switch ON every censused stem keeps EXACTLY one <strong>NOT</strong>: the cue bold now lands ON the STRIPPED paper (the equs law: strip ON + cue ON = the stripped paper WITH cue words bolded), and no marker form ever reaches a surface',
+    stemOk && paper.questions.every(function (q) {
+      return q.html.indexOf('<strong data-cue>') < 0 &&
+        (q.options || []).every(function (o) { return (o.html || '').indexOf('<strong data-cue>') < 0; }) &&
+        (typeof q.graderInfo !== 'string' || q.graderInfo.indexOf('<strong data-cue>') < 0);
+    }),
+    JSON.stringify(stemCensus));
+  const foldOk =
+    (model['A13'].html.match(/<strong>not<\/strong>/g) || []).length === 1 &&
+    (model['A31'].html.match(/<strong>not<\/strong>/g) || []).length === 1 &&
+    (model['B1'].html.match(/<strong>not<\/strong>/g) || []).length === 1 &&
+    (model['B4'].html.match(/<strong>not<\/strong>/g) || []).length === 1 &&
+    (model['A16'].html.match(/<strong>except<\/strong>/g) || []).length === 1 &&
+    (model['B1'].graderInfo.match(/<strong>NOT<\/strong>/g) || []).length === 1 &&
+    (model['B5'].graderInfo.match(/<strong>NOT<\/strong>/g) || []).length === 1 &&
+    (model['B1'].graderInfo.match(/<strong>not<\/strong>/g) || []).length === 2 &&
+    (model['B1'].graderInfo.match(/<strong>Not<\/strong>/g) || []).length === 2 &&
+    (model['B2'].graderInfo.match(/<strong>not<\/strong>/g) || []).length === 4 &&
+    (model['B3'].graderInfo.match(/<strong>not<\/strong>/g) || []).length === 3;
+  assert('equs/cue-strip-golden: (b) THE CASE-FOLD + GRADER CENSUS \u2014 the case-fold adds hold under the strip: A13, A31, B1 and B4 questiontext carry one lowercase "not" each in place, A16 one "except" in its own case; the marking notes keep the EXACT standing cue-only counts (B1: NOT x1 + not x2 + Not x2; B2: not x4; B3: not x3; B5: NOT x1) \u2014 the grader surfaces read cue bolds like every other surface',
+    foldOk,
+    'the fold counts are listed in-suite, read from the parsed model');
+  const b3 = model['B3'].html;
+  assert('equs/cue-strip-golden: (c) THE WITNESS \u2014 the B3 stem opens the decoupling in ONE region: the cue bold <strong>NOT</strong> stands on the stripped bytes while the author own <strong>(3 marks)</strong> is GONE from the tag census (its visible text held, its tags eaten by the strip): the PAPER-derived formatting died, the CUE product lives \u2014 the two layers provably independent in one html',
+    b3.indexOf('<strong>NOT</strong>') >= 0 && b3.indexOf('(3 marks)') >= 0 &&
+      b3.indexOf('<strong>(3 marks)</strong>') < 0,
+    b3.slice(0, 120));
+  const optsClean = paper.questions.every(function (q) {
+    return q.type !== 'multichoice' || q.options.every(function (o) {
+      return (o.html.match(/<strong>(?:not|Not|NOT|except|Except|EXCEPT)<\/strong>/g) || []).length === 0 &&
+        o.html.indexOf('<strong data-cue>') < 0;
+    });
+  });
+  const fmtClean = paper.questions.every(function (q) {
+    const regions = [q.html, typeof q.graderInfo === 'string' ? q.graderInfo : '']
+      .concat((q.options || []).map(function (o) { return o.html || ''; }));
+    return regions.every(function (s) {
+      return s.indexOf('<em>') < 0 && s.indexOf('<u>') < 0 &&
+        s.indexOf('<span style="color:#') < 0 && s.indexOf('<span data-c=') < 0;
+    });
+  });
+  assert('equs/cue-strip-golden: (d) THE PARTITION + THE STRIP RAN \u2014 the options carry ZERO cue bolds with the answers switch off (the J re-partition stands; every matching word keeps its plain text) and NO em, u, painted colour span or colour marker survives anywhere: the strip provably RAN on this parse (the bolds of legs (a)-(c) are no strip bypass) \u2014 the strongs that stand are cue strongs alone',
+    optsClean && fmtClean,
+    JSON.stringify({ optsClean: optsClean, fmtClean: fmtClean }));
+  const xml = buildMoodleXml(paper);
+  const cued = function (s) { return (xml.match(new RegExp('<strong>' + s + '</strong>', 'g')) || []).length; };
+  const strongs = (xml.match(/<strong>/g) || []).length;
+  let answersCue = 0;
+  for (const m of (xml.match(/<answer[\s\S]*?<\/answer>/g) || [])) {
+    answersCue += (m.match(/<strong>not<\/strong>/g) || []).length
+      + (m.match(/<strong>Not<\/strong>/g) || []).length
+      + (m.match(/<strong>NOT<\/strong>/g) || []).length
+      + (m.match(/<strong>except<\/strong>/g) || []).length;
+  }
+  assert('equs/cue-strip-golden: (e) THE EXPORT CENSUS \u2014 the stripped + cue-on export carries EXACTLY the standing cue-only census of 26 bolds in their cased forms (10 NOT + 13 not + 2 Not + 1 except) and NOTHING else: every strong in the export bytes is a cue strong, the answers gain none with the switch off, and the xml validates',
+    cued('NOT') === 10 && cued('not') === 13 && cued('Not') === 2 && cued('except') === 1 &&
+      strongs === 26 && answersCue === 0 && !validateMoodleXml(xml),
+    'strongs=' + strongs + ' NOT=' + cued('NOT') + ' not=' + cued('not') +
+      ' Not=' + cued('Not') + ' except=' + cued('except') + ' answers=' + answersCue +
+      ' validate=' + (validateMoodleXml(xml) || 'ok'));
+  const listFix = await (async function () {
+    const keepList = SETTINGS.emphasisWords;
+    const base = Array.isArray(keepList) ? keepList : [];
+    try {
+      const first = paper.questions.find(function (q) { return q.type === 'multichoice'; });
+      const banned = {};
+      for (const w of base) banned[String(w).trim().toUpperCase()] = true;
+      const probes = [];
+      for (const w of (first.text || '').replace(/<[^>]*>/g, '').split(/[^A-Za-z]+/)) {
+        if (w.length >= 4 && !banned[w.toUpperCase()] &&
+            probes.map(function (x) { return x.toUpperCase(); }).indexOf(w.toUpperCase()) < 0)
+          probes.push(w);
+        if (probes.length === 3) break;
+      }
+      if (!probes.length) return { probes: probes, score: 0 };
+      SETTINGS.emphasisWords = base.concat(probes);
+      const again = await parseDocx(new File([SELFTEST_BYTES['golden']],
+        FIXTURE_PINS['golden'].path.split('/').pop()));
+      const stem = ((again.questions.find(function (q) { return q.id === first.id; }) || {}).html || '');
+      let score = 0;
+      const per = {};
+      for (const p of probes) {
+        const re = new RegExp('<strong>' + p + '</strong>', 'g');
+        per[p] = (stem.match(re) || []).length;
+        score += per[p];
+      }
+      return { probes: probes, score: score, per: per };
+    } finally { SETTINGS.emphasisWords = keepList; }
+  })();
+  assert('equs/cue-strip-golden: (f) THE LIST-BUG REGRESSION \u2014 the author report: adding a NEW word to the emphasis list never took effect (the dimWhen rider disabled the list in the default world AND the strip ate the fresh cue bolds). The live replay: three probe words from the first MCQ stem join the emphasis list, the SAME golden bytes re-parse in this strip-on + cue-on world, and the stem now bolds at least one of them in place \u2014 the list row live, the markers spared, the resolution on every surface',
+    !!listFix && listFix.score >= 1,
+    JSON.stringify(listFix));
+}
+
+/** equs/source-button-active: the pressed face of the toolbar SOURCE
+ *  button. The editbar mints from the module Set at every rebuild: the
+ *  button carries the stable class srcbtn; while the SOURCE_OPEN key for
+ *  THIS question holds, the fresh mint shows the pressed class src-open;
+ *  the key cleared, the rebuilt button loses it; a rebuild while the key
+ *  still holds keeps it \u2014 the class can never go stale (both close
+ *  paths delete the key and rerender, the mint follows the key, removal
+ *  by construction). */
+async function checkEqusSourceButtonActive(assert) {
+  const K = 'EQUS_SRC#M1';
+  const st = (function () {
+    const out = { minted: false, open: false, closed: false, reopen: false };
+    try {
+      const mk = function () { return { meta: { moduleCode: 'EQUS' }, fileName: 'EQUS_SRC',
+        questions: [ { id: 'M1', type: 'multichoice', name: 'M1', html: 'Pick one.',
+          options: [ { html: 'a', correct: true }, { html: 'b' } ] } ] }; };
+      const paper = mk();
+      const q = paper.questions[0];
+      const srcOf = function (bar) { return bar ? bar.querySelector('button.srcbtn') : null; };
+      const barClosed = questionEditBar(paper, q);
+      out.minted = !!srcOf(barClosed) && !srcOf(barClosed).classList.contains('src-open');
+      SOURCE_OPEN.add(K);
+      const barOpen = questionEditBar(paper, q);
+      out.open = !!srcOf(barOpen) && srcOf(barOpen).classList.contains('src-open');
+      SOURCE_OPEN.delete(K);
+      const barRebuilt = questionEditBar(paper, q);
+      out.closed = !!srcOf(barRebuilt) && !srcOf(barRebuilt).classList.contains('src-open');
+      SOURCE_OPEN.add(K);
+      const barKept = questionEditBar(paper, q);
+      out.reopen = !!srcOf(barKept) && srcOf(barKept).classList.contains('src-open');
+    } catch (e) { out.err = String(e); }
+    finally { SOURCE_OPEN.delete(K); }
+    return out;
+  })();
+  assert('equs/source-button-active: (a) THE PRESSED FACE \u2014 the toolbar source button mints with the stable class srcbtn (a bare face); with the SOURCE_OPEN key held for this question the fresh mint shows the PRESSED class src-open (the open panel is visible chrome on the control itself \u2014 a naive author sees which fold owns the open panel); the key cleared, the rebuilt button loses the pressed class; a rebuild while the key still holds keeps it \u2014 the class rides the module Set at every mint, so no stale state can outlive a rebuild',
+    st.minted && st.open && st.closed && st.reopen,
+    JSON.stringify(st));
+}
+
+/** equs/math-naive-presentation: the NAIVE-USER LAW \u2014 one canonical
+ *  presentation per mathView mode on every surface. Pure legs: the label
+ *  helper (both families stripped whole from the rich-option label
+ *  mirror) and the optionTextSpan both-family span law; render legs: the
+ *  typeset/raw passes (a fresh EMPTY pair stays raw with no warn, the
+ *  malformed pair stays loud, the double pass idempotent, mathRawList
+ *  display-only), the insert-personality typesetFocusedEditable (a fresh
+ *  pair typesets INLINE at once), and the composed student view (no raw
+ *  delimiter anywhere, every equation exactly once, all spans typeset). */
+async function checkEqusMathNaivePresentation(assert) {
+  const hasK = typeof katex !== 'undefined';
+  const hasLbl = typeof labelTextWithoutMath === 'function';
+  const lbl = hasLbl ? {
+    display: labelTextWithoutMath('a $$x^2$$ b'),
+    inline: labelTextWithoutMath('a \\(x^2\\) b'),
+    both: labelTextWithoutMath('one $$e$$ two \\(f\\) three'),
+    inner: labelTextWithoutMath('the $$never kept$$ inner'),
+    collapse: labelTextWithoutMath('a   $$x$$   c'),
+    passthru: labelTextWithoutMath(''),
+  } : null;
+  assert('equs/math-naive-presentation: (a) THE LABEL HELPER \u2014 labelTextWithoutMath strips BOTH math families WHOLE from a label mirror (the $$ display pair, the \\( inline pair; the inner text never kept \u2014 the equation shows exactly once, in the rich block beside the label), collapses the whitespace the pair leaves behind, and passes an empty text through empty (the mint keeps its noText placeholder law at the call sites)',
+    hasLbl && lbl.display === 'a b' && lbl.inline === 'a b' &&
+      lbl.both === 'one two three' && lbl.inner === 'the inner' &&
+      lbl.collapse === 'a c' && lbl.passthru === '',
+    hasLbl ? JSON.stringify(lbl) : 'labelTextWithoutMath absent at this build');
+  const fam = (function () {
+    const out = { mirrorOk: false, display: false, inline: false, rawMirror: false };
+    try {
+      const plain = optionTextSpan('A. ', 'no math at all');
+      out.mirrorOk = plain.querySelectorAll('.w2m-math').length === 0 &&
+        plain.textContent === 'A. no math at all';
+      const d = optionTextSpan('A. ', 'a $$x^2$$ b');
+      const ds = d.querySelectorAll('.w2m-math');
+      out.display = ds.length === 1 && ds[0].dataset.mode === 'inline' &&
+        ds[0].dataset.raw === '$$x^2$$' && ds[0].dataset.latex === 'x^2';
+      const i = optionTextSpan('A. ', 'a \\(x^2\\) b');
+      const isp = i.querySelectorAll('.w2m-math');
+      out.inline = isp.length === 1 && isp[0].dataset.mode === 'inline' &&
+        isp[0].dataset.raw === '\\(x^2\\)' && isp[0].dataset.latex === 'x^2';
+      const r = optionTextSpan('A. ', 'a $$x^2$$ b c \\(y\\) d', 'raw');
+      out.rawMirror = r.querySelectorAll('.w2m-math').length === 0 &&
+        r.textContent === 'A. a $$x^2$$ b c \\(y\\) d';
+    } catch (e) { out.err = String(e); }
+    return out;
+  })();
+  assert('equs/math-naive-presentation: (b) BOTH FAMILIES, ONE SPAN SHAPE \u2014 optionTextSpan keeps its standing display law (a $$ pair wraps into the w2m-math span, data-mode inline, data-raw the full pair, data-latex the inner) and EXTENDS it to the inline family (a \\( pair wraps into the SAME shape \u2014 the inserted pair no longer stays raw text on the option row); a text without any pair stays the plain full mirror, and the raw view keeps the honest full-mirror bytes for BOTH families (no span, the delimiters shown once \u2014 that is the canonical raw presentation)',
+    fam.mirrorOk && fam.display && fam.inline && fam.rawMirror,
+    JSON.stringify(fam));
+  const pass = (function () {
+    const out = {};
+    try {
+      const host = document.createElement('div');
+      host.innerHTML = 'S <span class="w2m-math" data-mode="inline" data-raw="$$x^2$$">$$x^2$$</span>'
+        + ' I <span class="w2m-math" data-mode="inline" data-raw="\\(y\\)">\\(y\\)</span>';
+      applyMathView(host, 'typeset');
+      const spans = Array.from(host.querySelectorAll('.w2m-math'));
+      out.typesetOk = spans.length === 2 && spans.every(function (s) {
+        return s.classList.contains('math-done') && s.textContent.indexOf('$$') < 0 &&
+          s.textContent.indexOf('\\(') < 0 && !s.querySelector('.katex-display');
+      });
+      applyMathView(host, 'typeset');
+      out.idem = host.querySelectorAll('.w2m-math').length === 2 &&
+        host.querySelectorAll('.math-render-warn').length === 0;
+      const h2 = document.createElement('div');
+      h2.innerHTML = '<span class="w2m-math">$$z$$</span>';
+      applyMathView(h2, 'raw');
+      const s2 = h2.querySelector('.w2m-math');
+      out.rawMode = !!s2 && !s2.classList.contains('math-done') && s2.textContent === '$$z$$';
+      const h3 = document.createElement('div');
+      h3.innerHTML = '<span class="w2m-math" data-mode="inline" data-raw="\\(\\)">\\(\\)</span>';
+      applyMathView(h3, 'typeset');
+      const s3 = h3.querySelector('.w2m-math');
+      out.emptyPair = !!s3 && !s3.classList.contains('math-done') &&
+        !s3.classList.contains('math-fallback') && !h3.querySelector('.math-render-warn') &&
+        s3.textContent === '\\(\\)';
+      const h4 = document.createElement('div');
+      h4.innerHTML = '<span class="w2m-math">$$\\frac$$</span>';
+      applyMathView(h4, 'typeset');
+      const s4 = h4.querySelector('.w2m-math');
+      out.malformed = !!s4 && s4.classList.contains('math-fallback') &&
+        s4.textContent === '$$\\frac$$' && !!h4.querySelector('.math-render-warn');
+      out.rawList = mathRawList(host).length === 1;
+    } catch (e) { out.err = String(e); }
+    return out;
+  })();
+  assert('equs/math-naive-presentation: (c) THE PASS LAW \u2014 applyMathView typesets BOTH families inline (math-done, no raw delimiter left in the visible text, no display class on an inline span), stays idempotent across a second pass, keeps the raw view the honest full mirror, keeps a fresh EMPTY \\(\\) pair raw with no warn (the author types into it), keeps the malformed pair LOUD (raw bytes + the standing visible warn \u2014 never a silent hide), and the mathRawList census stays display-only ($$ pairs count, the inline pair never)',
+    hasK && !!pass.typesetOk && !!pass.idem && !!pass.rawMode && !!pass.emptyPair &&
+      !!pass.malformed && !!pass.rawList,
+    JSON.stringify(pass));
+  const ins = (function () {
+    const out = { hasFn: typeof typesetFocusedEditable === 'function' };
+    if (!out.hasFn) return out;
+    try {
+      const box = document.createElement('div');
+      box.contentEditable = 'true';
+      box.innerHTML = 'x' + inlineMathSpanHtml('v^2');
+      document.body.append(box);
+      box.focus();
+      typesetFocusedEditable();
+      const fresh = box.querySelector('.w2m-math');
+      out.typesets = !!fresh && fresh.classList.contains('math-done') &&
+        !fresh.querySelector('.katex-display');
+      box.remove();
+      const box2 = document.createElement('div');
+      box2.contentEditable = 'true';
+      box2.innerHTML = 'x' + inlineMathSpanHtml('');
+      document.body.append(box2);
+      box2.focus();
+      typesetFocusedEditable();
+      const empty = box2.querySelector('.w2m-math');
+      out.emptyKept = !!empty && !empty.classList.contains('math-done') &&
+        !box2.querySelector('.math-render-warn');
+      box2.remove();
+      const keepV = SETTINGS.mathView;
+      try {
+        SETTINGS.mathView = 'raw';
+        const box3 = document.createElement('div');
+        box3.contentEditable = 'true';
+        box3.innerHTML = 'x' + inlineMathSpanHtml('q');
+        document.body.append(box3);
+        box3.focus();
+        typesetFocusedEditable();
+        const rawSpan = box3.querySelector('.w2m-math');
+        out.rawNoop = !!rawSpan && !rawSpan.classList.contains('math-done') &&
+          rawSpan.textContent.indexOf('\\(') >= 0;
+        box3.remove();
+      } finally { SETTINGS.mathView = keepV; }
+    } catch (e) { out.err = String(e); }
+    return out;
+  })();
+  assert('equs/math-naive-presentation: (d) THE INSERT PASS \u2014 typesetFocusedEditable (called by the toolbar insert click right after execCommand) typesets the JUST-WRAPPED pair INLINE at once: the fresh span in the focused editable (document.activeElement) gains math-done with no display class \u2014 the naive author sees the equation immediately, NO mid-state survives between the insert and the next rerender; a fresh EMPTY pair stays raw with no warn (the author types into it); under the raw setting the call is a no-op (the pair keeps its delimiters \u2014 that is the canonical raw view)',
+    hasK && !!ins.hasFn && !!ins.typesets && !!ins.emptyKept && !!ins.rawNoop,
+    JSON.stringify(ins));
+  const sv = (function () {
+    const out = {};
+    try {
+      const mk = function () {
+        return { meta: { moduleCode: 'EQUS' }, fileName: 'EQUS_SV.xml',
+          questions: [ { id: 'A1', type: 'multichoice', name: 'A1', html: 'Answer this.',
+            options: [
+              { html: '<table><tr><td>table cell with $$x^2$$ inside</td></tr></table>',
+                text: 'table cell with $$x^2$$ inside', correct: true },
+              { html: 'plain option with $$y^2$$ and text', text: 'plain option with $$y^2$$ and text' },
+              { html: 'plain option with \\(z\\) pair', text: 'plain option with \\(z\\) pair' } ] } ] };
+      };
+      const wrap = renderStudentPaper(mk(), new Map());
+      out.noRaw = wrap.textContent.indexOf('$$') < 0 && wrap.textContent.indexOf('\\(') < 0;
+      const richBlock = wrap.querySelector('.sv-orich');
+      const spans = wrap.querySelectorAll('.w2m-math');
+      out.once = !!richBlock && richBlock.querySelectorAll('.w2m-math').length === 1 &&
+        spans.length === 3;
+      const labels = Array.from(wrap.querySelectorAll('.sv-opt .otext'));
+      const lab = labels.find(function (s) { return s.textContent.indexOf('table cell') >= 0; });
+      out.labelClean = !!lab && lab.querySelectorAll('.w2m-math').length === 0 &&
+        lab.textContent.indexOf('$$') < 0 && lab.textContent.indexOf('inside') >= 0;
+      const labP1 = labels.find(function (s) { return s.textContent.indexOf('and text') >= 0; });
+      const labP2 = labels.find(function (s) { return s.textContent.indexOf('pair') >= 0; });
+      out.plainKept = !!labP1 && labP1.querySelectorAll('.w2m-math').length === 1 &&
+        !!labP2 && labP2.querySelectorAll('.w2m-math').length === 1;
+      out.typesetAll = Array.from(spans).every(function (s) {
+        return s.classList.contains('math-done');
+      });
+    } catch (e) { out.err = String(e); }
+    return out;
+  })();
+  assert('equs/math-naive-presentation: (e) THE STUDENT-VIEW COMPOSITION \u2014 the composed naive surface shows ONE canonical presentation: NO raw $$ or \\( delimiter anywhere in the student text (the rich-option label deduped beside its equation, the plain labels span-wrapped), every equation shows EXACTLY once (one span in the rich block, none in its label, the census 3 == 3 for the three options), the label keeps its non-math words, and the standing per-question pass typesets every span: what the naive reader sees is the equation alone \u2014 never the formula beside the equation, never the formula alone',
+    hasK && !!sv.noRaw && !!sv.once && !!sv.labelClean && !!sv.plainKept && !!sv.typesetAll,
+    JSON.stringify(sv));
+}
+
+/** equs/grading-badges: the PER-QUESTION GRADING/SHUFFLE BADGES \u2014 a pure
+ *  read over the voices the writer owns. gradingBadges(paper, q) returns
+ *  0-2 chip DESCRIPTORS { text, cls, title }: essays none; every MCQ
+ *  carries the resolved SHUFFLE chip (forced on / forced off /
+ *  follow-global resolved by resolvedShuffle \u2014 the same truth the
+ *  export ships); the NEGATIVE chip renders iff the model voice
+ *  q.sessionNegPct is a finite non-zero number, with its ORIGIN read
+ *  from the SESSION_EDITS entry (the seeded route of
+ *  applyNewQuestionSeed writes the negPctSeeded marker beside negPct;
+ *  the author write route carries no marker) \u2014 and NOTHING the writer
+ *  consumes changes: the marker never reaches an export byte. */
+async function checkEqusGradingBadges(assert) {
+  const hasBadge = typeof gradingBadges === 'function';
+  const K1 = 'EQUS_BADGE#A1';
+  const K2 = 'EQUS_BADGE#A2';
+  const mkQ = function (id) {
+    return { id: id, type: 'multichoice', name: id, html: 'Pick.',
+      options: [ { html: 'a', correct: true }, { html: 'b' } ] };
+  };
+  const keepShuf = SETTINGS.shuffleAnswers;
+  const keepDnp = SETTINGS.defaultNegativePercent;
+  const st = (function () {
+    const out = {};
+    try {
+      out.seedZero = (function () {
+        SETTINGS.defaultNegativePercent = 0;
+        const e0 = {};
+        applyNewQuestionSeed(e0);
+        return !('negPct' in e0) && !('negPctSeeded' in e0);
+      })();
+      SETTINGS.defaultNegativePercent = -25;
+      const e1 = {};
+      applyNewQuestionSeed(e1);
+      applyNewQuestionSeed(e1);
+      out.seedMarker = e1.negPct === -25 && e1.negPctSeeded === true &&
+        Object.keys(e1).length === 2;
+      if (hasBadge) {
+        const essay = mkQ('E1'); essay.type = 'essay';
+        const paper = { meta: { moduleCode: 'EQUS' }, fileName: 'EQUS_BADGE',
+          questions: [mkQ('A1'), mkQ('A2'), essay] };
+        out.essay = gradingBadges(paper, essay).length === 0;
+        const q1 = paper.questions[0];
+        SETTINGS.shuffleAnswers = true;
+        out.followOn = (function (ch) {
+          return ch.length === 1 && ch[0].text === uiT('ui.folds.shuffle-badge-follow-on') &&
+            ch[0].cls === 'ok' && ch[0].title === uiT('ui.folds.shuffle-badge-title');
+        })(gradingBadges(paper, q1));
+        SETTINGS.shuffleAnswers = false;
+        out.followOff = (function (ch) {
+          return ch.length === 1 && ch[0].text === uiT('ui.folds.shuffle-badge-follow-off') &&
+            ch[0].cls === 'warn';
+        })(gradingBadges(paper, q1));
+        const qOn = mkQ('A1'); qOn.sessionShuffle = 'on';
+        out.forceOn = (function (ch) {
+          return ch.length === 1 && ch[0].text === uiT('ui.folds.shuffle-badge-on') &&
+            ch[0].cls === 'ok';
+        })(gradingBadges(paper, qOn));
+        const qOff = mkQ('A1'); qOff.sessionShuffle = 'off';
+        out.forceOff = (function (ch) {
+          return ch.length === 1 && ch[0].text === uiT('ui.folds.shuffle-badge-off') &&
+            ch[0].cls === 'warn';
+        })(gradingBadges(paper, qOff));
+        sessionEditEntry(K1).negPct = -30;
+        const qX = mkQ('A1'); qX.sessionNegPct = -30;
+        out.explicit = (function (ch) {
+          return ch.length === 2 && ch[0].text === uiT('ui.folds.neg-explicit-badge', -30) &&
+            ch[0].title === uiT('ui.folds.neg-badge-title');
+        })(gradingBadges(paper, qX));
+        const before = JSON.stringify([qX, SESSION_EDITS.get(K1) || null, paper]);
+        gradingBadges(paper, qX);
+        out.pure = before === JSON.stringify([qX, SESSION_EDITS.get(K1) || null, paper]);
+        SESSION_EDITS.set(K2, e1);
+        const qS = mkQ('A2'); qS.sessionNegPct = -25;
+        out.seeded = (function (ch) {
+          return ch.length === 2 && ch[0].text === uiT('ui.folds.neg-seeded-badge', -25);
+        })(gradingBadges(paper, qS));
+        const qF = mkQ('A2'); qF.sessionNegPct = -25;
+        const seededFirst = gradingBadges(paper, qF)[0].text === uiT('ui.folds.neg-seeded-badge', -25);
+        SESSION_EDITS.set(K2, { negPct: -25 });
+        const explicitAfter = gradingBadges(paper, qF)[0].text === uiT('ui.folds.neg-explicit-badge', -25);
+        out.flip = seededFirst && explicitAfter;
+        const qZ = mkQ('A1'); qZ.sessionNegPct = 0;
+        out.zeroVoice = gradingBadges(paper, qZ).length === 1;
+        const qN = mkQ('A1');
+        out.noVoice = gradingBadges(paper, qN).length === 1;
+        out.exportPure = (function () {
+          const mkPaper = function () {
+            return { meta: { moduleCode: 'EQUS' }, fileName: 'EQUS_BADGE',
+              questions: [mkQ('A1')] };
+          };
+          const b1 = mkPaper();
+          const s1 = new Map([['EQUS_BADGE#A1', { shuffle: 'on', negPct: -25, negPctSeeded: true }]]);
+          applySessionEdits(s1, 'EQUS_BADGE', b1);
+          const m1 = b1.questions[0].sessionNegPct === -25 && b1.questions[0].sessionShuffle === 'on' &&
+            !('negPctSeeded' in b1.questions[0]) && !('sessionNegPctSeeded' in b1.questions[0]);
+          const xml1 = buildMoodleXml(b1);
+          const b2 = mkPaper();
+          const s2 = new Map([['EQUS_BADGE#A1', { shuffle: 'on', negPct: -25 }]]);
+          applySessionEdits(s2, 'EQUS_BADGE', b2);
+          const xml2 = buildMoodleXml(b2);
+          const m1Freeze = JSON.stringify(b1.questions[0]);
+          gradingBadges(b1, b1.questions[0]);
+          return m1 && xml1 === xml2 && m1Freeze === JSON.stringify(b1.questions[0]) &&
+            xml1 === buildMoodleXml(b1);
+        })();
+      }
+    } catch (e) { out.err = String(e); }
+    finally {
+      SESSION_EDITS.delete(K1);
+      SESSION_EDITS.delete(K2);
+      SETTINGS.shuffleAnswers = keepShuf;
+      SETTINGS.defaultNegativePercent = keepDnp;
+    }
+    return out;
+  })();
+  assert('equs/grading-badges: (a) THE SEEDED ORIGIN \u2014 applyNewQuestionSeed keeps the gsp purity law (a 0 setting sows NOTHING, not even a ghost) and gains the TRACKED origin: a non-zero setting writes negPct AND the marker negPctSeeded true side by side, only those two fields, idempotent on repeat \u2014 the badge reads the origin from the entry, the author write route deletes the marker (the explicit badge)',
+    st.seedZero && !!st.seedMarker,
+    JSON.stringify({ seedZero: st.seedZero, seedMarker: st.seedMarker }));
+  assert('equs/grading-badges: (b) THE PAIR, RESOLVED \u2014 gradingBadges is a PURE read (model + entries byte-frozen across every read) over the ONE truth the writer owns: essays carry NO chip; every MCQ carries the SHUFFLE chip resolved by resolvedShuffle (follow-global resolved ON under a true global reads the ok family, resolved OFF under a false global the warn family, forced-on the forced-on key, forced-off the forced-off key, every title the shuffle-badge title); the NEGATIVE chip rides the model voice only (a zero or a missing voice renders no negative chip) with its ORIGIN from the entry: the author-typed entry (no marker) reads the explicit text, the seeded entry reads the seeded text, and one entry differs by the marker alone \u2014 flip it and the badge flips',
+    hasBadge && !!st.essay && !!st.followOn && !!st.followOff && !!st.forceOn && !!st.forceOff &&
+      !!st.explicit && !!st.pure && !!st.seeded && !!st.flip && !!st.zeroVoice && !!st.noVoice,
+    hasBadge ? JSON.stringify(st) : 'gradingBadges absent at this build');
+  assert('equs/grading-badges: (c) THE EXPORT PURITY \u2014 the origin marker is writer-INVISIBLE: the replay (applySessionEdits) copies negPct and the shuffle voice onto the model and NEVER the marker (the model carries no seeded-voice key at all); the export bytes of an entry WITH the marker equal the bytes of the same entry WITHOUT it, and no badge read moves a model byte or an export byte \u2014 zero export-byte impact, the badge family never grows a writer consumer',
+    hasBadge && !!st.exportPure,
+    hasBadge ? JSON.stringify({ exportPure: st.exportPure }) : 'gradingBadges absent at this build');
+}
+
+/** accfix (Round C, 8 Dec 2026 - the acceptance fix pack): the four
+ *  suites of the author's acceptance verdict + two mandates. Born-red
+ *  discipline of the gsp/edtex/equs families verbatim: every accfix-new
+ *  surface (fn, seat, key, wiring) gates on a typeof/behavior/presence
+ *  check so the rows read RED (the measured mismatch / 'absent at this
+ *  build') at the pre-build tree and GREEN the moment the 05/12/00
+ *  build lands; synthetic in-code grounds + the REAL parse over an
+ *  artificial run-split Word file (synthetic-multi bytes mutated
+ *  in-suite via the vendored JSZip: a word split across two runs in the
+ *  stem, one in a highlighted option, one in a plain option - the
+ *  rsid/proof churn real papers carry; ZERO new repo fixtures mint);
+ *  relative + deterministic assertions, no real-content hash ever
+ *  lives in this tree; every row cleans its OWN stores + SETTINGS in
+ *  finally so the twin battery stays byte-stable. Three fixture:null
+ *  rows (row-order, math-matrix, source-live) run in BOTH worlds;
+ *  cue-runs keys off the synthetic-multi pin (a drop of both worlds).
+ *  The round's ONE standing-row edit: gsp/defaults row (i) re-pins the
+ *  strip master's seat - RED on the pre-move placement, GREEN at the
+ *  12-ui build. */
+
+/** accfix/row-order: the strip master's NEW SEAT (author item 1). The
+ *  move is PLACEMENT ONLY: everything semantic about stripFormatting
+ *  (its default, its parse-time order in the finalise pipeline, the
+ *  TWO-row greying census, the refresher law) is re-proven UNMOVED
+ *  around the new seat. */
+async function checkAccfixRowOrder(assert) {
+  const st = (function () {
+    const out = {};
+    try {
+      buildSettingsPanel();
+      const panel = document.querySelector('#settings');
+      const rowOf = (key) => {
+        const lbl = SETTING_LABELS[key];
+        if (!lbl) return null;
+        return Array.from(panel.querySelectorAll('label'))
+          .find((l) => (l.textContent || '').indexOf(lbl) === 0) || null;
+      };
+      const rowInput = (key) => {
+        const row = rowOf(key);
+        if (row) {
+          const own = row.querySelector('input');
+          if (own) return own;
+          const sib = row.nextElementSibling;
+          if (sib && sib.tagName === 'INPUT') return sib;
+        }
+        /* radio families: the option radios carry the control name
+         *  w2m-<key> inside their own ctl labels - the family's own
+         *  label text matches no panel label (measured at the draw) */
+        return panel.querySelector('input[name="w2m-' + key + '"]') || null;
+      };
+      const order = Array.from(panel.querySelectorAll('input'));
+      const idx = (key) => { const i = rowInput(key); return i ? order.indexOf(i) : -1; };
+      out.familyHead = idx('convertEquations') >= 0 && idx('convertEquations') < idx('mathView') &&
+        idx('mathView') < idx('allCapsCueWords');
+      out.cueBeforeMaster = idx('allCapsCueWords') < idx('emphasisWords') &&
+        idx('emphasisWords') < idx('stripFormatting');
+      out.masterBesideColours = idx('stripFormatting') >= 0 &&
+        idx('stripFormatting') + 1 === idx('colourQuestionText') &&
+        idx('colourQuestionText') + 1 === idx('colourAnswerOptions');
+      const dims = ['colourQuestionText', 'colourAnswerOptions'];
+      out.greyCensus = order.filter((i) => i.disabled).length === 2 &&
+        dims.every((k) => !!(rowInput(k) && rowInput(k).disabled));
+      const cues = ['allCapsCueWords', 'cueWordsBoldInAnswers', 'emphasisWords'];
+      out.cueLive = cues.every((k) => { const i = rowInput(k); return !!i && i.disabled === false; });
+      const master = rowInput('stripFormatting');
+      out.masterChecks = !!master && master.type === 'checkbox' && master.checked === true;
+      out.defaultOn = DEFAULT_SETTINGS.stripFormatting === true;
+      const census = () => Array.from(document.querySelectorAll('#settings input'))
+        .filter((i) => i.disabled).length;
+      const c0 = order.filter((i) => i.disabled).length;
+      master.click();
+      const off = { set: SETTINGS.stripFormatting === false, census: census() };
+      master.click();
+      const on = { set: SETTINGS.stripFormatting === true, census: census() };
+      out.clickLaw = c0 === 2 && off.set && off.census === 0 && on.set && on.census === 2;
+    } catch (e) { out.err = String(e); }
+    finally { try { buildSettingsPanel(); } catch (e) { /* the belt never throws */ } }
+    return out;
+  })();
+  assert('accfix/row-order: (a) THE SEAT LAW, accfix-ratified \u2014 the strip master sits AFTER the whole cue family (emphasisWords immediately before it) and DIRECTLY BEFORE the two colour rows it greys, the colour pair adjacent, the conversion family head (convertEquations, then mathView, then allCapsCueWords) intact above it: one explicit, printable order a naive author reads top to bottom (the V15 seat between mathView and the cue family is SUPERSEDED - this row read RED on the pre-move tree by design, the born-red of item 1)',
+    st.familyHead && st.cueBeforeMaster && st.masterBesideColours,
+    JSON.stringify(st));
+  assert('accfix/row-order: (b) ZERO SEMANTIC DRIFT \u2014 the move is placement only: the default still reads strip ON, the greying census still counts EXACTLY the TWO colour rows disabled with the cue family rows live and editable (the cue/strip decoupling untouched), the master checkbox stands checked, and ONE live pair of clicks still re-evaluates every refresher without a rebuild (2 -> 0 -> 2): the parse-time strip order, the census classes and every channel byte unchanged',
+    st.greyCensus && st.cueLive && st.masterChecks && st.defaultOn && st.clickLaw,
+    JSON.stringify({ greyCensus: st.greyCensus, cueLive: st.cueLive,
+      masterChecks: st.masterChecks, defaultOn: st.defaultOn, clickLaw: st.clickLaw }));
+}
+
+/** accfix/cue-runs: the CUE WORDS acceptance root-cause (author item 2:
+ *  "the cue words are not working"). Confirmed at the walk: walkRun
+ *  gives ONE w:r = ONE stylePiece call, so a cue word split across
+ *  Word runs (the rsid/proof/spell churn real files carry constantly)
+ *  reaches the matcher as partial pieces and the whole-word \b regex
+ *  never fires - L1 stays BYTE-UNCHANGED (every standing pin holds),
+ *  the NEW composed-line pass markCueWordsOnLine catches the split
+ *  class at the 05 flush, and the emphasis list commits typed edits
+ *  live (the debounced input-apply - the second half of the symptom). */
+async function checkAccfixCueRuns(assert) {
+  const keepCue = SETTINGS.allCapsCueWords;
+  const keepAns = SETTINGS.cueWordsBoldInAnswers;
+  const keepStrip = SETTINGS.stripFormatting;
+  const keepWords = (SETTINGS.emphasisWords || []).slice();
+  const hasL2 = typeof markCueWordsOnLine === 'function';
+
+  /* (a) THE COMPOSED-LINE LAW - the L2 unit legs, typeof-gated */
+  const unit = (function () {
+    const out = { hasL2: hasL2 };
+    if (!hasL2) return out;
+    const keepCueU = SETTINGS.allCapsCueWords;
+    try {
+      SETTINGS.emphasisWords = ['sodium', 'not'];
+      SETTINGS.allCapsCueWords = true;
+      out.compose = markCueWordsOnLine('Wash so' + 'dium now') === 'Wash <strong data-cue>sodium</strong> now';
+      out.caseFold = markCueWordsOnLine('This is NOT the pair') === 'This is <strong data-cue>NOT</strong> the pair';
+      out.wordBoundary = markCueWordsOnLine('NOTHING to see here') === 'NOTHING to see here';
+      out.authorBold = markCueWordsOnLine('the <strong>sodium</strong> lake') === 'the <strong>sodium</strong> lake';
+      out.markerSkip = markCueWordsOnLine('He said <strong data-cue>not</strong> this') === 'He said <strong data-cue>not</strong> this';
+      out.mathSkip = markCueWordsOnLine('M <span class="w2m-math">$$not$$</span> ok') === 'M <span class="w2m-math">$$not$$</span> ok';
+      /* re-branded MEASURED-FIRST at the first post-build draw (the
+         latent born-red authoring slip, disclosed in the deviations
+         register): the leg never ran before the build (the typeof gate),
+         and the unit list ['sodium','not'] whole-word-marks BOTH its
+         words - the entity rides byte-exact between the two markers. */
+      out.entity = markCueWordsOnLine('not &amp; sod' + 'ium now') === '<strong data-cue>not</strong> &amp; <strong data-cue>sodium</strong> now';
+      out.tagBoundary = markCueWordsOnLine('so<strong>dium</strong> bows') === 'so<strong>dium</strong> bows';
+      out.byteNoMatch = markCueWordsOnLine('Wash <em>the</em> plates') === 'Wash <em>the</em> plates';
+      SETTINGS.allCapsCueWords = false;
+      out.offIdentity = markCueWordsOnLine('Wash so' + 'dium now') === 'Wash so' + 'dium now';
+    } catch (e) { out.err = String(e); }
+    finally { SETTINGS.allCapsCueWords = keepCueU; }
+    return out;
+  })();
+  assert('accfix/cue-runs: (a) THE COMPOSED-LINE LAW \u2014 the L2 matcher (markCueWordsOnLine, minted at the 05 flush) walks a composed line as tag/text segments: adjacent PLAIN pieces concatenate visibly, so a cue word SPLIT ACROSS RUNS matches WHOLE-WORD with the SAME case-fold emphasisWordsRe semantics (the I rider never moves); an author own bold is never re-wrapped (strong-context skip), an existing data-cue marker never double-marks, a w2m-math span is never touched, escaped entities round-trip exactly; a split carrying a real format boundary INSIDE the word (tags intervene) stays plain (the disclosed boundary: rich splits never re-bind), an unmatched line returns BYTE-IDENTICAL bytes (the clean worlds byte-held by construction), and the cue switch OFF keeps the pass an identity (the entity leg re-branded measured-first at the first post-build draw: the unit list marks BOTH its words across the ampersand entity - the leg never ran under the born-red gate; disclosed)',
+    unit.hasL2 && !!unit.compose && !!unit.caseFold && !!unit.wordBoundary && !!unit.authorBold &&
+      !!unit.markerSkip && !!unit.mathSkip && !!unit.entity && !!unit.tagBoundary &&
+      !!unit.byteNoMatch && !!unit.offIdentity,
+    unit.hasL2 ? JSON.stringify(unit) : 'markCueWordsOnLine absent at this build');
+
+  /* (b) THE RUN-SPLIT PARSE LAW - an artificial run-split Word file
+   *  through the REAL parseDocx (synthetic-multi bytes mutated in-suite:
+   *  one word split across two runs in the STEM, one in a highlighted
+   *  option, one in a plain option - never a new repo fixture). */
+  const parseOut = { bytes: false };
+  try {
+    SETTINGS.allCapsCueWords = true;
+    SETTINGS.cueWordsBoldInAnswers = true;
+    SETTINGS.stripFormatting = false;
+    SETTINGS.emphasisWords = ['options', 'alpha', 'gamma'];
+    const bytes = SELFTEST_BYTES['synthetic-multi'];
+    parseOut.bytes = !!bytes && typeof JSZip !== 'undefined';
+    if (parseOut.bytes) {
+      const zip = await JSZip.loadAsync(bytes);
+      const xml0 = await zip.file('word/document.xml').async('string');
+      const xml1 = xml0
+        .replace(': two options are highlighted',
+          ': two opt</w:t></w:r><w:r><w:t xml:space="preserve">ions are highlighted')
+        .replace('a) Multi zone one alpha',
+          'a) Multi zone one al</w:t></w:r><w:r><w:rPr><w:highlight w:val="yellow"/></w:rPr><w:t xml:space="preserve">pha')
+        .replace('c) Multi zone two gamma',
+          'c) Multi zone two ga</w:t></w:r><w:r><w:t xml:space="preserve">mma');
+      parseOut.mutated = xml1 !== xml0 &&
+        xml1.split('<w:r>').length === xml0.split('<w:r>').length + 3;
+      if (parseOut.mutated) {
+        zip.file('word/document.xml', xml1);
+        const blob = await zip.generateAsync({ type: 'arraybuffer' });
+        const splitFile = new File([blob], 'synthetic-multi-splits.docx');
+        const parsed = await parseDocx(splitFile);
+        parseOut.questions = parsed.questions.length === 3;
+        const q1 = parsed.questions[0], q2 = parsed.questions[1];
+        parseOut.stemSplit = q1.html.indexOf('<strong>options</strong>') >= 0;
+        parseOut.stemCount = (q1.html.match(/<strong>/g) || []).length === 1;
+        parseOut.optSplit = q1.options[0].html.indexOf('<strong>alpha</strong>') >= 0;
+        parseOut.optClean = q2.options[0].html.indexOf('<strong>alpha</strong>') >= 0;
+        parseOut.gammaClean = q1.options[2].html.indexOf('<strong>gamma</strong>') >= 0;
+        parseOut.exportEight = (buildMoodleXml(parsed).match(/<strong>/g) || []).length === 8;
+        parseOut.student = renderStudentPaper(parsed, new Map())
+          .innerHTML.indexOf('<strong>options</strong> are highlighted (multi-answer') >= 0;
+        /* strip ON spares the split-word markers (the equs pipeline law) */
+        SETTINGS.stripFormatting = true;
+        const stripped = await parseDocx(splitFile);
+        parseOut.stripSpares =
+          stripped.questions[0].html.indexOf('<strong>options</strong>') >= 0 &&
+          stripped.questions[0].options[0].html.indexOf('<strong>alpha</strong>') >= 0 &&
+          (stripped.questions[0].html.match(/<strong>/g) || []).length === 1;
+        /* answers sub OFF: stems keep, options unwrap */
+        SETTINGS.cueWordsBoldInAnswers = false;
+        SETTINGS.stripFormatting = false;
+        const subOff = await parseDocx(splitFile);
+        parseOut.subOff = subOff.questions[0].html.indexOf('<strong>options</strong>') >= 0 &&
+          subOff.questions[0].options[0].html.indexOf('<strong') < 0 &&
+          subOff.questions[0].options[0].plain.indexOf('alpha') >= 0;
+      }
+    }
+  } catch (e) { parseOut.err = String(e); }
+  finally {
+    SETTINGS.allCapsCueWords = keepCue;
+    SETTINGS.cueWordsBoldInAnswers = keepAns;
+    SETTINGS.stripFormatting = keepStrip;
+    SETTINGS.emphasisWords = keepWords;
+  }
+  assert('accfix/cue-runs: (b) THE RUN-SPLIT PARSE LAW (the acceptance symptom root-caused) \u2014 an artificial run-split Word file (three cue words each broken across two adjacent runs: the STEM options word, a HIGHLIGHTED options word, a plain options word \u2014 exactly the rsid/proof churn real Word papers carry) drives the REAL parseDocx stack: with the cue switch ON every split word parses to its cue bold, the clean single-run controls still bold (L1 byte-held), the export census reads EIGHT strongs (the FIVE standing clean hits \u2014 the zone-two stem carries its own single-run options word, plus the two clean alphas and the two clean gammas \u2014 matched alongside the newly-caught three splits; the pre-build tree read FIVE \u2014 the splits were the missing three), the student surface carries THE ZONE-ONE STEM\u2019S split-word bold (anchored to its multi-answer tail \u2014 the zone-two stem\u2019s clean options hit reads bold in BOTH trees, the standing L1), strip-ON SPARES the split-word markers (the strip pipeline intact), and the answers sub-OFF keeps the stem bold while the options read plain: the typed list now visibly works on real run-shaped text',
+    parseOut.bytes && !!parseOut.mutated && !!parseOut.questions &&
+      !!parseOut.stemSplit && !!parseOut.stemCount && !!parseOut.optSplit &&
+      !!parseOut.optClean && !!parseOut.gammaClean && !!parseOut.exportEight &&
+      !!parseOut.student && !!parseOut.stripSpares && !!parseOut.subOff,
+    JSON.stringify(parseOut));
+
+  /* (c) THE LIST-ROW LIVE-APPLY - typed edits commit by themselves */
+  let listOut = { row: false };
+  const listKeep = (SETTINGS.emphasisWords || []).slice();
+  try {
+    buildSettingsPanel();
+    const panel = document.querySelector('#settings');
+    const lbl = SETTING_LABELS['emphasisWords'];
+    const label = Array.from(panel.querySelectorAll('label'))
+      .find((l) => (l.textContent || '').indexOf(lbl) === 0);
+    const input = label && label.nextElementSibling &&
+      label.nextElementSibling.tagName === 'INPUT' ? label.nextElementSibling : null;
+    listOut.row = !!input;
+    if (input) {
+      input.value = 'zebra, quail';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      await new Promise((r) => setTimeout(r, 400));
+      listOut.applied =
+        JSON.stringify(SETTINGS.emphasisWords) === JSON.stringify(['zebra', 'quail']);
+    }
+  } catch (e) { listOut.err = String(e); }
+  finally {
+    SETTINGS.emphasisWords = listKeep;
+    try { buildSettingsPanel(); } catch (e) { /* the belt */ }
+  }
+  assert('accfix/cue-runs: (c) THE LIST-ROW LIVE-APPLY (the second half of the symptom) \u2014 the emphasisWords row commits a TYPED edit by itself: a dispatched input event rides the 300ms trailing debounce into the same splitList + commit carrier (the author never leaves the field, never blurs \u2014 the new word joins the live list visibly mid-session, the standing re-parse follows the commit law; the window is disclosed in the row hint) (this row read RED at the pre-build tree: only the blur/change commit existed \u2014 a typed word sat inert until the author clicked elsewhere, the reported symptom verbatim)',
+    listOut.row && !!listOut.applied, JSON.stringify(listOut));
+}
+
+/** accfix/math-matrix: the EQUATION PRESENTATION completion (author
+ *  item 3: "the equation is not really working correctly"). The landed
+ *  equs law covered the option label + student view + card read-mode
+ *  for the option row; this matrix extends the ONE-canonical-
+ *  presentation-per-mode law to the remaining {surface} x {family} x
+ *  {mode} x {path} cells: bare hand-typed $$..$$ and \( .. \) pairs in
+ *  STEMS and GRADER regions via wrapRichModelHtml wired at the READ
+ *  transforms; the edit-mode CAPTURE CONTRACT (raw markup inside the
+ *  edited region - the serialiser canon - with the adjudicated in-app
+ *  hint, never a typeset inside the editable); the KaTeX fallback
+ *  never-half law; and the post-edit / post-source-edit re-render paths.
+ *  ZERO writer/export bytes move. */
+async function checkAccfixMathMatrix(assert) {
+  const hasWrap = typeof wrapRichModelMath === 'function';
+  const hasK = typeof katex !== 'undefined';
+  const keepView = SETTINGS.mathView;
+  try {
+    /* (a) THE REGION WRAPPER - the fn law (string -> string) */
+    const wl = hasWrap ? {
+      display: wrapRichModelMath('<p>a $$x^2$$ b</p>'),
+      inline: wrapRichModelMath('<p>a \\(y\\) b</p>'),
+      spared: wrapRichModelMath('<p>S <span class="w2m-math">$$k$$</span></p>'),
+      plain: wrapRichModelMath('<p>text with no pair</p>'),
+    } : null;
+    assert('accfix/math-matrix: (a) THE REGION WRAPPER \u2014 wrapRichModelMath extends the landed option-row law to MODEL regions: a bare hand-typed $$ pair wraps into the w2m-math span (NO data-mode: the stem/rubric DISPLAY law), a bare \\( \\) pair wraps into the SAME span shape with data-mode=inline (inline BY DEFINITION wherever it sits), an existing span is spared (no double wrap), and a pair-less line returns BYTE-IDENTICAL bytes (the no-pair worlds byte-held by construction)',
+      hasWrap &&
+        wl.display === '<p>a <span class="w2m-math">$$x^2$$</span> b</p>' &&
+        wl.inline === '<p>a <span class="w2m-math" data-mode="inline">\\(y\\)</span> b</p>' &&
+        wl.spared === '<p>S <span class="w2m-math">$$k$$</span></p>' &&
+        wl.plain === '<p>text with no pair</p>',
+      hasWrap ? JSON.stringify(wl) : 'wrapRichModelMath absent at this build');
+
+    /* (b) THE READ-SITE LAW - through the standing read transforms */
+    const rs = (function () {
+      const out = {};
+      try {
+        SETTINGS.mathView = 'typeset';
+        out.authorStem = previewMarkup('<p>a $$x^2$$ b</p>', new Map(), 'ACCFIX.docx') ===
+          '<p>a <span class="w2m-math">$$x^2$$</span> b</p>';
+        out.authorGraderInline = previewMarkup('<p>G \\(mu\\)</p>', new Map(), 'ACCFIX.docx') ===
+          '<p>G <span class="w2m-math" data-mode="inline">\\(mu\\)</span></p>';
+        out.studentStem = studentPreviewMarkup('<p>a $$x^2$$ b</p>', new Map(), 'ACCFIX.docx') ===
+          '<p>a <span class="w2m-math">$$x^2$$</span> b</p>';
+        SETTINGS.mathView = 'raw';
+        out.rawMirror = previewMarkup('<p>a $$x^2$$ b</p>', new Map(), 'ACCFIX.docx') === '<p>a $$x^2$$ b</p>' &&
+          studentPreviewMarkup('<p>a $$x^2$$ b</p>', new Map(), 'ACCFIX.docx') === '<p>a $$x^2$$ b</p>';
+        out.noPairIdent = previewMarkup('<p>the plain line</p>', new Map()) === '<p>the plain line</p>' &&
+          studentPreviewMarkup('<p>the plain line</p>', new Map()) === '<p>the plain line</p>';
+      } catch (e) { out.err = String(e); }
+      return out;
+    })();
+    assert('accfix/math-matrix: (b) THE READ-SITE LAW \u2014 the author card preview (stems AND grader reads), the student stems and the grader read all present a bare typed pair through the ONE span law at every READ transform (wrapRichModelMath wired inside previewMarkup + studentPreviewMarkup, the standing per-question pass typesets), the RAW view keeps the honest full-mirror delimiters (that is the canonical raw), and pair-less html is byte-identity on every surface (the author symptom "a manually typed pair stays raw everywhere outside the option block" was the superseded state)',
+      hasWrap && !!rs.authorStem && !!rs.authorGraderInline && !!rs.studentStem &&
+        !!rs.rawMirror && !!rs.noPairIdent,
+      JSON.stringify(rs));
+
+    /* (c) THE CAPTURE CONTRACT + THE IN-APP EDIT HINT */
+    const cap = (function () {
+      const out = {};
+      try {
+        const box = document.createElement('div');
+        box.contentEditable = 'true';
+        box.innerHTML = 'x <span class="w2m-math" data-mode="inline" data-raw="\\(q\\)">\\(q\\)</span>';
+        document.body.append(box);
+        const ser = serialiseEditable(box, new Map(), false);
+        out.rawRestore = ser.html.indexOf('w2m-math') >= 0 &&
+          ser.html.indexOf('\\(q\\)') >= 0 && ser.html.indexOf('data-mode') < 0;
+        box.remove();
+      } catch (e) { out.err = String(e); }
+      return out;
+    })();
+    const hintAll = ['en', 'pl', 'fa'].every(function (lang) {
+      return typeof I18N[lang]['ui.folds.math-note'] === 'string';
+    });
+    assert('accfix/math-matrix: (c) THE CAPTURE CONTRACT + HINT (adjudicated, loud) \u2014 editing a math region keeps the CAPTURE CONTRACT: the serialiser restores an AUTHOR-UNTOUCHED wrapped span to its RAW CAPTURE SHAPE (the w2m-math span KEPT, its bytes the raw delimiters from data-raw \u2014 round D edit-honesty re-pins this row LOUD: the data-raw cache rules only a span the author never overwrote or emptied; once they touch it the LIVE bytes rule instead, pinned by the mathfix/edit-honesty rows; every mode attr + the KaTeX fallen-from-view dropped \u2014 the standing edtex capture law, re-proven around the new wraps and the D drain; never chrome in the model), and the affordance rides IN-APP: the edit hint key ui.folds.math-note lives in EVERY culture (while a bound editable region carries math bytes the note tells the author the raw pair is the editing truth \u2014 the typeset-inside-the-editable was REJECTED: it would serialise chrome back into the model; raw markup is the contract, the hint is the disclosure)',
+      !!cap.rawRestore && hintAll,
+      JSON.stringify(cap) + ' hintAll=' + String(hintAll));
+
+    /* (d) THE FALLBACK + THE RE-OPEN PATHS */
+    const fb = (function () {
+      const out = {};
+      try {
+        SETTINGS.mathView = 'typeset';
+        const host = document.createElement('div');
+        host.innerHTML = hasWrap ? wrapRichModelMath('<p>a $$\\frac$$ b</p>')
+          : '<p>a $$\\frac$$ b</p>';
+        applyMathView(host, 'typeset');
+        const sp = host.querySelector('.w2m-math');
+        out.fallback = !!sp && sp.classList.contains('math-fallback') &&
+          !!host.querySelector('.math-render-warn') && sp.textContent === '$$\\frac$$';
+        const qe = { id: 'E1', type: 'essay', name: 'E1', html: 'Discuss.',
+          text: 'Discuss.', graderInfo: '', flags: [] };
+        const pG = { meta: { moduleCode: 'ACCFIX' }, fileName: 'ACCFIX_MM',
+          questions: [qe] };
+        if (typeof applySourceEdit === 'function') {
+          applySourceEdit(pG, qe, 'grader', '<p>G $$e$$</p>');
+          out.postSource = previewMarkup(qe.graderInfo, new Map(), 'ACCFIX_MM')
+            .indexOf('w2m-math') >= 0;
+          SESSION_EDITS.delete('ACCFIX_MM#E1');
+        }
+      } catch (e) { out.err = String(e); }
+      return out;
+    })();
+    assert('accfix/math-matrix: (d) THE FALLBACK + THE RE-OPEN PATHS \u2014 a broken TeX pair in a model region keeps ONE canonical presentation: the math-fallback class + the standing visible warn, the raw bytes readable once (never a half state, on any surface, in either mathView mode), and a pair freshly TYPED through the source panel re-previews WRAPPED on every surface that reads it (no view pass ever goes missing after an edit, a source edit, an insert or a re-open)',
+      hasK && hasWrap && !!fb.fallback && !!fb.postSource,
+      JSON.stringify(fb));
+  } finally { SETTINGS.mathView = keepView; }
+}
+
+/** mathfix (Round D, 8 Dec 2026) THE MATH EDIT-HONESTY MATRIX - the two
+ *  author symptoms reproduced live on the pristine build (paste-over-pair
+ *  discard: pasted bytes lost to a stale data-raw while the empty mint
+ *  re-emitted from the cache - litter on the author face, both student
+ *  views and the model; deletion-resurrection: an emptied stamped span
+ *  resurrected its cache at capture - deleted math came back) mint the
+ *  THREE LAWS: (1) NO-RESURRECTION - an author deletion/emptying is
+ *  final, never re-derives a stale data-raw; (2) PASTE-ADOPT - pasted
+ *  bytes over a math span are adopted as that span's new raw truth
+ *  ($$..$$ the display family, \( .. \) inline, bare TeX residue
+ *  inline-wrapped per the equs boundary) and the stale cache is
+ *  discarded; (3) EMPTY-PAIR HYGIENE - a bare-delimiter span never
+ *  enters the model. Every row drives the REAL stack: hand-built
+ *  regions through the app's own previewMarkup + bindEditable (real
+ *  input + real blur listeners - the captures run the real serialiser
+ *  and write the real store), applyMathView called per the card pass,
+ *  the Sigma mint through the standing inlineMathSpanHtml builder. Row
+ *  (a) gates the D surfaces (MATH_AUTHOR_TRUTH WeakMap + MATH_DRAINED
+ *  WeakSet + mathSpanTruthSync) - born RED at the pre-build tree; the
+ *  behavior rows read their pre-build RED from measured wrong bytes
+ *  (the resurrected cache, the discarded paste, the stored litter); the
+ *  two HOLD rows pin the byte-identical healthy paths at BOTH trees.
+ *  Synthetic names only - every store key the suite writes is removed
+ *  in finally, so the twin battery stays byte-stable. */
+async function checkMathfixEditHonesty(assert) {
+  const hasD = typeof MATH_AUTHOR_TRUTH === 'object' && MATH_AUTHOR_TRUTH instanceof WeakMap &&
+    typeof MATH_DRAINED === 'object' && MATH_DRAINED instanceof WeakSet &&
+    typeof mathSpanTruthSync === 'function';
+  const keepView = SETTINGS.mathView;
+  const SYNT = 'mathfix-honesty.dummy';
+  const mkQ = (id, html) => ({ id: id, type: 'multichoice', name: id, html: html, text: '',
+    options: [{ html: 'opt', plain: 'opt', text: 'opt', marks: null, correct: true,
+      flags: [], origIdx: 0 }], flags: [] });
+  const fire = (r, t) => r.dispatchEvent(new Event(t, { bubbles: t === 'input' }));
+  const blobMap = new Map();
+  const attached = [];
+  const mks = (q, modelHtml, what) => {
+    const box = el(what === 'opt' ? 'span' : 'div', what === 'opt' ? 'ohtml' : 'preview-rich');
+    box.innerHTML = previewMarkup(modelHtml, blobMap);
+    if (what === 'opt') for (const s of box.querySelectorAll('.w2m-math')) s.dataset.mode = 'inline';
+    document.body.append(box);
+    attached.push(box);
+    const paper = { meta: { moduleCode: 'MATHFIX' }, fileName: SYNT, questions: [q] };
+    bindEditable(box, paper, q, what === 'opt' ? { opt: q.options[0], origIdx: 0 } : 'stem',
+      blobMap, modelHtml);
+    return box;
+  };
+  const MSP = '<p>k <span class="w2m-math">$$a^2$$</span></p>';
+  const used = [];
+  try {
+    SETTINGS.mathView = 'typeset';
+
+    /* (a) THE D SURFACES + THE DRAIN CONTRACT (born-red gate): the truth
+     *  map, the drain set, the sync fn - and the law on a span whose live
+     *  text changes after the sync learned it: the cache, the render class
+     *  and the data-raw all die, the span becomes DRAIN-marked and the map
+     *  re-baselines to the author's new bytes. */
+    if (!hasD) {
+      assert('mathfix/edit-honesty: (a) THE D SURFACES \u2014 MATH_AUTHOR_TRUTH (WeakMap) + MATH_DRAINED (WeakSet) + the sync fn mathSpanTruthSync stand at the build, and the drain contract holds through them directly: a stamped span whose live text changes after the sync learned it loses data-raw + data-latex + math-done and becomes DRAIN-marked with the map re-baselined to the new bytes (the author\u2019s live text is the only truth a capture may read once they touched the span)',
+        false, 'absent at this build');
+    } else {
+      const host = document.createElement('div');
+      host.innerHTML = '<span class="w2m-math" data-raw="\\(\\)" data-latex="">\\(\\)</span>';
+      const s0 = host.querySelector('.w2m-math');
+      s0.classList.add('math-done');
+      mathSpanTruthSync(host);
+      s0.textContent = '$$n^2$$';
+      mathSpanTruthSync(host);
+      assert('mathfix/edit-honesty: (a) THE D SURFACES \u2014 MATH_AUTHOR_TRUTH (WeakMap) + MATH_DRAINED (WeakSet) + the sync fn mathSpanTruthSync stand at the build, and the drain contract holds through them directly: a stamped span whose live text changes after the sync learned it loses data-raw + data-latex + math-done and becomes DRAIN-marked with the map re-baselined to the new bytes (the author\u2019s live text is the only truth a capture may read once they touched the span)',
+        s0 && s0.dataset.raw === undefined && s0.dataset.latex === undefined &&
+          !s0.classList.contains('math-done') && MATH_DRAINED.has(s0) &&
+          MATH_AUTHOR_TRUTH.get(s0) === '$$n^2$$',
+        'raw=' + String(s0 ? s0.dataset.raw : 'n/a') + ' drained=' +
+          String(s0 ? MATH_DRAINED.has(s0) : 'n/a'));
+      host.remove();
+    }
+
+    /* (pre) the render-stamp precondition: applyMathView stamps a COMPLETE
+     *  model span (the card-pass byte shape) - the cache this matrix arms,
+     *  held at BOTH trees (the stamp is the standing behavior). */
+    const qb0 = mkQ('M0', MSP);
+    const bx0 = mks(qb0, qb0.html);
+    applyMathView(bx0, 'typeset');
+    const sp0 = bx0.querySelector('.w2m-math');
+    used.push('M0');
+    assert('mathfix/edit-honesty: (pre) THE STAMP ARM \u2014 the card pass (applyMathView) stamps a complete model span exactly as the standing behavior reads (data-raw = the full raw pair bytes + the math-done render): this is the resurrection cache the repro banked, armed here through the app\u2019s own pass so the law rows below measure it live (unchanged by the D pack for UNTOUCHED spans)',
+      sp0 && sp0.dataset.raw === '$$a^2$$' && sp0.classList.contains('math-done'),
+      'raw=' + String(sp0 ? sp0.dataset.raw : 'none'));
+
+    /* (b) LAW ONE - NO-RESURRECTION (deletion): the stamped rendered span
+     *  emptied by the author + real input + real blur capture. */
+    const qb1 = mkQ('M1', MSP);
+    const bx1 = mks(qb1, qb1.html);
+    applyMathView(bx1, 'typeset');
+    bx1.querySelector('.w2m-math').textContent = '';
+    fire(bx1, 'input'); fire(bx1, 'blur');
+    used.push('M1');
+    const eB1 = SESSION_EDITS.get(SYNT + '#M1');
+    assert('mathfix/edit-honesty: (b) LAW ONE, NO-RESURRECTION (the deletion symptom, live) \u2014 the author EMPTIES the stamped rendered span and commits: the capture stores the DELETED bytes (the span dropped whole, never the resurrected pair from the stale data-raw; the pre-build tree re-emitted $$a^2$$ from the cache so the model kept what the author deleted \u2014 the deleted-math-comes-back symptom verbatim), and the store entry + q.html carry the deletion-exact bytes',
+      qb1.html === '<p>k </p>' && !!eB1 && eB1.stem === '<p>k </p>',
+      'q=' + qb1.html + ' e=' + JSON.stringify(eB1 || null));
+
+    /* (c) LAW TWO - PASTE-ADOPT, display family: the pasted bytes over the
+     *  stamped span are adopted as its new raw truth. */
+    const qb2 = mkQ('M2', MSP);
+    const bx2 = mks(qb2, qb2.html);
+    applyMathView(bx2, 'typeset');
+    bx2.querySelector('.w2m-math').textContent = '$$b+c$$';
+    fire(bx2, 'input'); fire(bx2, 'blur');
+    used.push('M2');
+    const eB2 = SESSION_EDITS.get(SYNT + '#M2');
+    assert('mathfix/edit-honesty: (c) LAW TWO, PASTE-ADOPT, display family (the paste-over-pair symptom, live) \u2014 bytes pasted over a math span become that span\u2019s NEW RAW TRUTH: the capture stores the canonical span carrying the pasted $$..$$ bytes, the stale data-raw cache is discarded (the pre-build tree re-emitted the old bytes from the cache and demoted the pasted bytes OUT of the span \u2014 the author\u2019s output formula never arrived)',
+      qb2.html === '<p>k <span class="w2m-math">$$b+c$$</span></p>' &&
+        !!eB2 && eB2.stem === qb2.html,
+      'q=' + qb2.html + ' e=' + JSON.stringify(eB2 || null));
+
+    /* (d) LAW THREE - EMPTY-PAIR HYGIENE, the Sigma mint: the fresh pair
+     *  never carries a cache; a mint-only session stores NOTHING. */
+    const qb3 = mkQ('M3', '<p>k</p>');
+    const bx3 = mks(qb3, qb3.html);
+    bx3.querySelector('p').insertAdjacentHTML('beforeend', inlineMathSpanHtml(''));
+    applyMathView(bx3, 'typeset');
+    const mint = bx3.querySelector('.w2m-math');
+    used.push('M3');
+    fire(bx3, 'input'); fire(bx3, 'blur');
+    assert('mathfix/edit-honesty: (d) LAW THREE, EMPTY-PAIR HYGIENE (the litter symptom, live) \u2014 the Sigma-minted bare pair NEVER carries a render cache (the stamp order the repro measured live: the old tree stamped data-raw="\\(\\)" into the fresh mint, which is how the empty pair reached the model), and a mint-only session commits NOTHING: the capture drops the bare pair whole (no \\(\\) bytes ever reach the model, the author face, the student views, the export or the census)',
+      mint && mint.dataset.raw === undefined && mint.textContent === '\\(\\)' &&
+        !mint.classList.contains('math-done') &&
+        qb3.html === '<p>k</p>' && !SESSION_EDITS.has(SYNT + '#M3'),
+      'mintRaw=' + String(mint ? mint.dataset.raw : 'none') + ' q=' + qb3.html +
+        ' stored=' + String(SESSION_EDITS.has(SYNT + '#M3')));
+
+    /* (e) HOLD - the healthy plain paste is byte-identical (both trees):
+     *  plain text typed at a caret commits bare, the capture NEVER wraps. */
+    const qb4 = mkQ('M4', '<p>done</p>');
+    const bx4 = mks(qb4, qb4.html);
+    let last4 = null;
+    (function walk4(n) { for (const c of n.childNodes) {
+      if (c.nodeType === 3) last4 = c; else if (c.nodeType === 1) walk4(c);
+    } })(bx4);
+    last4.appendData(' $$m^2$$');
+    fire(bx4, 'input'); fire(bx4, 'blur');
+    used.push('M4');
+    assert('mathfix/edit-honesty: (e) HOLD \u2014 the healthy plain paste (no span, bytes at the caret) commits BYTE-IDENTICAL at both trees: the capture keeps the $$..$$ bytes bare in the model (never wraps \u2014 the wrap is preview-only), zero w2m-math spans, zero litter; the D pack touches nothing on this road',
+      qb4.html === '<p>done $$m^2$$</p>' && qb4.html.split('w2m-math').length === 1,
+      'q=' + qb4.html);
+
+    /* (f) HOLD - the AUTHOR-UNTOUCHED span keeps its cache-rule bytes (both
+     *  trees): an edit AROUND a stamped span never disturbs its canon. */
+    const qb5 = mkQ('M5', MSP);
+    const bx5 = mks(qb5, qb5.html);
+    applyMathView(bx5, 'typeset');
+    bx5.querySelector('.w2m-math').after(document.createTextNode(' T2'));
+    fire(bx5, 'input'); fire(bx5, 'blur');
+    used.push('M5');
+    const eB5 = SESSION_EDITS.get(SYNT + '#M5');
+    assert('mathfix/edit-honesty: (f) HOLD \u2014 the AUTHOR-UNTOUCHED span keeps the standing capture contract BYTE-IDENTICAL at both trees: text typed beside a stamped rendered span commits with the span\u2019s canonical bytes read from its untouched data-raw (no data-mode, no chrome; the accfix (c) contract carried through the real wiring), the D drain never fires on a span the author did not touch',
+      qb5.html === '<p>k <span class="w2m-math">$$a^2$$</span> T2</p>' &&
+        !!eB5 && eB5.stem === qb5.html,
+      'q=' + qb5.html);
+
+    /* (g) view-independence + the raw-mode disease: the SAME canonical
+     *  bytes under mathView=raw (no render, no cache ever minted). */
+    SETTINGS.mathView = 'raw';
+    const qb6 = mkQ('M6', MSP);
+    const bx6 = mks(qb6, qb6.html);
+    applyMathView(bx6, SETTINGS.mathView);   // the raw pass is a no-op by its own head test
+    bx6.querySelector('.w2m-math').textContent = '';
+    fire(bx6, 'input'); fire(bx6, 'blur');
+    used.push('M6');
+    SETTINGS.mathView = 'typeset';
+    const eB6 = SESSION_EDITS.get(SYNT + '#M6');
+    assert('mathfix/edit-honesty: (g) THE ROWS ARE VIEW-INDEPENDENT \u2014 under mathView=raw (no render pass ever mints a cache) the deletion commits the SAME deletion-exact bytes as the typeset row (the model never sees the view; the pre-build tree stored an EMPTY w2m-math span as litter instead \u2014 the raw-mode face of the same disease)',
+      qb6.html === '<p>k </p>' && !!eB6 && eB6.stem === '<p>k </p>',
+      'q=' + qb6.html + ' e=' + JSON.stringify(eB6 || null));
+
+    /* (h) the INLINE family carries the same laws: a filled mint adopts,
+     *  a bare TeX residue wraps inline per the equs boundary. */
+    const qb7 = mkQ('M7', '<p>k</p>');
+    const bx7 = mks(qb7, qb7.html);
+    bx7.querySelector('p').insertAdjacentHTML('beforeend', inlineMathSpanHtml(''));
+    applyMathView(bx7, 'typeset');
+    bx7.querySelector('.w2m-math').textContent = '\\(v_n\\)';
+    fire(bx7, 'input'); fire(bx7, 'blur');
+    used.push('M7');
+    assert('mathfix/edit-honesty: (h1) LAW TWO, PASTE-ADOPT, INLINE family \u2014 bytes the author types INTO the minted pair are adopted as its raw truth: the capture stores the canonical inline span carrying \\( .. \\) bytes (family BY DELIMITERS, no data-mode ever emitted), the empty-pair cache the old tree minted never resurfaces (the pre-build tree re-emitted \\(\\) from the mint\u2019s stale stamp and demoted the filled pair)',
+      qb7.html === '<p>k<span class="w2m-math">\\(v_n\\)</span></p>',
+      'q=' + qb7.html);
+
+    const qb8 = mkQ('M8', '<p>k</p>');
+    const bx8 = mks(qb8, qb8.html);
+    bx8.querySelector('p').insertAdjacentHTML('beforeend', inlineMathSpanHtml(''));
+    applyMathView(bx8, 'typeset');
+    bx8.querySelector('.w2m-math').textContent = 'v_n';
+    fire(bx8, 'input'); fire(bx8, 'blur');
+    used.push('M8');
+    assert('mathfix/edit-honesty: (h2) THE BARE-TeX RESIDUE BOUNDARY (equs law carried into the capture) \u2014 a drained span holding bare TeX residue (\\ characters, braces, exponents) commits as the canonical INLINE-wrapped span \\(residue\\) rather than either litter shape: never the stale pair, never a demoted raw spill',
+      qb8.html === '<p>k<span class="w2m-math">\\(v_n\\)</span></p>',
+      'q=' + qb8.html);
+
+    /* (i) the OPTION surface rides the same laws through the FLAT capture. */
+    const qb9 = mkQ('M9', '');
+    qb9.options[0].html = 'k <span class="w2m-math">\\(o_1\\)</span>';
+    const bx9 = mks(qb9, qb9.options[0].html, 'opt');
+    applyMathView(bx9, 'typeset');
+    bx9.querySelector('.w2m-math').textContent = '\\(p_9\\)';
+    fire(bx9, 'input'); fire(bx9, 'blur');
+    used.push('M9');
+    const eB9 = SESSION_EDITS.get(SYNT + '#M9');
+    assert('mathfix/edit-honesty: (i) THE OPTION SURFACE (flat capture, single-line option rows) carries PASTE-ADOPT whole \u2014 the adopted inline bytes land e.optTexts keyed by ORIGINAL index + the option model carries the canonical span, no flat litter, no resurrection, the MCQ math rows honest end to end',
+      qb9.options[0].html === 'k <span class="w2m-math">\\(p_9\\)</span>' &&
+        !!eB9 && eB9.optTexts && eB9.optTexts['0'] === 'k <span class="w2m-math">\\(p_9\\)</span>',
+      'opt=' + qb9.options[0].html + ' e=' + JSON.stringify(eB9 || null));
+
+    /* (j) the plain degrade: a drained span reduced to plain prose leaves
+     *  the span entirely - the model carries text, not a span husk. */
+    const qbA = mkQ('MA', MSP);
+    const bxA = mks(qbA, qbA.html);
+    applyMathView(bxA, 'typeset');
+    bxA.querySelector('.w2m-math').textContent = 'hello world';
+    fire(bxA, 'input'); fire(bxA, 'blur');
+    used.push('MA');
+    assert('mathfix/edit-honesty: (j) THE PLAIN DEGRADE \u2014 a drained span whose live bytes are plain prose (no TeX characters) commits as plain text with the span gone whole: never a span husk, never the resurrected pair (the pre-build tree re-emitted $$a^2$$ from the stale cache for exactly this act)',
+      qbA.html === '<p>k hello world</p>',
+      'q=' + qbA.html);
+  } finally {
+    SETTINGS.mathView = keepView;
+    for (const b of attached) b.remove();
+    for (const t of used) SESSION_EDITS.delete(SYNT + '#' + t);
+    for (const k of Array.from(SESSION_EDITS.keys()))
+      if (k.indexOf(SYNT + '#') === 0) SESSION_EDITS.delete(k);
+  }
+}
+
+/** accfix/source-live: the SOURCE PANEL live-apply redesign (author item
+ *  4, mandate verbatim: "I do not want to have apply and cancel btn for
+ *  html source, I WANT ANY CHANGES ON THE SOURCE BE VISIBLE ON THE
+ *  EDITOR as soon as the change happened"). The acts row DIES; every
+ *  textarea input applies through the SAME applySourceEdit carrier
+ *  after a 300ms trailing debounce (visibly immediate, the window
+ *  disclosed in the live note); warns refresh on every apply
+ *  (warn-never-block carried); TYPING-IS-TRUTH: a FOCUSED source
+ *  textarea is PRESERVED across every card rebuild (value + caret +
+ *  focus), the re-compose waits for the focusout; the revert path is
+ *  the reset arrow alone; the carriers + the export replay + the
+ *  no-whitelist laws carry WHOLE. */
+async function checkAccfixSourceLive(assert) {
+  const K = 'ACCFIX_SL#M1';
+  const actsDead = I18N.en['ui.source.apply'] === undefined &&
+    I18N.en['ui.source.cancel'] === undefined;
+  const liveNoteAll = ['en', 'pl', 'fa'].every(function (lang) {
+    return typeof I18N[lang]['ui.source.live-note'] === 'string';
+  });
+
+  /* (a) THE ACTS ROW DIES + the panel shape + the warn render */
+  const shape = (function () {
+    const out = {};
+    try {
+      const mkOpt = (i) => ({ html: 'o' + i, plain: 'o' + i, text: 'o' + i,
+        marks: null, correct: i === 0, flags: [], origIdx: i });
+      const q = { id: 'M1', type: 'multichoice', name: 'M1', html: 'Pick.',
+        text: 'Pick.', options: [mkOpt(0), mkOpt(1)], flags: [] };
+      const paper = { meta: { moduleCode: 'ACCFIX' }, fileName: 'ACCFIX_SL',
+        questions: [q] };
+      const panel = sourcePanel(paper, q);
+      out.textareas = panel.querySelectorAll('textarea').length === 3;
+      out.buttons = panel.querySelectorAll('button').length;
+      out.liveNote = liveNoteAll &&
+        (panel.textContent || '').indexOf(uiT('ui.source.live-note')) >= 0;
+      const notes = Array.from(panel.querySelectorAll('.note'));
+      out.noteNote = notes.length >= 1;
+      SRC_WARN.set(K, [uiT('ui.source.stem')]);
+      const warned = sourcePanel(paper, q);
+      out.warnNow = !!(warned.querySelector('.note') &&
+        (warned.textContent || '').indexOf(uiT('ui.source.warn', uiT('ui.source.stem'))) >= 0);
+    } catch (e) { out.err = String(e); }
+    finally { SRC_WARN.delete(K); }
+    return out;
+  })();
+  assert('accfix/source-live: (a) THE ACTS ROW DIES \u2014 the panel mints ZERO buttons (the apply/cancel pair is GONE and its two i18n keys LEFT the universe \u2014 the census delta measured: 2 strings x 3 cultures died, 2 new strings x 3 cultures minted, the count law re-proven at the regreen), the region textareas stand (stem + the options of the MCQ), the live-apply note reads in every culture (the disclosed 300ms window in plain words), and the standing SRC_WARN render still shows the CURRENT state while open (the warn line lands on the fresh mint \u2014 warn-never-block carried)',
+    shape.textareas && shape.buttons === 0 && !!shape.liveNote && !!shape.warnNow &&
+      !!shape.noteNote && actsDead && liveNoteAll,
+    JSON.stringify(shape) + ' actsDead=' + String(actsDead));
+
+  /* (b) THE LIVE-APPLY CARRIER - dispatched input applies through the
+   *  debounce into the SAME per-branch carrier (detached panel: the
+   *  paper sits outside PAPERS, so the scheduled rerender idles). */
+  const live = {};
+  try {
+    const mkOpt = (i) => ({ html: 'o' + i, plain: 'o' + i, text: 'o' + i,
+      marks: null, correct: i === 0, flags: [], origIdx: i });
+    const q = { id: 'M1', type: 'multichoice', name: 'M1', html: 'Pick.',
+      text: 'Pick.', options: [mkOpt(0), mkOpt(1)], flags: [] };
+    const paper = { meta: { moduleCode: 'ACCFIX' }, fileName: 'ACCFIX_SL',
+      questions: [q] };
+    const panel = sourcePanel(paper, q);
+    const ta = panel.querySelector('textarea');
+    ta.value = '<p>typed live</p>';
+    ta.dispatchEvent(new Event('input', { bubbles: true }));
+    await new Promise((r) => setTimeout(r, 400));
+    const e0 = SESSION_EDITS.get(K);
+    live.applied = !!e0 && e0.stem === '<p>typed live</p>' &&
+      q.html === '<p>typed live</p>';
+    live.export = live.applied && buildMoodleXml(paper).indexOf('<p>typed live</p>') >= 0;
+    ta.value = '<p>never closed';
+    ta.dispatchEvent(new Event('input', { bubbles: true }));
+    await new Promise((r) => setTimeout(r, 400));
+    live.warnLive = q.html === '<p>never closed' &&
+      Array.from(SRC_WARN.get(K) || []).length === 1;
+    ta.value = '<p>closed now</p>';
+    ta.dispatchEvent(new Event('input', { bubbles: true }));
+    await new Promise((r) => setTimeout(r, 400));
+    live.warnClears = q.html === '<p>closed now</p>' &&
+      (SRC_WARN.get(K) || []).length === 0;
+    const ePre = JSON.stringify(SESSION_EDITS.get(K) || null);
+    ta.value = '<p>closed now</p>';
+    ta.dispatchEvent(new Event('input', { bubbles: true }));
+    await new Promise((r) => setTimeout(r, 400));
+    live.noOp = JSON.stringify(SESSION_EDITS.get(K) || null) === ePre;
+  } catch (err) { live.err = String(err); }
+  finally { SESSION_EDITS.delete(K); SRC_WARN.delete(K); }
+  assert('accfix/source-live: (b) THE LIVE-APPLY CARRIER \u2014 a dispatched input event on a source textarea applies the bytes through the SAME applySourceEdit per-branch carrier after the 300ms trailing window (visibly immediate, never a click away): the entry minted verbatim (latest bytes win), the EXPORT carries them (the replay law untouched); a badly-formed edit WARNS live on the warn key while the save still rides (warn-never-block, now per apply), a well-formed follow-up CLEARS the warn, and the SAME-BYTES input mints NOTHING (the standing no-op law carried whole)',
+    !!live.applied && !!live.export && !!live.warnLive && !!live.warnClears && !!live.noOp,
+    JSON.stringify(live));
+
+  /* (c) TYPING-IS-TRUTH - the focused panel survives the REAL card
+   *  rebuild (the V5 staging: a live PAPERS entry + renderAllCards). */
+  const tt = (function () {
+    const out = {};
+    const savedFiles = FILES.slice();
+    const savedPapers = PAPERS.slice();
+    /* THIS leg's OWN panel key: fileName ACCFIX_TT + q.id M1 (the (b) K is
+     *  the _SL paper's key - the slip that read panelMounted:false at the
+     *  first full-composition draw, banked) */
+    const KTT = 'ACCFIX_TT#M1';
+    const srcOpenWas = SOURCE_OPEN.has(KTT);
+    const editingWas = EDITING_ON.has('ACCFIX_TT');
+    const editsWas = SESSION_EDITS.has(KTT);
+    try {
+      const mkOpt = (i) => ({ html: 'o' + i, plain: 'o' + i, text: 'o' + i,
+        marks: null, correct: i === 0, flags: [], origIdx: i });
+      const q = { id: 'M1', type: 'multichoice', name: 'M1', html: 'Pick.',
+        text: 'Pick.', options: [mkOpt(0), mkOpt(1)], flags: [] };
+      /* the FULL parser vector (renderAllCards walks parser-minted
+       * fields a real parse always carries: coverRows, parseWarnings,
+       * droppedLines, gaps... - the probe lesson, banked) */
+      const paper = { meta: { moduleCode: 'ACCFIX', moduleName: null,
+        examPeriodRaw: null, periodNumber: null, periodDate: null, coverRows: [] },
+        fileName: 'ACCFIX_TT', questions: [q], droppedLines: [], stoppedAt: null,
+        parseWarnings: [], flags: [], continuous: false, gaps: [] };
+      const file = new File([new Uint8Array([1, 2])], 'ACCFIX_TT.docx');
+      FILES.push(file);
+      PAPERS.push({ file, paper, freshParse: true });
+      applyGroupingDefaults('ACCFIX_TT');
+      EDITING_ON.add('ACCFIX_TT');
+      SOURCE_OPEN.add(KTT);
+      renderAllCards();
+      let ta = null;
+      for (const t of document.querySelectorAll('textarea')) {
+        if (t.value === 'Pick.') { ta = t; break; }
+      }
+      out.panelMounted = !!ta;
+      if (ta) {
+        /* the staging's own drive fix, banked at the first post-build
+           draw (disclosed): a fresh render opens NO unflagged fold, and
+           the panel rides inside one - an unrendered textarea takes no
+           focus (focus() no-ops), so the fold opens BEFORE the focus
+           lands, riding the add-answer click's own route (det.open). The
+           guard under test is untouched. */
+        const det = ta.closest('details.q');
+        if (det) det.open = true;
+        ta.value = '<p>the author is typing this very moment';
+        ta.focus();
+        ta.setSelectionRange(4, 4);
+        const entry = PAPERS.find((en) => en.paper === paper);
+        out.entryFound = !!entry;
+        if (entry) {
+          rerenderPaper(entry);
+          const still = document.activeElement === ta;
+          out.keptAlive = still && ta.isConnected &&
+            ta.value === '<p>the author is typing this very moment';
+          out.caretHeld = still && ta.selectionStart === 4 && ta.selectionEnd === 4;
+          ta.blur();
+          rerenderPaper(entry);
+          let fresh = null;
+          for (const t of document.querySelectorAll('textarea')) {
+            if (t.value === 'Pick.') { fresh = t; break; }
+          }
+          out.reflowModel = !!fresh;
+        }
+      }
+    } catch (e) { out.err = String(e); }
+    finally {
+      while (FILES.length > savedFiles.length) FILES.pop();
+      while (PAPERS.length > savedPapers.length) PAPERS.pop();
+      if (!srcOpenWas) SOURCE_OPEN.delete(KTT);
+      if (!editingWas) EDITING_ON.delete('ACCFIX_TT');
+      if (!editsWas) SESSION_EDITS.delete(KTT);
+      SRC_WARN.delete(KTT);
+      try { renderAllCards(); } catch (e) { /* the belt */ }
+    }
+    return out;
+  })();
+  assert('accfix/source-live: (c) TYPING-IS-TRUTH \u2014 while a source textarea is FOCUSED the full card rebuild PRESERVES the live panel: the same node, still connected, still focused, its value and its CARET untouched across the rerender (the author\u2019s in-flight typing is the truth; the re-compose waits for the focusout); once unfocused the next rebuild recomposes the panel from the MODEL bytes (typed-but-never-applied text honestly gone), and the staging restores FILES/PAPERS + every module store in finally (the V5 discipline), (this row read RED at the pre-build tree: no guard existed, so the rebuild replaced the live node - and the first post-build draw caught a closed-fold slip in this staging, an unrendered textarea takes no focus, fixed in-suite and disclosed)',
+    !!tt.panelMounted && !!tt.entryFound && !!tt.keptAlive && !!tt.caretHeld && !!tt.reflowModel,
+    JSON.stringify(tt));
+}
+
+/** auditfaq (Round B, 9 Dec 2026) THE AUDIT-VISIBILITY + FAQ MATRIX -
+ *  the round's two surviving rows (the born-red filter row retired
+ *  at acceptpack, Round E, 9 Dec: every law it carried re-homes in
+ *  acceptpack/view), born-red at the pre-build tree and green
+ *  the moment the build lands. panel: the taxonomy census over a
+ *  staged witness paper carrying every class (parse warnings, dropped
+ *  lines, per-question flags, a paper-level flag, a grading warn, a
+ *  source warn) - the five-category manager renders labeled + counted
+ *  chips over rows grouped in the fixed order, the standing law head
+ *  first, EXACTLY ONE reviewfold per card (the u6/v3 hooks law), and
+ *  the writer stays zero-motion through every render. The retired
+ *  filter row's laws - the ONE change route, the option set, the
+ *  re-parse state law (session-only view state that survives
+ *  re-renders, new parses and bar rebuilds, re-derived from the
+ *  module state, lost only on reload) - re-home in acceptpack/view.
+ *  faq: the searchable categorized dialog through the real
+ *  open route - the live filter, the no-results line, the RESET ON
+ *  OPEN, the per-locale re-mount (the about-panel precedent, ONE
+ *  node, zero stacking) and the search state re-applied to the fresh
+ *  mounts. Synthetic names only - every store + dialog + locale
+ *  byte the rows touch is restored in finally, so the twin battery
+ *  stays byte-stable. */
+function auditfaqWitnessPaper() {
+  const qA = { id: 'A1', number: 1, type: 'multichoice', name: 'A01', text: 'stem A',
+    html: '<p>stem A</p>', markingStyle: 'manual', graderInfo: '',
+    options: [{ text: 'opt A', plain: 'opt A', html: 'opt A', correct: true,
+      marks: null, flags: [], origIdx: 0, sessionFrac: 110 }],
+    flags: [{ code: 'no-correct-answer', message: 'a flag witness' }] };
+  const qB = { id: 'B1', number: 2, type: 'essay', name: 'B01', text: 'stem B',
+    html: '<p>stem B</p>', graderInfo: '', flags: [] };
+  return { meta: { moduleCode: 'AUDITFAQ' }, fileName: 'auditfaq-witness.dummy',
+    parseWarnings: ['a parse-note witness'],
+    droppedLines: ['[after stop phrase] a dropped-line witness'],
+    flags: [{ code: 'missing-questions', message: 'a paper-level flag witness' }],
+    questions: [qA, qB] };
+}
+
+async function checkAuditfaqPanel(assert) {
+  const hasB = typeof auditTaxonomyRows === 'function' && typeof buildAuditPanel === 'function' &&
+    typeof VIEW_NOISE === 'object' && VIEW_NOISE !== null &&
+    typeof VIEW_NOISE_KEYS !== 'undefined' && typeof FAQ_SEARCH === 'string';
+  const savedFiles = FILES.slice();
+  const savedPapers = PAPERS.slice();
+  const paper = auditfaqWitnessPaper();
+  const SYNT = paper.fileName;
+  const srcKey = SYNT + '#A1';
+  const srcWas = SRC_WARN.has(srcKey) ? SRC_WARN.get(srcKey) : null;
+  const file = new File([''], SYNT);
+  try {
+    if (typeof VIEW_NOISE === 'object' && VIEW_NOISE !== null &&
+        typeof VIEW_NOISE_KEYS !== 'undefined') {
+      VIEW_NOISE.clear(); for (const vk of VIEW_NOISE_KEYS) VIEW_NOISE.add(vk);
+    }
+    if (typeof FAQ_SEARCH === 'string') FAQ_SEARCH = '';
+    SRC_WARN.set(srcKey, ['stem']);
+    FILES.push(file);
+    PAPERS.push({ file, paper, freshParse: false });
+    renderAllCards();
+    const en = PAPERS.find((e) => e.file === file);
+    const card = en && en.cardEl ? en.cardEl : null;
+    const fold = card ? card.querySelector('details.q.reviewfold') : null;
+    assert('auditfaq/panel: (a) THE B SURFACES \u2014 auditTaxonomyRows + buildAuditPanel + the VIEW_NOISE checklist state + FAQ_SEARCH stand at the build (the acceptpack swap: the B dropdown\'s single-choice filter state retired \u2014 the same five-category evidence now reads the checklist\'s ALL-ON default, today\'s exact look; the taxonomy derives in 12-ui over the standing emitted classes \u2014 parse, dropped, flags incl. the paper-level row, grading, source \u2014 ZERO parser bytes move), and the panel keeps EXACTLY ONE reviewfold per card, born open (the u6/v3 hooks law carried)',
+      hasB && !!card && !!fold && fold.open === true &&
+        card.querySelectorAll('details.q.reviewfold').length === 1,
+      hasB ? JSON.stringify({ fold: !!fold, open: fold ? fold.open : null,
+        hooks: card ? card.querySelectorAll('details.q.reviewfold').length : -1 })
+        : 'absent at this build');
+    let census = null;
+    if (hasB && fold) {
+      const sumEls = Array.from(fold.querySelectorAll(':scope > summary .note'));
+      const secs = Array.from(fold.querySelectorAll(':scope > .body .auditsec'));
+      const rowsOf = (i) => Array.from(secs[i].querySelectorAll('.note')).map((n) => n.textContent);
+      const flagsExpect = [];
+      for (const q of paper.questions)
+        for (const f of (q.flags || []))
+          flagsExpect.push(previewLabel(q) + ' \u00b7 ' + f.code + ': ' + f.message);
+      for (const f of (paper.flags || []))
+        flagsExpect.push(uiT('ui.audit.paperflag') + ' \u00b7 ' + f.code + ': ' + f.message);
+      const gradingExpect = [];
+      for (const q of paper.questions)
+        for (const w of ((typeof fractionWarnsFor === 'function') ? fractionWarnsFor(q) : [])) {
+          let txt = null;
+          if (w === 'ui.grading.warn-range') {
+            const o = (q.options || []).find((oo) =>
+              typeof oo.sessionFrac === 'number' && Math.abs(oo.sessionFrac) > 100);
+            if (o) txt = uiT('ui.grading.warn-range', o.sessionFrac);
+          } else if (w === 'ui.grading.warn-sign') {
+            const o = (q.options || []).find((oo) =>
+              oo.correct && typeof oo.sessionFrac === 'number' && oo.sessionFrac < 0);
+            if (o) txt = uiT('ui.grading.warn-sign', o.sessionFrac);
+          } else if (w === 'ui.grading.warn-sum') {
+            const s = (typeof answerFractionsFor === 'function')
+              ? answerFractionsFor(q).reduce((t, ss) => t + Number(ss), 0) : 0;
+            txt = uiT('ui.grading.warn-sum', Math.round(s * 1e7) / 1e7);
+          }
+          if (txt) gradingExpect.push(previewLabel(q) + ' \u00b7 ' + txt);
+        }
+      const sourceExpect = [];
+      for (const q of paper.questions) {
+        const labels = (typeof SRC_WARN !== 'undefined' ? SRC_WARN.get(paper.fileName + '#' + q.id) : null) || [];
+        for (const lbl of labels) sourceExpect.push(previewLabel(q) + ' \u00b7 ' + uiT('ui.source.warn', lbl));
+      }
+      const counts = { parse: paper.parseWarnings.length, dropped: paper.droppedLines.length,
+        flags: flagsExpect.length, grading: gradingExpect.length, source: sourceExpect.length };
+      census = {
+        sumNotes: sumEls.length,
+        lawHead: sumEls.length ? sumEls[0].textContent : 'none',
+        lawExpect: uiT('ui.folds.review-summary', paper.droppedLines.length, paper.parseWarnings.length),
+        countLine: sumEls.length > 1 ? sumEls[1].textContent : 'none',
+        countExpect: ['parse', 'dropped', 'flags', 'grading', 'source']
+          .filter((c) => counts[c] > 0)
+          .map((c) => uiT('ui.audit.count.' + c, counts[c]))
+          .join(' \u00b7 '),
+        secs: secs.length,
+        parseWarnRows: secs.length ? secs[0].querySelectorAll('.note-warn').length : 0,
+        parseRows: secs.length ? rowsOf(0) : [],
+        droppedRows: secs.length > 1 ? rowsOf(1) : [],
+        flagsRows: secs.length > 2 ? rowsOf(2) : [],
+        gradingRows: secs.length > 3 ? rowsOf(3) : [],
+        sourceRows: secs.length > 4 ? rowsOf(4) : [],
+        flagsExpect: flagsExpect,
+        gradingExpect: gradingExpect,
+        sourceExpect: sourceExpect,
+      };
+    }
+    assert('auditfaq/panel: (b) THE TAXONOMY CENSUS, readable at a glance \u2014 the panel groups the staged witness\u2019s every class under labeled + counted chip heads in the FIXED ORDER parse, dropped, flags, grading, source: the summary carries its standing law head first (the two law-bound counts through ui.folds.review-summary, the v3 margin law\u2019s own anchor) with the category-count line beside it (one per-locale count text per non-empty category, the house separator join), the parse rows ride note-warn with the picknote prefix, the dropped rows are plain notes, the flags rows read the preview label + code + message (the paper-level flags the paper-row label), the grading rows re-compose the SAME ui.grading text the MCQ fold renders for the same question, and the source rows the SAME ui.source.warn line the src panel renders \u2014 every row derived through the builder\u2019s own collector, zero hand-copied chrome',
+      !!census &&
+        census.sumNotes === 2 &&
+        census.lawHead === census.lawExpect &&
+        census.countLine === census.countExpect &&
+        census.secs === 5 &&
+        census.parseWarnRows === paper.parseWarnings.length &&
+        census.parseRows.join('|') === (uiT('ui.picknote.prefix') + paper.parseWarnings[0]) &&
+        census.droppedRows.join('|') === paper.droppedLines[0] &&
+        census.flagsRows.join('|') === census.flagsExpect.join('|') &&
+        census.gradingRows.join('|') === census.gradingExpect.join('|') &&
+        census.sourceRows.join('|') === census.sourceExpect.join('|'),
+      census ? JSON.stringify(census).slice(0, 340) : 'absent at this build');
+    const shaBefore = sha256Text(buildMoodleXml(paper));
+    renderAllCards();
+    const shaAfter = sha256Text(buildMoodleXml(paper));
+    assert('auditfaq/panel: (c) PURE CHROME, zero drift \u2014 the taxonomy panel is VIEW ONLY across every render: the staged witness\u2019s export bytes hold byte-identical through the panel\u2019s census render and the re-render behind it (the writer stays zero-motion, the D-17 evidence law; acceptpack/view re-proves the same through every checklist toggle)',
+      shaBefore.length >= 64 && shaAfter === shaBefore,
+      'got=' + shaAfter.slice(0, 12));
+  } finally {
+    while (FILES.length > savedFiles.length) FILES.pop();
+    while (PAPERS.length > savedPapers.length) PAPERS.pop();
+    if (srcWas === null) SRC_WARN.delete(srcKey); else SRC_WARN.set(srcKey, srcWas);
+    if (typeof VIEW_NOISE === 'object' && VIEW_NOISE !== null &&
+        typeof VIEW_NOISE_KEYS !== 'undefined') {
+      VIEW_NOISE.clear(); for (const vk of VIEW_NOISE_KEYS) VIEW_NOISE.add(vk);
+    }
+    try { renderAllCards(); } catch (e) {}
+  }
+}
+
+/** acceptpack (Round E, 9 Dec 2026 + its same-day riders #1+#2) THE
+ *  VIEW NOISE CHECKLIST - the B dropdown's state successor: the same
+ *  bar-audit seat, an ICON-ONLY button (the aria + title belt) + a
+ *  fieldset popup whose body is the SHORT hint over a FIVE-COLUMN
+ *  icon-chip grid of FOURTEEN clip-hidden native checkboxes, ALL-ON
+ *  at birth, session-only (survives re-renders + bar rebuilds with its
+ *  OPEN STATE + REMEMBERED CHIP FOCUS carried, forgotten on reload,
+ *  ZERO persistence), multi-select ANY combination, and view-only by
+ *  construction (every toggle re-renders; no export byte ever moves).
+ *  The five category rows label-reuse the panel's own ui.audit.cat.*
+ *  keys; the five standing family rows carry their ui.view.* labels;
+ *  the riders' four append (marked-manual + hand-edited reuse the
+ *  standing ui.folds.* chip names, marked-source + multi-correct ride
+ *  their fresh mints). THE REGISTRATION LAW proof: the sweep's
+ *  previously UNGATED families gate now (the on-card flag chip LOUD;
+ *  the MCQ fold's grade-note rows; the marks-zero banner; the four new
+ *  families' sites) while the guardbox pair + the edit-trail notes
+ *  STAY OUT (disclosed: blocking-waiver affordance + the never-silent
+ *  D-17 export law) - the registry itself lives in 12-ui's checklist.
+ *  The collector stays PURE (it only tags each flags row's code) -
+ *  the builder + expect() below split mc codes to the multi-correct
+ *  key alone. Stages its own witnesses (rider #2 surgery: an mc flag
+ *  + a non-mc flag on-card, staged session edits for the hand-edited
+ *  pair, an A2 not-marked + A3 marked-via seat); restores ALL-ON +
+ *  FILES/PAPERS/SESSION_EDITS in finally. This row re-homes the
+ *  retired filter row's three laws (the one change route, the option
+ *  set, the re-parse state law) + the zero-drift law. */
+async function checkAcceptpackView(assert) {
+  const hasE = typeof VIEW_NOISE === 'object' && VIEW_NOISE !== null &&
+    typeof VIEW_NOISE_KEYS !== 'undefined' &&
+    typeof auditTaxonomyRows === 'function';
+  const savedFiles = FILES.slice();
+  const savedPapers = PAPERS.slice();
+  const viewOn = () => { VIEW_NOISE.clear();
+    for (const vk of VIEW_NOISE_KEYS) VIEW_NOISE.add(vk); };
+  const P1 = auditfaqWitnessPaper();
+  P1.fileName = 'acceptpack-view-one.dummy';
+  const P2 = { meta: { moduleCode: 'ACPT' }, fileName: 'acceptpack-view-two.dummy',
+    parseWarnings: [], droppedLines: [], flags: [],
+    questions: [
+      { id: 'A1', number: 1, type: 'multichoice', name: 'A01', text: 'stem M',
+        html: '<p>stem M</p>', markingStyle: 'manual', graderInfo: '',
+        sessionNegPct: -25, sessionShuffle: 'on',
+        options: [
+          { text: 'opt M1', plain: 'opt M1', html: 'opt M1', correct: true,
+            marks: null, flags: [], origIdx: 0 },
+          { text: 'opt M2', plain: 'opt M2', html: 'opt M2', correct: false,
+            marks: null, flags: [], origIdx: 1 }],
+        flags: [{ code: 'multiple-correct-answers', message: 'witness mc' }] },
+      { id: 'B1', number: 2, type: 'essay', name: 'B01', text: 'stem E',
+        html: '<p>stem E</p>', graderInfo: '<p>grader witness</p>', flags: [] },
+      /* rider #2 witness surgery: the marked-source pair's own seats -
+         A2 unmarked (the not-marked chip) carrying an informational
+         NON-mc flag (the flags-registration leg's other code), A3
+         marked via the answer key (the marked-via chip). */
+      { id: 'A2', number: 3, type: 'multichoice', name: 'A02', text: 'stem N',
+        html: '<p>stem N</p>', markingStyle: null, graderInfo: '',
+        options: [
+          { text: 'opt N1', plain: 'opt N1', html: 'opt N1', correct: false,
+            marks: null, flags: [], origIdx: 0 },
+          { text: 'opt N2', plain: 'opt N2', html: 'opt N2', correct: false,
+            marks: null, flags: [], origIdx: 1 }],
+        flags: [{ code: 'duplicate-option', message: 'witness dup' }] },
+      { id: 'A3', number: 4, type: 'multichoice', name: 'A03', text: 'stem V',
+        html: '<p>stem V</p>', markingStyle: 'answer-key', graderInfo: '',
+        options: [
+          { text: 'opt V1', plain: 'opt V1', html: 'opt V1', correct: true,
+            marks: null, flags: [], origIdx: 0 },
+          { text: 'opt V2', plain: 'opt V2', html: 'opt V2', correct: true,
+            marks: null, flags: [], origIdx: 1 }],
+        flags: [] }] };
+  const f1 = new File([''], P1.fileName);
+  const f2 = new File([''], P2.fileName);
+  /* rider #2 witness surgery (the row's own dummies, allowed): the
+   * staged session edits ride in BEFORE the sha measures so the
+   * noDrift proof below is a cross-toggle IDENTITY on the extended
+   * witness (fresh shas measured per run, never standing pins);
+   * cleaned in finally. A1: a hand-edited stem; B1: an EMPTIED stem
+   * (the escalated stem-empty variant). */
+  const edKeyA1 = P2.fileName + '#A1';
+  const edKeyB1 = P2.fileName + '#B1';
+  if (typeof SESSION_EDITS !== 'undefined') {
+    SESSION_EDITS.set(edKeyA1, { stem: '<p>x</p>' });
+    SESSION_EDITS.set(edKeyB1, { stem: '' });
+  }
+  const ls0 = (typeof localStorage !== 'undefined')
+    ? Object.keys(localStorage).sort().join('|') : 'none';
+  const shaP1_0 = sha256Text(buildMoodleXml(P1));
+  const shaP2_0 = sha256Text(buildMoodleXml(P2));
+  try {
+    if (hasE) viewOn();
+    /* acceptpack re-cut (Round E, 9 Dec): the fifth section needs its own
+     * witness - the taxonomy derives cats.source from the staged SRC_WARN
+     * alone (12-ui's collector), so the row stages the source-edit warn
+     * for the witness's own first question before the first render; the
+     * five-section + two-note full view (secsFull 5, sumFull 2) is then
+     * seat-exact, and the stage lives only for this row's dummy file. */
+    SRC_WARN.set(P1.fileName + '#A1', ['stem']);
+    FILES.push(f1, f2);
+    PAPERS.push({ file: f1, paper: P1, freshParse: false });
+    PAPERS.push({ file: f2, paper: P2, freshParse: false });
+    renderAllCards();
+
+    /* (a) the checklist itself (rider #1's icon-chip redraw): the seat,
+     *     the fourteen chips, the names on the inputs, the ON/OFF paint,
+     *     the JS focus ring, the keyboard + pointer laws, the select gone. */
+    const slot = document.getElementById('bar-audit');
+    const btn = slot ? slot.querySelector('button.bar-item') : null;
+    const menu = document.getElementById('view-menu');
+    let boxes = menu ? Array.from(menu.querySelectorAll('input[type="checkbox"]')) : [];
+    const lblExp = ['parse', 'dropped', 'flags', 'grading', 'source']
+      .map((c) => uiT('ui.audit.cat.' + c))
+      .concat([uiT('ui.view.marks'), uiT('ui.view.shuffle'),
+        uiT('ui.view.negmark'), uiT('ui.view.correct'), uiT('ui.view.comments'),
+        uiT('ui.folds.marked-manual'), uiT('ui.view.marked-source'),
+        uiT('ui.folds.hand-edited'), uiT('ui.view.multi-correct')]);
+    const lblGot = boxes.map((b) => b.getAttribute('aria-label'));   /* rider #1: the visible label went icon-only - the accessible name rides the input's own aria-label */
+    let keyLegs = null;
+    let riderLegs = null;   /* acceptpack rider #1: the icon-chip redraw's own probes */
+    if (hasE && btn && menu) {
+      btn.click();
+      const opened = !menu.hidden && btn.getAttribute('aria-expanded') === 'true' &&
+        boxes.indexOf(document.activeElement) >= 0;
+      menu.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      const closed = menu.hidden && btn.getAttribute('aria-expanded') === 'false' &&
+        document.activeElement === btn;
+      keyLegs = { opened: opened, closed: closed };
+      menu.hidden = false;
+      /* acceptpack rider #1 probes on the live sheet: the icon-only
+       * trigger, the five-column grid, the chip anatomy (the name on
+       * the INPUT + the label title, clip-hidden yet focusable, the
+       * 44px floor, the aria-hidden pictograph), the ON/OFF paint pair
+       * through the ONE carrier, the JS focus ring, zero transitions. */
+      const vmG = menu.querySelector(':scope > div');
+      riderLegs = {
+        nFourteen: boxes.length === 14,
+        trigger: !btn.querySelector('span.lbl') && !!btn.querySelector('span.pic') &&
+          btn.getAttribute('aria-label') === uiT('ui.view.bar-label') &&
+          btn.getAttribute('title') === uiT('ui.view.bar-label'),
+        grid: !!vmG && vmG.style.cssText.indexOf('repeat(5') >= 0 &&
+          getComputedStyle(vmG).display === 'grid',
+        chips: boxes.length === 14 && boxes.every((b) => {
+          const L = b.parentElement;
+          const pc = L.querySelector('span.pic');
+          const cs = getComputedStyle(L);
+          return L.title === b.getAttribute('aria-label') &&
+            b.style.opacity === '0' &&
+            String(b.style.clipPath).indexOf('inset(50%') >= 0 &&
+            !!pc && pc.getAttribute('aria-hidden') === 'true' &&
+            pc.textContent.length >= 1 &&
+            cs.minWidth === '44px' && cs.minHeight === '44px';
+        }),
+        onPaint: boxes.length === 14 && boxes.every((b) => {
+          const L = b.parentElement;
+          return L.style.background === 'var(--okbg)' &&
+            L.style.borderColor === 'var(--ok)' &&
+            parseFloat(L.querySelector('span.pic').style.opacity) === 1;
+        }),
+        ring: false, ringOff: false, offPaint: false,
+        backPaint: false, noTrans: false, legendClip: false
+      };
+      if (boxes.length) {
+        /* (a) re-pin (10 Dec): this automation engine never holds kernel
+         *  focus - .focus()/blur() move document.activeElement but fire
+         *  NO focus event - so the ring drives through the DISPATCHED
+         *  FocusEvent the chips' own listeners consume; and the paint
+         *  reads the COMPUTED style, the honest trust-boundary read: a
+         *  shorthand boxShadow carrying var() serializes '' on the
+         *  inline getter here while the paint itself renders fully
+         *  (probe-proven: the 2px card gap + the 4px ink ring resolved) */
+        const ringLab = boxes[0].parentElement;
+        boxes[0].dispatchEvent(new FocusEvent('focus'));
+        const ringPaint = getComputedStyle(ringLab).boxShadow;
+        riderLegs.ring = ringPaint.indexOf('0px 0px 0px 2px') >= 0 &&
+          ringPaint.indexOf('0px 0px 0px 4px') >= 0 &&
+          (typeof viewFocusIdx === 'number' ? viewFocusIdx : -1) === 0;
+        boxes[0].dispatchEvent(new FocusEvent('blur'));
+        riderLegs.ringOff = getComputedStyle(ringLab).boxShadow === 'none';
+        riderLegs.noTrans =
+          getComputedStyle(ringLab).transitionDuration === '0s' &&
+          (!!vmG ? getComputedStyle(vmG).transitionDuration === '0s' : false);
+        /* the OFF-then-restore paint probe on the multi-correct chip -
+         * every step rides the ONE change carrier */
+        const probe = boxes[boxes.length - 1];
+        const probeLab = probe.parentElement;
+        const probePic = probeLab.querySelector('span.pic');
+        probe.checked = false;
+        probe.dispatchEvent(new Event('change', { bubbles: true }));
+        riderLegs.offPaint = probeLab.style.background === 'transparent' &&
+          probeLab.style.borderColor === 'var(--line)' &&
+          parseFloat(probePic.style.opacity) === 0.35 &&
+          !VIEW_NOISE.has('multi-correct');
+        probe.checked = true;
+        probe.dispatchEvent(new Event('change', { bubbles: true }));
+        riderLegs.backPaint = probeLab.style.background === 'var(--okbg)' &&
+          VIEW_NOISE.has('multi-correct');
+        const lgnd = menu.querySelector('legend');
+        riderLegs.legendClip = !!lgnd &&
+          String(lgnd.style.clipPath).indexOf('inset(50%') >= 0 &&
+          lgnd.style.width === '1px' && lgnd.style.overflow === 'hidden';
+      }
+    }
+    assert('acceptpack/view: (a) THE CHECKLIST AT THE B SEAT - rider #1\'s icon-chip redraw + rider #2\'s four families: the retired #audit-filter select is GONE (zero nodes document-wide: the round-B dropdown\'s single-choice state model died with it), the same bar-audit slot holds ONE ICON-ONLY button.bar-item (the broom/donate idiom: zero .lbl, the name rides the aria-label + title pair through ui.view.bar-label, aria-expanded managed) opening ONE #view-menu fieldset of EXACTLY FOURTEEN clip-hidden-yet-focusable native checkboxes ALL CHECKED at birth (ALL-ON default = today\'s exact look) in a FIVE-column icon-chip grid under an AT-only clipped legend with the re-minted SHORT hint above it: the ACCESSIBLE NAME rides each INPUT\'s own aria-label with the label\'s title carrying the same name (the five category rows re-voice the SAME ui.audit.cat.* keys the panel renders, the five standing families carry their own ui.view.* labels in the fixed order, the riders\' four append - marked-manual + hand-edited reuse the standing ui.folds.* chip names, marked-source + multi-correct ride their fresh mints); every chip clears the 44px target floor around its aria-hidden pictograph; ON/OFF never by colour alone (ON = okbg field + ok border, OFF = transparent field + line border + icon at .35), proved through the ONE change carrier; the FOCUS RING is the JS-painted boxShadow (2px card gap + the ink ring) with the slot remembered per chip, cleared on blur (the 10 Dec re-pin: driven through the DISPATCHED FocusEvent - this automation engine never holds kernel focus, .focus() fires none - and read as the RESOLVED computed paint, a var()-bearing shorthand serializing empty on the inline getter); ZERO transitions so prefers-reduced-motion holds by construction; keyboard: click-1 opens with focus parked on the REMEMBERED chip and Escape closes + restores focus to the button (the help-dialog focus laws) - born-red RED at this tree: absent at this build',
+      hasE && !!slot && !document.getElementById('audit-filter') &&
+        document.querySelectorAll('#audit-filter').length === 0 &&
+        !!btn && btn.getAttribute('aria-label') === uiT('ui.view.bar-label') &&
+        !!menu && menu.tagName === 'FIELDSET' &&
+        boxes.length === 14 && boxes.every((b) => b.checked) &&
+        JSON.stringify(lblGot) === JSON.stringify(lblExp) &&
+        !!keyLegs && keyLegs.opened && keyLegs.closed &&
+        !!riderLegs && riderLegs.nFourteen && riderLegs.trigger &&
+        riderLegs.grid && riderLegs.chips && riderLegs.onPaint &&
+        riderLegs.offPaint && riderLegs.backPaint && riderLegs.ring &&
+        riderLegs.ringOff && riderLegs.noTrans && riderLegs.legendClip &&
+        (menu ? !!menu.querySelector('legend') &&
+          menu.querySelector('legend').textContent === uiT('ui.view.legend') : false),
+      hasE ? JSON.stringify({ seat: !!slot, btn: !!btn, boxes: boxes.length,
+        on: boxes.filter((b) => b.checked).length, keys: keyLegs,
+        rider: riderLegs,
+        lblOk: JSON.stringify(lblGot) === JSON.stringify(lblExp) })
+        : 'absent at this build');
+
+    /* (b) the five category keys: multi-select any combination; the
+     *     sections + the summary follow the in-view set exactly - and
+     *     (rider #2) every flags row now gates by its own CODE through
+     *     the same split the panel builder renders, so the mc exemption
+     *     rides the multi-correct key alone (the P2 legs below). */
+    const foldState = (fileRef) => {
+      const en = PAPERS.find((e) => e.file === fileRef);
+      const card = en && en.cardEl ? en.cardEl : null;
+      const fold = card ? card.querySelector('details.q.reviewfold') : null;
+      const secs = fold ? Array.from(fold.querySelectorAll(':scope > .body .auditsec')) : [];
+      const sumEls = fold ? Array.from(fold.querySelectorAll(':scope > summary .note')) : [];
+      return { secs: secs.map((s) => ({ chip: s.querySelector('.chip').textContent,
+          rows: Array.from(s.querySelectorAll('.note')).map((n) => n.textContent) })),
+        sum: sumEls.map((n) => n.textContent) };
+    };
+    const expect = (paper, inView) => {
+      const cats = auditTaxonomyRows(paper);
+      const mcIn = inView.indexOf('multi-correct') >= 0;
+      const inCat = (k) => inView.indexOf(k) >= 0;
+      const catsView = {};
+      for (const k of ['parse', 'dropped', 'flags', 'grading', 'source'])
+        catsView[k] = cats[k].filter((row) => k === 'flags'
+          ? (row.code === 'multiple-correct-answers' ? mcIn : inCat('flags'))
+          : inCat(k));   /* the panel builder's own rowInView, mirrored */
+      const visible = ['parse', 'dropped', 'flags', 'grading', 'source']
+        .filter((k) => catsView[k].length > 0);
+      if (!visible.length) return { secs: [], sum: [] };   /* the mount law: nothing in view, no fold at all */
+      const secsExp = visible.map((c) => ({
+        chip: VIEW_NOISE_GLYPHS[c] + uiT('ui.audit.count.' + c, catsView[c].length),
+        rows: catsView[c].map((r) => r.text) }));
+      const countLine = visible.map((c) =>
+        uiT('ui.audit.count.' + c, catsView[c].length)).join(' \u00b7 ');
+      const sumExp = [];
+      if (inCat('parse') && inCat('dropped'))
+        sumExp.push(uiT('ui.folds.review-summary',
+          paper.droppedLines.length, paper.parseWarnings.length));
+      if (countLine) sumExp.push(countLine);
+      return { secs: secsExp, sum: sumExp };
+    };
+    const boxByKey = (k) => {
+      const m3 = document.getElementById('view-menu');
+      const bb = m3 ? Array.from(m3.querySelectorAll('input[type="checkbox"]')) : [];
+      const i = VIEW_NOISE_KEYS.indexOf(k);
+      return i >= 0 && bb[i] ? bb[i] : null;
+    };
+    let catLegs = null;
+    if (hasE) {
+      const full = foldState(f1);
+      const catOk = JSON.stringify(full) === JSON.stringify(expect(P1,
+        ['parse', 'dropped', 'flags', 'grading', 'source']));
+      boxByKey('parse').checked = false;
+      boxByKey('parse').dispatchEvent(new Event('change', { bubbles: true }));
+      const noParse = foldState(f1);
+      const parseOffOk = JSON.stringify(noParse) === JSON.stringify(expect(P1,
+        ['dropped', 'flags', 'grading', 'source'])) &&
+        !VIEW_NOISE.has('parse');
+      boxByKey('grading').checked = false;
+      boxByKey('grading').dispatchEvent(new Event('change', { bubbles: true }));
+      const multi = foldState(f1);
+      const multiOk = JSON.stringify(multi) === JSON.stringify(expect(P1,
+        ['dropped', 'flags', 'source']));
+      boxByKey('parse').checked = true;
+      boxByKey('parse').dispatchEvent(new Event('change', { bubbles: true }));
+      const back = foldState(f1);
+      const backOk = JSON.stringify(back) === JSON.stringify(expect(P1,
+        ['parse', 'dropped', 'flags', 'source'])) &&
+        VIEW_NOISE.has('parse') && !VIEW_NOISE.has('grading');
+      /* rider #2, the registration law's fold arm (the P2 legs): the
+       * mc flag rides the multi-correct key ALONE - flags off KEEPS
+       * P2's fold with its flags section on ONLY the mc row, both off
+       * UNMOUNT the fold (P2 carries no other in-view row), each
+       * restore re-mounts byte-exact. The expectations derive from the
+       * SAME VIEW_NOISE state the boxes leave (the builder's own law). */
+      const inViewNow = () => VIEW_NOISE_KEYS.filter((k) => VIEW_NOISE.has(k));
+      const p2Base = foldState(f2);
+      const p2BaseOk = JSON.stringify(p2Base) ===
+        JSON.stringify(expect(P2, inViewNow()));
+      boxByKey('flags').checked = false;
+      boxByKey('flags').dispatchEvent(new Event('change', { bubbles: true }));
+      const p2FlagsOff = foldState(f2);
+      const p2FlagsOffOk = JSON.stringify(p2FlagsOff) ===
+        JSON.stringify(expect(P2, inViewNow())) && !VIEW_NOISE.has('flags');
+      boxByKey('multi-correct').checked = false;
+      boxByKey('multi-correct').dispatchEvent(new Event('change', { bubbles: true }));
+      const p2BothOff = foldState(f2);
+      const p2BothOk = JSON.stringify(p2BothOff) ===
+        JSON.stringify(expect(P2, inViewNow())) &&
+        p2BothOff.secs.length === 0 && p2BothOff.sum.length === 0;
+      boxByKey('flags').checked = true;
+      boxByKey('flags').dispatchEvent(new Event('change', { bubbles: true }));
+      boxByKey('multi-correct').checked = true;
+      boxByKey('multi-correct').dispatchEvent(new Event('change', { bubbles: true }));
+      const p2BackOk = JSON.stringify(foldState(f2)) ===
+        JSON.stringify(expect(P2, inViewNow()));
+      /* 10 Dec hygiene (the twins-replay forensics): the (b) grading-OFF
+       * probe never restored its key, so every later leg ran one key
+       * short and the row left the world darker than it found it;
+       * restored here - after the last measurement that reads the
+       * grading-off state - so the row is idempotent on a shared page. */
+      boxByKey('grading').checked = true;
+      boxByKey('grading').dispatchEvent(new Event('change', { bubbles: true }));
+      catLegs = { allOk: catOk, parseOffOk: parseOffOk, multiOk: multiOk,
+        backOk: backOk, secsFull: full.secs.length, secsMulti: multi.secs.length,
+        sumFull: full.sum.length, sumMulti: multi.sum.length,
+        mcSplit: p2BaseOk && p2FlagsOffOk && p2BothOk && p2BackOk };
+    }
+    assert('acceptpack/view: (b) THE FIVE CATEGORY KEYS, multi-select - the re-homed option-set law: ANY combination of the taxonomy keys parse/dropped/flags/grading/source suppresses its audit-fold section while the survivors keep the FIXED house order, the chip heads re-count glyph-led (rider #3\u2019s registry glyph precedes every head, the rows stay plain), EVERY visible row byte-exact (expectations composed through the same auditTaxonomyRows collector the panel renders), and the summary follows: the standing law head renders only while BOTH parse + dropped are in view, the count line composes ONLY the in-view non-empty categories (the single-category view carries its chip head alone - the B filter precedent carried), the parse key toggles back on restoring its own section - same seat, same five labels, the author\'s multi-select - plus rider #2\'s registration split: a \'multiple-correct-answers\' row rides the multi-correct key ALONE (the second witness: flags off keeps its fold\'s flags section carrying ONLY the mc row, flags + multi-correct both off UNMOUNT the whole fold - the builder\'s own rowInView mirrored byte-exact at every toggle, restored byte-identical)',
+      hasE && !!catLegs && catLegs.allOk && catLegs.parseOffOk &&
+        catLegs.multiOk && catLegs.backOk && catLegs.secsFull === 5 &&
+        catLegs.sumFull === 2 && catLegs.mcSplit,
+      catLegs ? JSON.stringify(catLegs) : 'absent at this build');
+
+    /* (c) the nine card families: the five standing + the riders\' four
+     *     (marked-manual, marked-source, hand-edited, multi-correct) -
+     *     plus the flags chip\'s code split at its own seat (A2). */
+    const detOf = (fileN, qid) => {
+      const en = PAPERS.find((e) => (e.paper && e.paper.fileName) === fileN);
+      const c2 = en && en.cardEl ? en.cardEl : null;
+      return c2 ? c2.querySelector('details.q[data-qid="' + qid + '"]') : null;
+    };
+    const famCount = (key) => {
+      const d1 = detOf(P2.fileName, 'A1');
+      const d2 = detOf(P2.fileName, 'B1');
+      const dA2 = detOf(P2.fileName, 'A2');
+      const dA3 = detOf(P2.fileName, 'A3');
+      if (!d1 || !d2 || !dA2 || !dA3) return -1;
+      const chipsOf = (d) => Array.from(d.querySelectorAll('.chip'));
+      if (key === 'marks') return d1.querySelectorAll('.mkv').length;
+      if (key === 'shuffle')
+        return chipsOf(d1)
+          .filter((c) => c.title === uiT('ui.folds.shuffle-badge-title')).length;
+      if (key === 'negmark')
+        return chipsOf(d1)
+          .filter((c) => c.title === uiT('ui.folds.neg-badge-title')).length +
+          Array.from(d1.querySelectorAll('input[type="number"]'))
+          .filter((ip) => ip.getAttribute('aria-label') === uiT('ui.grading.negpct-title')).length;
+      if (key === 'correct') return d1.querySelectorAll('.optwrap.correct').length;
+      if (key === 'comments')
+        return d2.querySelectorAll('.preview-rich.gnotes').length +
+          (d2.textContent.indexOf(uiT('ui.folds.indicative-note')) >= 0 ? 1 : 0);
+      /* rider #2's four: marked-manual = the manual-marking chip + the
+       * fold's manual note; marked-source = the not-marked chip (A2) +
+       * the marked-via chip (A3); hand-edited = the edit-state badge +
+       * the escalated stem-empty variant (B1); multi-correct + flags = the
+       * 10 Dec re-pin's GLYPH census (the message chips stand under
+       * substance, guardbox precedent - the family ornaments ride their
+       * keys): each registers its single staged flag at TWO seats,
+       * summary + body = 2 on A1 (mc) and A2 (flags). */
+      if (key === 'marked-manual')
+        return d1.querySelectorAll('.chip.manual:not(.mkv)').length +
+          (d1.textContent.indexOf(uiT('ui.folds.manual-note')) >= 0 ? 1 : 0);
+      if (key === 'marked-source')
+        return chipsOf(dA2)
+          .filter((c) => c.textContent ===
+            VIEW_NOISE_GLYPHS['marked-source'] + uiT('ui.folds.not-marked')).length +
+          chipsOf(dA3)
+          .filter((c) => c.textContent ===
+            VIEW_NOISE_GLYPHS['marked-source'] +
+            uiT('ui.folds.marked-via', uiT(STYLE_LABEL['answer-key']))).length;
+      if (key === 'hand-edited')
+        return d1.querySelectorAll('.chip.edited').length +
+          chipsOf(d2)
+          .filter((c) => c.textContent ===
+            VIEW_NOISE_GLYPHS['hand-edited'] + uiT('ui.folds.stem-empty')).length;
+      /* the 10 Dec re-pin: the flag-message chips are SUBSTANCE (guardbox
+       *  precedent - they never hide under a cosmetics key), so the family
+       *  MOUNT census rides the family GLYPH, the ornament the product
+       *  gates by its own key. Glyph CARRIED, seat-agnostic: the all-ON
+       *  summary branch paints BOTH leading glyphs for any flag list, so a
+       *  glyph-LED read would miscount; containment on the staged
+       *  one-flag witnesses is exact (summary chip + body chip = 2). */
+      if (key === 'multi-correct')
+        return chipsOf(d1)
+          .filter((c) => c.textContent.indexOf(VIEW_NOISE_GLYPHS['multi-correct']) >= 0).length;
+      if (key === 'flags')
+        return chipsOf(dA2)
+          .filter((c) => c.textContent.indexOf(VIEW_NOISE_GLYPHS.flags) >= 0).length;
+      return -1;
+    };
+    let famLegs = null;
+    const FAM_BASE = { marks: 1, shuffle: 1, negmark: 2, correct: 1, comments: 2,
+      'marked-manual': 2, 'marked-source': 2, 'hand-edited': 2, 'multi-correct': 2 };
+    if (hasE) {
+      famLegs = {};
+      for (const k of ['marks', 'shuffle', 'negmark', 'correct', 'comments',
+        'marked-manual', 'marked-source', 'hand-edited', 'multi-correct']) {
+        const base = famCount(k);
+        boxByKey(k).checked = false;
+        boxByKey(k).dispatchEvent(new Event('change', { bubbles: true }));
+        const off = famCount(k);
+        boxByKey(k).checked = true;
+        boxByKey(k).dispatchEvent(new Event('change', { bubbles: true }));
+        const on2 = famCount(k);
+        famLegs[k] = { base: base, off: off, on: on2 };
+      }
+      /* rider #2, the registration law's on-card arm (the flags
+       * split): 'duplicate-option' rides the flags key alone at both
+       * its seats (A2's summary chip + body chip) while the mc code
+       * rides multi-correct - flags off keeps the mc census standing,
+       * both off clear the card's family ornaments (the message chips
+       * stand: substance), every restore re-mounts through the ONE
+       * carrier. */
+      const flagsBase = famCount('flags');
+      const mcBase = famLegs['multi-correct'].base;
+      boxByKey('flags').checked = false;
+      boxByKey('flags').dispatchEvent(new Event('change', { bubbles: true }));
+      const flagsOffKeptMc = famCount('flags') === 0 &&
+        famCount('multi-correct') === mcBase;
+      boxByKey('multi-correct').checked = false;
+      boxByKey('multi-correct').dispatchEvent(new Event('change', { bubbles: true }));
+      const bothOff = famCount('flags') === 0 && famCount('multi-correct') === 0;
+      boxByKey('flags').checked = true;
+      boxByKey('flags').dispatchEvent(new Event('change', { bubbles: true }));
+      boxByKey('multi-correct').checked = true;
+      boxByKey('multi-correct').dispatchEvent(new Event('change', { bubbles: true }));
+      famLegs.flagsSplit = { base: flagsBase, offKeptMc: flagsOffKeptMc,
+        bothOff: bothOff, back: famCount('flags') === flagsBase &&
+          famCount('multi-correct') === mcBase };
+    }
+    assert('acceptpack/view: (c) THE NINE CARD FAMILIES, one checkbox each - marks chip, shuffle badge, the negative-marking family (the resolved-% badge + the wrong-take row), the correct-answer highlight, comments/grader notes, then the riders\' four (marked-manual = the manual-marking chip + the fold\'s manual note; marked-source = the marked-via + not-marked pair; hand-edited = the edit-state badge pack incl. the stem-empty escalation; multi-correct = the 10 Dec re-pinned GLYPH census of the mc flag\'s two seats, summary + body): each key off suppresses its family MOUNT - the seven standing families to zero NODES, the two flag families to zero ORNAMENT (the glyph census: the body message chips stand by the guardbox substance law while riders #2+#3 gate their family glyphs by key) - while every other family stands untouched, and each key back on re-mounts today\'s exact look at the same seats (the negative family = badge + values row as ONE row; correct-off never touches the .wrong rows) - AND the on-card flags chip splits its codes (non-mc off the mc key, both-clear when both off, byte-back on restore) - the counts ride the row\'s own staged witness, deterministic in both worlds',
+      hasE && !!famLegs && ['marks', 'shuffle', 'negmark', 'correct', 'comments',
+        'marked-manual', 'marked-source', 'hand-edited', 'multi-correct']
+        .every((k) => famLegs && famLegs[k].base === FAM_BASE[k] &&
+          famLegs[k].off === 0 && famLegs[k].on === FAM_BASE[k]) &&
+        !!famLegs.flagsSplit && famLegs.flagsSplit.base === 2 &&
+        famLegs.flagsSplit.offKeptMc && famLegs.flagsSplit.bothOff &&
+        famLegs.flagsSplit.back,
+      famLegs ? JSON.stringify(famLegs) : 'absent at this build');
+
+    /* (d) re-homed re-parse state law + the riders' carry idiom + zero
+     *     persistence + zero drift. */
+    let lawLegs = null;
+    if (hasE) {
+      boxByKey('marks').checked = false;
+      boxByKey('marks').dispatchEvent(new Event('change', { bubbles: true }));
+      boxByKey('flags').checked = false;
+      boxByKey('flags').dispatchEvent(new Event('change', { bubbles: true }));
+      renderAllCards();
+      if (typeof buildAppBar === 'function') buildAppBar();
+      const menu2 = document.getElementById('view-menu');
+      boxes = menu2 ? Array.from(menu2.querySelectorAll('input[type="checkbox"]')) : [];
+      const rebuilt = document.getElementById('view-menu');
+      const vm2 = rebuilt ? Array.from(rebuilt.querySelectorAll('input[type="checkbox"]')) : [];
+      const marks2 = vm2.length === 14 &&
+        vm2[VIEW_NOISE_KEYS.indexOf('marks')].checked === false &&
+        vm2[VIEW_NOISE_KEYS.indexOf('flags')].checked === false;
+      /* 10 Dec re-pin: the clause has always promised 'the rest
+       * checked' - the law now MEASURED (only the two suppressed keys
+       * sit dark on the re-derived sheet). */
+      const restChecked = vm2.every((b, i) =>
+        (VIEW_NOISE_KEYS[i] === 'marks' || VIEW_NOISE_KEYS[i] === 'flags')
+          ? true : b.checked);
+      /* acceptpack riders #1+#2: the CARRY idiom - the rebuild while
+       * open RE-OPENS the fresh sheet (never a silent close) and parks
+       * focus back on the REMEMBERED chip slot (rider #1's slot). */
+      const carriedOpen = !!menu2 && menu2.hidden === false;
+      const focusAt = typeof viewFocusIdx === 'number' ? viewFocusIdx : -1;
+      const focusedCarried = focusAt >= 0 && vm2.length > 0 &&
+        document.activeElement === vm2[Math.min(focusAt, vm2.length - 1)];
+      const famHeld = famCount('marks') === 0 &&
+        !VIEW_NOISE.has('marks') && !VIEW_NOISE.has('flags');
+      const foldHeld = (() => {
+        const st2 = foldState(f1);
+        return st2.secs.map((s2) => s2.chip)
+          .indexOf(VIEW_NOISE_GLYPHS.flags + uiT('ui.audit.count.flags', 2)) < 0;
+      })();
+      const lsHeld = (typeof localStorage !== 'undefined')
+        ? Object.keys(localStorage).sort().join('|') === ls0 : true;
+      const noDrift = sha256Text(buildMoodleXml(P1)) === shaP1_0 &&
+        sha256Text(buildMoodleXml(P2)) === shaP2_0;
+      lawLegs = { rebuilt: !!menu2 && vm2.length === 14 && marks2 && restChecked,
+        restChecked: restChecked,
+        carriedOpen: carriedOpen, focusedCarried: focusedCarried,
+        famHeld: famHeld, foldHeld: foldHeld, lsHeld: lsHeld, noDrift: noDrift };
+    }
+    assert('acceptpack/view: (d) SESSION-ONLY MEMORY + ZERO DRIFT - the re-homed re-parse state law: with marks + flags suppressed a full re-render AND a full bar rebuild re-derive the checklist from the module state (the rebuilt popup reads FOURTEEN boxes, the two keys unchecked, the rest checked - the 10 Dec hygiene re-pin: that rest-checked law now MEASURED, and the row re-derives its own bar sheet at exit so a shared page inherits the restored world), and the riders\' CARRY holds: the rebuild while open RE-OPENS the fresh sheet itself (never a silent close) and parks focus on the REMEMBERED chip slot - the suppression holds across both papers\' renders (the marks chip still unmounted, the flags fold section still absent) - and NOTHING EVER PERSISTS: the localStorage key set holds byte-identical through the entire toggle dance (the reload alone forgets) - while every toggle is view-only by construction: BOTH staged witnesses export byte-identity through every suppression state measured here',
+      hasE && !!lawLegs && lawLegs.rebuilt && lawLegs.carriedOpen &&
+        lawLegs.focusedCarried && lawLegs.famHeld &&
+        lawLegs.foldHeld && lawLegs.lsHeld && lawLegs.noDrift,
+      lawLegs ? JSON.stringify(lawLegs) : 'absent at this build');
+  } finally {
+    while (FILES.length > savedFiles.length) FILES.pop();
+    while (PAPERS.length > savedPapers.length) PAPERS.pop();
+    if (hasE) viewOn();
+    /* 10 Dec hygiene (the twins-replay forensics): restoring the SET
+     * alone left the (d)-rebuilt popup DOM dark - only a bar rebuild
+     * re-derives the sheet from the module state, so the row now
+     * restores its own surface too. In a real battery the later cue
+     * row's re-parse heals this; a re-run never gets that for free. */
+    if (hasE && typeof buildAppBar === 'function') buildAppBar();
+    SRC_WARN.delete(P1.fileName + '#A1');   /* the acceptpack stage dies with the row */
+    if (typeof SESSION_EDITS !== 'undefined') {
+      SESSION_EDITS.delete(edKeyA1);   /* the rider #2 witness edits die with the row */
+      SESSION_EDITS.delete(edKeyB1);
+    }
+    if (typeof closeViewMenu === 'function') closeViewMenu();   /* riders: the carried sheet closes through the real exit law - a rebuild no longer hides it */
+    try { renderAllCards(); } catch (e) {}
+  }
+}
+
+/** acceptpack (Round E, 9 Dec 2026) THE LIVE CUE BRIDGE - the row
+ *  the author's 9 Dec morning evidence minted: with the cue box ON
+ *  and the word carried in the emphasis list, a stem's verbatim cue
+ *  word takes its composed bold through the REAL settings surface
+ *  (SETTING_LABELS label-text match on the live dialog controls),
+ *  the REAL carriers (the checkbox commit + the 300ms-debounced
+ *  list input), the REAL commit chain (persist stubbed under
+ *  selftest; syncCustomised + refreshers + reparseAll all fire) and
+ *  the real re-parse - then the model, the rendered card and the
+ *  export bytes all carry the bold. GATES on CUE_REAPPLY: absent at
+ *  this build - and absent from any stale served bundle, so the row
+ *  reads red through the same gate whichever seat the live probe
+ *  roots. The row stages its OWN witness document built in-page
+ *  through the shipped JSZip (the gaps-builder skeleton, scaled to
+ *  one MCQ) - twins-identical in both worlds, never a byte of the
+ *  dropped composition (rowsSha parity law); the measured words are
+ *  the row's OWN synthetic cue words (deterministic against any
+ *  default list) with the advisor's verbatim 'least' riding the
+ *  witness stem. SETTINGS + FILES restored and ONE re-parse fired
+ *  under the restored settings in finally, so every model of every
+ *  live paper re-composes at its composition-parity bytes (the twin
+ *  battery stays byte-stable). */
+async function checkAcceptpackCue(assert) {
+  const hasE = typeof CUE_REAPPLY === 'string' && typeof JSZip === 'function' &&
+    typeof reparseAll === 'function' && typeof parseDocx === 'function' &&
+    typeof SETTING_LABELS === 'object';
+  const savedFiles = FILES.slice();
+  const savSet = { box: SETTINGS.allCapsCueWords,
+    ans: SETTINGS.cueWordsBoldInAnswers,
+    words: (SETTINGS.emphasisWords || []).slice() };
+  const WORD = 'least', WORD2 = 'acceptpackcue', WORD3 = 'accepttagtwo';
+  const fileN = 'acceptpack-cue.dummy';
+  const ctlFor = (key, sel) => {
+    const lbl = SETTING_LABELS[key] || key;
+    return Array.from(document.querySelectorAll(sel))
+      .find((n) => (n.previousElementSibling ?
+        n.previousElementSibling.textContent : n.parentElement ?
+        n.parentElement.textContent : '').indexOf(lbl) === 0) || null;
+  };
+  const enOf = () => PAPERS.find((e) => e.file && e.file.name === fileN) || null;
+  const stemHtml = () => {
+    const en = enOf();
+    const q = en && en.paper && en.paper.questions ? en.paper.questions[0] : null;
+    return q ? String(q.html) : 'none';
+  };
+  const cardRich = () => {
+    const en = enOf();
+    const c = en && en.cardEl ? en.cardEl : null;
+    return c ? c.querySelector('details.q .preview-rich') : null;
+  };
+  const boldIn = (w) => {
+    const en = enOf();
+    const rich = cardRich();
+    return { model: stemHtml().indexOf('<strong>' + w + '</strong>') >= 0,
+      card: rich ? rich.innerHTML.indexOf('<strong>' + w + '</strong>') >= 0 : false,
+      ext: en && en.paper ?
+        String(buildMoodleXml(en.paper)).indexOf('<strong>' + w + '</strong>') >= 0 : false };
+  };
+  try {
+    /* the in-page witness: the gaps-builder skeleton scaled to one
+     *  A-section MCQ whose stem carries the three cue words. */
+    const R = (t, hl) => '<w:r>' + (hl ? '<w:rPr><w:highlight w:val="yellow"/></w:rPr>' : '') +
+      '<w:t xml:space="preserve">' + t + '</w:t></w:r>';
+    const P = (runs) => '<w:p>' + (typeof runs === 'string' ? R(runs) :
+      runs.map((r) => R(r[0], r[1])).join('')) + '</w:p>';
+    const TC = (t) => '<w:tc><w:tcPr/>' + P(t) + '</w:tc>';
+    const doc = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' +
+      '<w:tbl><w:tblPr/><w:tblGrid><w:gridCol/><w:gridCol/></w:tblGrid>' +
+      '<w:tr>' + TC('Module code') + TC('ACPT2') + '</w:tr>' +
+      '<w:tr>' + TC('Module name') + TC('Accept Pack') + '</w:tr></w:tbl>' +
+      P('Examination period 1 : January 2027') +
+      P('A SECTION:') +
+      P('A1. 1. Which option takes the ' + WORD + ' effort on the ' + WORD2 +
+        ' route, ignoring ' + WORD3 + ' evidence?') +
+      P('A. One choice') + P([['B. Two choice', true]]) +
+      P('C. Three choice') + P('D. Four choice') +
+      '</w:body></w:document>';
+    const zip = new JSZip();
+    zip.file('[Content_Types].xml',
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+      '<Default Extension="xml" ContentType="application/xml"/>' +
+      '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+    zip.file('_rels/.rels',
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+    zip.file('word/document.xml', doc);
+    const u8 = await zip.generateAsync({ type: 'uint8array' });
+    const file = new File([u8], fileN, { type: 'application/octet-stream' });
+    FILES.push(file);
+    await reparseAll();
+    const en0 = enOf();
+    const parsedOk = en0 && en0.paper && en0.paper.questions &&
+      en0.paper.questions.length === 1;
+
+    /* (a) the box route: the real carrier, the real commit chain. */
+    let legA = null;
+    if (hasE && parsedOk) {
+      const box = ctlFor('allCapsCueWords', '#settings input[type="checkbox"]');
+      const list = ctlFor('emphasisWords', '#settings input[type="text"]');
+      if (box && list) {
+        list.value = WORD + ', ' + WORD2;
+        list.dispatchEvent(new Event('change', { bubbles: true }));
+        await reparseAll();
+        box.checked = true;
+        box.dispatchEvent(new Event('change', { bubbles: true }));
+        await reparseAll();
+        const b2 = boldIn(WORD2);
+        legA = { boxSet: SETTINGS.allCapsCueWords === true,
+          carrierSet: box && list ? (SETTINGS.emphasisWords || []).indexOf(WORD2) >= 0 : false,
+          model: b2.model, card: b2.card, ext: b2.ext };
+      }
+    }
+    assert('acceptpack/cue: (a) THE BOX ROUTE - the settings COMMIT CHAIN rides whole: finding the live checkbox by its own SETTING_LABELS text in the real dialog, one real change event writes the SETTINGS truth (allCapsCueWords true) and fires commit() - the persist stubbed under selftest, syncCustomised + the refreshers + reparseAll all live - and after the row\'s own awaited re-parse (the epoch-supersession double-call law) the REBUILT model composes <strong>acceptpackcue</strong> around the stem\'s verbatim word, the re-rendered card\'s preview-rich shows it, and the export bytes carry it inside the question text - GATES ON CUE_REAPPLY: absent at this build, red through the same gate whichever seat the live probe roots (and a stale-served bundle reads identically red)',
+      hasE && !!legA && legA.boxSet && legA.carrierSet &&
+        legA.model && legA.card && legA.ext,
+      legA ? JSON.stringify(legA)
+        : (hasE ? 'witness-parse-or-controls-missing' : 'absent at this build'));
+
+    /* (b) the list route: typing carries through the 300ms debounce. */
+    let legB = null;
+    if (hasE && legA) {
+      const list2 = ctlFor('emphasisWords', '#settings input[type="text"]');
+      if (list2) {
+        list2.value = WORD + ', ' + WORD2 + ', ' + WORD3;
+        list2.dispatchEvent(new Event('input', { bubbles: true }));
+        await new Promise((rs) => setTimeout(rs, 460));
+        await reparseAll();
+        const b3 = boldIn(WORD3);
+        legB = { carrier3: (SETTINGS.emphasisWords || []).indexOf(WORD3) >= 0,
+          model: b3.model, card: b3.card, ext: b3.ext };
+      }
+    }
+    assert('acceptpack/cue: (b) THE LIST ROUTE - the second half of the live symptom: with the box held ON, TYPING a fresh word into the emphasis list commits through the 300ms trailing debounce (the same splitList + commit carrier as the change route - a real 460ms in-clock wait, the honest clock), and the ensuing re-parse composes the NEW word\'s bold into the model, the card and the export - the typed word never sits inert; BOTH live route deaths are this row\'s regression (the advisor\'s 9 Dec morning evidence: ZERO cue bolds after the debounce AND after a full reset + re-parse)',
+      hasE && !!legB && legB.carrier3 && legB.model && legB.card && legB.ext,
+      legB ? JSON.stringify(legB) : 'absent at this build');
+  } finally {
+    SETTINGS.allCapsCueWords = savSet.box;
+    SETTINGS.cueWordsBoldInAnswers = savSet.ans;
+    SETTINGS.emphasisWords = savSet.words.slice();
+    while (FILES.length > savedFiles.length) FILES.pop();
+    /* one re-parse under the RESTORED settings: every model of every
+     *  live paper re-composes at its composition-parity bytes. */
+    try { await reparseAll(); } catch (e) { try { renderAllCards(); } catch (e2) {} }
+  }
+}
+
+/** acceptpack (Round E, 9 Dec 2026) THE NEGATIVE-MARKING LAW -
+ *  the wrong options NEVER resolve positive. Born red by
+ *  DETERMINISTIC LAW VIOLATION: no invented identifier - the
+ *  current tree mounts per-answer % inputs beside WRONG options
+ *  (the advisor's live census, 9 Dec: 4 inputs per single-correct
+ *  question, 3 on wrong rows, 46/46 questions), takes the
+ *  wrong-take as a signed field, and exports a stale POSITIVE
+ *  wrong-side voice verbatim (fraction="25" on wrong options, the
+ *  advisor's export witness). The E laws measured here: Case A -
+ *  exactly ONE % input beside the CORRECT option (birth value the
+ *  resolved default), ZERO beside wrongs; the wrong-take field
+ *  0-100 POSITIVE ONLY with the minus rendered OUTSIDE the field,
+ *  the minus entering at the COMMIT boundary; Case B - a
+ *  two-correct question defaults 50/50 and EVERY edit auto
+ *  re-splits keeping the correct total EXACTLY 100; the sign belt
+ *  at the stores + the export - a stale positive wrong-side VOICE
+ *  and a stale positive per-question qNeg both resolve NEGATED,
+ *  fraction="25" absent; the warn - positive-on-wrong raises
+ *  ui.grading.warn-wrongpos (warn, never block), composed through
+ *  gradingNoteText; a negative wrong-side voice stays ordinary (no
+ *  misfire). Wrong rows keep their mounts + their ticks: only the
+ *  % carriers + the resolution change. */
+async function checkAcceptpackMarking(assert) {
+  const hasFn = typeof answerFractionsFor === 'function' &&
+    typeof fractionWarnsFor === 'function' &&
+    typeof gradingNoteText === 'function';
+  const savedFiles = FILES.slice();
+  const savedPapers = PAPERS.slice();
+  const snapEdits = Array.from(SESSION_EDITS.entries());
+  const fileN = 'acceptpack-marking.dummy';
+  const optP = (correct, i) => ({ text: 'opt ' + i, plain: 'opt ' + i,
+    html: 'opt ' + i, correct: !!correct, marks: null, flags: [], origIdx: i });
+  const qA = { id: 'A1', number: 1, type: 'multichoice', name: 'A01',
+    text: 'stem A', html: '<p>stem A</p>', graderInfo: '',
+    options: [optP(true, 0), optP(false, 1), optP(false, 2), optP(false, 3)],
+    flags: [] };
+  const qB = { id: 'A2', number: 2, type: 'multichoice', name: 'A02',
+    text: 'stem B', html: '<p>stem B</p>', graderInfo: '',
+    options: [optP(true, 0), optP(true, 1), optP(false, 2)],
+    flags: [] };
+  const Pm = { meta: { moduleCode: 'ACPT' }, fileName: fileN,
+    parseWarnings: [], droppedLines: [], flags: [], questions: [qA, qB] };
+  const f = new File([''], fileN);
+  try {
+    FILES.push(f);
+    PAPERS.push({ file: f, paper: Pm, freshParse: false });
+    renderAllCards();
+    const det = (qid) => {
+      const en = PAPERS.find((e) => e.file === f);
+      const c2 = en && en.cardEl ? en.cardEl : null;
+      return c2 ? c2.querySelector('details.q[data-qid="' + qid + '"]') : null;
+    };
+
+    /* (a) Case A mounts + the wrong-take field + the commit sign. */
+    let caseA = null;
+    const dA = det('A1');
+    if (dA) {
+      const pcts = Array.from(dA.querySelectorAll('.pct-input'));
+      const negIn = Array.from(dA.querySelectorAll('input[type="number"]'))
+        .filter((ip) => ip.getAttribute('aria-label') === uiT('ui.grading.negpct-title'))[0] || null;
+      const correct = pcts.length === 1 &&
+        dA.querySelectorAll('.optwrap.correct input.pct-input').length === 1 ?
+        dA.querySelector('.optwrap.correct input.pct-input') : null;
+      caseA = { pctAll: pcts.length,
+        pctWrong: dA.querySelectorAll('.optwrap.wrong input.pct-input').length,
+        pctCorrect: dA.querySelectorAll('.optwrap.correct input.pct-input').length,
+        defaultVal: correct ? correct.value : 'none',
+        min: negIn ? negIn.min : 'none', max: negIn ? negIn.max : 'none',
+        minusOut: negIn && negIn.parentElement ?
+          negIn.parentElement.textContent.indexOf('\u2212') >= 0 : false,
+        commitNeg: false };
+      if (caseA.pctAll === 1 && caseA.pctWrong === 0 && negIn) {
+        negIn.value = '25';
+        negIn.dispatchEvent(new Event('change', { bubbles: true }));
+        const e2 = SESSION_EDITS.get(fileN + '#A1');
+        caseA.commitNeg = !!e2 && e2.negPct === -25 && qA.sessionNegPct === -25;
+      }
+    }
+    assert('acceptpack/marking: (a) CASE A + THE WRONG-TAKE FIELD \u2014 on a SINGLE-CORRECT question the per-answer % input rides beside the CORRECT option ONLY (exactly one .pct-input on the card: ZERO on wrong rows \u2014 the advisor census measured 4 inputs, 3 on wrong rows, on 46/46 single-correct questions live, 9 Dec), its birth value the resolved default (100 for the one correct), the wrong-take field reads 0\u2013100 POSITIVE ONLY (min 0, max 100) with the MINUS RENDERED OUTSIDE the field (the sign never the author\'s typing burden), and the minus enters at the COMMIT BOUNDARY: driving the real field carrier with 25 lands entry.negPct -25 + q.sessionNegPct -25 \u2014 DETERMINISTIC LAW VIOLATION at this tree, measured',
+      hasFn && !!caseA && caseA.pctAll === 1 && caseA.pctWrong === 0 &&
+        caseA.pctCorrect === 1 && caseA.defaultVal === '100' &&
+        caseA.min === '0' && caseA.max === '100' && caseA.minusOut &&
+        caseA.commitNeg,
+      caseA ? JSON.stringify(caseA) : 'mount site missing');
+
+    /* (b) Case B: the auto re-split keeps the correct total 100. */
+    let caseB = null;
+    const dB = det('A2');
+    if (dB) {
+      const pctsC = Array.from(dB.querySelectorAll('.optwrap.correct input.pct-input'));
+      const b1 = pctsC[0] || null;
+      const defaultsOk = pctsC.length === 2 &&
+        pctsC.every((ip) => ip.value === '50');
+      caseB = { wrongInputs: dB.querySelectorAll('.optwrap.wrong input.pct-input').length,
+        defaultsOk: defaultsOk, sib: false, carrier: false, resolved: false, sibVal: false };
+      if (b1 && defaultsOk) {
+        b1.value = '60';
+        b1.dispatchEvent(new Event('change', { bubbles: true }));
+        const e2 = SESSION_EDITS.get(fileN + '#A2');
+        caseB.sib = qB.options[0].sessionFrac === 60 && qB.options[1].sessionFrac === 40;
+        caseB.carrier = !!e2 && e2.fracs && e2.fracs.o &&
+          e2.fracs.o[0] === 60 && e2.fracs.o[1] === 40;
+        caseB.resolved = JSON.stringify(answerFractionsFor(qB)) ===
+          JSON.stringify(['60', '40', '0']);
+        renderAllCards();
+        const dB2 = det('A2');
+        const nv = dB2 ?
+          Array.from(dB2.querySelectorAll('.optwrap.correct input.pct-input')) : [];
+        caseB.sibVal = nv.length === 2 && nv[1].value === '40';
+      }
+    }
+    assert('acceptpack/marking: (b) CASE B THE AUTO RE-SPLIT \u2014 a TWO-CORRECT question mounts its % inputs beside the correct options ONLY (birth values the resolved 100/n: 50/50 here), and EVERY edit re-splits on the spot: driving the first field to 60 commits BOTH correct voices (60 + 40: entry.fracs.o carries the pair, the model\'s sibling voice written, the re-rendered sibling field reads 40) keeping the CORRECT TOTAL EXACTLY 100, the wrong row never gaining a field; the resolved ladder reads [\'60\', \'40\', \'0\'] \u2014 author edits stay arithmetic-free: change one value, the split follows',
+      hasFn && !!caseB && caseB.wrongInputs === 0 && caseB.defaultsOk &&
+        caseB.sib && caseB.carrier && caseB.resolved && caseB.sibVal,
+      caseB ? JSON.stringify(caseB) : 'mount site missing');
+
+    /* (c) the sign belt at the writer + the export bytes. */
+    const mkOpt = (correct, v) => ({ html: 'o', correct: !!correct,
+      sessionFrac: typeof v === 'number' ? v : undefined });
+    const mkQ2 = (opts, negPct, id2) => ({ id: id2, type: 'multichoice', name: id2,
+      html: 'Pick.', options: opts,
+      sessionNegPct: typeof negPct === 'number' ? negPct : undefined });
+    const qP = mkQ2([mkOpt(false, 25), mkOpt(true)], 0, 'A1');
+    const qN = mkQ2([mkOpt(false), mkOpt(true)], 25, 'A2');
+    const ext = { meta: { moduleCode: 'ACPT' },
+      parseWarnings: [], droppedLines: [], flags: [], questions: [qP, qN] };
+    const xmlExt = String(buildMoodleXml(ext));
+    const attrsGot = (xmlExt.match(/<answer fraction="[^"]*"/g) || [])
+      .map((s2) => s2.slice('<answer fraction="'.length, -1));
+    const caseC = {
+      wrongVoice: JSON.stringify(answerFractionsFor(qP)) === JSON.stringify(['-25', '100']),
+      qNegGuard: JSON.stringify(answerFractionsFor(qN)) === JSON.stringify(['-25', '100']),
+      attrs: attrsGot.join(','),
+      noPositive: xmlExt.indexOf('fraction="25"') < 0 };
+    assert('acceptpack/marking: (c) THE SIGN BELT AT THE STORES + THE EXPORT \u2014 the writer HARD-GUARDS the sign for the wrong side: a stale POSITIVE wrong-side voice (25 \u2014 the advisor\'s stored-settings shape exported fraction="25" on wrong options live, 9 Dec) resolves NEGATED (-25), a stale POSITIVE per-question qNeg (25) takes the same guard, so the export\'s four <answer fraction> attributes read -25/100/-25/100 with NO positive fraction="25" byte anywhere \u2014 the committed carriers land negative at their own boundary, the LOAD normalizes a legacy stored setting, and the writer holds the belt for the stale stores only the writer can shield',
+      hasFn && caseC.wrongVoice && caseC.qNegGuard &&
+        caseC.attrs === '-25,100,-25,100' && caseC.noPositive,
+      JSON.stringify(caseC));
+
+    /* (d) the warn: positive-on-wrong warns, never blocks. */
+    const warnPos = fractionWarnsFor(qP).indexOf('ui.grading.warn-wrongpos') >= 0;
+    const warnNote = hasFn ? !!gradingNoteText(qP, 'ui.grading.warn-wrongpos') : false;
+    const warnMisfire = fractionWarnsFor(mkQ2([mkOpt(false, -30)], -10, 'A1'))
+      .indexOf('ui.grading.warn-wrongpos') >= 0;
+    assert('acceptpack/marking: (d) THE WARN, NOT THE BLOCK \u2014 a POSITIVE override on a MARKED-WRONG answer raises the NEW ui.grading.warn-wrongpos advise (composed through gradingNoteText \u2014 the SAME text the MCQ fold and the audit panel\'s grading census render), a negative wrong-side voice stays ORDINARY negative marking (never a misfire: no wrongpos on the already-negative shape), and nothing ever blocks: the (c) export ran regardless \u2014 warn-not-block held through the re-cut',
+      hasFn && warnPos && warnNote && !warnMisfire,
+      JSON.stringify({ warnPos: warnPos, warnNote: warnNote, warnMisfire: warnMisfire }));
+
+    /* acceptpack rider #4 (10 Dec): (e) THE DOMAIN WALL at every
+     *  commit seat - the % voices live in [0,100], marks floor at 0.
+     *  A non-blank out-of-domain commit DIES AT THE GATE: the box
+     *  reverts to the standing voice, no entry, no model byte (junk
+     *  previously cleared the voice - the disclosed supersession;
+     *  native number inputs deliver unparseable text as blank first,
+     *  so blank's standing clear law meets it), while blank keeps
+     *  the clear law everywhere - and the author's DECIMALS commit:
+     *  12.5 lands as a voice, the auto re-split hands the other
+     *  correct 87.5 (EXACT-100 unbroken), the export's fraction
+     *  bytes carry both. The 10 Dec product fix closes the last
+     *  gap of this row's first flight: a blank tears the surviving
+     *  MACHINE shares down too (re-splittable, never slot-winners),
+     *  so the blanked voice re-derives at the writer's 50/50 and
+     *  the phantom entry dies. The standing console telemetry logs
+     *  the lawful commits alone - a reject emits nothing. */
+    const dnpIn = Array.from(document.querySelectorAll('#settings input[type="number"]'))
+      .find((n) => {
+        const lbl = SETTING_LABELS.defaultNegativePercent || '';
+        const host = n.parentElement;
+        return !!host && host.textContent.indexOf(lbl) === 0;
+      }) || null;
+    const savedDnp = SETTINGS.defaultNegativePercent;
+    const wasEd = EDITING_ON.has(fileN);
+    const legs = {};
+    /* the MARKS seat lives in the editing toolbar - it renders only
+     *  while EDITING_ON holds the paper - while the % + wrong-take
+     *  seats ride the review fold rows (a)/(b) proved; one flip
+     *  before the queries covers both families. */
+    try {
+      if (!wasEd) EDITING_ON.add(fileN);
+      renderAllCards();
+      const d1 = det('A1');
+      const d2 = det('A2');
+      const pA = d1 ? d1.querySelector('.optwrap.correct input.pct-input') : null;
+      const pB = d2 ? d2.querySelector('.optwrap.correct input.pct-input') : null;
+      const negA = d1 ? Array.from(d1.querySelectorAll('input'))
+        .filter((ip) => ip.getAttribute('aria-label') === uiT('ui.grading.negpct-title'))[0] || null : null;
+      const mkA = d1 ? d1.querySelector('input.marks-input') : null;
+      if (pA) {
+        pA.value = '-5'; pA.dispatchEvent(new Event('change'));
+        legs.pctVoiceless = pA.value;
+        pA.value = '100'; pA.dispatchEvent(new Event('change'));
+        pA.value = '-5'; pA.dispatchEvent(new Event('change'));
+        legs.pctNeg = pA.value;
+        pA.value = '105'; pA.dispatchEvent(new Event('change'));
+        legs.pctOob = pA.value;
+        pA.value = ''; pA.dispatchEvent(new Event('change'));
+        legs.pctClr = typeof qA.options[0].sessionFrac;
+      }
+      if (pB) {
+        pB.value = '12.5'; pB.dispatchEvent(new Event('change'));
+        legs.fracs = JSON.stringify(answerFractionsFor(qB));
+        pB.value = '105'; pB.dispatchEvent(new Event('change'));
+        legs.pBOob = pB.value;
+        pB.value = '-5'; pB.dispatchEvent(new Event('change'));
+        legs.pBNeg = pB.value;
+        const xE = String(buildMoodleXml(Pm));
+        legs.decExport = xE.indexOf('fraction="12.5"') >= 0 &&
+          xE.indexOf('fraction="87.5"') >= 0;
+        pB.value = ''; pB.dispatchEvent(new Event('change'));
+        legs.pBAuto = JSON.stringify(answerFractionsFor(qB));
+      }
+      if (negA) {
+        negA.value = '30'; negA.dispatchEvent(new Event('change'));
+        legs.neg30 = qA.sessionNegPct;
+        negA.value = '-15'; negA.dispatchEvent(new Event('change'));
+        legs.negNeg = negA.value;
+        negA.value = '150'; negA.dispatchEvent(new Event('change'));
+        legs.negOob = negA.value;
+        negA.value = ''; negA.dispatchEvent(new Event('change'));
+        legs.negClr = typeof qA.sessionNegPct;
+      }
+      if (mkA) {
+        mkA.value = '-3'; mkA.dispatchEvent(new Event('change'));
+        legs.mkNeg = mkA.value;
+        mkA.value = '2.5'; mkA.dispatchEvent(new Event('change'));
+        legs.mkDec = qA.sessionMarks;
+        mkA.value = ''; mkA.dispatchEvent(new Event('change'));
+        legs.mkClr = typeof qA.sessionMarks;
+      }
+      const edA1 = SESSION_EDITS.get(fileN + '#A1');
+      legs.noCarrier = !edA1 || (!edA1.fracs && !edA1.negPct &&
+        typeof edA1.marks !== 'number');
+      if (dnpIn) {
+        dnpIn.value = '12.5'; dnpIn.dispatchEvent(new Event('change'));
+        legs.dnpDec = SETTINGS.defaultNegativePercent;
+        dnpIn.value = '105'; dnpIn.dispatchEvent(new Event('change'));
+        legs.dnpOob = SETTINGS.defaultNegativePercent;
+        legs.dnpOobBox = dnpIn.value;
+        dnpIn.value = '-7'; dnpIn.dispatchEvent(new Event('change'));
+        legs.dnpNeg = SETTINGS.defaultNegativePercent;
+      }
+    } finally {
+      SETTINGS.defaultNegativePercent = savedDnp;
+      if (dnpIn) dnpIn.value = String(Math.abs(savedDnp));
+      if (!wasEd) EDITING_ON.delete(fileN);
+    }
+    assert('acceptpack/marking: (e) THE DOMAIN WALL (rider #4) \u2014 every commit seat enforces its own domain live: a non-blank NEGATIVE, OVER-100 or unparseable commit dies AT THE GATE (the box reverts to the standing voice, no entry, no model byte; the voiceless correct share re-shows blank \u2014 no prior typed voice to restore, the auto ladder holds and the next render refills it; the prior typed voice re-shows verbatim) while BLANK keeps the standing clear law everywhere \u2014 the wrong-take reverts to its standing MAGNITUDE, the marks box to the ladder\u2019s resolved rung, and every departed carrier cleans itself out of the store; the DECIMALS the author asked for COMMIT: 12.5 lands as a typed voice, the auto re-split hands the second correct 87.5 with EXACT-100 unbroken, and the export\u2019s fraction bytes carry both \u2014 and blanking the typed voice tears the whole machine ladder down with it (the re-splittable law the 10 Dec fix landed at the product seat: never a slot-winner - the entry dies and both corrects re-derive at the writer\u2019s exact 50/50) \u2014 the settings magnitude field takes the same wall (12.5 stays negative at the writer boundary, 105 and -7 die at the gate, the standing default survives every reject) \u2014 the standing console telemetry logs the lawful commits alone, a reject emits nothing',
+      hasFn &&
+        legs.pctVoiceless === '' && legs.pctNeg === '100' &&
+        legs.pctOob === '100' && legs.pctClr === 'undefined' &&
+        legs.fracs.indexOf('12.5') >= 0 && legs.fracs.indexOf('87.5') >= 0 &&
+        legs.pBOob === '12.5' && legs.pBNeg === '12.5' &&
+        legs.decExport === true && legs.pBAuto === '["50","50","0"]' &&
+        legs.neg30 === -30 && legs.negNeg === '30' &&
+        legs.negOob === '30' && legs.negClr === 'undefined' &&
+        legs.mkDec === 2.5 && legs.mkClr === 'undefined' &&
+        legs.mkNeg === String(resolvedDisplayMarks(qA)) &&
+        legs.noCarrier === true && legs.dnpDec === -12.5 &&
+        legs.dnpOob === -12.5 && legs.dnpOobBox === '12.5' &&
+        legs.dnpNeg === -12.5,
+      JSON.stringify(legs));
+  } finally {
+    while (FILES.length > savedFiles.length) FILES.pop();
+    while (PAPERS.length > savedPapers.length) PAPERS.pop();
+    SESSION_EDITS.clear();
+    for (const kvE of snapEdits) SESSION_EDITS.set(kvE[0], kvE[1]);
+    try { renderAllCards(); } catch (e) {}
+  }
+}
+
+/** acceptpack rider #5 (10 Dec 2026): THE CUE/STRIP INDEPENDENCE
+ *  MATRIX. The author's law: cue bold and format stripping are TWO
+ *  settings - strip ON may never eat the cue bold in any lawful
+ *  region (the ON+ON cell). The live diagnosis (10 Dec, both
+ *  switch-arms, the fresh-import + post-edit replay corridors)
+ *  found the law HOLDING at every probed seat: the author's symptom
+ *  maps to this round's own in-flight accfixes (the composed-line
+ *  cue mint for run-split cue words + the CUE_REAPPLY replay
+ *  bridge), so this row is the LAW PIN, not a fix probe - the four
+ *  cells + the replay seat measured on model and export bytes
+ *  against a real in-page JSZip witness. Born red without
+ *  CUE_REAPPLY. */
+async function checkAcceptpackIndependence(assert) {
+  const hasE = typeof CUE_REAPPLY === 'string' && typeof JSZip === 'function' &&
+    typeof reparseAll === 'function' && typeof parseDocx === 'function' &&
+    typeof markCueWordsOnLine === 'function';
+  const savedFiles = FILES.slice();
+  const savSet = { strip: SETTINGS.stripFormatting,
+    box: SETTINGS.allCapsCueWords, ans: SETTINGS.cueWordsBoldInAnswers,
+    words: (SETTINGS.emphasisWords || []).slice() };
+  const fileN = 'acceptpack-independence.dummy';
+  const enOf = () => PAPERS.find((e) => e.file && e.file.name === fileN) || null;
+  try {
+    /* the witness: a cue word SPLIT ACROSS RUNS (the composed-line
+     *  mint's own case), an author-bold piece beside it, a cue'd
+     *  option, a cue'd model answer - the surfaces the cells govern. */
+    const R = (t, hl, b) => '<w:r>' + ((hl || b) ? '<w:rPr>' + (b ? '<w:b/>' : '') +
+      (hl ? '<w:highlight w:val="' + hl + '"/>' : '') + '</w:rPr>' : '') +
+      '<w:t xml:space="preserve">' + t + '</w:t></w:r>';
+    const P = (runs) => '<w:p>' + (typeof runs === 'string' ? R(runs) :
+      runs.map((r) => R(r[0], r[1], r[2])).join('')) + '</w:p>';
+    const TC = (t) => '<w:tc><w:tcPr/>' + P(t) + '</w:tc>';
+    const doc = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' +
+      '<w:tbl><w:tblPr/><w:tblGrid><w:gridCol/><w:gridCol/></w:tblGrid>' +
+      '<w:tr>' + TC('Module code') + TC('ACPT5') + '</w:tr>' +
+      '<w:tr>' + TC('Module name') + TC('Independence Witness') + '</w:tr></w:tbl>' +
+      P('Examination period 1 : January 2027') +
+      P('A SECTION:') +
+      P([['A1. 1. The least route ignores '], ['EX'], ['CEPT noise unless NOT picked beside the '],
+         ['authorbold', null, true], [' piece.']]) +
+      P('A. One NOT choice') + P('B. Two except choice') +
+      P('C. Three choice') + P('D. Four choice') +
+      P('B SECTION:') +
+      P([['B1. Discuss the NOT aspect as the least example with '],
+         ['essaybold', null, true], ['.']]) +
+      P([['Model answer: the EXCEPT case applies.', 'yellow']]) +
+      '</w:body></w:document>';
+    const zip = new JSZip();
+    zip.file('[Content_Types].xml',
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+      '<Default Extension="xml" ContentType="application/xml"/>' +
+      '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+    zip.file('_rels/.rels',
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+    zip.file('word/document.xml', doc);
+    const u8 = await zip.generateAsync({ type: 'uint8array' });
+    FILES.push(new File([u8], fileN, { type: 'application/octet-stream' }));
+    SETTINGS.emphasisWords = ['not', 'except', 'least'];
+    await reparseAll();
+    const en0 = enOf();
+    const parsedOk = en0 && en0.paper && en0.paper.questions &&
+      en0.paper.questions.length === 2;
+    const read = () => {
+      const en = enOf();
+      const q = en && en.paper ? en.paper.questions.find((x) => x.id === 'A1') : null;
+      const q2 = en && en.paper ? en.paper.questions.find((x) => x.id === 'B1') : null;
+      const st = q ? String(q.html) : 'none';
+      const opt1 = q && q.options && q.options[1] ? String(q.options[1].html) : 'none';
+      const gr = q2 ? String(q2.graderInfo || '') : 'none';
+      const ext = en && en.paper ? String(buildMoodleXml(en.paper)) : 'none';
+      return { cue: st.indexOf('<strong>EXCEPT</strong>') >= 0 &&
+          st.indexOf('<strong>NOT</strong>') >= 0,
+        authorBold: st.indexOf('<strong>authorbold</strong>') >= 0,
+        optCue: opt1.indexOf('<strong>except</strong>') >= 0,
+        graderCue: gr.indexOf('<strong>EXCEPT</strong>') >= 0,
+        extCue: ext.indexOf('<strong>EXCEPT</strong>') >= 0,
+        extAuthor: ext.indexOf('<strong>authorbold</strong>') >= 0,
+        replayCue: st.indexOf('<strong>least</strong>') >= 0,
+        replayExt: ext.indexOf('<strong>least</strong>') >= 0 };
+    };
+    SETTINGS.stripFormatting = true;
+    SETTINGS.allCapsCueWords = false;
+    SETTINGS.cueWordsBoldInAnswers = false;
+    await reparseAll();
+    const c10 = read();
+    SETTINGS.allCapsCueWords = true;
+    await reparseAll();
+    const c11 = read();
+    SETTINGS.cueWordsBoldInAnswers = true;
+    await reparseAll();
+    const c11a = read();
+    SETTINGS.stripFormatting = false;
+    await reparseAll();
+    const c01 = read();
+    SETTINGS.allCapsCueWords = false;
+    await reparseAll();
+    const c00 = read();
+    assert('acceptpack/independence: (a) THE FOUR-CELL CUE/STRIP MATRIX (rider #5) \u2014 cue bold and format stripping are TWO settings and every cell reads its own law: strip ON + cue OFF composes NO cue bold anywhere and strips the author\u2019s own bold; strip ON + cue ON is THE BROKEN-CELL FIX CELL \u2014 the cue bold STANDS on the stripped model (stem, split-run EXCEPT included, + the model answer) while the author\u2019s bold stays stripped, and the export carries the cue strong with NO authorbold byte; answers ON adds the option\u2019s own cue bold beside it; strip OFF + cue ON keeps AUTHOR bold and CUE bold side by side (both in the model, both in the export); strip OFF + cue OFF keeps the author bold, no cue \u2014 the two settings never eat each other in any cell',
+      hasE && parsedOk && !!c10 && !!c11 && !!c11a && !!c01 && !!c00 &&
+        !c10.cue && !c10.authorBold && !c10.optCue && !c10.graderCue &&
+        c11.cue && !c11.authorBold && !c11.optCue && c11.graderCue &&
+        c11.extCue && !c11.extAuthor &&
+        c11a.optCue &&
+        c01.cue && c01.authorBold && c01.extCue && c01.extAuthor &&
+        !c00.cue && c00.authorBold,
+      JSON.stringify({ c10: c10, c11: c11, c11a: c11a, c01: c01, c00: c00 }));
+    /* (b) the post-edit REPLAY seat: stored capture-shape bytes
+     *  re-cue through CUE_REAPPLY under strip ON + cue ON - the
+     *  corridor the author's symptom last lived in. */
+    SETTINGS.stripFormatting = true;
+    SETTINGS.allCapsCueWords = true;
+    SETTINGS.cueWordsBoldInAnswers = true;
+    await reparseAll();
+    SESSION_EDITS.set(fileN + '#A1',
+      { stem: '<p>The stored stem least words except plain now.</p>' });
+    await reparseAll();
+    const c1r = read();
+    SESSION_EDITS.delete(fileN + '#A1');
+    assert('acceptpack/independence: (b) THE POST-EDIT REPLAY SEAT (rider #5) \u2014 with strip ON and cue ON, an EDITED stem\u2019s stored capture-shape bytes (plain paragraphs, no markers) re-compose the cue bold through the standing CUE_REAPPLY bridge on the very next re-parse \u2014 the corridor the author\u2019s live symptom last lived in: the edit re-cues the stored words (model + export), so strip ON can never eat the cue bold an edit just erased',
+      hasE && parsedOk && !!c1r && c1r.replayCue && c1r.replayExt,
+      JSON.stringify(c1r));
+  } finally {
+    SETTINGS.stripFormatting = savSet.strip;
+    SETTINGS.allCapsCueWords = savSet.box;
+    SETTINGS.cueWordsBoldInAnswers = savSet.ans;
+    SETTINGS.emphasisWords = savSet.words.slice();
+    SESSION_EDITS.delete(fileN + '#A1');
+    while (FILES.length > savedFiles.length) FILES.pop();
+    try { await reparseAll(); } catch (e) { try { renderAllCards(); } catch (e2) {} }
+  }
+}
+
+async function checkAuditfaqFaq(assert) {
+  const hasB = typeof FAQ_SEARCH === 'string' && typeof buildHelpDialog === 'function';
+  const langWas = (typeof UI_LANG !== 'undefined') ? UI_LANG : 'en';
+  const helpBtn = document.getElementById('bar-help');
+  try {
+    if (typeof FAQ_SEARCH === 'string') FAQ_SEARCH = '';
+    if (helpBtn) helpBtn.click();
+    let dlg = document.getElementById('help');
+    let input = dlg ? dlg.querySelector(':scope > input') : null;
+    const visOf = (d) => Array.from(d.querySelectorAll(':scope > details.adv'))
+      .filter((s) => !s.hidden).length;
+    assert('auditfaq/faq: (a) THE SEARCHABLE SURFACE, live \u2014 the #help dialog opens through its real bar route already carrying the client-side search input (placeholder + accessible name both the round\u2019s own help.faq.search-hint mint) over the full seven-section view: the search state births EMPTY on every open (the reset-on-open law\u2019s other face) and no section hides \u2014 the whole surface inside the i18n universe, zero hardcoded copy in 12-ui (the v4-appbar HELP row holds the structural reads: the seven folds, the twenty-one uiT-measured pairs)',
+      hasB && !!dlg && dlg.open && !!input && FAQ_SEARCH === '' && input.value === '' &&
+        visOf(dlg) === 7 &&
+        input.getAttribute('placeholder') === uiT('help.faq.search-hint') &&
+        input.getAttribute('aria-label') === uiT('help.faq.search-hint'),
+      hasB ? JSON.stringify({ open: !!(dlg && dlg.open), input: !!input,
+        visible: dlg ? visOf(dlg) : -1, state: FAQ_SEARCH }) : 'absent at this build');
+    let live = null;
+    if (hasB && dlg && input) live = faqLiveMeasure(dlg, input);
+    assert('auditfaq/faq: (b) THE LIVE FILTER measured \u2014 typing a question\u2019s own text leaves exactly its one section visible; a miss-everything term hides every section + SHOWS the round\u2019s no-results line; the matches run over the composed per-locale question + answer text, case-insensitive, never over key names',
+      !!live && live.oneVisible === 1 && live.missVisible === 0 &&
+        live.noResultsShown === true &&
+        live.noResultsText === uiT('help.faq.no-results'),
+      live ? JSON.stringify(live) : 'absent at this build');
+    let reset = null;
+    if (hasB && dlg && input && dlg.open) {
+      input.value = '';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      dlg.dispatchEvent(new MouseEvent('click', { bubbles: false }));
+      if (helpBtn) helpBtn.click();
+      dlg = document.getElementById('help');
+      const fresh = dlg ? dlg.querySelector(':scope > input') : null;
+      reset = { open: !!(dlg && dlg.open), value: fresh ? fresh.value : 'none',
+        state: FAQ_SEARCH, sections: dlg ? visOf(dlg) : -1 };
+    }
+    assert('auditfaq/faq: (c) THE RESET-ON-OPEN LAW (chosen at the round mint) \u2014 a reopened dialog never shows a stale filtered view: the help bar route clears the search state before the modal opens and the open route resets the live input with it, so the fresh view carries all seven section folds + an empty input + an empty state',
+      !!reset && reset.open && reset.value === '' && reset.state === '' && reset.sections === 7,
+      reset ? JSON.stringify(reset) : 'absent at this build');
+    let remount = null;
+    if (hasB && dlg && dlg.open) {
+      if (typeof setUiLang === 'function') {
+        const needle = uiT('help.faq.s7.q1').toLowerCase();
+        input = dlg.querySelector(':scope > input');
+        if (input) { input.value = needle; input.dispatchEvent(new Event('input', { bubbles: true })); }
+        setUiLang('pl');
+        dlg = document.getElementById('help');
+        const plOpen = !!(dlg && dlg.open);
+        const plVis = dlg ? visOf(dlg) : -1;
+        const plNone = dlg ? dlg.querySelector(':scope > p.note') : null;
+        const plHead = dlg ? (dlg.querySelector(':scope > h2') || { textContent: 'none' }).textContent : 'none';
+        const plHeadExpect = plHead === 'none' ? 'none' : uiT('ui.help.label');
+        setUiLang('en');
+        dlg = document.getElementById('help');
+        remount = { nodes: document.querySelectorAll('#help').length, plOpen: plOpen,
+          plVis: plVis, plNoneShown: !!(plNone && !plNone.hidden),
+          plHead: plHead, plHeadExpect: plHeadExpect, enVis: dlg ? visOf(dlg) : -1 };
+      }
+    }
+    assert('auditfaq/faq: (d) THE LOCALE RE-MOUNT (the about-panel precedent) + THE STATE REAPPLY \u2014 a locale switch re-mounts the per-locale FAQ exactly once (ONE #help node, never stacked; an open overlay SURVIVES the re-mount still open) with the heading re-voiced at the new culture, and the held search state REAPPLIES verbatim to the fresh mounts: the same needle bytes honestly re-measure against the new culture\u2019s pairs, so the en needle misses over the pl text (zero visible sections + the no-results line shown) and lands back on exactly its one section at en \u2014 the reset-on-open stays the only state-clearing route',
+      !!remount && remount.nodes === 1 && remount.plOpen &&
+        remount.plVis === 0 && remount.plNoneShown === true &&
+        remount.plHead === remount.plHeadExpect &&
+        remount.enVis === 1,
+      remount ? JSON.stringify(remount) : 'absent at this build');
+  } finally {
+    if (typeof setUiLang === 'function' && langWas === 'en') { try { setUiLang('en'); } catch (e) {} }
+    const d0 = document.getElementById('help');
+    if (d0) {
+      const i0 = d0.querySelector(':scope > input');
+      if (i0) { i0.value = ''; i0.dispatchEvent(new Event('input', { bubbles: true })); }
+      if (d0.open) { try { d0.close(); } catch (e) {} }
+    }
+    if (typeof FAQ_SEARCH === 'string') FAQ_SEARCH = '';
+  }
+}
+function faqLiveMeasure(dlg, input) {
+  const visOf = () => Array.from(dlg.querySelectorAll(':scope > details.adv'))
+    .filter((s) => !s.hidden).length;
+  const needle = uiT('help.faq.s7.q1').toLowerCase();
+  input.value = needle;
+  input.dispatchEvent(new Event('input', { bubbles: true }));
+  const oneVisible = visOf();
+  input.value = 'zzz-no-such-term-anywhere';
+  input.dispatchEvent(new Event('input', { bubbles: true }));
+  const missVisible = visOf();
+  const none = dlg.querySelector(':scope > p.note');
+  return { needle: needle.slice(0, 24), oneVisible: oneVisible, missVisible: missVisible,
+    noResultsShown: !!(none && !none.hidden), noResultsText: none ? none.textContent : 'none' };
 }
 
 /** Runs the self-test suites over the fixtures currently held. opts: { host?, bytes? }

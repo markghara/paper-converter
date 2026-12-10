@@ -87,6 +87,78 @@ function stylePiece(text, props) {
   return html;
 }
 
+/* accfix (Round C, 8 Dec 2026) — L2: THE COMPOSED-LINE CUE PASS. The walk
+ *  proved the author symptom's root: ONE w:r = ONE stylePiece call, so a
+ *  cue word SPLIT ACROSS RUNS (the rsid/proof/spell churn every real Word
+ *  file carries) reaches every L1 match as partial pieces and the
+ *  whole-word \b regex never fires. This pass runs where the line is
+ *  already ONE composed html string (the flush at lines.push): it walks
+ *  tag/text segments, SKIPS the strong context (an author's own bold —
+ *  never re-wrapped — and every standing L1 data-cue marker: no double
+ *  mint) and the w2m-math spans, unescapes each candidate stretch, runs
+ *  THE SAME emphasisWordsRe() (whole-word + case-fold, the standing law
+ *  exactly), and wraps each hit as a <strong data-cue> MARKER (the J/D-29
+ *  family, resolved at finalise-END exactly like L1's). No match — the
+ *  original bytes return untouched; the switch off or an emptied list
+ *  idles the pass whole (both layers byte-hold by construction).
+ *  DISCLOSED BOUNDARY: a split carrying a real format boundary INSIDE the
+ *  word (one run plain, one run bold) stays plain at both layers — the
+ *  tags break the word — while the plain-concatenated class (the whole
+ *  point: adjacent unstyled runs) matches whole-word now. plain never
+ *  moves: markers are html-side and the resolve/strip pipeline consumes
+ *  them exactly like L1's. */
+function markCueWordsOnLine(html) {
+  if (!html || !SETTINGS.allCapsCueWords) return html;
+  const cueRe = emphasisWordsRe();
+  if (!cueRe) return html;
+  const unescape = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+  const markStretch = (chunk) => {
+    if (!chunk) return chunk;
+    const raw = unescape(chunk);
+    cueRe.lastIndex = 0;
+    if (!cueRe.test(raw)) return chunk;     // no hit: the ORIGINAL bytes, untouched
+    const out = [];
+    let last = 0, m;
+    cueRe.lastIndex = 0;
+    while ((m = cueRe.exec(raw)) !== null) {
+      out.push(escapeHtml(raw.slice(last, m.index)), '<strong data-cue>',
+        escapeHtml(m[0]), '</strong>');
+      last = m.index + m[0].length;
+    }
+    out.push(escapeHtml(raw.slice(last)));
+    return out.join('');
+  };
+  const out = [];
+  let strongDepth = 0, mathDepth = 0, i = 0;
+  while (i < html.length) {
+    const lt = html.indexOf('<', i);
+    if (lt < 0) {
+      out.push((strongDepth === 0 && mathDepth === 0) ? markStretch(html.slice(i))
+        : html.slice(i));
+      break;
+    }
+    if (lt > i) out.push((strongDepth === 0 && mathDepth === 0)
+      ? markStretch(html.slice(i, lt)) : html.slice(i, lt));
+    const gt = html.indexOf('>', lt);
+    if (gt < 0) { out.push(html.slice(lt)); break; }    // unterminated tail: as-is
+    const tag = html.slice(lt, gt + 1);
+    const lower = tag.toLowerCase();
+    if (lower.indexOf('</strong') === 0 || lower.indexOf('</b') === 0) {
+      if (strongDepth > 0) strongDepth--;
+    } else if (lower.indexOf('<strong') === 0 || lower.indexOf('<b') === 0) {
+      strongDepth++;
+    } else if (lower.indexOf('</span') === 0) {
+      if (mathDepth > 0) mathDepth--;
+    } else if (lower.indexOf('<span class="w2m-math') === 0) {
+      mathDepth++;
+    }
+    out.push(tag);
+    i = gt + 1;
+  }
+  return out.join('');
+}
+
 /* ── E1 author-colour writer (Round I, Part 1 — user-approved 27 Nov) ────────
  *  Two default-OFF toggles: colourQuestionText (stems + SAQ question bodies)
  *  and colourAnswerOptions (MCQ options). ON copies each Word run's own hex
@@ -118,18 +190,16 @@ function authorColourSuppressedHexes() {
  *  colour marker is removed and the html is exactly today's bytes. Other
  *  spans (w2m-math) survive both modes via stack matching — an orphan close is
  *  preserved, a skipped marker's close is dropped.
- *  J/D-29 third parameter cueAnswers (undefined for every surface except the
- *  MCQ options): the cue-word markers (<strong data-cue>…</strong>, emitted
- *  by stylePiece when the cue switch is on) resolve here, after the colour
- *  pass, on the joined string — the DEFAULT (undefined or true) strips the
- *  attribute, so every non-option surface keeps cue bolds with exactly the
- *  pre-J bytes; false (the options, with the new answers switch off)
- *  unwraps the marker to plain text, so a cue-ON export with the answers
- *  switch off bolds everywhere EXCEPT the options. Cue switch off → no
- *  marker exists → both paths are byte-transparent no-ops. GraderInfo and
- *  essay bodies never pass the parameter — they change neither way. */
-function paintAuthorColours(html, mode, cueAnswers) {
-  if (!html || (html.indexOf('<span data-c=') < 0 && html.indexOf('<strong data-cue>') < 0)) return html;
+ *  equs (Round A, 8 Dec 2026) CUE/STRIP DECOUPLING: this fn is the COLOUR
+ *  pass alone. The cue-marker resolution that J/D-29 carried here moved OUT
+ *  to finalise-END (resolveCueMarkers below, called AFTER the strip gate by
+ *  09-structural-parser) so the strip — which matches ANY strong open — can
+ *  no longer eat the cue bolds on a strip-ON parse. Two modes, two args: no
+ *  surface passes a third argument any more; cue bolds now land ON TOP of
+ *  the stripped model on every surface, and every strip-OFF cue-ON channel
+ *  keeps its pinned bytes (same replacements, executed at finalise end). */
+function paintAuthorColours(html, mode) {
+  if (!html || html.indexOf('<span data-c=') < 0) return html;
   const suppress = mode === 'paint' ? authorColourSuppressedHexes() : null;
   const out = [];
   const stack = [];   // true = opened real painted span · false = skipped marker
@@ -150,12 +220,93 @@ function paintAuthorColours(html, mode, cueAnswers) {
     } else out.push(m[0]);
   }
   if (last < html.length) out.push(html.slice(last));
-  const joined = out.join('');
-  if (joined.indexOf('<strong data-cue>') < 0) return joined;
-  // J/D-29: resolve the cue markers per region (see the doc comment above)
+  return out.join('');
+}
+
+/** equs (Round A, 8 Dec 2026) CUE/STRIP DECOUPLING: the cue-marker
+ *  resolution, carried VERBATIM from paintAuthorColours' J/D-29 tail and
+ *  moved to finalise-END (after the strip gate; see 09-structural-parser).
+ *  No-marker input is the identity; cueAnswers === false (the MCQ options
+ *  with the answers switch off) unwraps the marker to its bare text; every
+ *  other surface (undefined or true) rewrites the marker open to a plain
+ *  <strong>, so the cue bold STANDS. Cue switch off → no marker exists →
+ *  both paths are byte-transparent no-ops. */
+function resolveCueMarkers(html, cueAnswers) {
+  if (!html || html.indexOf('<strong data-cue>') < 0) return html;
   return cueAnswers === false
-    ? joined.replace(/<strong data-cue>([^<]*)<\/strong>/g, '$1')
-    : joined.replace(/<strong data-cue>/g, '<strong>');
+    ? html.replace(/<strong data-cue>([^<]*)<\/strong>/g, '$1')
+    : html.replace(/<strong data-cue>/g, '<strong>');
+}
+
+/** gsp (V15, 8 Dec 2026): the STRIP MASTER helper \u2014 the parse-time cleanup of
+ *  the .docx file's OWN formatting, run as the LAST-BUT-ONE stage of
+ *  finalisation (the equs cue resolution now follows it) so the strip never
+ *  runs on author-made changes (session edits replay AFTER the parse, in
+ *  their own load pipeline). The target set is exactly the paper-derived
+ *  formatting: author bolds (<strong>), italics (<em>), underlines (<u>),
+ *  painted colour spans (<span style="color:#\u2026">) and the invisible
+ *  paint markers (<span data-c="\u2026">). Everything else survives
+ *  byte-for-byte: subscripts, superscripts, line breaks, images, tables,
+ *  the w2m-math equation spans and every text byte. Paired closes of
+ *  dropped opens drop with them; an orphan close with no open is
+ *  PRESERVED (the stray byte a broken Word file leaves behind is content,
+ *  not formatting \u2014 the strip deletes formatting decisions, never
+ *  content). THE equs SPARING (Round A, 8 Dec 2026 \u2014 the CUE/STRIP
+ *  DECOUPLING): the strong family rides the SAME stack idiom as the math
+ *  spans \u2014 every <strong\u2026> open pushes keep = (the tag carries
+ *  data-cue), so the cue-marker strongs that stylePiece mints for
+ *  resolveCueMarkers SURVIVE the strip (open, word, close), an author
+ *  strong drops with its paired close and an orphan close passes through
+ *  \u2014 with NO cue marker present the output is byte-identical to the
+ *  per-name depth-counter law it replaces (every cue-off world holds by
+ *  construction); em/u keep their per-name depth counters (no marker
+ *  forms exist for them). The master toggle (SETTINGS.stripFormatting)
+ *  defaults ON and lives in 01-constants: stored-absent reads ON (the
+ *  loader copies only DEFAULT-known keys); OFF = this helper never runs
+ *  = the pre-V15 bytes. */
+function stripPaperFormatting(html) {
+  if (!html) return html;
+  const out = [];
+  const depth = { em: 0, u: 0 };   // em/u: per-name depth counters (no marker forms)
+  const spanStack = [];           // w2m-math spans: kept open keeps its close
+  const strongStack = [];         // strongs: cue markers kept (equs), author bolds dropped
+  const re = /<(\/?)(strong|em|u|span)\b[^>]*>/g;
+  let last = 0, m;
+  while ((m = re.exec(html))) {
+    if (m.index > last) out.push(html.slice(last, m.index));
+    last = re.lastIndex;
+    const name = m[2], closing = m[1] === '/';
+    if (name === 'span') {
+      if (!closing) {
+        const keep = m[0].indexOf('class="w2m-math"') >= 0;
+        spanStack.push(keep);
+        if (keep) out.push(m[0]);
+      } else {
+        const opened = spanStack.pop();
+        if (opened === undefined) out.push(m[0]);   // orphan close preserved
+        else if (opened) out.push(m[0]);            // close of a kept math span
+      }
+    } else if (name === 'strong') {
+      /* equs: the span-stack idiom for the strong family. The marker form
+       *  passes byte-for-byte, the author form drops with its paired
+       *  close, an orphan close survives. */
+      if (!closing) {
+        const keep = m[0].indexOf('data-cue') >= 0;
+        strongStack.push(keep);
+        if (keep) out.push(m[0]);
+      } else {
+        const opened = strongStack.pop();
+        if (opened === undefined) out.push(m[0]);   // orphan close preserved
+        else if (opened) out.push(m[0]);            // close of a kept cue marker
+      }
+    } else {
+      if (!closing) depth[name]++;
+      else if (depth[name] > 0) depth[name]--;     // paired close of a dropped open
+      else out.push(m[0]);                        // orphan close preserved
+    }
+  }
+  if (last < html.length) out.push(html.slice(last));
+  return out.join('');
 }
 
 /** Cut an escaped PLAIN prefix (a stripped label) from the head of html even
@@ -393,7 +544,8 @@ async function paragraphToLines(p, ctx, pkg) {
     const shdList = Array.from(cur.mark.shdFills).filter((c) => shdEff.has(c));
     const clrList = Array.from(cur.mark.colours).filter((c) => clrEff.has(c));
     lines.push({
-      html: cur.html,
+      html: markCueWordsOnLine(cur.html),   /* accfix L2: the composed-line cue pass
+        catches the run-split words L1's per-piece match structurally misses */
       plain: cur.plain,
       hasHighlight: hlList.length > 0,
       highlightColors: hlList,

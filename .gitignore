@@ -15,3 +15,6 @@ Web.config
 
 # VS solution file is local-only (Round I, D-37) — untracked via git rm --cached; the repo is IDE-agnostic.
 paper-converter.slnx
+
+# Graphify machine-local rebuild cache (AST + semantic) churns wholesale on every update and means nothing on another machine; the graph outputs themselves ARE versioned (the author's explicit ask, Round F close).
+graphify-out/cache/
