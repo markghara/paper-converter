@@ -351,6 +351,21 @@ function resolveMarking(options) {
  *  glued “A31Aspirin” (next char is a capital, e.g. A31 evidence) and a bare
  *  number at end-of-line (question-table stem cells, e.g. “A21”). */
 const RE_STEM = /^([AB])\s{0,2}(\d{1,3})(?:([.)\s:]+)|(?=[A-Z])|$)/;
+/** allread (Round G, 10 Dec 2026) - THE SAQ STEM LABEL.
+ *  The essay (SAQ) stem label - the second witness asks its essay stems
+ *  as:
+ *  "SAQ1." ... "SAQ 6."
+ *  The section letter is never written into the stem (the first-word
+ *  heading announces it itself). Same shape as the main pattern minus the
+ *  section letter, with the SAQ word in that slot - case-insensitive, the
+ *  same 0-2 spaces tolerance, the same separator class, the same
+ *  zero-width letter and end-of-line branches. The answer-looking row
+ *  that re-references a live question stays backward content - the
+ *  continuous-admit path requires the expected number, and this prefix
+ *  maps to the essay section letter so the continuous rails read one
+ *  grammar:
+ *  RE_STEM -> RE_STEM_SAQ -> 'B' */
+const RE_STEM_SAQ = /^saq\s{0,2}(\d{1,3})(?:([.)\s:]+)|(?=[A-Za-z])|$)/i;
 /** Option markers: `A. …` `a) …` `b)NoSpace` — a letter, one of . ) ] , then anything. */
 const RE_OPTION = /^\(?([A-Ea-e])(?:[.)\]])(?=\s|\S)/;
 /** Answer-block markers inside SAQs. */
@@ -445,6 +460,23 @@ function continuousStemDecision(effText, expected) {
   if (!m) return { number: null, accept: false, gap: false, glued: false, rest: s };
   const rest = s.slice(m[0].length);
   if (/^\d/.test(rest)) return { number: null, accept: false, gap: false, glued: false, rest: rest };
+  /* allread (Round G, 10 Dec 2026) - THE COVER-STUB KILL.
+   *  A number glued directly onto an uppercase Latin letter with no
+   *  separator is never a question starter in a real document - it is
+   *  cover furniture. The live census on the second witness: its cover
+   *  line was read as the glued starter of question four before the
+   *  cover walk finished, minted a poisoned question, and that paragraph
+   *  swallowed the whole document (1 admitted, 185 dropped):
+   *  4BBP0134/Chemistry of Drugs
+   *  Typed and reconstructed starters always carry the separator the
+   *  document gave them - period, closing bracket, colon, a space or the
+   *  end of the line; the glued continuation with lowercase letters stays
+   *  admissible exactly as before, and the lone number at the end of a
+   *  line never has a tail to test. The rest of the text takes the same
+   *  path a never-matched paragraph would take, so the cover is swallowed
+   *  silently - the standing cover contract, unchanged. */
+  if (!m[2] && /^[A-Z]/.test(rest))
+    return { number: null, accept: false, gap: false, glued: false, rest: s };
   const number = parseInt(m[1], 10);
   if (number < expected) return { number: number, accept: false, gap: false, glued: false, rest: rest };
   return { number: number, accept: true, gap: number !== expected,

@@ -4232,6 +4232,16 @@ function flashPickNote(btn, msg) {
   setTimeout(() => n.remove(), 12000);
 }
 
+/** allread (Round G, 10 Dec 2026) - SEAT 4.
+ *  The option rows become the third insert surface beside the question
+ *  stem and the grader answer; every other role stays closed. The
+ *  predicate accepts exactly the roles the editor binding seats on a
+ *  region:
+ *  edrole / bindEditable */
+function pictureRegionsAccept(edrole) {
+  return edrole === 'stem' || edrole === 'grader' || edrole === 'option';
+}
+
 /** J/F4: “Insert picture” — the caret region's own picker (the F4 surfaces:
  *  the question stem and the SA/essay answer). The hidden input accepts
  *  image/*; the sniff still gates the four formats Moodle renders, so an
@@ -4248,7 +4258,7 @@ function onInsertPicture(paper, q, btn) {
   const active = document.activeElement;
   const region = (active && active.dataset &&
     active.dataset.edfile === paper.fileName && active.dataset.edqid === q.id &&
-    (active.dataset.edrole === 'stem' || active.dataset.edrole === 'grader')) ? active : null;
+    pictureRegionsAccept(active.dataset.edrole)) ? active : null;
   if (!region) {
     flashPickNote(btn, uiT('ui.picknote.no-region'));
     return;

@@ -96,6 +96,21 @@ function resolvedQuestionMarks(q) {
  *  switch is ON the listed words bold on every exported surface
  *  regardless of the strip switch - the author's live red, 9-10 Dec. */
 const CUE_POSTSTRIP = 'cuepost/post-strip-remint: the strip eats the file\'s own <strong> before the cue resolution can paint - the same 05 composed-line factory re-mints the STRIPPED bytes, an author-bolded cue word heals with no re-parse dance, the quiet worlds byte-held - live-proven at the author seat, 10 Dec 2026.';
+/* allread (Round G, 10 Dec 2026) - THE SUITE GATE.
+ *  The selftest suite gate for this round's five seats: the
+ *  classic-parse forward-jump admit and the continuous-mode admits in
+ *  the structural parser, the glued cover-stub kill and the SAQ stem
+ *  label in the constants, the data-URI mint in the XML writer and the
+ *  option-region insert gate in the UI. A stale served bundle in the
+ *  page reads all five seats of this round red through this same gate.
+ *  The laws it fences: a forward jump admits with its gap recorded, the
+ *  glued uppercase cover line is never a question, the lettered and SAQ
+ *  starters ride the continuous rails, a pasted data-URI image mints as
+ *  a real file in the export, and the option regions accept inserted
+ *  pictures - the author's live witness, today. The seats live in these
+ *  files:
+ *  01 / 09 / 10 / 12 */
+const ALLREAD = 'allread/three-symptoms: the forward jump admits with gap honesty, the cover stub dies before it becomes a poisoned question, the lettered + SAQ stems ride the continuous rails, the pasted data-URI picture mints a real file into the export, and the option regions take an inserted picture - live-proven at the author seat, 10 Dec 2026.';
 async function parseDocx(file) {
   const pkg = await loadDocxPackage(file);
   const numbering = makeNumberingResolver(pkg.numberingXml);
@@ -189,6 +204,25 @@ async function parseDocx(file) {
     // with a capital letter (“A1. Which…”).
     const glued = !sep && /^[A-Z]/.test(after);
     return { letter, number: parseInt(numberStr, 10), glued: after.length !== 0 && glued, rest: after };
+  };
+
+  /* allread (Round G, 10 Dec 2026) - SEAT 2b STRIP.
+   *  The essay-question stem stripper; the second witness starts its
+   *  essay stems from the first to the sixth as:
+   *  SAQ1. ... SAQ 6.
+   *  The section letter is never written into the starter. It mirrors the
+   *  main stripper letter-for-letter and maps the prefix to the essay
+   *  section letter, so the continuous admit reads one grammar; the
+   *  same glue-flag rails in the question builders consume the sticky
+   *  flag - a glued typo still flags honestly. Essay policy only;
+   *  resolved at the continuous-admit seat. */
+  const stripSaqStem = (plainText) => {
+    const m = RE_STEM_SAQ.exec(plainText);
+    if (!m) return { letter: null, number: null, glued: false, rest: plainText };
+    const [full, numberStr, sep] = m;
+    const after = plainText.slice(full.length);
+    const glued = !sep && /^[A-Za-z]/.test(after);
+    return { letter: 'B', number: parseInt(numberStr, 10), glued: after.length !== 0 && glued, rest: after };
   };
 
   const addMarkingPrefix = (built, line) =>
@@ -488,6 +522,72 @@ async function parseDocx(file) {
         built.lines.length && !isBlankish(built.lines[0])) {
       const eff0 = (built.isListItem ? built.listPrefix : '') + text0;
       const seqKey = sectionState.current || 'C';
+      /* allread (Round G, 10 Dec 2026) - SEAT 2b.
+       *  The lettered and essay starters ride the continuous rails: the
+       *  glued cover-stub kill (in the constants) frees the second
+       *  witness's flow, but its starters are lettered - forty
+       *  multiple-choice questions and six essay questions, shapes the
+       *  numeric-only decision below never sees - so those forty-six died
+       *  as strays while the poisoned cover question lived alone. The
+       *  admit mirrors the continuous admit block letter-for-letter: the
+       *  same gap warning and the same ledger with the model's own
+       *  letters, the same letter-to-policy mapping, the same splitting
+       *  rails, the same inner-line loop. The starter's own letter picks
+       *  the policy (so a lettered back-reference or a foreign-letter
+       *  starter stays content), the essay grammar lives only under the
+       *  essay policy, and the answer-looking rows are backward references
+       *  - the expected-number rule keeps them content everywhere (their
+       *  question already exists), the same discipline the numeric path
+       *  kept. */
+      const letStem = stripStem(eff0);
+      let pick = null, pickPolicy = null;
+      if (letStem && letStem.letter && letStem.number !== null) {
+        pickPolicy = letStem.letter === 'A' ? 'C' : 'E';
+        if ((sectionState.current === null || sectionState.current === pickPolicy) &&
+            letStem.number >= sectionState.expectedNumber[pickPolicy] + 1)
+          pick = letStem;
+      } else if (sectionState.current === 'E') {
+        const saqStem = stripSaqStem(eff0);
+        if (saqStem.number !== null &&
+            saqStem.number >= sectionState.expectedNumber.E + 1) {
+          pick = saqStem;
+          pickPolicy = 'E';
+        }
+      }
+      if (pick) {
+        if (sectionState.current === null) sectionState.current = pickPolicy;
+        if (pick.number > sectionState.expectedNumber[sectionState.current] + 1) {
+          paper.parseWarnings.push(uiT('parse.warn.continuousGap',
+            text0.slice(0, 40), pick.number,
+            sectionState.expectedNumber[sectionState.current] + 1));
+          const gapLetter = sectionState.current === 'E' ? 'B' : 'A';
+          for (let gn = sectionState.expectedNumber[sectionState.current] + 1;
+               gn < pick.number; gn++)
+            paper.gaps.push({ section: gapLetter, number: gn });
+        }
+        flushCurrent();
+        cur = (sectionState.current === 'E')
+          ? newEssay('B', pick.number, pick.glued)
+          : newMcq('A', pick.number, pick.glued);
+        sectionState.expectedNumber[sectionState.current] = pick.number;
+        cur.ctx = scratch;
+        if (sectionState.current === 'E' && preamble.length) {
+          for (const part of preamble) cur.bodyParts.push(part);
+          mergeCtx(cur.ctx, preambleCtx);
+          preambleCtx = blankCtx();
+          preamble = [];
+        }
+        const restPlain = pick.rest;
+        const restHtml = stripStemHtmlPrefix(built.lines[0].html, eff0, restPlain);
+        if (restPlain.trim() || restHtml.trim()) {
+          const target = (cur.kind === 'mcq') ? cur.stemParts : cur.bodyParts;
+          target.push(stripLeadingQuestionLabel({ html: restHtml, plain: restPlain }));
+        }
+        for (let li = 1; li < built.lines.length; li++) {
+          await processLine(built, built.lines[li], li);
+        }
+        continue;
+      }
       const dec = continuousStemDecision(eff0, sectionState.expectedNumber[seqKey] + 1);
       if (dec.accept) {
         if (sectionState.current === null) sectionState.current = seqKey;
@@ -643,6 +743,52 @@ async function parseDocx(file) {
              consumed above; a typed whole-number copy after it (“15. …”) is stem
              TEXT, and the strip removes it when the toggle is on. */
           target.push(stripLeadingQuestionLabel({ html: restHtml, plain: restPlain }));
+        }
+        for (let li = 1; li < built.lines.length; li++) {
+          await processLine(built, built.lines[li], li);
+        }
+        continue;
+      } else if (stemInfo.number > expected && !looksLikeAnswerHeading(text0)) {
+        /* allread (Round G, 10 Dec 2026) - SEAT 1.
+         *  The forward jump admits: the third witness (the A29+ cascade)
+         *  proved a classic document's numbering can honestly jump - its
+         *  first jump swallowed every later starter into the running
+         *  question's body and the document spent the rest as stray
+         *  content (33 admitted, 61 dropped, 78 in the ledger). The admit
+         *  is exactly the running case's own body - the same flush, the
+         *  same type mapping, the same starter-split rails - only the
+         *  expected-numbers table jumps to the seen number and one
+         *  review-note line says so. The gap record moves into the admit
+         *  (the outer ledger below stays for the guarded jump - numbering
+         *  evidence stays numbering evidence) and the answer-heading guard
+         *  holds the door: a heading inside an answer that happens to
+         *  reference a future number is content, never a question. */
+        paper.parseWarnings.push(uiT('parse.note.forwardAdmit', text0.slice(0, 40),
+          stemInfo.number, sectionState.current, expected));
+        for (let gn = expected; gn < stemInfo.number; gn++)
+          paper.gaps.push({ section: sectionState.current, number: gn });
+        flushCurrent();
+        cur = sectionState.current === 'A'
+          ? newMcq(stemInfo.letter, stemInfo.number, stemInfo.glued)
+          : newEssay(stemInfo.letter, stemInfo.number, stemInfo.glued);
+        sectionState.expectedNumber[sectionState.current] = stemInfo.number;
+        cur.ctx = scratch;
+        if (sectionState.current === 'B' && preamble.length) {
+          for (const part of preamble) cur.bodyParts.push(part);
+          mergeCtx(cur.ctx, preambleCtx);
+          preambleCtx = blankCtx();
+          preamble = [];
+        }
+        const fwdPlain = stemInfo.rest;
+        const fwdHtml = stripStemHtmlPrefix(firstLine.html, text0, fwdPlain);
+        if (fwdPlain.trim() || fwdHtml.trim()) {
+          const target = (cur.kind === 'mcq') ? cur.stemParts : cur.bodyParts;
+          /* The neighbouring-seat law:
+           *  D-38 J1
+           *  splitting a full numeric label off the front of a leftover
+           *  sentence - the typed twin under the lettered one - is exactly
+           *  the expected case's own split. */
+          target.push(stripLeadingQuestionLabel({ html: fwdHtml, plain: fwdPlain }));
         }
         for (let li = 1; li < built.lines.length; li++) {
           await processLine(built, built.lines[li], li);

@@ -35,19 +35,30 @@ function cdata(content) {
  *  (import_files_as_draft: files are direct children of the field that owns
  *  the draft itemid — questiontext / graderinfo / answer alike). Bytes come
  *  from the QUESTION's own model files, so D-17 replacement bytes ride the
- *  XML exactly as they ride the ZIP; a file with no bytes is skipped — the
+ *  XML exactly as they ride the ZIP; a
+ *  file with no bytes is skipped — the
  *  export guard surfaces missing media with its long-standing error and the
  *  writer never fabricates content. Returns '' whenever embedImages is off
  *  or the field references nothing, so picture-free exports keep their exact
  *  pre-D-20 bytes. Match is a substring of the FULL file name (never
- *  tokenised), so exotic media names cannot split. */
-function embeddedFileDecls(q, fieldHtml, state) {
-  if (!SETTINGS.embedImages || !q || !(q.files || []).length) return '';
+ *  tokenised), so exotic media names cannot split.
+ *
+ * allread (Round G, 10 Dec 2026) - THE MINT-FILES RAIL.
+ *  The minted data-URI files ride these same rails through the
+ *  fourth parameter: a field with no model files can still carry its
+ *  minted declarations, because the field's rewritten bytes hold the
+ *  minted @@PLUGINFILE@@/q-pasted reference; a file with no bytes is
+ *  skipped here exactly like any other and the writer never fabricates
+ *  content.
+ *  mintFiles */
+function embeddedFileDecls(q, fieldHtml, state, mintFiles) {
+  const mints = mintFiles || [];
+  if (!SETTINGS.embedImages || !q || (!(q.files || []).length && !mints.length)) return '';
   const h = String(fieldHtml || '');
   const pre = (state && state.mediaPrefix) || '';
   const seen = new Set();
   const L = [];
-  for (const f of q.files) {
+  for (const f of (q.files || []).concat(mints)) {
     if (seen.has(f.name) || h.indexOf('@@PLUGINFILE@@/' + f.name) < 0) continue;
     seen.add(f.name);
     if (f.base64 === null || f.base64 === undefined) continue;
@@ -78,8 +89,99 @@ function paperMediaFiles(paper, prefix, typeFilter) {
       const name = (prefix || '') + f.name;
       if (!seen.has(name)) { seen.add(name); files.push({ name, base64: f.base64 }); }
     }
+    /* The mints ride the package manifest beside the document's own
+     *  files, in the same visit order the export emit reads (a
+     *  multiple-choice question: stem first, then its options; an essay
+     *  question: stem first, then the grader text), so the outbound
+     *  package can never disagree with the outbound text over a name or
+     *  a byte - remembering the names keeps them stable, whichever path
+     *  mints them first. */
+    if (dataUriMintGateOn()) {
+      const fields = q.type === 'essay' ? [q.html, q.graderInfo]
+        : [q.html].concat((q.options || []).map((o) => (o && o.html) || ''));
+      for (const fh of fields) {
+        for (const m of mintDataUriField(q, fh).minted) {
+          const name = (prefix || '') + m.name;
+          if (!seen.has(name)) { seen.add(name); files.push({ name, base64: m.base64 }); }
+        }
+      }
+    }
   }
   return files;
+}
+
+/** allread (Round G, 10 Dec 2026) - THE DATA-URI MINT.
+ *  Pasted or source-edited images reach the model as raw data: URI
+ *  tags (capture drops unknown pasted images; the source panel carries
+ *  the bytes untouched) and Moodle's importers shun data: URIs at the
+ *  door - the third witness's pictorial answers died exactly in that
+ *  seam. The mint runs only at export time: every model byte stays
+ *  untouched, SESSION_EDITS included. Every
+ *  data:image/(png|jpe?g|gif|webp);base64,
+ *  source in an outbound field becomes a real image file: a stable,
+ *  collision-free q<id>-pasted-<k>.<ext> name (bumped past the
+ *  question's own model files and its own minted names), the
+ *  rewritten @@PLUGINFILE@@/<name> reference, and the bytes decoded
+ *  and seated from the same <file> declaration and ZIP rails the
+ *  document's own images ride. Idempotent per question: a WeakMap
+ *  memo carries the uri -> file mapping across every export of a
+ *  session, so two buildMoodleXml calls are byte-identical and the
+ *  ZIP collector never disagrees over a name or a byte. Gated on the
+ *  two image keys (either carries the outbound file): with both off,
+ *  the bytes stand still - the export then carries the raw data: URI
+ *  verbatim, exactly the pre-round behaviour. EMF/WMF data URIs are
+ *  never minted (the D-17 name-rewrite chain owns that path; an
+ *  unsupported placeholder stays a placeholder, never a fabricated
+ *  file). */
+const RE_DATA_URI_IMG = /<img\b[^>]*\bsrc="data:image\/(png|jpe?g|gif|webp);base64,([A-Za-z0-9+\/=\s]+)"[^>]*>/gi;
+/* Per-question memo: data URI -> minted entry:
+ * uri -> {name, base64, ext} */
+const DATA_URI_MINTS = new WeakMap();
+function dataUriMintGateOn() {
+  return !!(SETTINGS.embedImages || SETTINGS.includePictures);
+}
+/** One field of one question: mint every data-URI image that field
+ *  holds. The return carries two members - the rewritten text when the
+ *  mint gate is open and the field holds a mintable source (otherwise
+ *  the Word-edit field bytes, the same fast path that keeps
+ *  picture-free exports byte-exact) and this field's mints in document
+ *  order, remembered on the question; the outbound reference rewrite
+ *  swaps only the data text inside the matched tag - the same
+ *  split/join idiom the mediaPrefix rewrite uses:
+ *  mintDataUriField -> { html, minted } */
+function mintDataUriField(q, fieldHtml) {
+  const out = String(fieldHtml || '');
+  const res = { html: out, minted: [] };
+  if (!q || !dataUriMintGateOn() || out.indexOf('src="data:image/') < 0) return res;
+  let map = DATA_URI_MINTS.get(q);
+  if (!map) { map = new Map(); DATA_URI_MINTS.set(q, map); }
+  const taken = new Set();
+  for (const f of (q.files || [])) taken.add(f.name);
+  for (const en of map.values()) taken.add(en.name);
+  res.html = out.replace(RE_DATA_URI_IMG, function (whole, rawExt, rawB64) {
+    const nameExt = rawExt === 'jpeg' ? 'jpg' : rawExt;
+    const uri = 'data:image/' + rawExt + ';base64,' + rawB64;
+    let entry = map.get(uri);
+    if (!entry) {
+      const base64 = String(rawB64).replace(/\s+/g, '');
+      const stem = 'q' + String(q.id || 'x').replace(/[^\w.-]+/g, '-') + '-pasted';
+      /* The counter counts this extension's earlier mints in the
+       *  question's own memo, then walks the name up past the taken
+       *  ones (the question's own files + every mint already
+       *  remembered); a fresh extension numbers from 1 and a pre-taken
+       *  name walks up - no two mints ever collide. */
+      let k = 1;
+      for (const en of map.values()) if (en.ext === nameExt) k++;
+      let name = stem + '-' + k + '.' + nameExt;
+      while (taken.has(name)) { k++; name = stem + '-' + k + '.' + nameExt; }
+      entry = { name: name, base64: base64, ext: nameExt };
+      map.set(uri, entry);
+    }
+    taken.add(entry.name);
+    res.minted.push(entry);
+    return whole.split(uri).join('@@PLUGINFILE@@/' + entry.name);
+  });
+  return res;
 }
 /** D-11 answer-text transforms: capitalise first letter, trailing full stop.
  *  Tolerates leading inline tags (<strong>…); the full stop is appended only
@@ -385,10 +487,15 @@ function appendPaperXml(L, paper, state) {
       : qname(q);
     if (!emit) continue;
     if (q.type === 'multichoice') {
+      /* Mints are computed exactly once over the field's raw bytes -
+       *  the file declaration and the package manifest read the same
+       *  remembered names, and the picture-free question text keeps its
+       *  exact standing bytes (the mint fast path). */
+      const stemMint = mintDataUriField(q, q.html || '');
       L.push('  <question type="multichoice">');
       L.push('    <name><text>' + xmlEsc(qName) + '</text></name>');
-      L.push('    <questiontext format="html"><text>' + cdata(q.html || '') + '</text>' +
-        embeddedFileDecls(q, q.html, state) + '</questiontext>');
+      L.push('    <questiontext format="html"><text>' + cdata(stemMint.html) + '</text>' +
+        embeddedFileDecls(q, stemMint.html, state, stemMint.minted) + '</questiontext>');
       L.push('    <generalfeedback format="html"><text></text></generalfeedback>');
       L.push('    <defaultgrade>' + resolvedQuestionMarks(q).toFixed(7) + '</defaultgrade>');   /* v4e: the marksladder replaces the retired hardcode — at default settings this reproduces '1.0000000' byte-for-byte (the standing MCQ readback pins in v4d and the K DEFAULT pin walk this exact line) */
       L.push('    <penalty>0.3333333</penalty>');
@@ -414,18 +521,26 @@ function appendPaperXml(L, paper, state) {
       let fi = 0;
       for (const opt of q.options || []) {
         const frac = fractions[fi++];
+        /* The mint reads the option's raw bytes before the answer-text
+         *  transform, so the outbound text, the file declaration and the
+         *  package manifest all carry one remembered reference. */
+        const optMint = mintDataUriField(q, opt.html || '');
         L.push('    <answer fraction="' + frac + '" format="html">');
-        L.push('      <text>' + cdata(answerTextTransform(opt.html || '')) + '</text>' +
-          embeddedFileDecls(q, opt.html, state));
+        L.push('      <text>' + cdata(answerTextTransform(optMint.html)) + '</text>' +
+          embeddedFileDecls(q, optMint.html, state, optMint.minted));
         L.push('      <feedback format="html"><text></text></feedback>');
         L.push('    </answer>');
       }
       L.push('  </question>');
     } else {
+      /* The same once-per-field minting law over the question text; the
+       *  candidate answer text and the grader text each mint their own
+       *  field in turn below. */
+      const stemMint = mintDataUriField(q, q.html || '');
       L.push('  <question type="essay">');
       L.push('    <name><text>' + xmlEsc(qName) + '</text></name>');
-      L.push('    <questiontext format="html"><text>' + cdata(q.html || '') + '</text>' +
-        embeddedFileDecls(q, q.html, state) + '</questiontext>');
+      L.push('    <questiontext format="html"><text>' + cdata(stemMint.html) + '</text>' +
+        embeddedFileDecls(q, stemMint.html, state, stemMint.minted) + '</questiontext>');
       L.push('    <generalfeedback format="html"><text></text></generalfeedback>');
       L.push('    <defaultgrade>' + resolvedQuestionMarks(q).toFixed(7) + '</defaultgrade>');   /* v4e: the essay rides the same ladder — manual > text-derived (the v4d q.grade) > the per-type default; at default settings byte-identical to the former (Number(q.grade)||0) expression */
       L.push('    <penalty>0.0000000</penalty>');
@@ -438,8 +553,9 @@ function appendPaperXml(L, paper, state) {
       L.push('    <attachmentsrequired>0</attachmentsrequired>');
       L.push('    <maxbytes>0</maxbytes>');
       L.push('    <filetypeslist></filetypeslist>');
-      L.push('    <graderinfo format="html"><text>' + cdata(q.graderInfo || '') + '</text>' +
-        embeddedFileDecls(q, q.graderInfo, state) + '</graderinfo>');
+      const gradeMint = mintDataUriField(q, q.graderInfo || '');
+      L.push('    <graderinfo format="html"><text>' + cdata(gradeMint.html) + '</text>' +
+        embeddedFileDecls(q, gradeMint.html, state, gradeMint.minted) + '</graderinfo>');
       L.push('    <responsetemplate format="html"><text></text></responsetemplate>');
       L.push('  </question>');
     }

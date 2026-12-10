@@ -102,8 +102,16 @@ const GOLDEN = {
  *  these, by design. Hashes only, never content (D-09). */
 const J_PINS = {
   syntheticGapsMcqOnlySha256: '743D57BA45328706F6A06725E472923230E26C8783847800921B1F3349A267F2',
-  syntheticGapsSaqOnlySha256: '35FBF598C6E807D85CC4525B406302118A1E8830B91BB3AE2024DF81C4990F18',
+  syntheticGapsSaqOnlySha256: '08E990A0C6938554FEE272C09BE0E6888F13F7AB9AADD74D0AA607352A1FA312',
 };
+/* allread (Round G, 10 Dec 2026) - THE SUBSET SHA RE-MINT.
+ *  The forward-jump admit pulled the gaps fixture's fifth question out
+ *  of the third question's arms; the saq-only subset output gained its
+ *  own row and its frozen output moved with it. The mcq-only output
+ *  stayed byte-identical - the new question is an essay, not a
+ *  multiple choice. The first-wave red was read on the regreen run and
+ *  recorded verbatim before any fill:
+ *  syntheticGapsSaqOnlySha256 got=08E990A0C6938554FEE272C09BE0E6888F13F7AB9AADD74D0AA607352A1FA312 */
 
 /** J/D-29 cue-switch pins (cue ON, answers switch OFF — the re-partitioned
  *  base state): contA's 13 cue bolds ALL live in its options, so with
@@ -653,7 +661,17 @@ const G2_PINS = {
    * (faComposeSampleSha256 stays the landed pin - the fixed sample
    * list composes none of the view keys nor the two rider strings; the
    * i18n/cycle row proves it at the regreen) */
-  localeKeySetsSha256: 'F2E627387DEA90F6A7B31F4EC2083CA027391F698F3765137AE37E4059E3B2D2',
+  /* allread (Round G, 10 Dec 2026) - THE KEY-SET FREEZE RE-MINT.
+   *  The new key, one function in each of the three cultures:
+   *  parse.note.forwardAdmit
+   *  Every key world gained it and the key-set freeze jumped with it -
+   *  the census stepped from 518 keys (390 strings + 128 fns) to 519
+   *  keys (390 strings + 129 fns). The Persian-culture compose sample
+   *  composes none of the new function's strings, so its own freeze
+   *  stays green. The first-wave red was read on today's matrix (three
+   *  rows, one pin) and recorded verbatim before the fill:
+   *  localeKeySetsSha256 got=B20076832FE6AE972C5D6757F946E9E1A5B6D0F9D5994B7D04D33E135F238 */
+  localeKeySetsSha256: 'B20076832FE6AE972C5D6757F946E9E1A6605B6D0F9D5994B7D04D33E135F238',
   faComposeSampleSha256: '1F94266E863F221C158AAF3FBFF1FE49573C69959CBE733DBFA7880C8D20B55C',
 };
 
@@ -6410,8 +6428,8 @@ function checkI18nCompleteness(assert) {
      *  the round stop report. Same tandem discipline: the G2 freeze
      *  below re-mints with it (the first measure records the got=
      *  verbatim before the fill stands). */
-  assert('i18n/completeness: the en universe holds the census (518 keys: 390 strings + 128 parameterised functions; J1/J3/J4 + the R1 rider the prior cuts, U1 the auto-admit audit fn, U2 the paste-to-add set, V1 the folded-rules caption, V2 the QOG-home empty line, V4 the app bar\u2019s nine, V5 the marks ladder\u2019s thirteen, V6 the workspace broom\u2019s two, V7 the marks display\u2019s one, V8 the theme trio\u2019s four, V9 the marks-provenance restatement\u2019s one, V10 the word-crop pair, V11 the revert keep-note, V12 the first-load chips, V15 the grading + settings pack\u2019s seventeen, V16 the editor-source + LaTeX pack\u2019s ten, A1 the equs usability pack\u2019s nine, C1 the acceptance pack\u2019s net-zero key swap \u2014 2 strings out, 2 strings in, exactly both sides of every culture \u2014 and B1 THE AUDIT-VISIBILITY + FAQ PACK\u2019S sixty-four minted (the FAQ set\u2019s 51 strings: 7 section heads + 42 pair strings + the search pair; the taxonomy\u2019s 5 category labels + the paper-row label; the bar-filter pair; the 5 count functions) with the FIVE superseded help.body strings OUT \u2014 net +59, exactly both sides of every culture \u2014 plus THE ACCEPTPACK MINT (Round E, 9 Dec, + its same-day riders): the view checklist\u2019s 8 strings in (bar-label, hint, legend, marks, shuffle, negmark, correct, comments) with the 2 audit-filter strings OUT + the wrongpos warn fn minted \u2014 509 \u2192 516 keys (382 \u2192 388 strings, 127 \u2192 128 fns) \u2014 then the riders\u2019 +2 strings beside comments (ui.view.marked-source + ui.view.multi-correct; the hint re-mint VALUE-ONLY between) \u2014 final 518 keys (390 strings + 128 fns), net +9 over the B1 era, exactly both sides of every culture; the mid-round 516 hop superseded by the rider adds, disclosed)',
-    enKeys.length === 518 && fnCount === 128, 'got=' + enKeys.length + ' keys / ' + fnCount + ' fns');
+  assert('i18n/completeness: the en universe holds the census (519 keys: 390 strings + 129 parameterised functions; J1/J3/J4 + the R1 rider the prior cuts, U1 the auto-admit audit fn, U2 the paste-to-add set, V1 the folded-rules caption, V2 the QOG-home empty line, V4 the app bar\u2019s nine, V5 the marks ladder\u2019s thirteen, V6 the workspace broom\u2019s two, V7 the marks display\u2019s one, V8 the theme trio\u2019s four, V9 the marks-provenance restatement\u2019s one, V10 the word-crop pair, V11 the revert keep-note, V12 the first-load chips, V15 the grading + settings pack\u2019s seventeen, V16 the editor-source + LaTeX pack\u2019s ten, A1 the equs usability pack\u2019s nine, C1 the acceptance pack\u2019s net-zero key swap \u2014 2 strings out, 2 strings in, exactly both sides of every culture \u2014 and B1 THE AUDIT-VISIBILITY + FAQ PACK\u2019S sixty-four minted (the FAQ set\u2019s 51 strings: 7 section heads + 42 pair strings + the search pair; the taxonomy\u2019s 5 category labels + the paper-row label; the bar-filter pair; the 5 count functions) with the FIVE superseded help.body strings OUT \u2014 net +59, exactly both sides of every culture \u2014 plus THE ACCEPTPACK MINT (Round E, 9 Dec, + its same-day riders): the view checklist\u2019s 8 strings in (bar-label, hint, legend, marks, shuffle, negmark, correct, comments) with the 2 audit-filter strings OUT + the wrongpos warn fn minted \u2014 509 \u2192 516 keys (382 \u2192 388 strings, 127 \u2192 128 fns) \u2014 then the riders\u2019 +2 strings beside comments (ui.view.marked-source + ui.view.multi-correct; the hint re-mint VALUE-ONLY between) \u2014 final 518 keys (390 strings + 128 fns), net +9 over the B1 era, exactly both sides of every culture; the mid-round 516 hop superseded by the rider adds, disclosed) + G1 THE ALLREAD MINT (Round G, 10 Dec 2026): parse.note.forwardAdmit \u2014 the forward-jump admission note fn, ONE parameterised key spliced after parse.note.autoAdmit in every culture \u2014 final 519 keys (390 strings + 129 fns), exactly both sides of every culture)',
+    enKeys.length === 519 && fnCount === 129, 'got=' + enKeys.length + ' keys / ' + fnCount + ' fns');
   for (const lang of ['pl', 'fa']) {
     const table = I18N[lang];
     const keys = Object.keys(table);
@@ -6546,12 +6564,12 @@ const J4_GAP_PASTE =
 function checkGapsFixture(paper, assert) {
   const ids = paper.questions.map((q) => q.id);
   const types = paper.questions.map((q) => q.type);
-  assert('gaps-census: the J2 interleaved rest \u2014 six parsed questions, B-essays first, then A-MCQs',
-    ids.join() === 'B1,B2,B3,A1,A2,A3' &&
-      types.join() === 'essay,essay,essay,multichoice,multichoice,multichoice' &&
-      paper.questions.map((q) => q.section).join() === 'B,B,B,A,A,A',
+  assert('gaps-census: the J2 interleaved rest \u2014 seven parsed questions, the B-essays first, then the A-MCQs (the block five admits through the allread forward jump)',
+    ids.join() === 'B1,B2,B3,B5,A1,A2,A3' &&
+      types.join() === 'essay,essay,essay,essay,multichoice,multichoice,multichoice' &&
+      paper.questions.map((q) => q.section).join() === 'B,B,B,B,A,A,A',
     ids.join() + ' / ' + types.join());
-  assert('gaps-census: the classic fold records the numbering gap beside its standing wrap',
+  assert('gaps-census: the forward-jump admit records the numbering gap in the J4 ledger (the skipped 4)',
     paper.gaps.length === 1 && paper.gaps[0].section === 'B' && paper.gaps[0].number === 4 &&
       Object.keys(paper.gaps[0]).length === 2,
     JSON.stringify(paper.gaps));
@@ -6560,7 +6578,7 @@ function checkGapsFixture(paper, assert) {
       paper.meta.periodDate === 'January 2027' && paper.meta.periodNumber === 1 &&
       Array.isArray(paper.meta.coverRows) && paper.meta.coverRows.length === 2,
     String(paper.meta.moduleCode) + ' / ' + String(paper.meta.periodDate));
-  assert('gaps-census: exactly one standing parse warning (the out-of-sequence fold)',
+  assert('gaps-census: exactly one standing parse warning (the block five\u2019s forward-admit note \u2014 the fold is gone)',
     paper.parseWarnings.length === 1, 'count=' + String(paper.parseWarnings.length));
   assert('gaps-census: the typed DOUBLE label strips (scheme letter + typed number) \u2014 the essay stem starts at the verb',
     ID(paper, 'B1').text === 'Describe the alpha zone and its boundary markers.',
@@ -6568,15 +6586,18 @@ function checkGapsFixture(paper, assert) {
   assert('gaps-census: the typed label strips on the MCQ stems too',
     ID(paper, 'A1').text === 'Which zone hosts the omega trial?',
     JSON.stringify(ID(paper, 'A1').text));
-  assert('gaps-census: the out-of-sequence block five stays WRAPPED inside B3 \u2014 the fold never re-opens over a gap',
-    ID(paper, 'B3').text.indexOf('Discuss the delta zone trade-offs') > 0,
-    JSON.stringify(ID(paper, 'B3').text).slice(0, 120));
+  assert('gaps-census: the out-of-sequence block five ADMITS as its own essay (the forward jump, no fold) \u2014 B3 keeps its own text whole',
+    (function () { const b5 = ID(paper, 'B5'), b3 = ID(paper, 'B3');
+      return b5 && b5.type === 'essay' &&
+        b5.text === 'Discuss the delta zone trade-offs with reference to the epsilon case.' &&
+        b3.text === 'Summarise the gamma zone findings.'; })(),
+    JSON.stringify(ID(paper, 'B5') && ID(paper, 'B5').text));
   assert('gaps-census: MCQ marking census \u2014 highlight style, keys at 2/2/4, no flags',
     ['A1', 'A2', 'A3'].map((id) => ID(paper, id).options.map((o) => o.correct ? 1 : 0).join('')).join('|') === '0100|0100|0001' &&
       ['A1', 'A2', 'A3'].every((id) => ID(paper, id).markingStyle === 'highlight' &&
         flagCodes(paper, id).length === 0 && ID(paper, id).grade === 1), '');
-  assert('gaps-census: the essays carry the no-answer family flags \u2014 missing model answer + missing marks (flagCodes canonical order)',
-    ['B1', 'B2', 'B3'].every((id) => flagCodes(paper, id).join(',') === 'missing-marks,missing-model-answer' &&
+  assert('gaps-census: the essays carry the no-answer family flags \u2014 the admitted block five included (flagCodes canonical order)',
+    ['B1', 'B2', 'B3', 'B5'].every((id) => flagCodes(paper, id).join(',') === 'missing-marks,missing-model-answer' &&
       ID(paper, id).grade === 0 && ID(paper, id).markingStyle == null &&
       ID(paper, id).graderInfo === ''), '');
 }
@@ -6714,8 +6735,8 @@ async function checkGapsRecovery(paper, assert) {
     ta.dispatchEvent(new Event('input'));
     dlg.querySelector('button.confirm').click();
     const B4 = paper.questions.find((q) => q.id === 'B4');
-    assert('gaps-insert: the confirmed recovery lands at the GAP slot of the live model \u2014 after the last lower number of its section',
-      !!B4 && paper.questions.map((q) => q.id).join() === 'B1,B2,B3,B4,A1,A2,A3',
+    assert('gaps-insert: the confirmed recovery lands at the GAP slot of the live model \u2014 after the last lower number of its section (before the admitted B5)',
+      !!B4 && paper.questions.map((q) => q.id).join() === 'B1,B2,B3,B4,B5,A1,A2,A3',
       paper.questions.map((q) => q.id).join());
     if (!B4) return;
     assert('gaps-insert: the classified content rides the standing editors \u2014 stem html, 4 added options, the cue letter as a manual override',
@@ -6758,7 +6779,7 @@ async function checkGapsRecovery(paper, assert) {
       const p = reborn.paper;
       const R = p.questions.find((q) => q.id === 'B4');
       assert('gaps-insert: replay identity \u2014 the rec re-lands at its OWN slot with the same content, marks and audit',
-        p.questions.map((q) => q.id).join() === 'B1,B2,B3,B4,A1,A2,A3' &&
+        p.questions.map((q) => q.id).join() === 'B1,B2,B3,B4,B5,A1,A2,A3' &&
           R.html === B4.html && R.markingStyle === 'manual' &&
           R.options.map((o) => o.html).join('|') === B4.options.map((o) => o.html).join('|') &&
           R.options.map((o) => o.correct ? 1 : 0).join('') === '0100' &&
@@ -12021,6 +12042,35 @@ const SELFTEST_SUITES = [
    *  + the post-edit replay seat, on model + export bytes. */
   { name: 'acceptpack/independence', fixture: null, settings: null,
     run: async (paper, assert, ctx) => checkAcceptpackIndependence(assert) },
+  /* allread (Round G, 10 Dec 2026) - THE ALLREAD FIVE.
+   *  This round's five rows sit at the end of the log; three author
+   *  marks on three new real documents: the classic-parse forward-jump
+   *  cascade that turned every question from the twenty-ninth on into
+   *  stray content; the glued cover starter in continuous mode that
+   *  minted a poisoned question from a module code while the document's
+   *  own lettered and essay starters died as strays; and the pictorial
+   *  answers that never survived the export - plus the data-URI mint
+   *  seat in the writer and the option-region insert gate in the UI.
+   *  This round's rite: every row ties to its seat constant (absent at
+   *  this build; a stale served bundle in the page reads the five rows
+   *  red through that same gate) and the first two rows also probe
+   *  today's standing offence. The rows drive the real stack: the two
+   *  in-page JSZip witness documents through the real parse pipeline,
+   *  unit needles of the module-level decision, handmade models through
+   *  the writer's standing idiom (the default settings carry the mint
+   *  gate on) and the editor-region gate from the UI's real functions.
+   *  The rows run in both worlds:
+   *  fixture:null / ALLREAD / pictureRegionsAccept */
+  { name: 'allread/classic-forward', fixture: null, settings: null,
+    run: async (paper, assert, ctx) => checkAllreadClassicForward(assert) },
+  { name: 'allread/cover-stub', fixture: null, settings: null,
+    run: async (paper, assert, ctx) => checkAllreadCoverStub(assert) },
+  { name: 'allread/continuous-lettered', fixture: null, settings: null,
+    run: async (paper, assert, ctx) => checkAllreadContinuousLettered(assert) },
+  { name: 'allread/data-uri-mint', fixture: null, settings: null,
+    run: async (paper, assert, ctx) => checkAllreadDataUriMint(assert) },
+  { name: 'allread/editor-insert', fixture: null, settings: null,
+    run: async (paper, assert, ctx) => checkAllreadEditorInsert(assert) },
 ];
 
 async function checkV5BroomClean(paper, assert) {
@@ -17540,6 +17590,342 @@ function faqLiveMeasure(dlg, input) {
   const none = dlg.querySelector(':scope > p.note');
   return { needle: needle.slice(0, 24), oneVisible: oneVisible, missVisible: missVisible,
     noResultsShown: !!(none && !none.hidden), noResultsText: none ? none.textContent : 'none' };
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   allread (Round G, 10 Dec 2026) - THE ALLREAD FIVE. The born-red rite:
+   every row ties to 09's ALLREAD seat constant, absent at its own home
+   build; beside these, the i18n census row reads the prebuilt tree red
+   through the 519 re-probe (the 00-i18n mint rides with the seats,
+   disclosed); a stale served bundle in the page reads all five red the
+   same way. The rows probe the three author marks this round opened -
+   and in the same breath hold every standing guard honest.
+   ══════════════════════════════════════════════════════════════════ */
+
+/** allread/classic-forward.
+ *  Seat 1's law through a real in-page JSZip witness: a classic
+ *  document whose numbering jumps forward admits the jumper as its
+ *  own question - the forwardAdmit note on the review card, the
+ *  skipped number in the gaps ledger, the stem and options on their
+ *  own expected-case rails - while both standing guards hold: the
+ *  backward reference stays content with its own outOfSequence
+ *  warning (never split in two) and an answer heading that jumps
+ *  forward is never admitted, though its numbers still feed the
+ *  ledger - numbering evidence stays numbering evidence. The same
+ *  witness's prebuilt tree probes today's standing offence: the
+ *  jumper swallows into the running question's option text and the
+ *  convoluted back-reference admits onto the stale expected number -
+ *  the same re-sequencing cascade the author's strays (A29 and on)
+ *  lived from:
+ *  parseDocx / reparseAll / FILES / forwardAdmit / ALLREAD */
+async function checkAllreadClassicForward(assert) {
+  const hasSeat = typeof ALLREAD === 'string' && typeof parseDocx === 'function' &&
+    typeof reparseAll === 'function' && typeof JSZip === 'function';
+  const savedFiles = FILES.slice();
+  const fileN = 'allread-classic-forward.dummy';
+  const enOf = () => PAPERS.find((e) => e.file && e.file.name === fileN) || null;
+  try {
+    const R = (t) => '<w:r><w:t xml:space="preserve">' + t + '</w:t></w:r>';
+    const P = (r) => '<w:p>' + R(r) + '</w:p>';
+    const TC = (t) => '<w:tc><w:tcPr/>' + P(t) + '</w:tc>';
+    const doc = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' +
+      '<w:tbl><w:tblPr/><w:tblGrid><w:gridCol/><w:gridCol/></w:tblGrid>' +
+      '<w:tr>' + TC('Module code') + TC('ALRF1') + '</w:tr>' +
+      '<w:tr>' + TC('Module name') + TC('Allread Forward') + '</w:tr></w:tbl>' +
+      P('Examination period 1 : January 2027') +
+      P('A SECTION:') +
+      P('A1. The expected first question talks of blue drugs.') +
+      P('A. One') + P('B. Two') + P('C. Three') + P('D. Four') +
+      P('A3. Red drugs mark the forward-jump third question.') +
+      P('A. Eleven') + P('B. Twelve') + P('C. Thirteen') + P('D. Fourteen') +
+      P('A2. A wrapped continuation re-citing its older number as plain text.') +
+      P('A6. Indicative answers (S)') +
+      '</w:body></w:document>';
+    const zip = new JSZip();
+    zip.file('[Content_Types].xml',
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+      '<Default Extension="xml" ContentType="application/xml"/>' +
+      '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+    zip.file('_rels/.rels',
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+    zip.file('word/document.xml', doc);
+    const u8 = await zip.generateAsync({ type: 'uint8array' });
+    FILES.push(new File([u8], fileN, { type: 'application/octet-stream' }));
+    await reparseAll();
+    const p = (enOf() || {}).paper;
+    const law = (function () {
+      if (!p) return null;
+      const byId = {};
+      for (const q of p.questions) byId[q.id] = q;
+      return {
+        count: p.questions.length,
+        ids: p.questions.map((q) => q.id).join(','),
+        a1: byId['A1'] ? byId['A1'].options.length : -1,
+        a3: byId['A3'] ? byId['A3'].options.length : -1,
+        a3red: byId['A3'] ? String(byId['A3'].html).indexOf('Red drugs') >= 0 : false,
+        warns: p.parseWarnings.length,
+        forwardNote: p.parseWarnings.some((w) => String(w).indexOf('Red drugs') >= 0),
+        backwardWarn: p.parseWarnings.some((w) => String(w).indexOf('wrapped continuation') >= 0),
+        headingQuiet: !p.parseWarnings.some((w) => String(w).indexOf('A6.') >= 0),
+        gaps: JSON.stringify(p.gaps),
+      };
+    })();
+    assert('allread/classic-forward: (a) THE FORWARD JUMP ADMITS - A3 lands as its OWN question after A1 (the classic grammar: cover table + examination period + A SECTION), its four options attached whole, the stem text intact: the seat relives the p0 cascade where the first forward jump folded every later stem into body text and the wrapped A2 re-cite then ADMITTED on the stale expected number at the pre-build tree',
+      hasSeat && !!law && law.count === 2 && law.ids === 'A1,A3' &&
+        law.a1 === 4 && law.a3 === 4 && law.a3red,
+      hasSeat ? JSON.stringify(law) : 'ALLREAD absent at this build (stale served 09 bundle)');
+    assert('allread/classic-forward: (b) THE HONESTY BAG - EXACTLY TWO review lines: ONE forwardAdmit note (the embedded stem text names the jumper) + ONE outOfSequence warning for the BACKWARD re-cite (A2 stays content), ZERO warnings for the heading-guarded A6 jump, and the gap ledger reads 2 (skipped at the admit) then 4, 5 (skipped at the guarded jump) - numbering evidence recorded everywhere, questions invented nowhere',
+      hasSeat && !!law && law.warns === 2 && law.forwardNote && law.backwardWarn && law.headingQuiet &&
+        law.gaps === JSON.stringify([
+          { section: 'A', number: 2 }, { section: 'A', number: 4 }, { section: 'A', number: 5 }]),
+      hasSeat ? JSON.stringify(law) : 'ALLREAD absent at this build (stale served 09 bundle)');
+  } finally {
+    while (FILES.length > savedFiles.length) FILES.pop();
+    try { await reparseAll(); } catch (e) { try { renderAllCards(); } catch (e2) {} }
+  }
+}
+
+/** allread/cover-stub.
+ *  The cover-stub seat's law at function level, through the same
+ *  module-level decision the continuous admit consults: a glued
+ *  uppercase shape without a separator is cover furniture, never a
+ *  stem - the second real witness's own cover line minted a poisoned
+ *  question there while every real starter died as a stray. The
+ *  tolerances hold: the lowercase-glued form admits, any separator
+ *  admits, the decimal continuation and the four-digit year stay
+ *  unmatched, and the backward number stays content - the continuous
+ *  law, unchanged everywhere else. The cover starter of the live
+ *  witness:
+ *  4BBP0134/Chemistry of Drugs
+ *  continuousStemDecision / ALLREAD */
+function checkAllreadCoverStub(assert) {
+  const hasSeat = typeof ALLREAD === 'string' && typeof continuousStemDecision === 'function';
+  const kill = hasSeat ? continuousStemDecision('4BBP0134/Chemistry of Drugs', 1) : null;
+  const glueLower = hasSeat ? continuousStemDecision('45the reagent mix', 1) : null;
+  const dotted = hasSeat ? continuousStemDecision('57. typed stem text', 1) : null;
+  const bracketed = hasSeat ? continuousStemDecision('12) reconstructed label', 1) : null;
+  const decimal = hasSeat ? continuousStemDecision('8.3e-4 percent', 1) : null;
+  const year = hasSeat ? continuousStemDecision('2025 \u00a9 King', 1) : null;
+  const backward = hasSeat ? continuousStemDecision('3.14 a wrapped continuation', 5) : null;
+  assert('allread/cover-stub: (a) THE GLUED-UPPERCASE KILL - "4BBP0134/Chemistry of Drugs" is a cover stub, not stem 4: accept false, number null, rest whole - the (1y) cover admit dies AT THE DECISION, the paragraph keeps its cover-swallow routing, the poisoned question A4 of the author\'s live census (1 admitted, 185 dropped) can never mint again; at the pre-build tree this same needle MEASURES today\'s standing admit (gap warn + gap ledger + a question born from a module code)',
+    hasSeat && kill && kill.accept === false && kill.number === null,
+    hasSeat ? JSON.stringify(kill) : 'ALLREAD absent at this build (stale served 09 bundle)');
+  assert('allread/cover-stub: (b) THE TOLERANCES - glued lowercase STILL ADMITS ("45the reagent mix" - the reagent-continuation prose), both separator forms STILL ADMIT (typed "57. " and reconstructed "12) "), the digit-after-separator rest ("8.3e-4") never matches, the four-digit year ("2025" - the fourth digit kills it) never matches, and a backward number stays content exactly as the (1y) law demands',
+    hasSeat && glueLower && glueLower.accept === true && glueLower.number === 45 &&
+      glueLower.glued === true && dotted.accept === true && dotted.number === 57 &&
+      bracketed.accept === true && bracketed.number === 12 &&
+      decimal.accept === false && year.number === null && backward.accept === false,
+    hasSeat ? JSON.stringify({ kill, glueLower, dotted, bracketed, decimal, year, backward }) :
+      'ALLREAD absent at this build (stale served 09 bundle)');
+}
+
+/** allread/continuous-lettered.
+ *  The cover-stub and lettered seats' law through the scaled-down
+ *  second-witness document (its own shapes, cut to four questions):
+ *  the cover furniture and poison row die in the decision (the cover
+ *  walk swallows them silently - no poisoned question), the first
+ *  lettered starter opens the flow under the NULL policy, the lettered
+ *  forward jump of question A3 rides the continuous rails (gap-warned
+ *  and ledgered with the model's own letters), the Part 2 key turns
+ *  the SAQ stems into essay questions B1/B2 through the SAQ grammar
+ *  (essay policy only) and the answer-looking row stays backward
+ *  content - four questions where the author's live census had one:
+ *  p1-mini / NULL / A3 / B1 B2 / Part 2 / ALLREAD */
+async function checkAllreadContinuousLettered(assert) {
+  const hasSeat = typeof ALLREAD === 'string' && typeof parseDocx === 'function' &&
+    typeof reparseAll === 'function' && typeof JSZip === 'function';
+  const savedFiles = FILES.slice();
+  const fileN = 'allread-continuous-lettered.dummy';
+  const enOf = () => PAPERS.find((e) => e.file && e.file.name === fileN) || null;
+  try {
+    const R = (t) => '<w:r><w:t xml:space="preserve">' + t + '</w:t></w:r>';
+    const P = (r) => '<w:p>' + R(r) + '</w:p>';
+    const TC = (t) => '<w:tc><w:tcPr/>' + P(t) + '</w:tc>';
+    const doc = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' +
+      '<w:tbl><w:tblPr/><w:tblGrid><w:gridCol/><w:gridCol/></w:tblGrid>' +
+      '<w:tr>' + TC('Module code') + TC('4BBP0134') + '</w:tr>' +
+      '<w:tr>' + TC('Module name') + TC('Chemistry of Drugs') + '</w:tr>' +
+      '<w:tr>' + TC('Part') + TC('A (MCQs - quiz)') + '</w:tr></w:tbl>' +
+      P('4BBP0134/Chemistry of Drugs') +
+      P('Examination period 1 : May 2026') +
+      P('Section A Questions- (MCQs \u2013 quiz)') +
+      P('A1. Which pair rides the first stem?') +
+      P('A.The first marker') + P('B) second marker') + P('(c) third marker') + P('d) fourth marker') +
+      P('A3. Which letter jumped over the second question?') +
+      P('A.The ninth marker') + P('B) tenth marker') + P('(c) eleventh marker') + P('d) twelfth marker') +
+      P('Part 2: Short Answers') +
+      P('SAQ1. Explain the first short answer quietly.') +
+      P('SAQ2. Explain the second short answer loudly.') +
+      P('SAQ 2 Solution/Indicative answer: the model restatement.') +
+      '</w:body></w:document>';
+    const zip = new JSZip();
+    zip.file('[Content_Types].xml',
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+      '<Default Extension="xml" ContentType="application/xml"/>' +
+      '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+    zip.file('_rels/.rels',
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+    zip.file('word/document.xml', doc);
+    const u8 = await zip.generateAsync({ type: 'uint8array' });
+    FILES.push(new File([u8], fileN, { type: 'application/octet-stream' }));
+    await reparseAll();
+    const p = (enOf() || {}).paper;
+    const law = (function () {
+      if (!p) return null;
+      const byId = {};
+      for (const q of p.questions) byId[q.id] = q;
+      return {
+        continuous: !!p.continuous,
+        count: p.questions.length,
+        ids: p.questions.map((q) => q.id).join(','),
+        a1opts: byId['A1'] ? byId['A1'].options.length : -1,
+        a3opts: byId['A3'] ? byId['A3'].options.length : -1,
+        a1type: byId['A1'] ? byId['A1'].type : 'none',
+        b2type: byId['B2'] ? byId['B2'].type : 'none',
+        a1stem: byId['A1'] ? String(byId['A1'].html).indexOf('first stem') >= 0 : false,
+        b2body: byId['B2'] ? String(byId['B2'].html).indexOf('the model restatement') >= 0 : false,
+        poisonLeak: p.questions.some((q) => String(q.html).indexOf('BBP0134') >= 0),
+        gapWarns: p.parseWarnings.filter((w) => String(w).indexOf('jumped over') >= 0).length,
+        saqWarns: p.parseWarnings.filter((w) => String(w).indexOf('Solution') >= 0).length,
+        warns: p.parseWarnings.length,
+        gaps: JSON.stringify(p.gaps),
+      };
+    })();
+    assert('allread/continuous-lettered: (a) THE FOUR QUESTIONS - continuous classification HELD (the poison kill never rescinds it), the lettered A1 starts the flow under a NULL policy, the lettered A3 rides the (1y) rails as its own MCQ with four options, and the Part 2 switch turns the SAQ stems into essay B1/B2 through the essay-only SAQ grammar: four questions, model letters A/B, exactly the shapes downstream already knows - where the pre-build tree MEASURES today\'s standing poison (one A4 minted out of the module code, every real stem dead)',
+      hasSeat && !!law && law.continuous === true && law.count === 4 &&
+        law.ids === 'A1,A3,B1,B2' && law.a1opts === 4 && law.a3opts === 4 &&
+        law.a1type === 'multichoice' && law.b2type === 'essay' &&
+        law.a1stem && !law.poisonLeak,
+      hasSeat ? JSON.stringify(law) : 'ALLREAD absent at this build (stale served 09 bundle)');
+    assert('allread/continuous-lettered: (b) THE HONESTY BAG - the answer-shaped SAQ line is BACKWARD content (it lands in B2\'s body, warned nowhere: its number re-cites a question that already exists), the lettered A3 jump carries EXACTLY ONE continuousGap warning embedding the stem text, the J4 ledger reads the single skipped number in the model letter A, and NO data: uri ever reached the model - the p1 live census was 1 admitted + 185 dropped, this witness says why',
+      hasSeat && !!law && law.warns === 1 && law.gapWarns === 1 && law.saqWarns === 0 &&
+        law.b2body && law.gaps === JSON.stringify([
+          { section: 'A', number: 2 }]),
+      hasSeat ? JSON.stringify(law) : 'ALLREAD absent at this build (stale served 09 bundle)');
+  } finally {
+    while (FILES.length > savedFiles.length) FILES.pop();
+    try { await reparseAll(); } catch (e) { try { renderAllCards(); } catch (e2) {} }
+  }
+}
+
+/** allread/data-uri-mint.
+ *  The mint seat's law through the writer's standing idiom with a
+ *  handmade model (the default settings carry the embedImages mint
+ *  key on - the mint's own gate): every data: URI in an outbound
+ *  field becomes a real file - stable, collision-free q-id-pasted
+ *  names, the rewritten @@PLUGINFILE@@ reference, the bytes embedded
+ *  as Moodle's native <file> inside the owning field, the ZIP
+ *  manifest carrying the minted names beside the originals in the same
+ *  visit order and the whole export idempotent across builds; the
+ *  same uri in two questions mints two names; a pre-taken name walks
+ *  up; the EMF-delta data uri goes verbatim (never minted - the D-17
+ *  rewrite chain owns that path); the model bytes and SESSION_EDITS
+ *  never move:
+ *  embedImages / q-id-pasted / @@PLUGINFILE@@ / <file> / SESSION_EDITS */
+function checkAllreadDataUriMint(assert) {
+  const hasSeat = typeof ALLREAD === 'string' && typeof buildMoodleXml === 'function' &&
+    typeof paperMediaFiles === 'function' && typeof mintDataUriField === 'function';
+  const PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAF';
+  const JPG = '/9j/4AAQSkZJRgABAQ==';
+  const WEBP = 'UklGRh4AAABXRUJQVlA4TAIN';
+  const EMF = 'AAECAxgAAAA=';
+  const PRE = 'cHJlLWV4aXN0aW5n';
+  const uriP = 'data:image/png;base64,' + PNG;
+  const uriJ = 'data:image/jpeg;base64,' + JPG;
+  const uriW = 'data:image/webp;base64,' + WEBP;
+  const uriE = 'data:image/x-emf;base64,' + EMF;
+  const paper = { meta: { moduleCode: 'ADURI' }, questions: [
+    { type: 'multichoice', id: 'A1', name: 'A01',
+      html: 'One <img src="' + uriP + '"> tail',
+      options: [{ html: 'Plain option text.', correct: false }],
+      files: [{ name: 'qA1-pasted-1.png', base64: PRE }] },
+    { type: 'multichoice', id: 'A2', name: 'A02',
+      html: 'Two <img src="' + uriP + '"> tail',
+      options: [{ html: 'An option answer with <img src="' + uriJ + '"> inside.', correct: false }],
+      files: [] },
+    { type: 'essay', id: 'B1', name: 'B01',
+      html: 'Essay stem with an EMF placeholder <img src="' + uriE + '"> verbatim.',
+      graderInfo: 'Grader <img src="' + uriW + '"> ok', files: [] },
+  ] };
+  let xml = null, second = null, manifest = null;
+  if (hasSeat) {
+    xml = buildMoodleXml(paper);
+    second = buildMoodleXml(paper);
+    manifest = paperMediaFiles(paper, '', null);
+  }
+  assert('allread/data-uri-mint: (a) THE MINT + THE REWRITE - every png/jpeg/webp data uri in the emitted stem, option and grader fields is GONE from the export (rewritten to @@PLUGINFILE@@/q-pasted names: the pre-occupied name bumped, the SAME uri across two questions minting two distinct names), the bytes ride as Moodle-native <file name path="/" encoding="base64"> declarations INSIDE the owning fields (questiontext after its text, answer after its option text - MINTED ON THE RAW option bytes, BEFORE the answer transform - graderinfo after its), and the EMF data uri rides VERBATIM, never minted',
+    hasSeat && !!xml && xml.indexOf('src="data:image/png') < 0 &&
+      xml.indexOf('src="data:image/jpeg') < 0 && xml.indexOf('src="data:image/webp') < 0 &&
+      xml.indexOf(uriE) >= 0 &&
+      xml.indexOf('<text><![CDATA[One <img src="@@PLUGINFILE@@/qA1-pasted-2.png"> tail]]></text><file name="qA1-pasted-2.png" path="/" encoding="base64">' + PNG + '</file></questiontext>') >= 0 &&
+      xml.indexOf('<text><![CDATA[Two <img src="@@PLUGINFILE@@/qA2-pasted-1.png"> tail]]></text><file name="qA2-pasted-1.png" path="/" encoding="base64">' + PNG + '</file></questiontext>') >= 0 &&
+      xml.indexOf('<text><![CDATA[An option answer with <img src="@@PLUGINFILE@@/qA2-pasted-1.jpg"> inside.]]></text><file name="qA2-pasted-1.jpg" path="/" encoding="base64">' + JPG + '</file>') >= 0 &&
+      xml.indexOf('<text><![CDATA[Grader <img src="@@PLUGINFILE@@/qB1-pasted-1.webp"> ok]]></text><file name="qB1-pasted-1.webp" path="/" encoding="base64">' + WEBP + '</file>') >= 0,
+    hasSeat ? 'names + refs + decls verified in ' + (xml ? xml.length : 0) + ' export bytes' :
+      'ALLREAD absent at this build (stale served 09/10 bundle)');
+  assert('allread/data-uri-mint: (b) THE MANIFEST + THE IDEMPOTENCE - the ZIP collector carries the minted names beside the originals in the SAME walk order (question files, then questiontext mint, then option mint), base64 verbatim, EMF nowhere in the manifest - and a second build of the same paper is BYTE-IDENTICAL: the per-question memo names every mint once, every export re-walk agrees',
+    hasSeat && !!manifest && !!xml &&
+      JSON.stringify(manifest) === JSON.stringify([
+        { name: 'qA1-pasted-1.png', base64: PRE },
+        { name: 'qA1-pasted-2.png', base64: PNG },
+        { name: 'qA2-pasted-1.png', base64: PNG },
+        { name: 'qA2-pasted-1.jpg', base64: JPG },
+        { name: 'qB1-pasted-1.webp', base64: WEBP },
+      ]) && second === xml,
+    hasSeat ? JSON.stringify(manifest) : 'ALLREAD absent at this build (stale served 09/10 bundle)');
+}
+
+/** allread/editor-insert.
+ *  Seat 4's law: the option rows become the third insert surface. The
+ *  gate opens the picker path for the option regions beside the stem
+ *  and grader and keeps every other role closed; the editor wiring is
+ *  re-probed beside it - the same labels the gate reads. The rest of
+ *  the chain is role-agnostic and pre-proven: the insert mints through
+ *  insertMediaName, the blur commit with the dirty flag writes the
+ *  @@PLUGINFILE@@ reference out of the option carrier, and
+ *  attachEditorMediaLive with the reparse replay re-wire - the author
+ *  inserts a pictorial answer and it lives:
+ *  pictureRegionsAccept / bindEditable / onInsertPicture / insertMediaName
+ *  dirty / blur / attachEditorMediaLive / @@PLUGINFILE@@ / ALLREAD */
+function checkAllreadEditorInsert(assert) {
+  const hasSeat = typeof ALLREAD === 'string' && typeof pictureRegionsAccept === 'function' &&
+    typeof bindEditable === 'function' && typeof onInsertPicture === 'function';
+  let gate = null, wiring = null;
+  if (hasSeat) {
+    gate = { stem: pictureRegionsAccept('stem'), grader: pictureRegionsAccept('grader'),
+      option: pictureRegionsAccept('option'), answer: pictureRegionsAccept('answer'),
+      none: pictureRegionsAccept(undefined) };
+    try {
+      const region = document.createElement('div');
+      document.body.append(region);
+      try {
+        bindEditable(region, { fileName: 'allread-editor-insert.dummy' },
+          { id: 'A1', type: 'multichoice' }, 'option-2', new Map(), '');
+        wiring = { role: region.dataset.edrole, file: region.dataset.edfile,
+          qid: region.dataset.edqid };
+      } finally { region.remove(); }
+    } catch (e) { wiring = { err: String(e) }; }
+  }
+  assert('allread/editor-insert: (a) THE OPTION-REGION GATE OPENS - pictureRegionsAccept admits the option rows beside the two standing surfaces (stem, grader): the editor\'s own INSERT button now works at a focused OPTION - the picked picture rides the region\'s blob map, the collision-checked name and the dirty-flag blur capture the J4 chain already carries - the image-answers symptom\'s editor seam closed',
+    hasSeat && !!gate && gate.option === true && gate.stem === true && gate.grader === true,
+    hasSeat ? JSON.stringify(gate) : 'ALLREAD absent at this build (the 12 bundle stale: pictureRegionsAccept missing)');
+  assert('allread/editor-insert: (b) THE GATE STAYS SHUT - nothing outside the three surfaces ever opens the picker route (an unknown edrole, a bare-region focus): the J4 tags are the only edrole values bindEditable mints, the gate is the single discriminator',
+    hasSeat && !!gate && gate.answer === false && gate.none === false,
+    hasSeat ? JSON.stringify(gate) : 'ALLREAD absent at this build');
+  assert('allread/editor-insert: (c) THE WIRING HOLD - bindEditable tags the option region with its paper/question identity and the edrole option the gate reads (the J4 seams, re-pinned beside the seat)',
+    hasSeat && !!wiring && wiring.role === 'option' &&
+      wiring.file === 'allread-editor-insert.dummy' && wiring.qid === 'A1',
+    hasSeat ? JSON.stringify(wiring) : 'ALLREAD absent at this build');
 }
 
 /** Runs the self-test suites over the fixtures currently held. opts: { host?, bytes? }

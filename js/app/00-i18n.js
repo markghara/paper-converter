@@ -410,6 +410,12 @@ const I18N = {
        sequence (number + model-letter section shown). */
     'parse.note.autoAdmit': (num, sec) =>
       '[auto-included] question ' + num + ' (' + sec + ') \u2014 its paragraph opened with a blank line and the label matched the sequence, so it was admitted at parse time.',
+    /* allread (Round G, 10 Dec 2026): the classic-parse forward-jump
+       admit note - the paragraph that opens a later-numbered question
+       becomes its own question and the skipped numbers are recorded in
+       the missing-questions gaps. */
+    'parse.note.forwardAdmit': (t, num, sec, exp) =>
+      '[forward jump] paragraph "' + t + '" starts question ' + num + ' (' + sec + ') while ' + exp + ' \u2014 admitted as its own question; the skipped numbers are listed in the missing-questions gaps.',
 
     /* ── our own thrown errors (shown on the failed-parse card as
        "error: {1}"). Vendor/JSZip exception text is not ours and stays
@@ -1343,6 +1349,11 @@ const I18N = {
     /* Round U (U1): polski odpowiednik adnotacji auto-admitu z en. */
     'parse.note.autoAdmit': (num, sec) =>
       '[w\u0142\u0105czono automatycznie] pytanie ' + num + ' (' + sec + ') \u2014 jego akapit zaczyna\u0142 si\u0119 pustym wierszem, a etykieta zgadza\u0142a si\u0119 z sekwencj\u0105, wi\u0119c zosta\u0142o przyj\u0119te przy parsowaniu.',
+    /* allread (Round G, 10 Dec 2026): the Polish counterpart of the en
+       forward-admit note:
+       parse.note.forwardAdmit */
+    'parse.note.forwardAdmit': (t, num, sec, exp) =>
+      '[przeskok do przodu] akapit "' + t + '" rozpoczyna pytanie ' + num + ' (' + sec + '), mimo \u017Ce oczekiwano ' + exp + ' \u2014 przyj\u0119to jako osobne pytanie; pomini\u0119te numery wymieniono w brakuj\u0105cych pytaniach.',
     'err.malformedXml': (what) => 'Uszkodzona cz\u0119\u015B\u0107 XML: ' + what,
     'err.jszipMissing': 'Nie uda\u0142o si\u0119 wczyta\u0107 wbudowanej biblioteki JSZip (strona uszkodzona?)',
     'err.notDocx': 'To nie jest plik Word .docx (brak word/document.xml)',
@@ -1980,6 +1991,11 @@ const I18N = {
     /* Round U (U1): \u0645\u0639\u0627\u062F\u0644 \u0641\u0627\u0631\u0633\u06CC \u06CC\u0627\u062F\u062F\u0627\u0634\u062A auto-admit \u0641\u0627\u06CC\u0644 en. */
     'parse.note.autoAdmit': (num, sec) =>
       '[\u0628\u0647\u200C\u0635\u0648\u0631\u062A \u062E\u0648\u062F\u06A9\u0627\u0631 \u0627\u0641\u0632\u0648\u062F\u0647 \u0634\u062F] \u067E\u0631\u0633\u0634 ' + num + ' (' + sec + ') \u2014 \u0628\u0646\u062F \u0622\u0646 \u0628\u0627 \u062E\u0637 \u062E\u0627\u0644\u06CC \u0622\u063A\u0627\u0632 \u0645\u06CC\u200C\u0634\u062F \u0648 \u0628\u0631\u0686\u0633\u0628 \u0622\u0646 \u0645\u0637\u0627\u0628\u0642 \u062A\u0648\u0627\u0644\u06CC \u0628\u0648\u062F\u060C \u067E\u0633 \u062F\u0631 \u0645\u0631\u062D\u0644\u0647 \u062A\u062C\u0632\u06CC\u0647 \u067E\u0630\u06CC\u0631\u0641\u062A\u0647 \u0634\u062F.',
+    /* allread (Round G, 10 Dec 2026): the Persian counterpart of the en
+       forward-admit note:
+       parse.note.forwardAdmit */
+    'parse.note.forwardAdmit': (t, num, sec, exp) =>
+      '[\u067E\u0631\u0634 \u0628\u0647 \u062C\u0644\u0648] \u0628\u0646\u062F \u00AB' + t + '\u00BB \u067E\u0631\u0633\u0634 ' + num + ' (' + sec + ') \u0631\u0627 \u0622\u063A\u0627\u0632 \u0645\u06CC\u200C\u06A9\u0646\u062F \u062F\u0631 \u062D\u0627\u0644\u06CC \u06A9\u0647 ' + exp + ' \u0627\u0646\u062A\u0638\u0627\u0631 \u0645\u06CC\u200C\u0631\u0641\u062A \u2014 \u0628\u0647\u200C\u0639\u0646\u0648\u0627\u0646 \u06CC\u06A9 \u067E\u0631\u0633\u0634 \u0645\u0633\u062A\u0642\u0644 \u067E\u0630\u06CC\u0631\u0641\u062A\u0647 \u0634\u062F\u061B \u0634\u0645\u0627\u0631\u0647\u200C\u0647\u0627\u06CC \u0646\u0627\u062F\u06CC\u062F\u0647\u200C\u06AF\u0631\u0641\u062A\u0647\u200C\u0634\u062F\u0647 \u062F\u0631 \u0641\u0647\u0631\u0633\u062A \u067E\u0631\u0633\u0634\u200C\u0647\u0627\u06CC \u06AF\u0645\u200C\u0634\u062F\u0647 \u0622\u0645\u062F\u0647\u200C\u0627\u0646\u062F.',
     'err.malformedXml': (what) => '\u0628\u062E\u0634 XML \u0645\u0639\u06CC\u0648\u0628 \u0627\u0633\u062A: ' + what,
     'err.jszipMissing': '\u0628\u0627\u0631\u06AF\u0630\u0627\u0631\u06CC JSZip\u0650 \u062F\u0627\u062E\u0644\u06CC \u0634\u06A9\u0633\u062A \u062E\u0648\u0631\u062F (\u0635\u0641\u062D\u0647 \u062E\u0631\u0627\u0628 \u0627\u0633\u062A\u061F)',
     'err.notDocx': '\u0627\u06CC\u0646 \u0641\u0627\u06CC\u0644 Word .docx \u0646\u06CC\u0633\u062A (word/document.xml \u0645\u0648\u062C\u0648\u062F \u0646\u06CC\u0633\u062A)',
