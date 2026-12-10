@@ -55,9 +55,9 @@
      js/css from any HTTP cache. The manifest link and the 6 sw plain
      entries stay un-stamped by the author's recorded decisions; a
      future round that ships manifest bytes re-opens that pin first. -->
-<!-- ASSET_STAMP v=2026-12-07.1 -->
-<link rel="stylesheet" href="css/app.css?v=2026-12-07.1">
-<link rel="stylesheet" href="css/about.css?v=2026-12-07.1">
+<!-- ASSET_STAMP v=2026-12-10.1 -->
+<link rel="stylesheet" href="css/app.css?v=2026-12-10.1">
+<link rel="stylesheet" href="css/about.css?v=2026-12-10.1">
 <!-- W/Round W (7 Dec 2026): the ONE head wire of the PWA round. The local
      web-app manifest (manifest.json: the two minted icons, theme #2c6fb1 +
      background #f4f7fa straight from the standing css :root tokens, standalone
@@ -108,32 +108,32 @@
      Sourced from the official npm registry dist package (jszip@3.10.2 dist/jszip.min.js).
      Round F (29 Nov 2026): moved byte-identical to js/vendor/jszip-3.10.2.min.js.
      ══════════════════════════════════════════════════════════════════════════ -->
-<script src="js/vendor/jszip-3.10.2.min.js?v=2026-12-07.1"></script>
+<script src="js/vendor/jszip-3.10.2.min.js?v=2026-12-10.1"></script>
 <!-- D-19 (25 Nov): KaTeX v0.16.22 (MIT) vendored — JS dist unmodified, CSS dist with
      every font as a data: URI; PREVIEW-ONLY renderer, the export never touches KaTeX
      (golden pin guarded). Round F (29 Nov 2026): moved byte-identical to
      css/vendor/katex.min.css + js/vendor/katex-0.16.22.min.js. -->
-<link rel="stylesheet" href="css/vendor/katex.min.css?v=2026-12-07.1">
-<script src="js/vendor/katex-0.16.22.min.js?v=2026-12-07.1"></script>
+<link rel="stylesheet" href="css/vendor/katex.min.css?v=2026-12-10.1">
+<script src="js/vendor/katex-0.16.22.min.js?v=2026-12-10.1"></script>
 <!-- app — SECTION 0 (i18n dictionary, Round G) + SECTIONS 1-12, extracted-only (Round F):
      plain scripts, same shared global scope, original execution order;
      each file repeats the one 'use strict'. -->
-<script src="js/app/00-i18n.js?v=2026-12-07.1"></script>
-<script src="js/app/01-constants-namespaces.js?v=2026-12-07.1"></script>
-<script src="js/app/02-utilities.js?v=2026-12-07.1"></script>
-<script src="js/app/03-docx-package-reader.js?v=2026-12-07.1"></script>
-<script src="js/app/04-numbering-resolver.js?v=2026-12-07.1"></script>
-<script src="js/app/05-inline-content-lines.js?v=2026-12-07.1"></script>
-<script src="js/app/06-omml-to-latex.js?v=2026-12-07.1"></script>
-<script src="js/app/07-tables.js?v=2026-12-07.1"></script>
-<script src="js/app/08-cover-metadata.js?v=2026-12-07.1"></script>
-<script src="js/app/09-structural-parser.js?v=2026-12-07.1"></script>
-<script src="js/app/10-moodle-xml-writer.js?v=2026-12-07.1"></script>
-<script src="js/app/11-selftest-suites.js?v=2026-12-07.1"></script>
-<script src="js/app/12-ui.js?v=2026-12-07.1"></script>
+<script src="js/app/00-i18n.js?v=2026-12-10.1"></script>
+<script src="js/app/01-constants-namespaces.js?v=2026-12-10.1"></script>
+<script src="js/app/02-utilities.js?v=2026-12-10.1"></script>
+<script src="js/app/03-docx-package-reader.js?v=2026-12-10.1"></script>
+<script src="js/app/04-numbering-resolver.js?v=2026-12-10.1"></script>
+<script src="js/app/05-inline-content-lines.js?v=2026-12-10.1"></script>
+<script src="js/app/06-omml-to-latex.js?v=2026-12-10.1"></script>
+<script src="js/app/07-tables.js?v=2026-12-10.1"></script>
+<script src="js/app/08-cover-metadata.js?v=2026-12-10.1"></script>
+<script src="js/app/09-structural-parser.js?v=2026-12-10.1"></script>
+<script src="js/app/10-moodle-xml-writer.js?v=2026-12-10.1"></script>
+<script src="js/app/11-selftest-suites.js?v=2026-12-10.1"></script>
+<script src="js/app/12-ui.js?v=2026-12-10.1"></script>
 <!-- SECTION 13 (F2b, 29 Nov) — the one NEW script: the About & license page chrome.
      It runs after the boot (load order puts it after 12-ui's wireUi call) and
      self-mounts, normal mode only; renderAllCards hooks its D5 student-view sync. -->
-<script src="js/app/13-about-panel.js?v=2026-12-07.1"></script>
+<script src="js/app/13-about-panel.js?v=2026-12-10.1"></script>
 </body>
 </html>

@@ -21,7 +21,7 @@ const CACHE = 'pconvert-w';
  * The 6 plain entries stay plain by recorded decision (the root, the
  * shell page, the css-owned font, the manifest, both icons): an
  * sw-only stamp would orphan their requests offline. */
-const ASSET_STAMP = '2026-12-07.1';
+const ASSET_STAMP = '2026-12-10.1';
 
 /* The measured wire (the W-P0 recon): the served root, the shell, the three
  * stylesheets, the two vendored libraries, the fourteen app scripts, the one
@@ -29,25 +29,25 @@ const ASSET_STAMP = '2026-12-07.1';
 const ASSETS = [
   './',
   './word-to-moodle.html',
-  './css/app.css?v=2026-12-07.1',
-  './css/about.css?v=2026-12-07.1',
-  './css/vendor/katex.min.css?v=2026-12-07.1',
-  './js/vendor/jszip-3.10.2.min.js?v=2026-12-07.1',
-  './js/vendor/katex-0.16.22.min.js?v=2026-12-07.1',
-  './js/app/00-i18n.js?v=2026-12-07.1',
-  './js/app/01-constants-namespaces.js?v=2026-12-07.1',
-  './js/app/02-utilities.js?v=2026-12-07.1',
-  './js/app/03-docx-package-reader.js?v=2026-12-07.1',
-  './js/app/04-numbering-resolver.js?v=2026-12-07.1',
-  './js/app/05-inline-content-lines.js?v=2026-12-07.1',
-  './js/app/06-omml-to-latex.js?v=2026-12-07.1',
-  './js/app/07-tables.js?v=2026-12-07.1',
-  './js/app/08-cover-metadata.js?v=2026-12-07.1',
-  './js/app/09-structural-parser.js?v=2026-12-07.1',
-  './js/app/10-moodle-xml-writer.js?v=2026-12-07.1',
-  './js/app/11-selftest-suites.js?v=2026-12-07.1',
-  './js/app/12-ui.js?v=2026-12-07.1',
-  './js/app/13-about-panel.js?v=2026-12-07.1',
+  './css/app.css?v=2026-12-10.1',
+  './css/about.css?v=2026-12-10.1',
+  './css/vendor/katex.min.css?v=2026-12-10.1',
+  './js/vendor/jszip-3.10.2.min.js?v=2026-12-10.1',
+  './js/vendor/katex-0.16.22.min.js?v=2026-12-10.1',
+  './js/app/00-i18n.js?v=2026-12-10.1',
+  './js/app/01-constants-namespaces.js?v=2026-12-10.1',
+  './js/app/02-utilities.js?v=2026-12-10.1',
+  './js/app/03-docx-package-reader.js?v=2026-12-10.1',
+  './js/app/04-numbering-resolver.js?v=2026-12-10.1',
+  './js/app/05-inline-content-lines.js?v=2026-12-10.1',
+  './js/app/06-omml-to-latex.js?v=2026-12-10.1',
+  './js/app/07-tables.js?v=2026-12-10.1',
+  './js/app/08-cover-metadata.js?v=2026-12-10.1',
+  './js/app/09-structural-parser.js?v=2026-12-10.1',
+  './js/app/10-moodle-xml-writer.js?v=2026-12-10.1',
+  './js/app/11-selftest-suites.js?v=2026-12-10.1',
+  './js/app/12-ui.js?v=2026-12-10.1',
+  './js/app/13-about-panel.js?v=2026-12-10.1',
   './fonts/vendor/vazirmatn-33.003-Regular.woff2',
   './manifest.json',
   './icons/icon-192.png',
